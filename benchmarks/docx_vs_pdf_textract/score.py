@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score two routes to Textract-shaped output for .docx files against ground truth that neither route produced.
+"""Score routes to Textract-shaped output against ground truth that none of them produced.
 
   simulator       analyze_document(<doc>.docx, response="sync") from this package: reads the .docx
   PDF simulator   analyze_document(<doc>.pdf, response="sync"): reads the PDF's text layer
@@ -7,14 +7,16 @@
                   synchronous call per page (responses in real/)
 Each simulator is compared with the PDF route; a document that exists only as a PDF has no .docx comparison.
 
-Each round<N>/ folder holds one batch of test documents (documents/, the Word PDFs in pdf/, the PDF route's responses
-in real/, the generators in generators/) and its ground truth:
-  truth/<doc>.text.json    text layer of Word's PDF: the exact printed words per page, with their boxes
+Each round<N>/ folder holds one batch of test documents (the .docx files in documents/, every PDF in pdf/: Word's
+exports and documents made straight as PDF, the PDF route's responses in real/, the generators in generators/) and
+its ground truth:
+  truth/<doc>.text.json    text layer of the PDF: the exact printed words per page, with their boxes
   truth/<doc>.truth.json   the data the generator used to build the document: headings, list items, tables, checkboxes
-round<N>/first_measured.json keeps the scores of a round's first run, with the simulator as it was then.
+round<N>/first_measured.json keeps the scores of a round's first run, with the simulators as they were then.
 
-    python benchmarks/docx_vs_pdf_textract/score.py            # print the tables
-    python benchmarks/docx_vs_pdf_textract/score.py --write    # also write results.json and RESULTS.md
+    python benchmarks/docx_vs_pdf_textract/score.py                  # print the tables
+    python benchmarks/docx_vs_pdf_textract/score.py --write          # also write results.json and RESULTS.md
+    python benchmarks/docx_vs_pdf_textract/score.py --first round3   # score a new round once: first_measured.json
 """
 from __future__ import annotations
 
@@ -24,6 +26,7 @@ import difflib
 import json
 import random
 import statistics
+import subprocess
 import sys
 import time
 import unicodedata
@@ -331,8 +334,9 @@ def round_docs(rd: Path) -> list:
     return sorted(p.name[:-len(".truth.json")] for p in (rd / "truth").glob("*.truth.json"))
 
 
-def score_round(rd: Path) -> dict:
-    return score_set(round_docs(rd), rd / "documents", rd / "truth", rd / "real", True, rd / "pdf")
+def score_round(rd: Path, pdf: bool = True) -> dict:
+    """pdf=False leaves the PDF simulator out (it needs pdfplumber, the [pdf] extra)."""
+    return score_set(round_docs(rd), rd / "documents", rd / "truth", rd / "real", True, rd / "pdf" if pdf else None)
 
 
 def _timed(path: Path):
@@ -406,10 +410,34 @@ def document_table(rows: dict, keys: list, route: str = "simulator") -> str:
     return "\n".join(lines)
 
 
+def first_run(name: str) -> None:
+    """Score a new round once, with the code as committed, and keep it: round<N>/first_measured.json."""
+    rd = HERE / name
+    out = rd / "first_measured.json"
+    if out.exists():
+        sys.exit(f"{out.name} exists: a round is scored once")
+    git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    if git("status", "--porcelain", "--", "textract_simulator"):
+        sys.exit("textract_simulator/ has uncommitted changes: commit first, so the code id names what ran")
+    keys = [k for k, *_ in MEASURES]
+    rows = score_round(rd)
+    first = {"code": git("rev-parse", "--short", "HEAD"),
+             "note": f"{name} scored once, with the simulators as they were before these documents were seen",
+             "documents": rows, "verdicts": verdicts(rows, keys), "verdicts_pdf": verdicts(rows, keys, "pdf_simulator")}
+    out.write_text(json.dumps(first, indent=1))
+    print(f"{name}: first run with code {first['code']}")
+    print(verdict_table(first["verdicts"], ".docx simulator"))
+    print(verdict_table(first["verdicts_pdf"], "PDF simulator"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true", help="write results.json and RESULTS.md")
+    ap.add_argument("--first", metavar="ROUND",
+                    help="score a new round once and keep it (round<N>/first_measured.json)")
     a = ap.parse_args()
+    if a.first:
+        return first_run(a.first)
     keys = [k for k, *_ in MEASURES]
     res = {"rounds": {}}
     for rd in rounds():
@@ -437,70 +465,98 @@ def main():
 
 def _cost_lines(rd: Path, rows: dict) -> list:
     t = json.loads((rd / "timings.json").read_text()) if (rd / "timings.json").exists() else {}
-    sim_s = sum(r["simulator_seconds"] for r in rows.values())
+    docx_rows = [r for r in rows.values() if r["simulator"] is not None]
+    pdf_rows = [r for r in rows.values() if r.get("pdf_simulator") is not None]
+    sim_s = sum(r["simulator_seconds"] for r in docx_rows)
+    pdf_s = sum(r["pdf_simulator_seconds"] for r in pdf_rows)
     we, tx, n = sum(t.get("word_export", {}).values()), sum(t.get("textract", {}).values()), t.get("textract_pages", 0)
-    return [f"- {rd.name}: simulator {sim_s:.2f} s for {len(rows)} documents; PDF route: Word export {we:.0f} s, "
-            f"Textract {tx:.0f} s for {n} pages, about ${0.015 * n:.2f}."]
+    return [f"- {rd.name}: .docx simulator {sim_s:.2f} s for {len(docx_rows)} documents, PDF simulator {pdf_s:.2f} s "
+            f"for {len(pdf_rows)} PDFs; PDF route: Word export {we:.0f} s, Textract {tx:.0f} s for {n} pages, about "
+            f"${0.015 * n:.2f}."]
+
+
+def _route_sections(shown: dict, claim: str, keys: list) -> list:
+    parts = []
+    for route, vkey, name in (("simulator", "verdicts", ".docx simulator"),
+                              ("pdf_simulator", "verdicts_pdf", "PDF simulator")):
+        n = sum(r.get(route) is not None for r in shown["documents"].values())
+        if not n or not shown.get(vkey):
+            continue
+        what = "Word documents" if route == "simulator" else "PDFs"
+        parts += [f"### {name} vs. PDF route ({n} {what})", "", verdict_table(shown[vkey], name), ""]
+    parts += ["T = what the document says (content), P = where and on which page it is printed (layout).", ""]
+    for route, name in (("simulator", ".docx simulator"), ("pdf_simulator", "PDF simulator")):
+        if any(r.get(route) is not None for r in shown["documents"].values()):
+            parts += [f"### Per document, {claim} ({name} / PDF route)", "",
+                      document_table(shown["documents"], keys[:6], route), "",
+                      document_table(shown["documents"], keys[6:], route), ""]
+    return parts
 
 
 def report(res: dict, keys: list) -> str:
     claim = res["claim_round"]
-    rows = res["rounds"][claim]["documents"]
-    first = res["rounds"][claim]["first_measured"]
+    cur = res["rounds"][claim]
+    first = cur["first_measured"]
+    shown = first or {"documents": cur["documents"], "verdicts": cur["verdicts"], "verdicts_pdf": cur["verdicts_pdf"]}
     parts = [
-        "# Simulator vs. \"convert to PDF with Word, then real Textract\"",
+        "# Simulators vs. \"PDF + real Textract\"",
         "",
         "Generated by `score.py` from the files in this folder: `python benchmarks/docx_vs_pdf_textract/score.py "
         "--write`.",
         "",
         "## Set-up",
         "",
-        "- **Simulator:** `analyze_document(<doc>.docx, response=\"sync\")`, reading the .docx.",
-        "- **PDF route:** Microsoft Word for Mac exports the .docx to PDF (tracked changes accepted); real Amazon "
-        "Textract AnalyzeDocument with FeatureTypes LAYOUT + TABLES reads each page (ap-southeast-1, one synchronous "
-        "call per page).",
-        "- **Test documents:** batches of 10 .docx files written by generator scripts that Google Gemini (Neon, high "
-        "thinking) wrote for this test (`round<N>/generators/`). A round is scored once, with the simulator as it is "
+        "- **.docx simulator:** `analyze_document(<doc>.docx, response=\"sync\")`, reading the .docx.",
+        "- **PDF simulator:** `analyze_document(<doc>.pdf, response=\"sync\")`, reading the PDF's text layer and page "
+        "layout (the `[pdf]` extra). It was developed on the PDFs of rounds 1 and 2 and of the fixture documents; "
+        "round 3 is the first set it had not seen.",
+        "- **PDF route:** real Amazon Textract AnalyzeDocument with FeatureTypes LAYOUT + TABLES on each page of the "
+        "PDF (ap-southeast-1, one synchronous call per page). For a .docx, Microsoft Word for Mac exports the PDF "
+        "first (tracked changes accepted).",
+        "- **Test documents:** batches of 10 documents written by generator scripts that Google Gemini (Neon, high "
+        "thinking) wrote for this test (`round<N>/generators/`): .docx files (python-docx) and, from round 3, PDFs "
+        "made straight by reportlab, a second PDF producer. A round is scored once, with the simulators as they are "
         "before anyone looks at its documents (`round<N>/first_measured.json`); what that run shows may be fixed "
         "afterwards, and only a later round of new documents can confirm a fix.",
-        "- **Ground truth, made by neither route:** the printed words are the text layer of Word's own PDF "
+        "- **Ground truth, made by none of the routes:** the printed words are the PDF's own text layer "
         "(`truth/*.text.json`); the structure is the data each generator used to build its document "
         "(`truth/*.truth.json`: headings, list items, tables with merged cells and header rows, checkboxes), checked "
-        "against the documents before either route ran (`truth/VALIDATION.md`).",
+        "against the documents before any route ran (`truth/VALIDATION.md`). The PDF simulator reads that same text "
+        "layer, so for it the word measures (T1, T2, P1-P3) are close to circular; the structure measures (T3-T8) "
+        "are its real test.",
         "- **Words are compared as content:** Unicode NFKC, one form of dashes and quotes, case kept; tokens without "
         "a letter or digit (bullets, \"|\", \"____\" lines) are left out on every side.",
         "- **Verdict:** per measure, the mean per-document difference with a bootstrap 95% interval over documents "
         "(10,000 resamples). \"Simulator better\" only when the whole interval is above 0, \"PDF route better\" "
         "when it is below 0, otherwise \"no clear difference\".",
         "",
-        f"## Verdict: {claim}, documents the simulator had not seen (code {first['code'] if first else '?'})",
+        f"## Verdict: {claim}, documents the simulators had not seen (code {first['code'] if first else '?'})",
         "",
-        verdict_table(first["verdicts"] if first else res["rounds"][claim]["verdicts"]),
-        "",
-        "T = what the document says (content), P = where and on which page it is printed (layout).",
-        "",
-        f"### Per document, {claim} (simulator / PDF route)",
-        "",
-        document_table(first["documents"] if first else rows, keys[:6]),
-        "",
-        document_table(first["documents"] if first else rows, keys[6:]),
-    ]
+    ] + _route_sections(shown, claim, keys)
     for name, r in res["rounds"].items():
         if name == claim:
             continue
         f = r["first_measured"]
         parts += ["", f"## {name}"]
         if f:
-            parts += ["", f"First run, code {f['code']} (these documents unseen):", "", verdict_table(f["verdicts"])]
-        parts += ["", "With the current code (these documents are no longer unseen: fixes were found on them):", "",
-                  verdict_table(r["verdicts"])]
-    parts += ["", "## Documents the simulator was built on (text measures only)", "",
-              "The 10 documents in `tests/fixtures/docx` shaped the simulator's rules, so they are weaker evidence; "
-              "they have no structure truth.", "", verdict_table(res["tuning"]["verdicts"]), "", "## Cost and time", "",
+            parts += ["", f"First run of the .docx simulator, code {f['code']} (these documents unseen):", "",
+                      verdict_table(f["verdicts"], ".docx simulator")]
+        parts += ["", ".docx simulator with the current code (these documents are no longer unseen: fixes were found "
+                  "on them):", "", verdict_table(r["verdicts"], ".docx simulator")]
+        if r.get("verdicts_pdf") and not (f and f.get("verdicts_pdf")):
+            parts += ["", "PDF simulator with the current code (developed on these PDFs, so not an unseen test):", "",
+                      verdict_table(r["verdicts_pdf"], "PDF simulator")]
+    parts += ["", "## Documents the simulators were built on (text measures only)", "",
+              "The 10 documents in `tests/fixtures/docx` and their Word PDFs shaped the simulators' rules, so they are "
+              "weaker evidence; they have no structure truth.", "",
+              verdict_table(res["tuning"]["verdicts"], ".docx simulator"), ""]
+    if res["tuning"].get("verdicts_pdf"):
+        parts += [verdict_table(res["tuning"]["verdicts_pdf"], "PDF simulator"), ""]
+    parts += ["## Cost and time", "",
               "AnalyzeDocument with Tables is listed at $0.015 per page for the first million pages, and Layout is "
-              "free when used with Tables (AWS pricing page, US West (Oregon) example). The simulator needs no network, "
-              "no Word and no AWS account. Times on the same laptop; Textract through the AWS CLI, one call per page, "
-              "one after another.", ""]
+              "free when used with Tables (AWS pricing page, US West (Oregon) example). The simulators need no network "
+              "and no AWS account, and the PDF simulator no Word. Times on the same laptop; Textract through the AWS "
+              "CLI, one call per page, one after another.", ""]
     for rd in rounds():
         parts += _cost_lines(rd, res["rounds"][rd.name]["documents"])
     notes = HERE / "notes.md"

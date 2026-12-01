@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Freeze the ground truth before either route runs. Needs PyMuPDF (pip install -e ".[tools]").
 
-1. The text layer of each Word PDF of a round (the exact printed words per page, with boxes) ->
-   round<N>/truth/<doc>.text.json; with --tuning also for the documents the simulator was built on
-   (tests/fixtures/docx/pdf) -> tuning/<doc>.text.json.
+1. The text layer of each PDF of a round (Word's export of a .docx, or a document made straight as PDF: the exact
+   printed words per page, with boxes) -> round<N>/truth/<doc>.text.json; with --tuning also for the documents the
+   simulator was built on (tests/fixtures/docx/pdf) -> tuning/<doc>.text.json.
 2. A check of each generator truth file against its document: every heading, list item and cell text must be printed,
-   table sizes must match the .docx, and checkbox states must match the .docx, in document order.
+   and merged spans must match the empty cells. For a .docx, table sizes and checkbox states must match the .docx, in
+   document order; for a document made straight as PDF, the states of its AcroForm checkboxes must match the truth's
+   "widget" checkboxes (a drawn checkbox has no object in the PDF to read).
 
     python benchmarks/docx_vs_pdf_textract/freeze_truth.py round2 [--check-only] [--tuning]
 """
@@ -55,6 +57,17 @@ def docx_checkboxes(path: Path) -> list:
     return out
 
 
+def pdf_widgets(pdf: Path) -> list:
+    """States of the AcroForm checkbox widgets, page by page, top to bottom."""
+    out = []
+    with pymupdf.open(pdf) as doc:
+        for page in doc:
+            ws = [w for w in page.widgets() or [] if w.field_type == pymupdf.PDF_WIDGET_TYPE_CHECKBOX]
+            out += [w.field_value not in (False, None, "", "Off")
+                    for w in sorted(ws, key=lambda w: (round(w.rect.y0), w.rect.x0))]
+    return out
+
+
 def check(rd: Path, name: str) -> list:
     truth = json.loads((rd / "truth" / f"{name}.truth.json").read_text())
     layer = json.loads((rd / "truth" / f"{name}.text.json").read_text())
@@ -70,15 +83,16 @@ def check(rd: Path, name: str) -> list:
         need("heading", h["text"])
     for i in truth.get("list_items") or []:
         need("list item", f"{i.get('label') or ''} {i['text']}")
-    d = docx.Document(rd / "documents" / f"{name}.docx")
-    if len(d.tables) != len(truth.get("tables") or []):
+    path = rd / "documents" / f"{name}.docx"
+    d = docx.Document(path) if path.exists() else None
+    if d is not None and len(d.tables) != len(truth.get("tables") or []):
         problems.append(f"tables: document {len(d.tables)}, truth {len(truth.get('tables') or [])}")
     for k, t in enumerate(truth.get("tables") or []):
         for row in t["cells"]:
             for c in row:
                 if c:
                     need(f"table {k + 1} cell", c)
-        if k < len(d.tables):
+        if d is not None and k < len(d.tables):
             rows, cols = len(d.tables[k].rows), len(d.tables[k].columns)
             tr, tc = len(t["cells"]), max(len(r) for r in t["cells"])
             if (rows, cols) != (tr, tc):
@@ -89,8 +103,12 @@ def check(rd: Path, name: str) -> list:
                                                        for i in range(r, r + rs) for j in range(c, c + cs)
                                                        if (i, j) != (r, c))):
                 problems.append(f"table {k + 1}: merge {m} does not match null cells")
-    want = [(c["checked"], c["in_table"], c["kind"]) for c in truth.get("checkboxes") or []]
-    have = docx_checkboxes(rd / "documents" / f"{name}.docx")
+    if d is not None:
+        want = [(c["checked"], c["in_table"], c["kind"]) for c in truth.get("checkboxes") or []]
+        have = docx_checkboxes(path)
+    else:
+        want = [c["checked"] for c in truth.get("checkboxes") or [] if c.get("kind") == "widget"]
+        have = pdf_widgets(rd / "pdf" / f"{name}.pdf")
     if want != have:
         problems.append(f"checkboxes: truth {len(want)} {want[:6]}..., document {len(have)} {have[:6]}...")
     return problems

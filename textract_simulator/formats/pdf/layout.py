@@ -143,7 +143,8 @@ def _segments(row: list) -> list:
             if cur is not None:
                 cur.marks.append((w.x0, w.top, w.x1, w.bottom))
             continue
-        if cur is None or pending_bullet is not None or last_end is None or w.x0 - last_end > GAP * max(w.size, last_size):
+        if (cur is None or pending_bullet is not None or last_end is None
+                or w.x0 - last_end > GAP * max(w.size, last_size)):
             cur = _Seg([])
             segs.append(cur)
             if pending_bullet is not None:
@@ -559,7 +560,8 @@ class _PdfLayout:
                 continue
             if id(s) in loc:
                 gi, r, k = loc[id(s)]
-                mates = sorted((t for t in segs if loc.get(id(t)) == (gi, r, k) and id(t) not in used), key=lambda t: t.x0)
+                mates = sorted((t for t in segs if loc.get(id(t)) == (gi, r, k) and id(t) not in used),
+                               key=lambda t: t.x0)
                 used.update(id(t) for t in mates)
                 units.append(_Unit(mates, (gi, k), r))
             else:
@@ -656,7 +658,8 @@ class _PdfLayout:
         one LAYOUT_TEXT (the .docx rule, from real Textract output)."""
         i = 0
         while i < len(recs):
-            if not getattr(recs[i], "form", False) and not (recs[i].kind == "TEXT" and getattr(recs[i], "blank", False)):
+            blank_text = recs[i].kind == "TEXT" and getattr(recs[i], "blank", False)
+            if not getattr(recs[i], "form", False) and not blank_text:
                 i += 1
                 continue
             j = i

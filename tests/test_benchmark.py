@@ -2,10 +2,12 @@
 
 1. Scorer controls: a response that says exactly what the ground truth says scores 100% on every measure, and each
    planted error lowers the measure it touches and no other content measure.
-2. Every measure that a round's first run found "simulator better" (round<N>/first_measured.json) still is (whole
-   95% interval above 0), recomputed offline from the stored real Textract responses with the current code.
+2. Every measure that a round's first run found "simulator better" (round<N>/first_measured.json), for the .docx
+   simulator and for the PDF simulator, still is (whole 95% interval above 0), recomputed offline from the stored real
+   Textract responses with the current code. The PDF simulator's claims need pdfplumber (the [pdf] extra).
 """
 import copy
+import importlib.util
 import itertools
 import json
 import sys
@@ -20,6 +22,7 @@ import score   # noqa: E402
 DOCS = [(rd.name, n) for rd in score.rounds() for n in score.round_docs(rd)]
 IDS = [f"{r}/{n}" for r, n in DOCS]
 CONTENT = [k for k, _, group, _ in score.MEASURES if group == "content"]
+HAVE_PDF = importlib.util.find_spec("pdfplumber") is not None
 pytestmark = pytest.mark.skipif(not DOCS, reason="no benchmark documents")
 
 
@@ -139,7 +142,11 @@ def test_planted_error_lowers_only_its_measure(kind):
                          ids=lambda rd: rd.name)
 def test_reported_wins_still_hold(rd):
     first = json.loads((rd / "first_measured.json").read_text())
-    claimed = [k for k, v in first["verdicts"].items() if v["verdict"] == "simulator better"]
-    now = score.verdicts(score.score_round(rd), claimed)
-    for k in claimed:
-        assert now[k]["low"] > 0, (k, now[k])
+    rows = score.score_round(rd, pdf=HAVE_PDF)
+    for vkey, route in (("verdicts", "simulator"), ("verdicts_pdf", "pdf_simulator")):
+        claimed = [k for k, v in (first.get(vkey) or {}).items() if v["verdict"] == "simulator better"]
+        if not claimed or (route == "pdf_simulator" and not HAVE_PDF):
+            continue
+        now = score.verdicts(rows, claimed, route)
+        for k in claimed:
+            assert now[k]["low"] > 0, (route, k, now[k])

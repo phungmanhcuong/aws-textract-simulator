@@ -25,7 +25,8 @@ def _pages(real_dir: Path, name: str) -> list:
 # every Word PDF with real Textract responses: the 10 fixture documents and the benchmark rounds
 DOCS = [(p.stem, p, FIX / "real" / "sync") for p in sorted((FIX / "pdf").glob("*.pdf"))]
 for rd in sorted(BENCH.glob("round*")):
-    DOCS += [(p.stem, p, rd / "real") for p in sorted((rd / "pdf").glob("*.pdf")) if (rd / "real" / f"{p.stem}.p1.json").exists()]
+    DOCS += [(p.stem, p, rd / "real") for p in sorted((rd / "pdf").glob("*.pdf"))
+             if (rd / "real" / f"{p.stem}.p1.json").exists()]
 IDS = [f"{p.parent.parent.name}/{n}" for n, p, _ in DOCS]
 
 # measured on these PDFs (with real responses for every page); thresholds sit at or just under the measured values

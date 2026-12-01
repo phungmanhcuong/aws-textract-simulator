@@ -5,8 +5,9 @@
     python benchmarks/docx_vs_pdf_textract/run_pdf_route.py round2 textract [--profile P] [--region R]   # -> real/
 
 export: Microsoft Word for Mac exports each .docx to PDF (tools/word_export.py, tracked changes accepted).
-textract: real Amazon Textract AnalyzeDocument (FeatureTypes LAYOUT + TABLES), one synchronous call per page through the
-AWS CLI (tools/run_textract.py); billed per page. Wall times go to round<N>/timings.json.
+textract: real Amazon Textract AnalyzeDocument (FeatureTypes LAYOUT + TABLES) on every PDF in pdf/ (Word's exports and
+documents made straight as PDF), one synchronous call per page through the AWS CLI (tools/run_textract.py); billed per
+page. Wall times go to round<N>/timings.json.
 """
 import argparse
 import json
@@ -43,8 +44,7 @@ def main():
     else:
         import pymupdf
         pages = 0
-        for d in docs:
-            pdf = rd / "pdf" / f"{d.stem}.pdf"
+        for pdf in sorted((rd / "pdf").glob("*.pdf")):
             with pymupdf.open(pdf) as p:
                 pages += len(p)
             cmd = [sys.executable, str(ROOT / "tools" / "run_textract.py"), str(pdf), "--out", str(rd / "real")]
@@ -52,9 +52,9 @@ def main():
             cmd += ["--region", a.region] if a.region else []
             t0 = time.perf_counter()
             r = subprocess.run(cmd, capture_output=True, text=True)
-            per[d.stem] = round(time.perf_counter() - t0, 2)
+            per[pdf.stem] = round(time.perf_counter() - t0, 2)
             last = (r.stdout.strip().splitlines() or [r.stderr.strip()[-200:]])[-1]
-            print(f"{d.stem}: {per[d.stem]} s; {last}")
+            print(f"{pdf.stem}: {per[pdf.stem]} s; {last}")
             fails = [line for line in r.stdout.splitlines() if line.startswith("FAIL")]
             if fails:
                 print("   " + "\n   ".join(fails))

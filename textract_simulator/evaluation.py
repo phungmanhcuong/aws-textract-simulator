@@ -226,7 +226,8 @@ def agreement(simulated: dict, real_pages: list) -> tuple:
             if kind == "LIST":          # judged through its items
                 continue
             m, sc = best_match(t, olay, prefer=kind) if t else (None, 0)
-            got = m[0] if (m and sc >= 0.6) else ("FIGURE" if kind == "FIGURE" and any(k == "FIGURE" for k, *_ in olay) else "-")
+            figure = kind == "FIGURE" and any(k == "FIGURE" for k, *_ in olay)
+            got = m[0] if (m and sc >= 0.6) else ("FIGURE" if figure else "-")
             s["layout_real"] += 1
             s["layout_match"] += int(got == kind)
             conf[(kind, got)] += 1

@@ -176,7 +176,8 @@ def read_page(page, idx: int) -> PdfPage:
     # a drawn square with a cross or tick inside, or a character inside, is checked
     for cb in pg.checkboxes:
         if cb.base is None:
-            inside = any(cb.x0 - 1 <= (d[0] + d[2]) / 2 <= cb.x1 + 1 and cb.top - 1 <= (d[1] + d[3]) / 2 <= cb.bottom + 1
+            inside = any(cb.x0 - 1 <= (d[0] + d[2]) / 2 <= cb.x1 + 1
+                         and cb.top - 1 <= (d[1] + d[3]) / 2 <= cb.bottom + 1
                          for d in diagonals)
             inside = inside or any(cb.x0 <= (c["x0"] + c["x1"]) / 2 <= cb.x1 and cb.top <= (c["top"] + c["bottom"]) / 2
                                    <= cb.bottom for c in page.chars if c["text"].strip())
