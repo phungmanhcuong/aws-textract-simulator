@@ -1,0 +1,27 @@
+{
+ "word_export": {
+  "course_transcript": 1.51,
+  "employee_timesheet": 1.03,
+  "event_registration": 1.03,
+  "incident_report": 0.98,
+  "lease_summary": 0.97,
+  "maintenance_checklist": 1.09,
+  "meeting_agenda": 0.97,
+  "product_catalog": 1.01,
+  "sales_report": 0.99,
+  "supplier_onboarding": 1.08
+ },
+ "textract": {
+  "course_transcript": 5.76,
+  "employee_timesheet": 2.98,
+  "event_registration": 4.88,
+  "incident_report": 5.08,
+  "lease_summary": 7.77,
+  "maintenance_checklist": 4.83,
+  "meeting_agenda": 4.54,
+  "product_catalog": 4.71,
+  "sales_report": 7.19,
+  "supplier_onboarding": 5.45
+ },
+ "textract_pages": 21
+}

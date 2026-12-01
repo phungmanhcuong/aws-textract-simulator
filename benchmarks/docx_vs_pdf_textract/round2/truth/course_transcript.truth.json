@@ -1,0 +1,528 @@
+{
+ "document": "course_transcript.docx",
+ "headings": [
+  {
+   "text": "Official Undergraduate Academic Transcript",
+   "level": 0
+  },
+  {
+   "text": "Academic Course Record",
+   "level": 1
+  },
+  {
+   "text": "Cumulative GPA Summary",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Student Name",
+     "Daniel K. Osei",
+     "Student ID",
+     "WBU-2022-77419"
+    ],
+    [
+     "Degree Program",
+     "B.S. in Computer Science",
+     "Admission Term",
+     "Fall 2022"
+    ],
+    [
+     "Minor",
+     "Applied Mathematics",
+     "Academic Standing",
+     "Good Standing — Dean's List"
+    ],
+    [
+     "Date Issued",
+     "May 22, 2026",
+     "Degree Conferred",
+     "May 16, 2026"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 1: Complete Term-by-Term Coursework Record",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Term",
+     "Course code",
+     "Course title",
+     "Credits",
+     "Grade"
+    ],
+    [
+     "Fall 2022",
+     "CS 101",
+     "Introduction to Computer Science",
+     "4.0",
+     "A"
+    ],
+    [
+     "Fall 2022",
+     "MATH 151",
+     "Calculus I",
+     "4.0",
+     "A-"
+    ],
+    [
+     "Fall 2022",
+     "ENGL 105",
+     "Academic Writing and Rhetoric",
+     "3.0",
+     "B+"
+    ],
+    [
+     "Fall 2022",
+     "PHYS 121",
+     "Mechanics and Wave Motion",
+     "3.0",
+     "B+"
+    ],
+    [
+     "Fall 2022",
+     "HIST 110",
+     "Modern World History",
+     "3.0",
+     "A"
+    ],
+    [
+     "Fall 2022",
+     "UNIV 101",
+     "First-Year Academic Seminar",
+     "1.0",
+     "A"
+    ],
+    [
+     "Fall 2022 Term Subtotal",
+     null,
+     null,
+     "18.0",
+     "3.70 GPA"
+    ],
+    [
+     "Spring 2023",
+     "CS 102",
+     "Data Structures and Abstraction",
+     "4.0",
+     "A"
+    ],
+    [
+     "Spring 2023",
+     "MATH 152",
+     "Calculus II",
+     "4.0",
+     "A"
+    ],
+    [
+     "Spring 2023",
+     "PHYS 122",
+     "Electricity and Magnetism",
+     "3.0",
+     "B+"
+    ],
+    [
+     "Spring 2023",
+     "ECON 101",
+     "Principles of Microeconomics",
+     "3.0",
+     "A-"
+    ],
+    [
+     "Spring 2023",
+     "PHIL 120",
+     "Formal Logic and Critical Reasoning",
+     "3.0",
+     "A"
+    ],
+    [
+     "Spring 2023",
+     "CS 140",
+     "Unix Tools and Software Craft",
+     "1.0",
+     "A"
+    ],
+    [
+     "Spring 2023 Term Subtotal",
+     null,
+     null,
+     "18.0",
+     "3.83 GPA"
+    ],
+    [
+     "Fall 2023",
+     "CS 201",
+     "Computer Organization and Assembly",
+     "4.0",
+     "A-"
+    ],
+    [
+     "Fall 2023",
+     "CS 215",
+     "Discrete Structures for Computing",
+     "3.0",
+     "A"
+    ],
+    [
+     "Fall 2023",
+     "MATH 210",
+     "Linear Algebra",
+     "3.0",
+     "A"
+    ],
+    [
+     "Fall 2023",
+     "STAT 205",
+     "Probability and Statistical Inference",
+     "3.0",
+     "A-"
+    ],
+    [
+     "Fall 2023",
+     "ART 112",
+     "Introduction to Digital Design",
+     "3.0",
+     "B+"
+    ],
+    [
+     "Fall 2023",
+     "CS 240",
+     "Version Control and Testing Lab",
+     "1.0",
+     "A"
+    ],
+    [
+     "Fall 2023 Term Subtotal",
+     null,
+     null,
+     "17.0",
+     "3.75 GPA"
+    ],
+    [
+     "Spring 2024",
+     "CS 220",
+     "Design and Analysis of Algorithms",
+     "4.0",
+     "A"
+    ],
+    [
+     "Spring 2024",
+     "CS 230",
+     "Systems Programming in C",
+     "3.0",
+     "A-"
+    ],
+    [
+     "Spring 2024",
+     "MATH 251",
+     "Multivariable Calculus",
+     "3.0",
+     "B+"
+    ],
+    [
+     "Spring 2024",
+     "MATH 260",
+     "Differential Equations",
+     "3.0",
+     "A-"
+    ],
+    [
+     "Spring 2024",
+     "PSYC 101",
+     "Introduction to Cognitive Psychology",
+     "3.0",
+     "A"
+    ],
+    [
+     "Spring 2024",
+     "CS 245",
+     "Competitive Programming Practicum",
+     "1.0",
+     "A"
+    ],
+    [
+     "Spring 2024 Term Subtotal",
+     null,
+     null,
+     "17.0",
+     "3.77 GPA"
+    ],
+    [
+     "Fall 2024",
+     "CS 301",
+     "Operating Systems",
+     "3.0",
+     "A-"
+    ],
+    [
+     "Fall 2024",
+     "CS 310",
+     "Database Management Systems",
+     "3.0",
+     "A"
+    ],
+    [
+     "Fall 2024",
+     "CS 320",
+     "Software Engineering Principles",
+     "3.0",
+     "A"
+    ],
+    [
+     "Fall 2024",
+     "MATH 310",
+     "Numerical Analysis",
+     "3.0",
+     "B+"
+    ],
+    [
+     "Fall 2024",
+     "ETHC 210",
+     "Ethics in Technology and Society",
+     "3.0",
+     "A"
+    ],
+    [
+     "Fall 2024",
+     "CS 340",
+     "Technical Communication Workshop",
+     "1.0",
+     "A"
+    ],
+    [
+     "Fall 2024 Term Subtotal",
+     null,
+     null,
+     "16.0",
+     "3.81 GPA"
+    ],
+    [
+     "Spring 2025",
+     "CS 330",
+     "Computer Networks and Protocols",
+     "3.0",
+     "A"
+    ],
+    [
+     "Spring 2025",
+     "CS 345",
+     "Programming Language Design",
+     "3.0",
+     "A-"
+    ],
+    [
+     "Spring 2025",
+     "CS 355",
+     "Introduction to Machine Learning",
+     "3.0",
+     "A"
+    ],
+    [
+     "Spring 2025",
+     "MATH 330",
+     "Applied Graph Theory",
+     "3.0",
+     "A-"
+    ],
+    [
+     "Spring 2025",
+     "ECON 240",
+     "Economics of Digital Markets",
+     "3.0",
+     "B+"
+    ],
+    [
+     "Spring 2025 Term Subtotal",
+     null,
+     null,
+     "15.0",
+     "3.74 GPA"
+    ],
+    [
+     "Fall 2025",
+     "CS 401",
+     "Distributed Systems Architecture",
+     "3.0",
+     "A"
+    ],
+    [
+     "Fall 2025",
+     "CS 415",
+     "Information Retrieval and Search",
+     "3.0",
+     "A"
+    ],
+    [
+     "Fall 2025",
+     "CS 425",
+     "Applied Cryptography and Security",
+     "3.0",
+     "A-"
+    ],
+    [
+     "Fall 2025",
+     "MATH 360",
+     "Optimization Methods",
+     "3.0",
+     "A"
+    ],
+    [
+     "Fall 2025",
+     "MGMT 280",
+     "Product Management Fundamentals",
+     "3.0",
+     "A-"
+    ],
+    [
+     "Fall 2025 Term Subtotal",
+     null,
+     null,
+     "15.0",
+     "3.88 GPA"
+    ],
+    [
+     "Spring 2026",
+     "CS 490",
+     "Senior Computer Science Capstone",
+     "4.0",
+     "A"
+    ],
+    [
+     "Spring 2026",
+     "CS 430",
+     "Cloud Infrastructure and Compilers",
+     "3.0",
+     "A"
+    ],
+    [
+     "Spring 2026",
+     "CS 440",
+     "Natural Language Processing",
+     "3.0",
+     "A-"
+    ],
+    [
+     "Spring 2026",
+     "MATH 410",
+     "Stochastic Processes",
+     "3.0",
+     "B+"
+    ],
+    [
+     "Spring 2026",
+     "SOC 215",
+     "Organizations and Innovation",
+     "3.0",
+     "A"
+    ],
+    [
+     "Spring 2026 Term Subtotal",
+     null,
+     null,
+     "16.0",
+     "3.81 GPA"
+    ]
+   ],
+   "merges": [
+    [
+     7,
+     0,
+     1,
+     3
+    ],
+    [
+     14,
+     0,
+     1,
+     3
+    ],
+    [
+     21,
+     0,
+     1,
+     3
+    ],
+    [
+     28,
+     0,
+     1,
+     3
+    ],
+    [
+     35,
+     0,
+     1,
+     3
+    ],
+    [
+     41,
+     0,
+     1,
+     3
+    ],
+    [
+     47,
+     0,
+     1,
+     3
+    ],
+    [
+     53,
+     0,
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "caption": "Table 2: Cumulative Credit and Grade Point Summary",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Category",
+     "Courses",
+     "Credits Earned",
+     "Quality Points",
+     "GPA"
+    ],
+    [
+     "Computer Science Major (CS)",
+     "22",
+     "63.0",
+     "246.30",
+     "3.91"
+    ],
+    [
+     "Applied Mathematics Minor (MATH)",
+     "9",
+     "29.0",
+     "106.70",
+     "3.68"
+    ],
+    [
+     "General Education and Sciences",
+     "14",
+     "40.0",
+     "146.80",
+     "3.67"
+    ],
+    [
+     "Cumulative Total",
+     "45",
+     "132.0",
+     "499.80",
+     "3.79"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

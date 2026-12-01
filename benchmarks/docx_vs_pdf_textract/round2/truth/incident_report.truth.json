@@ -1,0 +1,156 @@
+{
+ "document": "incident_report.docx",
+ "headings": [
+  {
+   "text": "Post-Incident Review Report: Payment Gateway Timeout",
+   "level": 0
+  },
+  {
+   "text": "Incident Summary",
+   "level": 1
+  },
+  {
+   "text": "Executive Overview",
+   "level": 1
+  },
+  {
+   "text": "Incident Timeline",
+   "level": 1
+  },
+  {
+   "text": "Root Cause and Findings",
+   "level": 1
+  },
+  {
+   "text": "Corrective Actions",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Release v4.18.2 lowered the HTTP client idle connection timeout from 60 seconds to 15 seconds while the load balancer keep-alive remained at 45 seconds.",
+   "label": null
+  },
+  {
+   "text": "Race conditions during stale-connection reuse caused upstream authorization calls to stall until the 30-second gateway read timeout elapsed.",
+   "label": null
+  },
+  {
+   "text": "Pre-production load tests relied on steady synthetic traffic that did not reproduce the bursty connection churn observed during afternoon retail peaks.",
+   "label": null
+  },
+  {
+   "text": "Automated canary rollback did not fire because the canary bake window was configured for 5 minutes while pool saturation required 9 minutes to manifest.",
+   "label": null
+  },
+  {
+   "text": "Set the HTTP client idle timeout to 50 seconds across all gateway services so sockets close cleanly before load-balancer keep-alive expiry (Owner: Tariq Hassan, Due: April 14, 2026).",
+   "label": "1."
+  },
+  {
+   "text": "Extend the automated canary bake duration from 5 minutes to 15 minutes with a 1.0% 5xx automatic rollback gate (Owner: Rachel Kim, Due: April 18, 2026).",
+   "label": "2."
+  },
+  {
+   "text": "Add a burst-traffic replay profile to the staging load-test suite modeled on anonymized peak checkout patterns (Owner: Priya Subramanian, Due: April 24, 2026).",
+   "label": "3."
+  },
+  {
+   "text": "Add dashboard panels tracking TCP reset rates and connection-pool wait latency per gateway pod (Owner: Marcus Delgado, Due: April 21, 2026).",
+   "label": "4."
+  },
+  {
+   "text": "Require SRE peer review on all pull requests modifying networking, retry, or timeout configurations in payment services (Owner: Rachel Kim, Due: April 15, 2026).",
+   "label": "5."
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Incident Classification and Impact Summary",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Field",
+     "Value"
+    ],
+    [
+     "Incident ID",
+     "INC-2026-0847"
+    ],
+    [
+     "Severity",
+     "SEV-2 (High — Degraded Checkout Processing)"
+    ],
+    [
+     "Date and Window",
+     "April 7, 2026, 14:12 UTC – 15:04 UTC (52 minutes)"
+    ],
+    [
+     "Affected Service",
+     "Checkout Payment Gateway API (us-east-1)"
+    ],
+    [
+     "Customer Impact",
+     "1,482 failed authorization requests (4.3% of peak hourly volume)"
+    ],
+    [
+     "Incident Commander",
+     "Marcus Delgado, Staff SRE"
+    ],
+    [
+     "Current Status",
+     "Resolved — Rollback Verified and Fix Scheduled"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 2: Chronological Incident Response Timeline (UTC)",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Time",
+     "Event",
+     "Owner"
+    ],
+    [
+     "14:08 UTC",
+     "Release v4.18.2 deployed to us-east-1 payment-api cluster with updated HTTP client pool settings.",
+     "CI/CD Pipeline"
+    ],
+    [
+     "14:12 UTC",
+     "Synthetic checkout monitor triggered elevated 504 Gateway Timeout alerts exceeding the 2% threshold.",
+     "Monitoring Bot"
+    ],
+    [
+     "14:16 UTC",
+     "On-call engineer acknowledged page and declared a SEV-2 incident in the response channel.",
+     "Rachel Kim"
+    ],
+    [
+     "14:24 UTC",
+     "Marcus Delgado assumed Incident Commander role; customer support published an advisory banner.",
+     "Marcus Delgado"
+    ],
+    [
+     "14:35 UTC",
+     "Log correlation isolated TCP connection reset spikes to the reduced 15-second idle timeout.",
+     "Rachel Kim"
+    ],
+    [
+     "14:51 UTC",
+     "Initiated automated rollback to v4.18.1 across all 18 production gateway instances.",
+     "Tariq Hassan"
+    ],
+    [
+     "15:04 UTC",
+     "Error rate returned below 0.05% across all availability zones; incident officially resolved.",
+     "Marcus Delgado"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

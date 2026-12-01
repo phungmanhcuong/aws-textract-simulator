@@ -1,0 +1,333 @@
+{
+ "document": "supplier_onboarding.docx",
+ "headings": [
+  {
+   "text": "New Supplier Onboarding and Compliance Form",
+   "level": 0
+  },
+  {
+   "text": "Company Details",
+   "level": 1
+  },
+  {
+   "text": "Business Type Classification",
+   "level": 1
+  },
+  {
+   "text": "Compliance and Risk Questionnaire",
+   "level": 1
+  },
+  {
+   "text": "Required Supporting Documents",
+   "level": 1
+  },
+  {
+   "text": "Supplier Declaration and Authorization",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Signed and dated IRS Form W-9 (or applicable IRS Form W-8BEN-E for non-U.S. entities).",
+   "label": "1."
+  },
+  {
+   "text": "Certificate of Insurance naming Cascade Precision Manufacturing Inc. as certificate holder.",
+   "label": "2."
+  },
+  {
+   "text": "Bank-issued ACH verification letter or voided company check matching the legal entity name.",
+   "label": "3."
+  },
+  {
+   "text": "Current ISO 9001:2015 quality management system certificate and scope addendum.",
+   "label": "4."
+  },
+  {
+   "text": "Countersigned Mutual Non-Disclosure Agreement (Form NDA-2025).",
+   "label": "5."
+  },
+  {
+   "text": "Three commercial trade references or most recent reviewed annual financial statement.",
+   "label": "6."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Legal Business Name",
+     "Meridian Precision Components LLC"
+    ],
+    [
+     "Trade Name / DBA",
+     "Meridian Components"
+    ],
+    [
+     "Federal Tax ID (EIN)",
+     "84-2917463"
+    ],
+    [
+     "DUNS Number",
+     "09-482-7714"
+    ],
+    [
+     "Street Address",
+     "1450 Industrial Parkway, Suite 210"
+    ],
+    [
+     "City, State, Postal Code",
+     "Columbus, OH 43228"
+    ],
+    [
+     "Primary Account Contact",
+     "Robert K. Holloway, Chief Operating Officer"
+    ],
+    [
+     "Contact Email Address",
+     "r.holloway@meridiancomponents.example"
+    ],
+    [
+     "Telephone Number",
+     "+1 (614) 555-0184"
+    ],
+    [
+     "Remittance Terms / Currency",
+     "Net 45 Days / USD (ACH Electronic Transfer)"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Select",
+     "Business Entity Type",
+     "Primary Federal Tax Form"
+    ],
+    [
+     "",
+     "Sole Proprietorship / Single-Member Individual",
+     "IRS Form 1040 Schedule C"
+    ],
+    [
+     "",
+     "General or Limited Partnership",
+     "IRS Form 1065"
+    ],
+    [
+     "",
+     "C Corporation",
+     "IRS Form 1120"
+    ],
+    [
+     "",
+     "S Corporation",
+     "IRS Form 1120-S"
+    ],
+    [
+     "",
+     "Limited Liability Company (Multi-Member LLC)",
+     "IRS Form 1065 / Form W-9"
+    ],
+    [
+     "",
+     "Tax-Exempt / Non-Profit Organization",
+     "IRS Form 990"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Question",
+     "Yes",
+     "No"
+    ],
+    [
+     "Does the company maintain active ISO 9001:2015 or AS9100D quality management certification?",
+     "",
+     ""
+    ],
+    [
+     "Does the company carry commercial general liability insurance of at least $2,000,000 per occurrence?",
+     "",
+     ""
+    ],
+    [
+     "Has the company implemented a written anti-bribery and anti-corruption compliance policy?",
+     "",
+     ""
+    ],
+    [
+     "Do supplied components require conflict minerals (3TG) country-of-origin reporting?",
+     "",
+     ""
+    ],
+    [
+     "Are customer drawings and ERP transmissions protected under documented cybersecurity controls?",
+     "",
+     ""
+    ],
+    [
+     "Is the company or any principal officer currently listed on any federal debarment or sanctions list?",
+     "",
+     ""
+    ],
+    [
+     "Will the company flow down buyer quality and confidentiality terms to approved tier-2 subcontractors?",
+     "",
+     ""
+    ],
+    [
+     "Has the primary manufacturing facility passed an environmental safety inspection within the past 24 months?",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Authorized Officer: Robert K. Holloway",
+     "Title: Chief Operating Officer"
+    ],
+    [
+     "Signature: ____",
+     "Date: ____"
+    ],
+    [
+     "Procurement Reviewer: Hannah Park",
+     "Title: Supplier Risk Manager"
+    ],
+    [
+     "Signature: ____",
+     "Date: ____"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  }
+ ]
+}

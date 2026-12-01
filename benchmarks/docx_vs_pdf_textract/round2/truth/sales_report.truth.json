@@ -1,0 +1,225 @@
+{
+ "document": "sales_report.docx",
+ "headings": [
+  {
+   "text": "FY 2025 Annual Commercial Sales Report",
+   "level": 0
+  },
+  {
+   "text": "Executive Summary",
+   "level": 1
+  },
+  {
+   "text": "Quarterly KPI Summary",
+   "level": 1
+  },
+  {
+   "text": "Regional Performance Analysis",
+   "level": 1
+  },
+  {
+   "text": "Territory Results Breakdown",
+   "level": 2
+  },
+  {
+   "text": "Channel and Margin Drivers",
+   "level": 2
+  },
+  {
+   "text": "Management Commentary",
+   "level": 1
+  },
+  {
+   "text": "FY 2026 Strategic Priorities",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Second-half revenue of $9,800 thousand exceeded first-half revenue of $8,600 thousand by 14.0% following completion of the western warehouse expansion.",
+   "label": null
+  },
+  {
+   "text": "Enterprise contract length averaged 28 months in FY 2025, up from 21 months in FY 2024, improving backlog visibility entering Q1 2026.",
+   "label": null
+  },
+  {
+   "text": "West territory delivered the highest gross margin at 42.3% due to strong adoption of bundled preventive maintenance subscriptions.",
+   "label": null
+  },
+  {
+   "text": "Midwest and Southeast sales teams added 31 mid-market manufacturing accounts after launching localized technical workshops.",
+   "label": null
+  },
+  {
+   "text": "Inventory turns improved from 5.4x to 6.1x through automated reorder thresholds for high-velocity pneumatic and electrical components.",
+   "label": null
+  },
+  {
+   "text": "Customer on-time-in-full delivery averaged 97.6% across all four quarters, surpassing the annual service target of 96.0%.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 2,
+   "cells": [
+    [
+     "Metric",
+     "First Half (H1)",
+     null,
+     "Second Half (H2)",
+     null,
+     "Full Year"
+    ],
+    [
+     null,
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     null
+    ],
+    [
+     "Gross Revenue ($K)",
+     "4,120",
+     "4,480",
+     "4,650",
+     "5,150",
+     "18,400"
+    ],
+    [
+     "Cost of Goods Sold ($K)",
+     "2,472",
+     "2,643",
+     "2,744",
+     "2,987",
+     "10,846"
+    ],
+    [
+     "Gross Profit ($K)",
+     "1,648",
+     "1,837",
+     "1,906",
+     "2,163",
+     "7,554"
+    ],
+    [
+     "Operating Expenses ($K)",
+     "1,180",
+     "1,210",
+     "1,245",
+     "1,315",
+     "4,950"
+    ],
+    [
+     "Operating Income ($K)",
+     "468",
+     "627",
+     "661",
+     "848",
+     "2,604"
+    ],
+    [
+     "New Enterprise Accounts",
+     "14",
+     "18",
+     "16",
+     "22",
+     "70"
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     2
+    ],
+    [
+     0,
+     3,
+     1,
+     2
+    ],
+    [
+     0,
+     5,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "caption": "Table 1: FY 2025 Regional Revenue, Gross Profit, and Active Accounts by Territory",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Region",
+     "Revenue ($K)",
+     "COGS ($K)",
+     "Gross Profit ($K)",
+     "Gross Margin",
+     "Active Accounts"
+    ],
+    [
+     "Northeast",
+     "4,600",
+     "2,668",
+     "1,932",
+     "42.0%",
+     "112"
+    ],
+    [
+     "Midwest",
+     "3,450",
+     "2,070",
+     "1,380",
+     "40.0%",
+     "89"
+    ],
+    [
+     "Southeast",
+     "3,120",
+     "1,872",
+     "1,248",
+     "40.0%",
+     "84"
+    ],
+    [
+     "Southwest",
+     "2,880",
+     "1,728",
+     "1,152",
+     "40.0%",
+     "71"
+    ],
+    [
+     "West",
+     "4,350",
+     "2,508",
+     "1,842",
+     "42.3%",
+     "104"
+    ],
+    [
+     "Total",
+     "18,400",
+     "10,846",
+     "7,554",
+     "41.1%",
+     "460"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

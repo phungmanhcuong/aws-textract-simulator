@@ -1,0 +1,318 @@
+{
+ "document": "maintenance_checklist.docx",
+ "headings": [
+  {
+   "text": "Preventive Maintenance Inspection Checklist",
+   "level": 0
+  },
+  {
+   "text": "Equipment Identification",
+   "level": 1
+  },
+  {
+   "text": "Inspection Checklist",
+   "level": 1
+  },
+  {
+   "text": "Technician Notes",
+   "level": 1
+  },
+  {
+   "text": "Verification and Sign-Off",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Item",
+     "OK",
+     "Needs repair",
+     "N/A"
+    ],
+    [
+     "Inspect primary air intake filter housing and differential pressure gauge",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Verify compressor lubricant level and inspect sight glass for emulsification",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Check air-oil separator differential pressure under full load",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Inspect cooling fan blades, shroud fasteners, and aftercooler fin cleanliness",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Test automatic zero-loss condensate drain valve cycle and discharge line",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Verify main drive motor bearing temperature and acoustic vibration signature",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Inspect flexible coupling alignment and elastomer insert wear",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Test emergency stop pushbutton and verify immediate control relay drop-out",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Review electronic controller alarm history and confirm sensor calibration",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Inspect high-pressure safety relief valve tag date and manual lift lever",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Verify auxiliary water-cooled heat exchanger flow rate (water-cooled units only)",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Check remote telemetry cellular antenna signal strength (outdoor enclosures only)",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Lead Technician Signature",
+     "____"
+    ],
+    [
+     "Technician Date Signed",
+     "____"
+    ],
+    [
+     "Maintenance Supervisor Signature",
+     "____"
+    ],
+    [
+     "Supervisor Approval Date",
+     "____"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  }
+ ]
+}

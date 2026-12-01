@@ -1,0 +1,158 @@
+{
+ "document": "product_catalog.docx",
+ "headings": [
+  {
+   "text": "Commercial LED Lighting & Controls Catalog",
+   "level": 0
+  },
+  {
+   "text": "Product Lineup and Pricing",
+   "level": 1
+  },
+  {
+   "text": "Notes",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Five-year limited commercial warranty covers LED arrays, constant-current drivers, and structural housings under continuous operation up to 12 hours per day.",
+   "label": "1."
+  },
+  {
+   "text": "Volume pricing provides a 6% discount for 51 to 150 units and an 11% discount for orders above 150 units of the same SKU.",
+   "label": "2."
+  },
+  {
+   "text": "Stock levels exclude custom emergency battery backup kits and factory-installed cord-and-plug whips, which carry a standard 10-business-day assembly lead time.",
+   "label": "3."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "SKU",
+     "Product",
+     "Description",
+     "Unit price",
+     "Stock"
+    ],
+    [
+     "Indoor LED Luminaires",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "LG-HB150",
+     "Apex High-Bay 150W",
+     "22,500 lm, 5000K, IP65 die-cast aluminum housing, 0-10V dimming",
+     "$148.00",
+     "420"
+    ],
+    [
+     "LG-HB240",
+     "Apex High-Bay 240W",
+     "36,000 lm, 5000K, narrow aisle optics, 120-277V universal driver",
+     "$212.00",
+     "285"
+    ],
+    [
+     "LG-LN080",
+     "Linear Vapor-Tight 8ft",
+     "10,400 lm, 4000K, polycarbonate frosted lens, stainless clips",
+     "$96.00",
+     "510"
+    ],
+    [
+     "LG-TP040",
+     "Backlit Troffer 2x4",
+     "5,200 lm, field-selectable 3500K/4000K/5000K, low-glare diffuser",
+     "$64.00",
+     "740"
+    ],
+    [
+     "Outdoor and Area Fixtures",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "LG-FL100",
+     "SitePro Floodlight 100W",
+     "14,200 lm, 5000K, slip-fitter mount, 10kV surge protection",
+     "$134.00",
+     "310"
+    ],
+    [
+     "LG-WP060",
+     "Full-Cutoff Wall Pack 60W",
+     "8,100 lm, 4000K, dark-sky compliant housing, integrated photocell",
+     "$108.00",
+     "390"
+    ],
+    [
+     "LG-PK200",
+     "Parking Area Luminaire 200W",
+     "28,800 lm, Type III distribution, bronze powder-coat finish",
+     "$265.00",
+     "165"
+    ],
+    [
+     "Lighting Controls and Sensors",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "LG-MS010",
+     "Microwave Occupancy Sensor",
+     "High-bay screw-in sensor, 40 ft mounting height, IP65 rated",
+     "$42.00",
+     "640"
+    ],
+    [
+     "LG-GW200",
+     "Bluetooth Mesh Gateway",
+     "Bridges up to 250 luminaire nodes to BACnet/IP building systems",
+     "$315.00",
+     "95"
+    ],
+    [
+     "LG-WD005",
+     "Wireless Wall Dimmer Switch",
+     "5-scene battery-free kinetic switch with matte white faceplate",
+     "$58.00",
+     "480"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     1,
+     5
+    ],
+    [
+     6,
+     0,
+     1,
+     5
+    ],
+    [
+     10,
+     0,
+     1,
+     5
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

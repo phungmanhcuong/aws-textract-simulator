@@ -1,0 +1,152 @@
+{
+ "document": "meeting_agenda.docx",
+ "headings": [
+  {
+   "text": "Q4 Product Launch Readiness Review Agenda",
+   "level": 0
+  },
+  {
+   "text": "Schedule Overview",
+   "level": 1
+  },
+  {
+   "text": "Detailed Agenda Items",
+   "level": 1
+  },
+  {
+   "text": "Invited Attendees",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Engineering Verification and Quality Gate Review",
+   "label": "1."
+  },
+  {
+   "text": "Confirm closure of all severity-1 and severity-2 firmware defects from Beta Cycle 3.",
+   "label": "a."
+  },
+  {
+   "text": "Review thermal soak and 72-hour continuous load endurance test reports.",
+   "label": "b."
+  },
+  {
+   "text": "Approve final production firmware checksum for factory flashing.",
+   "label": "c."
+  },
+  {
+   "text": "Supply Chain Readiness and Launch Inventory",
+   "label": "2."
+  },
+  {
+   "text": "Review pilot production yield rate (target 98.5%) from the Guadalajara assembly line.",
+   "label": "a."
+  },
+  {
+   "text": "Confirm allocation of the first 2,500 finished units across regional distribution centers.",
+   "label": "b."
+  },
+  {
+   "text": "Verify contingency lead times for power management integrated circuits.",
+   "label": "c."
+  },
+  {
+   "text": "Compliance, Documentation, and Packaging Sign-Off",
+   "label": "3."
+  },
+  {
+   "text": "Confirm receipt of final FCC, UL, and CE test certificates.",
+   "label": "a."
+  },
+  {
+   "text": "Approve multilingual quick-start guide and carton barcode specifications.",
+   "label": "b."
+  },
+  {
+   "text": "Go-to-Market Execution and Customer Support Readiness",
+   "label": "4."
+  },
+  {
+   "text": "Finalize November 18 press briefing materials and distributor price sheets.",
+   "label": "a."
+  },
+  {
+   "text": "Verify Tier-2 technical support training completion and spare-parts staging.",
+   "label": "b."
+  },
+  {
+   "text": "Elena Vance - VP of Product Management (Chair)",
+   "label": null
+  },
+  {
+   "text": "Priya Nair - Director of Embedded Engineering",
+   "label": null
+  },
+  {
+   "text": "Thomas Lindqvist - Head of Global Manufacturing Operations",
+   "label": null
+  },
+  {
+   "text": "Claire Beaumont - Regulatory Compliance Manager",
+   "label": null
+  },
+  {
+   "text": "Jordan Brooks - Commercial Marketing Director",
+   "label": null
+  },
+  {
+   "text": "Samuel Okafor - Technical Support Lead",
+   "label": null
+  },
+  {
+   "text": "David Chen - Senior Program Manager (Recorder)",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Time",
+     "Item",
+     "Presenter"
+    ],
+    [
+     "10:00 - 10:10",
+     "Opening Remarks and Release Scope Confirmation",
+     "Elena Vance"
+    ],
+    [
+     "10:10 - 10:30",
+     "Engineering Verification and Firmware Sign-Off",
+     "Priya Nair"
+    ],
+    [
+     "10:30 - 10:50",
+     "Manufacturing Yield and Initial Stock Allocation",
+     "Thomas Lindqvist"
+    ],
+    [
+     "10:50 - 11:05",
+     "Regulatory Certifications and Labeling Audit",
+     "Claire Beaumont"
+    ],
+    [
+     "11:05 - 11:20",
+     "Commercial Launch Plan and Partner Enablement",
+     "Jordan Brooks"
+    ],
+    [
+     "11:20 - 11:30",
+     "Go/No-Go Risk Review and Action Items",
+     "Elena Vance"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

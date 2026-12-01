@@ -1,0 +1,178 @@
+{
+ "document": "lease_summary.docx",
+ "headings": [
+  {
+   "text": "Commercial Office Lease Abstract and Summary",
+   "level": 0
+  },
+  {
+   "text": "Executive Summary and Key Terms",
+   "level": 1
+  },
+  {
+   "text": "Premises, Use, and Maintenance",
+   "level": 1
+  },
+  {
+   "text": "Permitted Use and Building Access",
+   "level": 2
+  },
+  {
+   "text": "Repairs, Alterations, and Insurance",
+   "level": 2
+  },
+  {
+   "text": "Operative Lease Clauses",
+   "level": 1
+  },
+  {
+   "text": "Base Rent Schedule",
+   "level": 1
+  },
+  {
+   "text": "Five-Year Escalation Summary",
+   "level": 2
+  },
+  {
+   "text": "Execution and Signatures",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Rent Payment and Late Charges. Base rent is payable in advance on the first calendar day of each month via ACH transfer to the account designated by Landlord.",
+   "label": "1."
+  },
+  {
+   "text": "Operating Expense Pass-Throughs. Commencing on January 1, 2027, Tenant shall pay its 3.5% pro-rata share of increases in building taxes, insurance, and common area maintenance above the 2026 Base Year.",
+   "label": "2."
+  },
+  {
+   "text": "Assignment and Subleasing. Tenant may not assign this lease or sublease any portion of the Premises without Landlord's prior written consent, which shall not be unreasonably withheld.",
+   "label": "3."
+  },
+  {
+   "text": "Default, Remedies, and Surrender. Failure to pay rent within 10 days after written notice or failure to cure a non-monetary default within 30 days constitutes an Event of Default.",
+   "label": "4."
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Principal Commercial Lease Terms",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Term",
+     "Detail"
+    ],
+    [
+     "Landlord",
+     "Meridian Commercial Properties, LLC"
+    ],
+    [
+     "Tenant",
+     "Redline Analytics Inc., a Delaware corporation"
+    ],
+    [
+     "Premises",
+     "1200 Market Street, Suite 620, Denver, CO 80202 (4,200 RSF)"
+    ],
+    [
+     "Lease Term",
+     "60 months (May 1, 2026 through April 30, 2031)"
+    ],
+    [
+     "Base Rent (Year 1)",
+     "$11,550.00 per month ($33.00 per RSF annually)"
+    ],
+    [
+     "Annual Escalation",
+     "3.0% fixed increase on each lease anniversary"
+    ],
+    [
+     "Security Deposit",
+     "$23,100.00 (equal to two months of Year 1 base rent)"
+    ],
+    [
+     "Operating Expenses",
+     "Modified gross; Tenant pays 3.5% pro-rata share over 2026 Base Year"
+    ],
+    [
+     "Renewal Option",
+     "One 3-year option at 95% of prevailing Fair Market Value with 180 days notice"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 2: Five-Year Base Rent Schedule",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Period",
+     "Monthly rent",
+     "Annual total"
+    ],
+    [
+     "Year 1 (May 1, 2026 – Apr 30, 2027)",
+     "$11,550.00",
+     "$138,600.00"
+    ],
+    [
+     "Year 2 (May 1, 2027 – Apr 30, 2028)",
+     "$11,896.50",
+     "$142,758.00"
+    ],
+    [
+     "Year 3 (May 1, 2028 – Apr 30, 2029)",
+     "$12,253.40",
+     "$147,040.80"
+    ],
+    [
+     "Year 4 (May 1, 2029 – Apr 30, 2030)",
+     "$12,621.00",
+     "$151,452.00"
+    ],
+    [
+     "Year 5 (May 1, 2030 – Apr 30, 2031)",
+     "$12,999.63",
+     "$155,995.56"
+    ],
+    [
+     "Total Five-Year Base Rent",
+     "",
+     "$735,846.36"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Landlord: Meridian Commercial Properties, LLC",
+     "Tenant: Redline Analytics Inc."
+    ],
+    [
+     "Signature: ________________________",
+     "Signature: ________________________"
+    ],
+    [
+     "Printed Name: Robert Vance",
+     "Printed Name: Elena Rostova"
+    ],
+    [
+     "Title: Vice President, Asset Management",
+     "Title: Chief Operating Officer"
+    ],
+    [
+     "Date: ________________________",
+     "Date: ________________________"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

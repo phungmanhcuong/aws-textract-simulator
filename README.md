@@ -76,7 +76,7 @@ PDF that Microsoft Word exports from each fixture document. Real output is the r
 | Table cells: text / entity types | 84.2% / 96.6% |
 | Checkboxes (SELECTION_ELEMENT, status) | 100% (88 of 88) |
 | WORD boxes: median error left / top / width / height | 0.41 / 0.26 / 0.28 / 0.13 pt |
-| Boxes with IoU ≥ 0.75 against the real box: WORD / LINE / CELL / layout / checkbox | 80.6% / 74.4% / 77.8% / 89.1% / 31.8% |
+| Boxes with IoU ≥ 0.75 against the real box: WORD / LINE / CELL / layout / checkbox | 85.6% / 86.5% / 85.2% / 91.7% / 86.4% |
 | Field names and order | 18,088 of 18,088 blocks (sync and async) use a field sequence seen in real responses, Geometry included |
 
 The response shape matches the real responses exactly (sync and async, block and field order, PAGE children,
@@ -88,8 +88,39 @@ in [docs/real-textract-findings.md](docs/real-textract-findings.md).
 **Geometry.** Boxes follow how real Textract draws them: a WORD box hugs the ink (its top and bottom depend on the
 letters in the word), a LINE box is the union of its WORDs, a layout block covers its LINEs plus the bullets and
 "____" runs that are not WORDs, a CELL is its grid cell, a checkbox box is the ink of its glyph. What is left is
-layout: line breaks that differ, real coordinates that drift a few points against the PDF on some pages (the checkbox
-IoU above is mostly that), and blocks Textract groups differently.
+layout: line breaks that differ, and blocks Textract groups differently.
+
+## Simulator vs. converting to PDF and calling Textract
+
+The usual way to get Textract output for a .docx is to convert it to PDF and send the PDF to Textract.
+[`benchmarks/docx_vs_pdf_textract`](benchmarks/docx_vs_pdf_textract/RESULTS.md) scores both ways against ground
+truth that neither produced:
+- the printed words come from the text layer of Word's own PDF;
+- the structure comes from the data the generator used to build each document.
+
+The test documents are batches of 10 .docx files from generators that Gemini wrote for this test. Each batch is
+scored once, before anyone looks at its documents. The PDF route here is the best case: Microsoft Word converts, then
+real Textract runs LAYOUT + TABLES.
+
+| Simulator / PDF route (first run of each batch) | Round 1 (10 documents) | Round 2 (10 new documents) |
+|---|---|---|
+| Table cell texts, F1 | 99.9% / 96.6%, **simulator better** | 99.1% / 97.3%, no clear difference |
+| Tables with the right rows and columns | 100% / 78.3%, **simulator better** | 100% / 93.3%, no clear difference |
+| Printed words, F1 | 99.7% / 100.0%, no clear difference | 99.9% / 99.7%, no clear difference |
+| Headings found, checkbox states, merged cells | 100% / 100% | 100% / 100% |
+| Tables with the right header rows | 96.7% / 85.8%, no clear difference | 92.5% / 100%, no clear difference |
+| Word position, median distance to the printed word | 14.6 / 0.36 pt, **PDF route better** | 4.86 / 0.34 pt, **PDF route better** |
+
+"Better" means the whole bootstrap 95% interval over the 10 documents favours one side.
+
+- **Where the simulator is ahead:** table structure. Textract split or merged rows or columns in 5 of 10 documents in
+  round 1 and 2 of 10 in round 2; the simulator got every table's shape right.
+- **Where the PDF route is ahead:** where the text sits on the page, because it reads the real render.
+- **Where they tie:** what the text says.
+- **Cost:** the simulator is free, takes about 0.03 s per document, and needs no Word and no AWS account. The PDF route
+  costs about 1 s of Word export per document plus about 2.9 s and $0.015 per page.
+- **Fixes and open issues:** the round-1 problems were fixed before round 2. The two open ones from round 2 are in the
+  results file.
 
 ## How it works (`.docx`)
 
@@ -136,7 +167,8 @@ pytest
 
 No AWS account or Word needed: the real Textract responses and Word's PDFs are fixtures. The tests check structure,
 response shapes, parser compatibility (textractor, trp) and agreement with the real responses, which must not drop
-below the numbers above. To add ground truth or a format, see [docs/adding-a-format.md](docs/adding-a-format.md).
+below the numbers above. They also test the benchmark's scorer and check that every win it reports still holds. To add
+ground truth or a format, see [docs/adding-a-format.md](docs/adding-a-format.md).
 
 ## License
 

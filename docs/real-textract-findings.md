@@ -73,7 +73,7 @@ column counts the real cases seen.
 | TABLE and MERGED_CELL boxes are the union of their CELLs; a CELL box is its grid cell, not its text | TABLE 13 of 18 exact, all within 0.0002; MERGED_CELL 8 of 16 exact, all within 0.0002 |
 | A text layout block covers its LINEs (within 0.33 pt per edge) and the printed marks that are not WORDs: the bullet of a list item, the "____" runs of a key/value block | 19 of 19 list items start at the bullet (about 18 pt left of the text); 3 of 3 key/value blocks end where the "____" run ends (480.6 vs 480.6, 472.2 vs 471.9, 473.8 vs 473.3 pt) |
 | A checkbox box is the ink of its glyph: plain ☐/☒ print in Segoe UI Symbol (advance 0.861 em; box 0.07 em right of the glyph origin, top 0.72 em above the baseline, 0.70 x 0.70 em); content-control checkboxes in MS Gothic (advance 1.0 em; 0.12 em, 0.74 em, 0.71 x 0.70 em) | 88 of 88, measured against the glyph positions in Word's PDF |
-| Coordinates are not exactly the PDF's: on s2 the real row pitch is 15.07-15.11 pt where Word's PDF (and the simulator) has 15.12 pt, so the bottom rows are 3-4 pt off (not predictable) | s2 pages 1-2, 70 rows |
+| Coordinates follow the PDF closely but not exactly: on s2 page 2 the real row pitch is 15.07 pt where Word's PDF has 15.12 pt (0.3%, up to about 1.7 pt by the page bottom; not predictable). An earlier version of this table put a 3-4 pt offset down to this; most of it was the simulator's own MS Gothic checkbox rows, 0.37 pt too tall (fixed) | s2 pages 1-2, 70 rows |
 
 ## How Word lays the page out (needed for positions and page breaks)
 
@@ -90,8 +90,19 @@ Measured against Word for Mac's own PDF export and the real Textract word boxes:
 - an empty paragraph that only carries a continuous section break takes no height;
 - the empty paragraph after a nested table in a cell takes no height;
 - paragraph borders take their width plus their spacing;
-- line heights (single spacing, em): Calibri 1.22, Cambria 1.17, Symbol 1.262, symbol-font checkbox glyphs 1.33;
-  Arial and Times New Roman 1.15 are not measured (no test document uses them);
+- table columns follow the cells' own widths (w:tcW) when the table grid is clearly not their layout (files written
+  by python-docx keep a default grid). In a probe, Word put the columns at +75/+225 pt, as the cells say, not at
+  the grid's +150/+300 pt. The grid stays when it is within 2% of the cells, as in files Word saved, or when a nested
+  table's cells do not fit its cell;
+- a header taller than the space above the top margin pushes the body down, and a tall footer pulls the page bottom up
+  (probe with 1-, 4- and 8-line headers and footers: 48, 45 and 37 lines a page, as in Word); a line or table row must
+  end within the page body, with no tolerance;
+- a line holding a checkbox glyph is as tall as the largest ascent plus the largest descent of its fonts. Text has
+  0.95 em ascent. Segoe UI Symbol (plain ☐/☒) has 1.082 em ascent and 0.247 em descent; MS Gothic (content controls)
+  has 1.038 and 0.258. These were fitted to 4 measured row pitches: 15.36 / 14.88 pt with Calibri and 15.12 / 14.76 pt
+  with Cambria, each less a 0.5 pt border;
+- line heights (single spacing, em): Calibri 1.22, Cambria 1.17, Symbol 1.262; Arial and Times New Roman 1.15 are not
+  measured;
 - character widths: Calibri measured from Word's PDFs (`tools/measure_font_widths.py`) and scaled by 0.995, a factor
   fitted on the real line breaks (92.2% → 94.8% identical lines); Cambria from Times metrics x 1.09 (fitted);
   Arial = Helvetica metrics.
@@ -103,21 +114,27 @@ layout classes 93.9%; table shape 77.8%; table type 83.3%; table title 83.3%; ta
 entity types 96.6%; selection elements 100%.
 
 Boxes of matched blocks, mean |difference| in points on the 612 x 792 page, and the share whose intersection over union
-(IoU) with the real box reaches 0.5 / 0.75. "Before" is the fixed font-size band (0.75 em above to 0.20 em below the
-baseline) and the 0.8 em checkbox square used until the geometry rules above:
+(IoU) with the real box reaches 0.5 / 0.75. "First" is the fixed font-size band (0.75 em above to 0.20 em below the
+baseline) and the 0.8 em checkbox square of the first version:
 
-| Block | n | Left | Top | Width | Height | IoU ≥ 0.5 | IoU ≥ 0.75 | IoU ≥ 0.75 before |
+| Block | n | Left | Top | Width | Height | IoU ≥ 0.5 | IoU ≥ 0.75 | IoU ≥ 0.75 first |
 |---|---|---|---|---|---|---|---|---|
-| WORD | 6,607 | 1.85 | 0.72 (before 1.25) | 0.40 | 0.18 (before 1.82) | 91.2% | 80.6% | 46.5% |
-| LINE | 1,209 | 0.33 | 1.22 (before 1.31) | 0.81 | 0.26 (before 1.19) | 87.0% | 74.4% | 64.5% |
-| CELL | 562 | 0.82 | 1.65 | 2.44 | 0.33 | 98.6% | 77.8% | 77.8% |
-| layout blocks | 230 | 0.80 (before 2.26) | 0.99 (before 0.92) | 5.06 (before 7.27) | 0.80 (before 1.04) | 97.0% | 89.1% | 89.1% |
-| SELECTION_ELEMENT | 88 | 0.30 (before 1.21) | 1.62 (before 1.27) | 0.09 (before 1.05) | 0.14 (before 1.13) | 65.9% | 31.8% | 14.8% |
+| WORD | 6,607 | 1.85 | 0.64 (first 1.25) | 0.40 | 0.18 (first 1.82) | 92.4% | 85.6% | 46.5% |
+| LINE | 1,209 | 0.33 | 1.02 (first 1.31) | 0.81 | 0.26 (first 1.19) | 91.2% | 86.5% | 64.5% |
+| CELL | 562 | 0.82 | 1.29 (first 1.65) | 2.44 | 0.31 | 98.8% | 85.2% | 77.8% |
+| layout blocks | 230 | 0.80 (first 2.26) | 0.92 | 5.06 (first 7.27) | 0.78 (first 1.04) | 97.4% | 91.7% | 89.1% |
+| SELECTION_ELEMENT | 88 | 0.30 (first 1.21) | 0.38 (first 1.27) | 0.09 (first 1.05) | 0.14 (first 1.13) | 93.2% | 86.4% | 14.8% |
 
 WORD medians: left 0.41 pt, top 0.26 pt, width 0.28 pt, height 0.13 pt; 78.7% of WORDs within 1 pt on the left edge.
 The mean left error comes from line breaks: 1.7% of WORDs are more than 10 pt off horizontally, where a line breaks
 at another word than in the real output.
-What is left is layout, not box rules: per-page drift of the real coordinates (the checkbox top error is s2: 1.93 pt
-there, 0.43 pt on the HR form), line breaks, a 14 pt pull quote 5.8 pt lower than real (newsletter), the invoice body
-1.8 pt higher than real, and layout blocks that real Textract groups differently (a header table read as separate
-blocks, two columns of label lines read as one block).
+
+What is left is layout, not box rules:
+- line breaks;
+- a 14 pt pull quote 5.8 pt lower than real (newsletter);
+- two text columns that the simulator balances differently from Word (travel itinerary in the benchmark);
+- layout blocks that real Textract groups differently (a header table read as separate blocks, two columns of label
+  lines read as one block).
+
+For how the simulator compares with converting to PDF and calling Textract, see the benchmark
+([`benchmarks/docx_vs_pdf_textract/RESULTS.md`](../benchmarks/docx_vs_pdf_textract/RESULTS.md)).

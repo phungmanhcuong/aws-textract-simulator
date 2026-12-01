@@ -1,0 +1,270 @@
+{
+ "document": "employee_timesheet.docx",
+ "headings": [
+  {
+   "text": "Biweekly Employee Timesheet",
+   "level": 0
+  },
+  {
+   "text": "Daily Time Log",
+   "level": 1
+  },
+  {
+   "text": "Approvals and Verification",
+   "level": 1
+  },
+  {
+   "text": "Employee and Manager Signatures",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Employee Name",
+     "Hannah Morales",
+     "Employee ID",
+     "EMP-4821"
+    ],
+    [
+     "Department",
+     "Cloud Infrastructure",
+     "Manager",
+     "David Chen"
+    ],
+    [
+     "Work Location",
+     "Seattle, WA (Hybrid)",
+     "Pay Frequency",
+     "Biweekly"
+    ],
+    [
+     "Standard Schedule",
+     "40.0 hrs / week",
+     "Submission Date",
+     "2026-03-16"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 1: Biweekly Hours Worked by Project Code",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Day",
+     "Start",
+     "End",
+     "Break (min)",
+     "Hours",
+     "Project code"
+    ],
+    [
+     "Week 1",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "2026-03-02",
+     "Mon",
+     "08:30",
+     "17:00",
+     "30",
+     "8.00",
+     "INF-204"
+    ],
+    [
+     "2026-03-03",
+     "Tue",
+     "08:30",
+     "17:30",
+     "30",
+     "8.50",
+     "INF-204"
+    ],
+    [
+     "2026-03-04",
+     "Wed",
+     "09:00",
+     "17:30",
+     "30",
+     "8.00",
+     "INF-204"
+    ],
+    [
+     "2026-03-05",
+     "Thu",
+     "08:30",
+     "17:00",
+     "30",
+     "8.00",
+     "SEC-118"
+    ],
+    [
+     "2026-03-06",
+     "Fri",
+     "08:30",
+     "16:30",
+     "30",
+     "7.50",
+     "SEC-118"
+    ],
+    [
+     "Week 2",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "2026-03-09",
+     "Mon",
+     "08:30",
+     "17:00",
+     "30",
+     "8.00",
+     "INF-204"
+    ],
+    [
+     "2026-03-10",
+     "Tue",
+     "08:30",
+     "17:00",
+     "30",
+     "8.00",
+     "INF-204"
+    ],
+    [
+     "2026-03-11",
+     "Wed",
+     "08:30",
+     "17:30",
+     "30",
+     "8.50",
+     "MIG-310"
+    ],
+    [
+     "2026-03-12",
+     "Thu",
+     "08:30",
+     "17:00",
+     "30",
+     "8.00",
+     "MIG-310"
+    ],
+    [
+     "2026-03-13",
+     "Fri",
+     "08:30",
+     "16:30",
+     "30",
+     "7.50",
+     "MIG-310"
+    ],
+    [
+     "2026-03-14",
+     "Sat",
+     "09:00",
+     "11:30",
+     "0",
+     "2.50",
+     "MIG-310"
+    ],
+    [
+     "Total Hours (Two-Week Period)",
+     null,
+     null,
+     null,
+     null,
+     "82.50",
+     ""
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     1,
+     7
+    ],
+    [
+     7,
+     0,
+     1,
+     7
+    ],
+    [
+     14,
+     0,
+     1,
+     5
+    ]
+   ]
+  },
+  {
+   "caption": "Table 2: Manager and Payroll Verification Checklist",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Approval Item",
+     "Reviewer",
+     "Date"
+    ],
+    [
+     "Approved by manager",
+     "David Chen",
+     "2026-03-16"
+    ],
+    [
+     "Overtime pre-approved",
+     "David Chen",
+     "2026-03-13"
+    ],
+    [
+     "Project codes verified",
+     "Priya Nair",
+     "2026-03-16"
+    ],
+    [
+     "Payroll adjustment required",
+     "Payroll Operations",
+     "Pending"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  }
+ ]
+}

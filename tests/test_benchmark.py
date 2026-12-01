@@ -2,8 +2,8 @@
 
 1. Scorer controls: a response that says exactly what the ground truth says scores 100% on every measure, and each
    planted error lowers the measure it touches and no other content measure.
-2. Every measure that RESULTS.md reports as "simulator better" for the claim round still is (whole 95% interval
-   above 0), recomputed offline from the stored real Textract responses with the current code.
+2. Every measure that a round's first run found "simulator better" (round<N>/first_measured.json) still is (whole
+   95% interval above 0), recomputed offline from the stored real Textract responses with the current code.
 """
 import copy
 import itertools
@@ -135,11 +135,11 @@ def test_planted_error_lowers_only_its_measure(kind):
             assert m[k] in (None, 1.0), (kind, k, m[k])
 
 
-def test_reported_wins_still_hold():
-    res = json.loads((BENCH / "results.json").read_text())
-    rnd = res["rounds"][res["claim_round"]]
-    published = (rnd["first_measured"] or rnd)["verdicts"]
-    claimed = [k for k, v in published.items() if v["verdict"] == "simulator better"]
-    now = score.verdicts(score.score_round(BENCH / res["claim_round"]), claimed)
+@pytest.mark.parametrize("rd", [rd for rd in score.rounds() if (rd / "first_measured.json").exists()],
+                         ids=lambda rd: rd.name)
+def test_reported_wins_still_hold(rd):
+    first = json.loads((rd / "first_measured.json").read_text())
+    claimed = [k for k, v in first["verdicts"].items() if v["verdict"] == "simulator better"]
+    now = score.verdicts(score.score_round(rd), claimed)
     for k in claimed:
         assert now[k]["low"] > 0, (k, now[k])
