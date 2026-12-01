@@ -1,0 +1,190 @@
+{
+ "document": "quarterly_budget.pdf",
+ "headings": [
+  {
+   "text": "FY 2026 Mid-Year Departmental Budget Review",
+   "level": 0
+  },
+  {
+   "text": "1. First-Half Financial Performance",
+   "level": 1
+  },
+  {
+   "text": "1.1 Departmental Plan vs. Actuals",
+   "level": 2
+  },
+  {
+   "text": "1.2 Quarterly Pacing Context",
+   "level": 2
+  },
+  {
+   "text": "2. Key Budget Notes and Variance Analysis",
+   "level": 1
+  },
+  {
+   "text": "2.1 Operational Notes",
+   "level": 2
+  },
+  {
+   "text": "2.2 Summary Variance Metrics",
+   "level": 2
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Engineering finished the first half +$20,700 above plan due to accelerated GPU cluster provisioning for the spring product launch.",
+   "label": null
+  },
+  {
+   "text": "Sales and Marketing pulled a major trade campaign forward into Q1 (+$14,800), which was offset by lower Q2 media spend (-$11,500).",
+   "label": null
+  },
+  {
+   "text": "Operations and IT recorded a +$6,400 Q2 variance driven by multi-year security software license renewals billed upfront.",
+   "label": null
+  },
+  {
+   "text": "Product Management, Customer Support, and General and Administrative each stayed below budget in both quarters through disciplined contractor management.",
+   "label": null
+  },
+  {
+   "text": "Unspent Q2 contingency reserves will be held centrally to absorb third-quarter cloud hosting expansion without revising full-year operating targets.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 2,
+   "cells": [
+    [
+     "Department",
+     "Q1",
+     null,
+     "Q2",
+     null
+    ],
+    [
+     null,
+     "Plan",
+     "Actual",
+     "Plan",
+     "Actual"
+    ],
+    [
+     "Engineering",
+     "$420,000",
+     "$432,500",
+     "$440,000",
+     "$448,200"
+    ],
+    [
+     "Product Management",
+     "$165,000",
+     "$158,400",
+     "$170,000",
+     "$167,900"
+    ],
+    [
+     "Sales and Marketing",
+     "$310,000",
+     "$324,800",
+     "$330,000",
+     "$318,500"
+    ],
+    [
+     "Customer Support",
+     "$145,000",
+     "$141,200",
+     "$150,000",
+     "$148,600"
+    ],
+    [
+     "Operations and IT",
+     "$190,000",
+     "$186,900",
+     "$195,000",
+     "$201,400"
+    ],
+    [
+     "General and Administrative",
+     "$120,000",
+     "$117,600",
+     "$125,000",
+     "$122,800"
+    ],
+    [
+     "Total",
+     "$1,350,000",
+     "$1,361,400",
+     "$1,410,000",
+     "$1,407,400"
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     2
+    ],
+    [
+     0,
+     3,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Q1 Planned Operating Spend",
+     "$1,350,000"
+    ],
+    [
+     "Q1 Actual Operating Spend",
+     "$1,361,400"
+    ],
+    [
+     "Q1 Net Variance (Actual vs. Plan)",
+     "+$11,400 (+0.84%)"
+    ],
+    [
+     "Q2 Planned Operating Spend",
+     "$1,410,000"
+    ],
+    [
+     "Q2 Actual Operating Spend",
+     "$1,407,400"
+    ],
+    [
+     "Q2 Net Variance (Actual vs. Plan)",
+     "-$2,600 (-0.18%)"
+    ],
+    [
+     "Combined H1 Planned Spend",
+     "$2,760,000"
+    ],
+    [
+     "Combined H1 Actual Spend",
+     "$2,768,800"
+    ],
+    [
+     "Combined H1 Net Variance",
+     "+$8,800 (+0.32%)"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

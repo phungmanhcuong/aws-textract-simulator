@@ -1,0 +1,203 @@
+{
+ "document": "price_quotation.docx",
+ "headings": [
+  {
+   "text": "Price Quotation",
+   "level": 0
+  },
+  {
+   "text": "Quoted Line Items",
+   "level": 1
+  },
+  {
+   "text": "Standard Inclusions",
+   "level": 1
+  },
+  {
+   "text": "Payment Terms",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Freight, crating, and insured dock-to-dock delivery to customer's Columbus facility.",
+   "label": null
+  },
+  {
+   "text": "24-month limited parts and workmanship warranty covering all mechanical and electrical assemblies.",
+   "label": null
+  },
+  {
+   "text": "Complete electrical schematics, PLC wiring diagrams, and printed operation and maintenance manuals.",
+   "label": null
+  },
+  {
+   "text": "Pre-shipment Factory Acceptance Test (FAT) inspection report and calibration certificates.",
+   "label": null
+  },
+  {
+   "text": "UL 508A control panel labeling and OSHA machine-guarding compliance documentation.",
+   "label": null
+  },
+  {
+   "text": "90-day priority telephone and remote diagnostic technical support following commissioning.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Quote No.",
+     "Q-2025-0419"
+    ],
+    [
+     "Date",
+     "April 19, 2025"
+    ],
+    [
+     "Valid until",
+     "May 19, 2025"
+    ],
+    [
+     "Prepared for",
+     "Apex Precision Manufacturing LLC — Attn: David K. Lin, Plant Operations Manager"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Item",
+     "Description",
+     "Qty",
+     "Unit price",
+     "Line total"
+    ],
+    [
+     "NS-4100",
+     "Heavy-Duty Hydraulic Lift Table (4,000 lb capacity)",
+     "2",
+     "$3,250.00",
+     "$6,500.00"
+    ],
+    [
+     "NS-4120",
+     "Programmable Safety Light Curtain Kit (48 in. span)",
+     "4",
+     "$850.00",
+     "$3,400.00"
+    ],
+    [
+     "NS-4205",
+     "Variable Frequency Drive Enclosure (15 HP, NEMA 4X)",
+     "2",
+     "$1,950.00",
+     "$3,900.00"
+    ],
+    [
+     "NS-4310",
+     "Modular Belt Conveyor Section (12 ft, stainless frame)",
+     "3",
+     "$1,400.00",
+     "$4,200.00"
+    ],
+    [
+     "NS-4355",
+     "Optical Barcode Scanner Assembly with Mounting Bracket",
+     "4",
+     "$425.00",
+     "$1,700.00"
+    ],
+    [
+     "NS-4402",
+     "Industrial Refrigerated Air Compressor Dryer (60 CFM)",
+     "1",
+     "$2,100.00",
+     "$2,100.00"
+    ],
+    [
+     "NS-4480",
+     "Emergency Stop Pushbutton Control Station (IP65 rated)",
+     "6",
+     "$125.00",
+     "$750.00"
+    ],
+    [
+     "NS-4510",
+     "On-Site Mechanical and Electrical Installation (per day)",
+     "2",
+     "$950.00",
+     "$1,900.00"
+    ],
+    [
+     "NS-4520",
+     "Operator Training and Commissioning Verification",
+     "1",
+     "$550.00",
+     "$550.00"
+    ],
+    [
+     "Subtotal",
+     null,
+     null,
+     null,
+     "$25,000.00"
+    ],
+    [
+     "Discount (5%)",
+     null,
+     null,
+     null,
+     "-$1,250.00"
+    ],
+    [
+     "Tax (7%)",
+     null,
+     null,
+     null,
+     "$1,662.50"
+    ],
+    [
+     "Total",
+     null,
+     null,
+     null,
+     "$25,412.50"
+    ]
+   ],
+   "merges": [
+    [
+     10,
+     0,
+     1,
+     4
+    ],
+    [
+     11,
+     0,
+     1,
+     4
+    ],
+    [
+     12,
+     0,
+     1,
+     4
+    ],
+    [
+     13,
+     0,
+     1,
+     4
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

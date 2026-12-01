@@ -1,0 +1,229 @@
+{
+ "document": "utility_bill.pdf",
+ "headings": [
+  {
+   "text": "Monthly Electric Utility Statement",
+   "level": 0
+  },
+  {
+   "text": "Account Summary",
+   "level": 1
+  },
+  {
+   "text": "Electricity Usage Details",
+   "level": 1
+  },
+  {
+   "text": "Current Charges",
+   "level": 1
+  },
+  {
+   "text": "Important Billing Notice",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Account Number",
+     "8421-9034-12"
+    ],
+    [
+     "Account Holder",
+     "Northwind Bakery and Roasters LLC"
+    ],
+    [
+     "Service Address",
+     "2140 NW Flanders Street, Portland, OR 97210"
+    ],
+    [
+     "Meter Identifier",
+     "CMP-774029 (Commercial Smart Meter)"
+    ],
+    [
+     "Billing Cycle",
+     "October 1, 2025 to October 30, 2025 (30 days)"
+    ],
+    [
+     "Total Electricity Used",
+     "1,000 kWh"
+    ],
+    [
+     "Statement Date",
+     "November 3, 2025"
+    ],
+    [
+     "Payment Due Date",
+     "November 24, 2025"
+    ],
+    [
+     "Total Amount Due",
+     "$247.80"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Period",
+     "Meter start",
+     "Meter end",
+     "kWh",
+     "Rate",
+     "Amount"
+    ],
+    [
+     "Oct 01 - Oct 03",
+     "48,210",
+     "48,300",
+     "90",
+     "$0.14",
+     "$12.60"
+    ],
+    [
+     "Oct 04 - Oct 06",
+     "48,300",
+     "48,385",
+     "85",
+     "$0.14",
+     "$11.90"
+    ],
+    [
+     "Oct 07 - Oct 09",
+     "48,385",
+     "48,480",
+     "95",
+     "$0.14",
+     "$13.30"
+    ],
+    [
+     "Oct 10 - Oct 12",
+     "48,480",
+     "48,590",
+     "110",
+     "$0.16",
+     "$17.60"
+    ],
+    [
+     "Oct 13 - Oct 15",
+     "48,590",
+     "48,695",
+     "105",
+     "$0.16",
+     "$16.80"
+    ],
+    [
+     "Oct 16 - Oct 18",
+     "48,695",
+     "48,795",
+     "100",
+     "$0.16",
+     "$16.00"
+    ],
+    [
+     "Oct 19 - Oct 21",
+     "48,795",
+     "48,890",
+     "95",
+     "$0.14",
+     "$13.30"
+    ],
+    [
+     "Oct 22 - Oct 24",
+     "48,890",
+     "49,005",
+     "115",
+     "$0.16",
+     "$18.40"
+    ],
+    [
+     "Oct 25 - Oct 27",
+     "49,005",
+     "49,110",
+     "105",
+     "$0.16",
+     "$16.80"
+    ],
+    [
+     "Oct 28 - Oct 30",
+     "49,110",
+     "49,210",
+     "100",
+     "$0.14",
+     "$14.00"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Charge Description",
+     "Rate Basis",
+     "Quantity",
+     "Amount"
+    ],
+    [
+     "Energy Supply Charge",
+     "Interval Tiered Rate",
+     "1,000 kWh",
+     "$150.70"
+    ],
+    [
+     "Basic Service and Metering Charge",
+     "Flat Monthly",
+     "1 month",
+     "$18.50"
+    ],
+    [
+     "Distribution Delivery Charge",
+     "$0.04 / kWh",
+     "1,000 kWh",
+     "$40.00"
+    ],
+    [
+     "Transmission System Fee",
+     "$0.02 / kWh",
+     "1,000 kWh",
+     "$20.00"
+    ],
+    [
+     "Clean Energy Program Rider",
+     "Flat Monthly",
+     "1 month",
+     "$6.80"
+    ],
+    [
+     "Municipal Utility Tax (5%)",
+     "5.0% of Pre-Tax Charges",
+     "$236.00",
+     "$11.80"
+    ],
+    [
+     "Total amount due",
+     null,
+     null,
+     "$247.80"
+    ]
+   ],
+   "merges": [
+    [
+     7,
+     0,
+     1,
+     3
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

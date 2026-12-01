@@ -1,0 +1,9 @@
+{
+ "word_export": {
+  "board_resolution": 0.9,
+  "price_quotation": 5.0,
+  "rental_application": 0.97,
+  "safety_audit": 0.97,
+  "vehicle_inspection": 1.13
+ }
+}

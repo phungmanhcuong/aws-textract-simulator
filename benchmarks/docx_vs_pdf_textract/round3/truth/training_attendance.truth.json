@@ -1,0 +1,580 @@
+{
+ "document": "training_attendance.pdf",
+ "headings": [
+  {
+   "text": "Annual Information Security Training Attendance Record",
+   "level": 0
+  },
+  {
+   "text": "Course Details",
+   "level": 1
+  },
+  {
+   "text": "Attendance Roster",
+   "level": 1
+  },
+  {
+   "text": "Attendance Summary",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "No.",
+     "Name",
+     "Department",
+     "Attended",
+     "Score"
+    ],
+    [
+     "1",
+     "Daniel Alvarez",
+     "Engineering",
+     "",
+     "94%"
+    ],
+    [
+     "2",
+     "Hannah Brooks",
+     "Finance",
+     "",
+     "88%"
+    ],
+    [
+     "3",
+     "Marcus Chen",
+     "Engineering",
+     "",
+     "96%"
+    ],
+    [
+     "4",
+     "Priya Deshmukh",
+     "Operations",
+     "",
+     "91%"
+    ],
+    [
+     "5",
+     "Owen Gallagher",
+     "Sales",
+     "",
+     "N/A"
+    ],
+    [
+     "6",
+     "Rachel Holloway",
+     "Human Resources",
+     "",
+     "85%"
+    ],
+    [
+     "7",
+     "Victor Ivanov",
+     "Engineering",
+     "",
+     "92%"
+    ],
+    [
+     "8",
+     "Natalie Jacobs",
+     "Legal",
+     "",
+     "98%"
+    ],
+    [
+     "9",
+     "Kevin Kim",
+     "Operations",
+     "",
+     "84%"
+    ],
+    [
+     "10",
+     "Lauren Lindqvist",
+     "Finance",
+     "",
+     "90%"
+    ],
+    [
+     "11",
+     "Samuel Mensah",
+     "Sales",
+     "",
+     "82%"
+    ],
+    [
+     "12",
+     "Claire Morales",
+     "Engineering",
+     "",
+     "N/A"
+    ],
+    [
+     "13",
+     "Ethan Nakamura",
+     "Engineering",
+     "",
+     "95%"
+    ],
+    [
+     "14",
+     "Sophia Okafor",
+     "Human Resources",
+     "",
+     "89%"
+    ],
+    [
+     "15",
+     "Benjamin Parker",
+     "Operations",
+     "",
+     "87%"
+    ],
+    [
+     "16",
+     "Grace Patel",
+     "Finance",
+     "",
+     "93%"
+    ],
+    [
+     "17",
+     "Trevor Quinn",
+     "Sales",
+     "",
+     "81%"
+    ],
+    [
+     "18",
+     "Melissa Ramirez",
+     "Legal",
+     "",
+     "97%"
+    ],
+    [
+     "19",
+     "Derek Sanders",
+     "Engineering",
+     "",
+     "90%"
+    ],
+    [
+     "20",
+     "Audrey Sato",
+     "Operations",
+     "",
+     "N/A"
+    ],
+    [
+     "21",
+     "Caleb Simmons",
+     "Sales",
+     "",
+     "86%"
+    ],
+    [
+     "22",
+     "Fiona Stewart",
+     "Finance",
+     "",
+     "92%"
+    ],
+    [
+     "23",
+     "Julian Torres",
+     "Engineering",
+     "",
+     "94%"
+    ],
+    [
+     "24",
+     "Nora Vance",
+     "Human Resources",
+     "",
+     "88%"
+    ],
+    [
+     "25",
+     "Gregory Wallace",
+     "Operations",
+     "",
+     "83%"
+    ],
+    [
+     "26",
+     "Maya Xu",
+     "Engineering",
+     "",
+     "99%"
+    ],
+    [
+     "27",
+     "Lucas Young",
+     "Sales",
+     "",
+     "N/A"
+    ],
+    [
+     "28",
+     "Elena Zimmerman",
+     "Legal",
+     "",
+     "95%"
+    ],
+    [
+     "29",
+     "Aaron Bennett",
+     "Finance",
+     "",
+     "89%"
+    ],
+    [
+     "30",
+     "Chloe Carter",
+     "Operations",
+     "",
+     "86%"
+    ],
+    [
+     "31",
+     "Devon Diaz",
+     "Engineering",
+     "",
+     "91%"
+    ],
+    [
+     "32",
+     "Tessa Edwards",
+     "Sales",
+     "",
+     "84%"
+    ],
+    [
+     "33",
+     "Isaac Flores",
+     "Operations",
+     "",
+     "88%"
+    ],
+    [
+     "34",
+     "Valerie Grant",
+     "Human Resources",
+     "",
+     "N/A"
+    ],
+    [
+     "35",
+     "Patrick Hayes",
+     "Finance",
+     "",
+     "93%"
+    ],
+    [
+     "36",
+     "Leah Ingram",
+     "Engineering",
+     "",
+     "97%"
+    ],
+    [
+     "37",
+     "Noah Jensen",
+     "Sales",
+     "",
+     "80%"
+    ],
+    [
+     "38",
+     "Beatrice Keller",
+     "Legal",
+     "",
+     "96%"
+    ],
+    [
+     "39",
+     "Ryan Lambert",
+     "Operations",
+     "",
+     "85%"
+    ],
+    [
+     "40",
+     "Camille Martin",
+     "Finance",
+     "",
+     "N/A"
+    ],
+    [
+     "41",
+     "Gabriel Nguyen",
+     "Engineering",
+     "",
+     "92%"
+    ],
+    [
+     "42",
+     "Kendra Olson",
+     "Human Resources",
+     "",
+     "90%"
+    ],
+    [
+     "43",
+     "Malcolm Price",
+     "Sales",
+     "",
+     "87%"
+    ],
+    [
+     "44",
+     "Sonia Reyes",
+     "Operations",
+     "",
+     "N/A"
+    ],
+    [
+     "45",
+     "Wesley Tran",
+     "Engineering",
+     "",
+     "95%"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  }
+ ]
+}

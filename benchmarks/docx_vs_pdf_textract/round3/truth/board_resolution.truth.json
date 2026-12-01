@@ -1,0 +1,107 @@
+{
+ "document": "board_resolution.docx",
+ "headings": [
+  {
+   "text": "Resolution of the Board of Directors",
+   "level": 0
+  },
+  {
+   "text": "Recitals",
+   "level": 1
+  },
+  {
+   "text": "Adopted Resolutions",
+   "level": 1
+  },
+  {
+   "text": "Vote Tally",
+   "level": 1
+  },
+  {
+   "text": "Secretary's Certification",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "RESOLVED, that the Board hereby approves the Capital Expenditure Plan for the Northeast Distribution Center Automation Upgrade in an aggregate amount not to exceed $1,850,000, to be financed through the following sources:",
+   "label": "1."
+  },
+  {
+   "text": "RESOLVED, that the Chief Executive Officer and the Chief Financial Officer, acting jointly or severally, are authorized to negotiate, execute, and deliver all instruments necessary to implement the Project, including:",
+   "label": "2."
+  },
+  {
+   "text": "RESOLVED, that the Chief Financial Officer shall provide quarterly budget-to-actual expenditure and schedule variance reports to the Audit and Finance Committee until final commissioning is certified.",
+   "label": "3."
+  },
+  {
+   "text": "RESOLVED, that all prior lawful actions taken by the officers of the Corporation in connection with preliminary engineering, vendor solicitation, and lender consultation for the Project are hereby ratified, confirmed, and approved in all respects.",
+   "label": "4."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Director",
+     "For",
+     "Against",
+     "Abstain"
+    ],
+    [
+     "Arthur J. Vance (Chair)",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "Evelyn S. Cho",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "Martin L. Kowalski",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "Patricia A. Okonkwo",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "Samuel D. Reyes",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "Gregory P. Thornton",
+     "0",
+     "1",
+     "0"
+    ],
+    [
+     "Nadia B. Haddad",
+     "0",
+     "0",
+     "1"
+    ],
+    [
+     "Total",
+     "5",
+     "1",
+     "1"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

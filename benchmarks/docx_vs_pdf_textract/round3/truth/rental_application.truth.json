@@ -1,0 +1,173 @@
+{
+ "document": "rental_application.docx",
+ "headings": [
+  {
+   "text": "Residential Lease Rental Application",
+   "level": 0
+  },
+  {
+   "text": "Applicant Information",
+   "level": 1
+  },
+  {
+   "text": "Employment History",
+   "level": 1
+  },
+  {
+   "text": "References",
+   "level": 1
+  },
+  {
+   "text": "Rental Terms and Conditions",
+   "level": 1
+  },
+  {
+   "text": "Applicant Authorization",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "A non-refundable application and screening fee of $55.00 per adult applicant is due upon submission of this form.",
+   "label": "1."
+  },
+  {
+   "text": "Applicants must demonstrate verifiable gross monthly income equal to at least three times the monthly base rent ($6,450.00 minimum).",
+   "label": "2."
+  },
+  {
+   "text": "Upon application approval, a refundable security deposit equal to one month's rent ($2,150.00) must be paid within 48 hours to hold the unit.",
+   "label": "3."
+  },
+  {
+   "text": "Occupancy is strictly limited to individuals listed on the executed lease agreement; subleasing or short-term vacation rentals are prohibited.",
+   "label": "4."
+  },
+  {
+   "text": "Approved pets require a one-time pet fee of $300.00 and monthly pet rent of $25.00, plus current veterinary vaccination records.",
+   "label": "5."
+  },
+  {
+   "text": "Tenants must maintain active renters liability insurance with minimum coverage of $100,000 naming Oakridge Commons LLC as an interested party.",
+   "label": "6."
+  },
+  {
+   "text": "Monthly rent is due on the first day of each calendar month; payments received after the third day incur a $75.00 late fee.",
+   "label": "7."
+  },
+  {
+   "text": "Failure to sign the lease agreement within five business days of approval releases the unit back to the open rental market.",
+   "label": "8."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Employer",
+     "Position",
+     "Start",
+     "End",
+     "Monthly income"
+    ],
+    [
+     "Lone Star Health Systems",
+     "Senior Clinical Data Analyst",
+     "Mar 2022",
+     "Present",
+     "$7,200.00"
+    ],
+    [
+     "Brazos Medical Analytics",
+     "Healthcare Data Analyst",
+     "Aug 2019",
+     "Feb 2022",
+     "$5,850.00"
+    ],
+    [
+     "Capital City Diagnostics",
+     "Operations Coordinator",
+     "Jun 2017",
+     "Jul 2019",
+     "$4,400.00"
+    ],
+    [
+     "Travis County Clinic",
+     "Patient Records Specialist",
+     "May 2016",
+     "May 2017",
+     "$3,500.00"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Name",
+     "Relationship",
+     "Phone",
+     "Email",
+     "Years Known"
+    ],
+    [
+     "Sandra Chen",
+     "Current Property Manager",
+     "(512) 555-0192",
+     "schen@bartoncreekpm.com",
+     "3"
+    ],
+    [
+     "Robert Gallagher",
+     "Prior Landlord",
+     "(512) 555-0177",
+     "rgallagher@austinrentals.net",
+     "2"
+    ],
+    [
+     "Dr. Priya Nair",
+     "Direct Supervisor",
+     "(512) 555-0131",
+     "pnair@lonestarhealth.org",
+     "3"
+    ],
+    [
+     "Hannah Morales",
+     "Personal Reference",
+     "(512) 555-0164",
+     "hmorales@example.com",
+     "7"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Applicant Signature",
+     "Leasing Office Verification"
+    ],
+    [
+     "Signature: ________________________",
+     "Received By: ________________________"
+    ],
+    [
+     "Printed Name: Jordan M. Alvarez",
+     "Agent Name: Claire E. Bowman"
+    ],
+    [
+     "Date: April 24, 2025",
+     "Date: April 24, 2025"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

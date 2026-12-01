@@ -1,0 +1,389 @@
+{
+ "document": "vehicle_inspection.docx",
+ "headings": [
+  {
+   "text": "Commercial Fleet Vehicle Inspection Report",
+   "level": 0
+  },
+  {
+   "text": "Component Inspection Checklist",
+   "level": 1
+  },
+  {
+   "text": "Inspector Remarks",
+   "level": 1
+  },
+  {
+   "text": "Inspection Sign-Off",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Inspection ID",
+     "VFI-2025-0318-07"
+    ],
+    [
+     "Inspection Date",
+     "March 18, 2025"
+    ],
+    [
+     "Vehicle Unit / VIN",
+     "Unit #412  /  1FDWE3FN4NDC28419"
+    ],
+    [
+     "Year / Make / Model",
+     "2022 Ford E-350 Super Duty Box Van"
+    ],
+    [
+     "License Plate",
+     "OH-9482-FL"
+    ],
+    [
+     "Odometer Reading",
+     "64,285 miles"
+    ],
+    [
+     "Home Terminal",
+     "Midwest Regional Depot — Columbus, OH"
+    ],
+    [
+     "Inspector",
+     "Marcus T. Holloway (ASE Master Tech #448912)"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Component",
+     "Pass",
+     "Fail",
+     "Notes"
+    ],
+    [
+     "Headlights and High Beams",
+     "",
+     "",
+     "Left and right lenses clear; beam alignment within spec."
+    ],
+    [
+     "Turn Signals and Hazard Flashers",
+     "",
+     "",
+     "Front, side, and rear indicators flash at normal cadence."
+    ],
+    [
+     "Brake Lights and Rear Reflectors",
+     "",
+     "",
+     "All stop lamps illuminate immediately on pedal press."
+    ],
+    [
+     "Service Brake Pads and Rotors",
+     "",
+     "",
+     "Front right pad at 2.5 mm; replace pads and resurface rotor."
+    ],
+    [
+     "Parking Brake Engagement",
+     "",
+     "",
+     "Holds vehicle firmly on 15% test ramp with no creep."
+    ],
+    [
+     "Front Tire Tread Depth",
+     "",
+     "",
+     "Left 8/32 in., right 8/32 in.; pressure set to 65 PSI."
+    ],
+    [
+     "Rear Tire Tread Depth",
+     "",
+     "",
+     "Inner right dual at 3/32 in. with shoulder wear; replace pair."
+    ],
+    [
+     "Wheel Lug Nuts and Rims",
+     "",
+     "",
+     "All lugs torqued to 150 ft-lb; no rim cracks detected."
+    ],
+    [
+     "Steering Linkage and Free Play",
+     "",
+     "",
+     "Steering wheel free play under 1.5 in.; tie rods tight."
+    ],
+    [
+     "Front and Rear Suspension",
+     "",
+     "",
+     "Leaf springs intact; shock absorbers dry with no leaks."
+    ],
+    [
+     "Windshield Glass and Wipers",
+     "",
+     "",
+     "Passenger wiper blade torn; hairline chip outside sweep."
+    ],
+    [
+     "Side and Convex Mirrors",
+     "",
+     "",
+     "Brackets secure; heated glass elements functional."
+    ],
+    [
+     "Horn and Reverse Backup Alarm",
+     "",
+     "",
+     "Cab horn clear; backup alarm audible at 30 feet."
+    ],
+    [
+     "Engine Oil and Coolant Levels",
+     "",
+     "",
+     "Oil clean at full mark; coolant freeze point at -34 F."
+    ],
+    [
+     "Transmission and Brake Fluid",
+     "",
+     "",
+     "Fluids clean and within operating range; reservoir caps tight."
+    ],
+    [
+     "Battery Terminals and Alternator",
+     "",
+     "",
+     "Resting 12.6 V, charging 14.2 V; terminals corrosion-free."
+    ],
+    [
+     "Exhaust Pipes and Muffler",
+     "",
+     "",
+     "Minor pinhole leak at rear muffler seam; weld or replace."
+    ],
+    [
+     "Seatbelts, Fire Extinguisher, and Kit",
+     "",
+     "",
+     "Belts latch securely; 5 lb ABC gauge green; kit sealed."
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Certified Fleet Inspector",
+     "Fleet Maintenance Supervisor"
+    ],
+    [
+     "Signature: ________________________",
+     "Signature: ________________________"
+    ],
+    [
+     "Printed Name: Marcus T. Holloway",
+     "Printed Name: Denise K. Patel"
+    ],
+    [
+     "Date: March 18, 2025",
+     "Date: ________________________"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  }
+ ]
+}

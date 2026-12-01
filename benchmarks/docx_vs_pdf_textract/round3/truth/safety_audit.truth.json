@@ -1,0 +1,219 @@
+{
+ "document": "safety_audit.docx",
+ "headings": [
+  {
+   "text": "Annual Workplace Health and Safety Audit Report",
+   "level": 0
+  },
+  {
+   "text": "Executive Summary",
+   "level": 1
+  },
+  {
+   "text": "Audit Scope and Methodology",
+   "level": 1
+  },
+  {
+   "text": "Inspected Operational Zones",
+   "level": 2
+  },
+  {
+   "text": "Risk Rating Criteria",
+   "level": 2
+  },
+  {
+   "text": "Audit Findings Register",
+   "level": 1
+  },
+  {
+   "text": "Field Observations",
+   "level": 1
+  },
+  {
+   "text": "Positive Safety Practices",
+   "level": 2
+  },
+  {
+   "text": "Behavioral and Housekeeping Observations",
+   "level": 2
+  },
+  {
+   "text": "Corrective-Action Plan",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "100% of floor personnel observed during two shift walks wore ANSI Z87.1 safety glasses and steel-toe footwear.",
+   "label": null
+  },
+  {
+   "text": "Lockout/Tagout shadow boards in the CNC Bay were fully stocked with individually keyed locks and current energy-control diagrams.",
+   "label": null
+  },
+  {
+   "text": "Eyewash and emergency shower stations in the Chemical Storage area passed weekly flow tests with up-to-date inspection tags.",
+   "label": null
+  },
+  {
+   "text": "Forklift pre-shift inspection tablets showed 98% completion compliance across the preceding 60 operating days.",
+   "label": null
+  },
+  {
+   "text": "Two temporary warehouse associates lifted 45 lb carton bundles without using the adjacent vacuum lift assist.",
+   "label": null
+  },
+  {
+   "text": "Pedestrian walkway stripes near the Packaging Line intersection were worn faint and require epoxy repainting.",
+   "label": null
+  },
+  {
+   "text": "Three hearing-protection dispensers near the Welding Shop entrance were below 15% capacity during second shift.",
+   "label": null
+  },
+  {
+   "text": "Extension cords used for portable inspection lamps in Maintenance Bay 2 crossed a walkway without cable ramps.",
+   "label": null
+  },
+  {
+   "text": "First-aid cabinet #2 lacked burn-gel dressings even though its exterior inspection seal had not been updated.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Area",
+     "Finding",
+     "Risk",
+     "Action",
+     "Owner"
+    ],
+    [
+     "Loading Dock",
+     "Dock leveler #3 hydraulic lip lock failed to engage during trailer loading simulation.",
+     "High",
+     "Lock out Dock #3 immediately and replace hydraulic latch assembly.",
+     "R. Kowalczyk"
+    ],
+    [
+     "Chemical Storage",
+     "Two 55-gallon solvent drums lacked secondary spill containment pallets and GHS labels.",
+     "High",
+     "Transfer drums onto 110% containment pallets and affix compliant GHS labels.",
+     "M. Alvarez"
+    ],
+    [
+     "CNC Machining Bay",
+     "Interlock switch on Mill #4 enclosure door was bypassed with adhesive tape.",
+     "High",
+     "Remove bypass, test safety interlock circuit, and retrain shift operators.",
+     "D. Okafor"
+    ],
+    [
+     "Welding Shop",
+     "Local fume extraction hood on Booth #2 measured 58 fpm face velocity (below 100 fpm target).",
+     "Medium",
+     "Replace clogged HEPA pre-filters and rebalance exhaust damper.",
+     "T. Lindholm"
+    ],
+    [
+     "Electrical Room",
+     "Cardboard shipping pallets stored within the 36-inch clearance zone of Panel MDP-2.",
+     "Medium",
+     "Clear obstruction, paint yellow floor hatch markings, and post clearance sign.",
+     "R. Kowalczyk"
+    ],
+    [
+     "Packaging Line",
+     "Emergency pull-cord stop on Conveyor B required excessive force to trip at tail pulley.",
+     "Medium",
+     "Adjust tension spring and calibrate switch actuation per manufacturer spec.",
+     "D. Okafor"
+    ],
+    [
+     "Warehouse Racking",
+     "Aisle 6 upright column showed minor forklift scuffing without load capacity plaque.",
+     "Medium",
+     "Inspect upright plumbness, install steel column guard, and mount load plaque.",
+     "S. Patel"
+    ],
+    [
+     "Maintenance Shop",
+     "Bench grinder tool rest gap measured 1/4 inch (exceeds 1/8 inch maximum clearance).",
+     "Low",
+     "Re-adjust work rest to 1/8 inch and tongue guard to 1/4 inch.",
+     "T. Lindholm"
+    ],
+    [
+     "Compressed Gas Yard",
+     "Empty argon cylinders were commingled with full cylinders in the same chained rack.",
+     "Low",
+     "Segregate full and empty racks with weatherproof signage.",
+     "M. Alvarez"
+    ],
+    [
+     "East Emergency Exit",
+     "Exit illumination sign battery test log had no recorded monthly check for March 2025.",
+     "Low",
+     "Perform 30-second test immediately and add digital calendar reminder.",
+     "S. Patel"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 1: Corrective-Action Implementation Timeline",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Phase",
+     "Target Window",
+     "Scope of Findings",
+     "Verification Method",
+     "Responsible Lead"
+    ],
+    [
+     "Phase 1: Immediate Containment",
+     "Days 1–7 (by May 7, 2025)",
+     "All 3 High-risk items (Dock #3, Chemical Storage, CNC Mill #4)",
+     "Physical EHS sign-off, photo evidence, and functional interlock test",
+     "Plant Operations Manager"
+    ],
+    [
+     "Phase 2: Short-Term Remediation",
+     "Days 8–30 (by May 30, 2025)",
+     "Medium-risk operational items (Electrical clearance, Conveyor B, Racking)",
+     "Floor inspection checklist and calibrated pull-force measurement",
+     "Maintenance Supervisor"
+    ],
+    [
+     "Phase 3: Engineering & Hygiene",
+     "Days 31–45 (by June 14, 2025)",
+     "Welding Booth #2 fume extraction restoration and walkway repainting",
+     "Anemometer airflow report (>=100 fpm) and facility walk-through",
+     "Facilities Engineering Lead"
+    ],
+    [
+     "Phase 4: Housekeeping & Training",
+     "Days 46–60 (by June 29, 2025)",
+     "All 3 Low-risk items plus ergonomics and LOTO refresher briefings",
+     "Signed training rosters and updated monthly inspection logs",
+     "EHS Coordinator"
+    ],
+    [
+     "Phase 5: Closure Verification",
+     "Day 90 (July 29, 2025)",
+     "Full follow-up verification across all 10 findings and 5 observations",
+     "Formal Audit Closure Memo submitted to Corporate EHS",
+     "Elena Vance, CSP"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

@@ -1,0 +1,138 @@
+{
+ "document": "research_brief.pdf",
+ "headings": [
+  {
+   "text": "Enterprise Cloud Storage Tiering: Performance and Cost Analysis",
+   "level": 0
+  },
+  {
+   "text": "1. Background and Evaluation Scope",
+   "level": 1
+  },
+  {
+   "text": "1.1 Lifecycle Access Patterns",
+   "level": 2
+  },
+  {
+   "text": "1.2 Benchmarking Methodology",
+   "level": 2
+  },
+  {
+   "text": "2. Principal Research Findings",
+   "level": 1
+  },
+  {
+   "text": "3. Benchmark Results and Workload Model",
+   "level": 1
+  },
+  {
+   "text": "3.1 Storage Tier Performance and Unit Economics",
+   "level": 2
+  },
+  {
+   "text": "3.2 Reference Workload Assumptions",
+   "level": 2
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Over 78% of enterprise object data in the benchmark corpus went unaccessed after day 45, confirming that static hot-tier storage severely overprovisions capacity.",
+   "label": "1."
+  },
+  {
+   "text": "Applying automated 30-day and 90-day lifecycle transitions reduced blended storage unit cost from $23.00/TB to $9.75/TB per month, a 57.6% expenditure decrease.",
+   "label": "2."
+  },
+  {
+   "text": "Warm Infrequent storage delivered 24 ms median first-byte latency, satisfying interactive business-intelligence queries without noticeable user degradation.",
+   "label": "3."
+  },
+  {
+   "text": "Cold Archive tiers proved optimal for quarterly compliance audits where sub-second retrieval is acceptable and restore frequencies remain below twice per year.",
+   "label": "4."
+  },
+  {
+   "text": "For a 120 TB production workload, policy-driven tiering yielded $19,080.00 in annualized storage savings even before accounting for deduplication or lossless compression.",
+   "label": "5."
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Cloud Storage Tier Latency, Throughput, and Monthly Unit Cost Comparison",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Storage Tier",
+     "Median Latency",
+     "Read Throughput",
+     "Monthly Cost / TB",
+     "Corpus Share"
+    ],
+    [
+     "Hot Standard",
+     "12 ms",
+     "420 MB/s",
+     "$23.00",
+     "20%"
+    ],
+    [
+     "Warm Infrequent",
+     "24 ms",
+     "310 MB/s",
+     "$12.50",
+     "30%"
+    ],
+    [
+     "Cold Archive",
+     "180 ms",
+     "160 MB/s",
+     "$4.00",
+     "30%"
+    ],
+    [
+     "Deep Glacier",
+     "12,000 ms",
+     "95 MB/s",
+     "$1.00",
+     "20%"
+    ],
+    [
+     "Weighted Summary",
+     "N/A",
+     "N/A",
+     "$9.75",
+     "100%"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Reference Corpus Size",
+     "120 TB (18.4 million objects)"
+    ],
+    [
+     "Measurement Window",
+     "90 consecutive calendar days"
+    ],
+    [
+     "Hot-Only Monthly Baseline",
+     "$2,760.00"
+    ],
+    [
+     "Tiered Monthly Storage Cost",
+     "$1,170.00 ($9.75 / TB)"
+    ],
+    [
+     "Estimated Annualized Savings",
+     "$19,080.00 (57.6% reduction)"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

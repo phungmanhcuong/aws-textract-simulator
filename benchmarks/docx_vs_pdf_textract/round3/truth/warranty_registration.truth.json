@@ -1,0 +1,137 @@
+{
+ "document": "warranty_registration.pdf",
+ "headings": [
+  {
+   "text": "Product Warranty Registration Form",
+   "level": 0
+  },
+  {
+   "text": "Customer Information",
+   "level": 1
+  },
+  {
+   "text": "Registered Products",
+   "level": 1
+  },
+  {
+   "text": "How Did You Hear About Us",
+   "level": 1
+  },
+  {
+   "text": "Customer Declaration",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Model",
+     "Product Description",
+     "Serial Number",
+     "Purchase Date",
+     "Purchase Price"
+    ],
+    [
+     "CP-420",
+     "Dry-Well Temperature Calibrator",
+     "SN-2025-88412",
+     "2025-11-04",
+     "$1,450.00"
+    ],
+    [
+     "DM-910",
+     "True-RMS Benchtop Multimeter",
+     "SN-2025-88459",
+     "2025-11-04",
+     "$680.00"
+    ],
+    [
+     "PS-305",
+     "Triple-Output DC Power Supply",
+     "SN-2025-88503",
+     "2025-11-08",
+     "$520.00"
+    ],
+    [
+     "TK-100",
+     "Insulated Thermocouple Probe Kit",
+     "SN-2025-88547",
+     "2025-11-08",
+     "$195.00"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Selected",
+     "Referral Channel"
+    ],
+    [
+     "",
+     "Authorized distributor or dealer"
+    ],
+    [
+     "",
+     "Manufacturer website"
+    ],
+    [
+     "",
+     "Colleague or industry referral"
+    ],
+    [
+     "",
+     "Online search engine"
+    ],
+    [
+     "",
+     "Trade show or technical seminar"
+    ],
+    [
+     "",
+     "Print catalog or trade journal"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  }
+ ]
+}
