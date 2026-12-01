@@ -1,0 +1,146 @@
+{
+ "s1_report": {
+  "must_contain": [
+   "Quarterly Operations Report",
+   "Prepared by: Jane Doe",
+   "Summary",
+   "approved wording",
+   "final text.",
+   "Revenue grew in every region",
+   "1. Review the budget",
+   "2. Hire two engineers",
+   "Table 1: Regional results",
+   "Source: internal data",
+   "Figures are unaudited.",
+   "ACME Corp Confidential",
+   "Page 1 of"
+  ],
+  "must_not_contain": [
+   "removed wording",
+   "secret hidden words",
+   "NUMPAGES",
+   "PAGE "
+  ],
+  "tables": [
+   {
+    "rows": [
+     [
+      "Region",
+      "Q3",
+      "Q4",
+      "Change"
+     ],
+     [
+      "North",
+      "120",
+      "135",
+      "12%"
+     ],
+     [
+      "South",
+      "merged value",
+      "5%"
+     ],
+     [
+      "East",
+      "80",
+      "88",
+      "10%"
+     ],
+     [
+      "70",
+      "75",
+      "7%"
+     ],
+     [
+      "Total",
+      "380",
+      "418",
+      "10%"
+     ]
+    ],
+    "merged": 2,
+    "title": "Table 1: Regional results",
+    "footer": "Source: internal data",
+    "column_header_row": 1,
+    "summary_row": 6
+   }
+  ],
+  "layout": [
+   "LAYOUT_TITLE",
+   "LAYOUT_SECTION_HEADER",
+   "LAYOUT_LIST",
+   "LAYOUT_TABLE",
+   "LAYOUT_FIGURE",
+   "LAYOUT_HEADER",
+   "LAYOUT_PAGE_NUMBER",
+   "LAYOUT_TEXT"
+  ],
+  "every_page": [
+   "ACME Corp Confidential"
+  ]
+ },
+ "s2_long_table": {
+  "must_contain": [
+   "Inventory",
+   "Item 001",
+   "inner A",
+   "inner B",
+   "Item 070",
+   "Before the break.",
+   "After the break.",
+   "This page is landscape."
+  ],
+  "must_not_contain": [
+   "☒",
+   "☐"
+  ],
+  "repeated_header": "Item Quantity Checked",
+  "checkboxes": {
+   "total": 70,
+   "selected": 35
+  },
+  "landscape_last_page": true
+ },
+ "s3_plain": {
+  "must_contain": [
+   "Paragraph 1.",
+   "Paragraph 20.",
+   "Paragraph 40."
+  ],
+  "must_not_contain": [],
+  "no_tables": true
+ },
+ "s4_tables": {
+  "must_contain": [
+   "Quarterly figures",
+   "Balance Sheet",
+   "Item 2025 2026",
+   "Figures in USD thousands",
+   "Name:",
+   "Jane Doe",
+   "Table 3: Price list"
+  ],
+  "must_not_contain": [],
+  "table_checks": [
+   {
+    "index": 0,
+    "title_block": "Balance Sheet",
+    "footer_block": "Note: the balance sheet above was prepared for internal review only and is not final.",
+    "type": "STRUCTURED_TABLE"
+   },
+   {
+    "index": 1,
+    "header_row": null,
+    "type": "SEMI_STRUCTURED_TABLE"
+   },
+   {
+    "index": 2,
+    "no_title": true
+   }
+  ],
+  "layout_text": [
+   "Note: the balance sheet above was prepared for internal review only and is not final."
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+aws-textract-simulator
+Copyright 2026 phungmanhcuong
+
+This project is not affiliated with, endorsed by, or sponsored by Amazon Web Services, Inc. or its affiliates.
+"Amazon Textract", "AWS" and "Amazon Web Services" are trademarks of Amazon.com, Inc. or its affiliates.
+"Microsoft Word", "Calibri" and "Cambria" are trademarks of Microsoft Corporation.
+
+tests/fixtures/docx/real/ holds responses returned by Amazon Textract for the fixture documents of this repository.
+tests/fixtures/docx/pdf/ holds the PDFs Microsoft Word exported from those documents (the input Textract read).
+tests/fixtures/docx/generators/gemini_gen_*.py were written by Google Gemini on request for this project.

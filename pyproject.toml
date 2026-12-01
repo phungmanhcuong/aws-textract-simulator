@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aws-textract-simulator"
+version = "0.1.0"
+description = "Amazon Textract-shaped JSON (AnalyzeDocument LAYOUT + TABLES) for document formats Textract does not accept, starting with .docx"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+dependencies = ["python-docx>=1.1,<2"]
+keywords = ["textract", "aws", "docx", "ocr", "document-ai", "layout", "tables"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing",
+    "Intended Audience :: Developers",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "amazon-textract-textractor>=1.7", "amazon-textract-response-parser>=1.0", "pandas", "tabulate"]
+tools = ["pymupdf>=1.23"]
+
+[project.scripts]
+textract-simulator = "textract_simulator.cli:main"
+
+[project.urls]
+Repository = "https://github.com/phungmanhcuong/aws-textract-simulator"
+
+[tool.setuptools.packages.find]
+include = ["textract_simulator*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["tests/fixtures/docx/generators/gemini_gen_*.py"]
