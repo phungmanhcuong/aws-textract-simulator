@@ -533,6 +533,11 @@ def report(res: dict, keys: list) -> str:
         f"## Verdict: {claim}, documents the simulators had not seen (code {first['code'] if first else '?'})",
         "",
     ] + _route_sections(shown, claim, keys)
+    if first:
+        parts += [f"### {claim} with the current code (these documents are no longer unseen: fixes were found on them)",
+                  "", verdict_table(cur["verdicts"], ".docx simulator"), ""]
+        if cur.get("verdicts_pdf"):
+            parts += [verdict_table(cur["verdicts_pdf"], "PDF simulator"), ""]
     for name, r in res["rounds"].items():
         if name == claim:
             continue

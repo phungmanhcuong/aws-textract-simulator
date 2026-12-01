@@ -255,7 +255,8 @@ def _grids(pg: PdfPage) -> list:
 
 
 def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
-    """Borderless tables: two or more consecutive rows of two or more LINEs whose left edges share column starts."""
+    """Borderless tables: two or more consecutive rows of two or more LINEs that share columns: a LINE belongs to a
+    column when its left edge or its right edge (right-aligned figures) lines up with the column's."""
     cand = []
     for row in rows:
         segs = _segments(row)
@@ -267,7 +268,11 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
             i += 1
             continue
         block = [(row, segs)]
-        cols = [s.x0 for s in segs]
+        cols = [(s.x0, s.x1) for s in segs]
+
+        def col_of(s) -> Optional[int]:
+            return next((k for k, (c0, c1) in enumerate(cols) if abs(s.x0 - c0) <= 4.0 or abs(s.x1 - c1) <= 4.0), None)
+
         j = i + 1
         while j < len(cand):
             r2, s2 = cand[j]
@@ -275,20 +280,24 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
             pitch = min(w.base for w in r2) - max(w.base for w in prev)
             if len(s2) < 2 or pitch > 3.2 * max(w.size for w in r2):
                 break
-            shared = sum(any(abs(s.x0 - c) <= 4.0 for c in cols) for s in s2)
+            shared = sum(col_of(s) is not None for s in s2)
             if shared < 2 or shared < len(s2) - 1:
                 break
-            cols = sorted(set(cols) | {s.x0 for s in s2 if not any(abs(s.x0 - c) <= 4.0 for c in cols)})
+            cols += [(s.x0, s.x1) for s in s2 if col_of(s) is None]
             block.append((r2, s2))
             j += 1
         if len(block) >= 2:
-            starts = _cluster([s.x0 for _, ss in block for s in ss], 4.0)
-            # two columns of running text are not a table: some column must hold short cells
-            widths = collections.defaultdict(list)
+            members = collections.defaultdict(list)
             for _, ss in block:
                 for s in ss:
-                    widths[min(range(len(starts)), key=lambda k: abs(starts[k] - s.x0))].append(s.x1 - s.x0)
-            short = any(sorted(v)[len(v) // 2] < 0.3 * pg.width for v in widths.values())
+                    members[col_of(s)].append(s)
+            # column starts: the leftmost edge of each column's LINEs (left-aligned ones share it anyway)
+            starts = sorted(min(s.x0 for s in v) for v in members.values())
+            if any(b - a <= 4.0 for a, b in zip(starts, starts[1:])):
+                starts = _cluster([s.x0 for _, ss in block for s in ss], 4.0)
+            # two columns of running text are not a table: some column must hold short cells
+            widths = [sorted(s.x1 - s.x0 for s in v) for v in members.values()]
+            short = any(v[len(v) // 2] < 0.3 * pg.width for v in widths)
             if len(starts) >= 2 and short:
                 top = min(w.top for r, _ in block for w in r) - 2.0
                 bottom = max(w.bottom for r, _ in block for w in r) + 2.0
@@ -620,7 +629,12 @@ class _PdfLayout:
             return [_Rec("LIST_ITEM", lines)]
         words = text.split()
         big = first.size >= 1.15 * self.body_size
-        if len(para) == 1 and 0 < len(words) <= 12 and text[-1:] not in ".:;," and (first.bold or big) \
+        # bold means every word with a letter or digit is bold: a bold "Label:" before a plain value is not a heading
+        bold = all(w.bold for s in para for w in s.words if any(ch.isalnum() for ch in w.text))
+        # a display-size title may wrap: two or three lines in one size (real output: one LAYOUT_TITLE)
+        wrapped = (2 <= len(para) <= 3 and len(words) <= 20 and first.size >= 1.3 * self.body_size
+                   and all(abs(s.size - first.size) <= 0.6 for s in para))
+        if (len(para) == 1 and 0 < len(words) <= 12 or wrapped) and text[-1:] not in ".:;," and (bold or big) \
                 and not CAPTION.match(text) and not _form_line(first):
             # a numbered heading ("1. Executive Summary") is a section header, not a list item (4 of 4)
             if p.idx == 0 and not self.title_used and not self._body_seen:

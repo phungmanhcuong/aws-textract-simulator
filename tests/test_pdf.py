@@ -22,18 +22,19 @@ def _pages(real_dir: Path, name: str) -> list:
     return [by_page(json.loads(p.read_text()))[0] for p in files]
 
 
-# every Word PDF with real Textract responses: the 10 fixture documents and the benchmark rounds
+# every PDF with real Textract responses: the 10 fixture documents and the benchmark rounds
 DOCS = [(p.stem, p, FIX / "real" / "sync") for p in sorted((FIX / "pdf").glob("*.pdf"))]
 for rd in sorted(BENCH.glob("round*")):
     DOCS += [(p.stem, p, rd / "real") for p in sorted((rd / "pdf").glob("*.pdf"))
              if (rd / "real" / f"{p.stem}.p1.json").exists()]
 IDS = [f"{p.parent.parent.name}/{n}" for n, p, _ in DOCS]
 
-# measured on these PDFs (with real responses for every page); thresholds sit at or just under the measured values
-MIN = {"words": 0.98, "lines": 0.97, "layout": 0.93, "table_shape": 0.81, "table_type": 0.86, "table_title": 0.77,
-       "table_footer": 0.92, "cell_text": 0.94, "cell_entities": 0.95, "selection": 1.0,
-       "word_box_iou75": 0.98, "line_box_iou75": 0.99, "cell_box_iou75": 0.99, "layout_box_iou75": 0.83,
-       "checkbox_box_iou75": 0.98}
+# measured on these 40 PDFs (35 exported by Word, 5 made by reportlab; real responses for every page): the floors
+# are the measured values rounded down to whole percent
+MIN = {"words": 0.98, "lines": 0.97, "layout": 0.92, "table_shape": 0.84, "table_type": 0.87, "table_title": 0.75,
+       "table_footer": 0.91, "cell_text": 0.94, "cell_entities": 0.95, "selection": 1.0,
+       "word_box_iou75": 0.98, "line_box_iou75": 0.99, "cell_box_iou75": 0.98, "layout_box_iou75": 0.84,
+       "checkbox_box_iou75": 0.99}
 
 
 @pytest.mark.parametrize("mode", ["async", "sync"])

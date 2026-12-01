@@ -107,10 +107,35 @@ Measured against Word for Mac's own PDF export and the real Textract word boxes:
   fitted on the real line breaks (92.2% → 94.8% identical lines); Cambria from Times metrics x 1.09 (fitted);
   Arial = Helvetica metrics.
 
+## PDF input
+
+The PDF simulator reads words from the text layer, so it has no OCR slips. Its structure rules come from real
+AnalyzeDocument output for the same PDFs: 30 Word PDFs (64 pages) to build them, then round 3 of the benchmark (10 new
+PDFs, 5 of them made by ReportLab) to test them once.
+
+| PDF content | Real behaviour | Evidence |
+|---|---|---|
+| Word's PDFs | untagged (no structure tree), so the structure has to come from the layout | 30 of 30 |
+| Table borders | Word draws some cell borders as pieces with gaps of about 3 pt, starting up to 2.7 pt off the row line; they still form one grid | development set |
+| Borderless label/value table | LAYOUT_TEXT blocks of stacked label/value pairs, not LAYOUT_TABLE; a borderless table of data is LAYOUT_TABLE | development set |
+| Signature table (cells with "____" lines) | no column-header row, even when the first row is bold | 2 of 2, then 1 of 1 in round 3 (the other was not returned as a table) |
+| Numbered heading ("1. Executive Summary") | SECTION_HEADER, not a list item | 4 of 4 |
+| Text at the top or bottom of a page, by position alone | page header or footer only on a one-page document or on page 1; on later pages only text that repeats | development set |
+| Running footer on a landscape page | found by its distance from the page edge, as on portrait pages | development set |
+| Table title | the heading above plus an intro paragraph between it and the table; none under the document title; a table at the top of a page takes the page header | development set |
+| Company name above the title (ReportLab) | LAYOUT_HEADER | 1 document; not modelled |
+
+What ReportLab's PDFs needed (round 3, fixed after the run):
+- its checkbox squares are filled white;
+- it writes "•" as a code that the standard encoding leaves undefined;
+- figures in a borderless table are right-aligned;
+- its titles may wrap onto two lines.
+
 ## Agreement now
 
 `python tools/real_report.py` over the 10 fixture documents (27 pages): page count 10 of 10; words 98.2%; lines 96.3%;
-layout classes 93.9%; table shape 77.8%; table type 83.3%; table title 83.3%; table footer 77.8%; cell text 84.2%; cell
+layout classes 94.7% (93.9% before the comparison counted a tie between real blocks with the same text, such as a
+one-item list and its item, for the block of the same class); table shape 77.8%; table type 83.3%; table title 83.3%; table footer 77.8%; cell text 84.2%; cell
 entity types 96.6%; selection elements 100%.
 
 Boxes of matched blocks, mean |difference| in points on the 612 x 792 page, and the share whose intersection over union
@@ -122,7 +147,7 @@ baseline) and the 0.8 em checkbox square of the first version:
 | WORD | 6,607 | 1.85 | 0.64 (first 1.25) | 0.40 | 0.18 (first 1.82) | 92.4% | 85.6% | 46.5% |
 | LINE | 1,209 | 0.33 | 1.02 (first 1.31) | 0.81 | 0.26 (first 1.19) | 91.2% | 86.5% | 64.5% |
 | CELL | 562 | 0.82 | 1.29 (first 1.65) | 2.44 | 0.31 | 98.8% | 85.2% | 77.8% |
-| layout blocks | 230 | 0.80 (first 2.26) | 0.92 | 5.06 (first 7.27) | 0.78 (first 1.04) | 97.4% | 91.7% | 89.1% |
+| layout blocks | 232 | 0.79 (first 2.26) | 0.92 | 5.02 (first 7.27) | 0.77 (first 1.04) | 97.4% | 91.8% | 89.1% |
 | SELECTION_ELEMENT | 88 | 0.30 (first 1.21) | 0.38 (first 1.27) | 0.09 (first 1.05) | 0.14 (first 1.13) | 93.2% | 86.4% | 14.8% |
 
 WORD medians: left 0.41 pt, top 0.26 pt, width 0.28 pt, height 0.13 pt; 78.7% of WORDs within 1 pt on the left edge.

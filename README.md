@@ -67,7 +67,7 @@ with such pages raises `UnsupportedFormatError`.
 | Format | Status | Validation |
 |---|---|---|
 | `.docx` (Word 2007+) | supported | 10 documents / 27 pages against real Textract output of Word's PDF export ([findings](docs/real-textract-findings.md)) |
-| `.pdf` | supported (`[pdf]` extra) | text layer + layout; built on 30 Word PDFs / 64 pages against real Textract output of the same PDFs (`tests/test_pdf.py`) |
+| `.pdf` | supported (`[pdf]` extra) | 40 PDFs / 85 pages (35 exported by Word, 5 made by ReportLab) against real Textract output of the same PDFs, including one batch scored before anyone looked at it ([results](#pdf-simulator-vs-real-textract-on-the-same-pdf)) |
 | `.png` `.jpg` `.tiff` | refused | images: call Textract |
 | others | not yet | see [adding a format](docs/adding-a-format.md); a format is listed only after the same real-output validation |
 
@@ -81,13 +81,16 @@ PDF that Microsoft Word exports from each fixture document. Real output is the r
 | Page count | 10 / 10 documents |
 | WORD texts, in order | 98.2% |
 | LINE texts identical | 96.3% |
-| Layout class of each real LAYOUT block | 93.9% |
+| Layout class of each real LAYOUT block | 94.7% |
 | Tables: shape / type / title / footer | 77.8% / 83.3% / 83.3% / 77.8% |
 | Table cells: text / entity types | 84.2% / 96.6% |
 | Checkboxes (SELECTION_ELEMENT, status) | 100% (88 of 88) |
 | WORD boxes: median error left / top / width / height | 0.41 / 0.26 / 0.28 / 0.13 pt |
-| Boxes with IoU ≥ 0.75 against the real box: WORD / LINE / CELL / layout / checkbox | 85.6% / 86.5% / 85.2% / 91.7% / 86.4% |
+| Boxes with IoU ≥ 0.75 against the real box: WORD / LINE / CELL / layout / checkbox | 85.6% / 86.5% / 85.2% / 91.8% / 86.4% |
 | Field names and order | 18,088 of 18,088 blocks (sync and async) use a field sequence seen in real responses, Geometry included |
+
+(The layout figure was 93.9% until the comparison started to count a tie between two real blocks with the same
+text, such as a one-item list and its item, for the block of the same class; the simulator did not change.)
 
 The response shape matches the real responses exactly (sync and async, block and field order, PAGE children,
 1,000-block async pages, float32 coordinates, `RotationAngle` on WORDs only). The differences left are mostly
@@ -108,31 +111,81 @@ truth that neither produced:
 - the printed words come from the text layer of Word's own PDF;
 - the structure comes from the data the generator used to build each document.
 
-The test documents are batches of 10 .docx files from generators that Gemini wrote for this test. Each batch is
-scored once, before anyone looks at its documents. The PDF route here is the best case: Microsoft Word converts, then
-real Textract runs LAYOUT + TABLES.
+The test documents are batches of .docx files (10 in rounds 1 and 2, 5 in round 3) from generators that Gemini wrote
+for this test. Each batch is scored once, before anyone looks at its documents. The PDF route here is the best case:
+Microsoft Word converts, then real Textract runs LAYOUT + TABLES.
 
-| Simulator / PDF route (first run of each batch) | Round 1 (10 documents) | Round 2 (10 new documents) |
-|---|---|---|
-| Table cell texts, F1 | 99.9% / 96.6%, **simulator better** | 99.1% / 97.3%, no clear difference |
-| Tables with the right rows and columns | 100% / 78.3%, **simulator better** | 100% / 93.3%, no clear difference |
-| Printed words, F1 | 99.7% / 100.0%, no clear difference | 99.9% / 99.7%, no clear difference |
-| Headings found, checkbox states, merged cells | 100% / 100% | 100% / 100% |
-| Tables with the right header rows | 96.7% / 85.8%, no clear difference | 92.5% / 100%, no clear difference |
-| Word position, median distance to the printed word | 14.6 / 0.36 pt, **PDF route better** | 4.86 / 0.34 pt, **PDF route better** |
+| Simulator / PDF route (first run of each batch) | Round 1 (10 documents) | Round 2 (10 new documents) | Round 3 (5 new documents) |
+|---|---|---|---|
+| Table cell texts, F1 | 99.9% / 96.6%, **simulator better** | 99.1% / 97.3%, no clear difference | 99.8% / 97.1%, no clear difference |
+| Tables with the right rows and columns | 100% / 78.3%, **simulator better** | 100% / 93.3%, no clear difference | 100% / 83.3%, no clear difference |
+| Printed words, F1 | 99.7% / 100.0%, no clear difference | 99.9% / 99.7%, no clear difference | 99.7% / 100.0%, no clear difference |
+| Headings found, checkbox states, merged cells | 100% / 100% | 100% / 100% | 100% / 100% |
+| Heading blocks that are headings | 100% / 100% | 99.0% / 97.5%, no clear difference | 88.3% / 100%, no clear difference |
+| Tables with the right header rows | 96.7% / 85.8%, no clear difference | 92.5% / 100%, no clear difference | 86.7% / 83.3%, no clear difference |
+| Word position, median distance to the printed word | 14.6 / 0.36 pt, **PDF route better** | 4.86 / 0.34 pt, **PDF route better** | 7.23 / 0.36 pt, **PDF route better** |
 
-"Better" means the whole bootstrap 95% interval over the 10 documents favours one side.
+"Better" means the whole bootstrap 95% interval over the batch's documents favours one side.
 
 - **Where the simulator is ahead:** table structure. Textract split or merged rows or columns in 5 of 10 documents in
-  round 1 and 2 of 10 in round 2; the simulator got every table's shape right.
+  round 1, 2 of 10 in round 2 and 2 of 5 in round 3; the simulator got every table's shape right.
 - **Where the PDF route is ahead:** where the text sits on the page, because it reads the real render.
 - **Where they tie:** what the text says.
 - **Cost:** the simulator is free, takes about 0.03 s per document, and needs no Word and no AWS account. The PDF route
   costs about 1 s of Word export per document plus about 2.9 s and $0.015 per page.
-- **Fixes and open issues:** the round-1 problems were fixed before round 2. The two open ones from round 2 are in the
-  results file.
+- **Fixes and open issues:** the round-1 problems were fixed before round 2. Open: two from round 2 (in the results
+  file) and two from round 3. First, signature tables: the simulator gives their first row a column header and their
+  party names SECTION_HEADER blocks. Real Textract did neither in either document; in one it returned no table there
+  at all. Second, page breaks that differ from Word's in 2 documents, which moves the words after them.
 
-## How it works (`.docx`)
+## PDF: simulator vs. real Textract on the same PDF
+
+For a PDF, the simulator reads the text layer instead of running OCR, so the words are the ones in the file. The
+structure (tables, headings, lists, checkboxes, page headers and footers) is inferred from the page layout with rules
+found on Word's PDFs.
+
+Agreement with real Textract on the same PDFs (40 PDFs, 85 pages: 35 exported by Word, 5 made by ReportLab;
+`tests/test_pdf.py`):
+
+| Measure | Agreement |
+|---|---|
+| WORD texts in order / LINE texts identical | 98.7% / 97.6% |
+| Layout class of each real LAYOUT block | 93.0% |
+| Tables: shape / type / title / footer | 84.7% / 87.8% / 75.5% / 91.8% |
+| Table cells: text / entity types | 95.0% / 95.9% |
+| Checkboxes (status) | 100% |
+| Boxes with IoU ≥ 0.75 against the real box: WORD / LINE / CELL / layout / checkbox | 98.7% / 99.6% / 98.7% / 84.6% / 99.3% |
+
+Against ground truth, round 3 of the benchmark: 10 PDFs that nobody had looked at, scored once (PDF simulator / real
+Textract on the same PDF):
+
+| Measure | 5 PDFs exported by Word | 5 PDFs made by ReportLab |
+|---|---|---|
+| Table cell texts, F1 | 100% / 97.1% | 98.9% / 99.7% |
+| Tables found / with the right rows and columns | 100% / 83.3%, 100% / 83.3% | 100% / 100%, 70% / 90% |
+| Tables with the right header rows | 100% / 83.3% | 100% / 100% |
+| Checkbox states right | 100% / 100% | 0% / 100% |
+| Headings found / heading blocks that are headings | 100% / 100%, 100% / 100% | 97.5% / 100%, 86.7% / 100% |
+| List items found | 100% / 87.5% | 50% / 100% |
+
+- **Verdict over all 10 documents:** no measure clearly better on either side (bootstrap 95% intervals).
+- **On Word's PDFs:** these are the kind of PDF the rules were built on. The simulator matched or beat Textract on
+  every structure measure.
+- **On ReportLab's PDFs:** it lost on checkboxes, lists and headings, for five causes, all fixed after the run:
+  - ReportLab fills its checkbox squares white, and the reader took only empty squares; the squares then split a table
+    into extra rows and columns.
+  - ReportLab writes "•" as a code that the standard encoding leaves undefined.
+  - Right-aligned figures broke up a borderless table.
+  - A two-line title was not recognised as a title.
+  - A bold "Label:" before a plain value was taken for a heading.
+- **With the fixes:** round 3 scores 100% on checkboxes, lists and table shapes, and 98.3% on heading precision. Those
+  documents are no longer unseen, so only a new round can confirm the fixes.
+- **Word measures not shown:** they are close to circular for this simulator, because the truth is the PDF's own text
+  layer, which it reads.
+- **Cost:** about 0.1 s per page, with no AWS call except for pages without a text layer. Real Textract took about
+  2.5 s and $0.015 per page.
+
+## How it works
 
 1. **Read** the file with python-docx and its XML: text as it prints (tracked insertions kept, deletions, hidden
    text and field codes dropped; list numbers generated; PAGE / NUMPAGES fields filled), tables, sections, headers,
@@ -144,12 +197,25 @@ real Textract runs LAYOUT + TABLES.
    separators, signature lines), row-major line order, layout classes, table grids, merged cells, entity types,
    titles and footers, and boxes drawn the way real Textract draws them.
 
+For a PDF, steps 1 and 2 are replaced:
+
+1. **Read** the PDF with pdfplumber: characters with font, size and baseline; ruling lines, rectangles and fills;
+   images; checkbox glyphs, drawn squares and AcroForm checkboxes.
+2. **Infer the structure:**
+   - tables from ruling lines (border pieces joined) and from column-aligned rows;
+   - running headers, footers and page numbers from repetition and position;
+   - paragraphs, headings, lists, key/value groups and figures.
+
+   A page without a text layer is rendered at 200 dpi and sent to `ocr_images`, and that page of its response is
+   spliced in.
+
 ```
 textract_simulator/
   __init__.py, cli.py      public API and command line
   registry.py              format registry (one simulator per format)
   core/                    shared: page model, Textract response assembly, reading conventions, font metrics
   formats/docx/            the .docx simulator (reader + Word-like layout)
+  formats/pdf/             the PDF simulator (text-layer reader + layout inference)
   evaluation.py            structure checks and agreement with real responses
 tests/fixtures/docx/       documents, Word's PDFs, REAL Textract responses, generators
 tools/                     collect real ground truth (AWS CLI), compare, export with Word, measure fonts
@@ -167,15 +233,21 @@ docs/                      real-Textract findings, adding a format
   ~91, layout ~85-98).
 - FORMS, QUERIES and SIGNATURES are not simulated.
 - Not handled: text wrapping around floating objects, floating tables, right-to-left and vertical text, `.doc`.
+- PDF: tested on PDFs from Word for Mac (Quartz) and ReportLab only.
+  - Characters that a PDF gives no Unicode mapping for come out as `(cid:N)` (ReportLab's bullet is mapped).
+  - An OCR'd PDF is read as its invisible text layer.
+  - Rotated and vertical text are not handled.
+  - Borderless tables, headings and page headers are inferred from the layout and can differ from Textract's model.
 
 ## Tests
 
 ```bash
-pip install -e ".[test]"
+pip install -e ".[test,pdf]"
 pytest
 ```
 
-No AWS account or Word needed: the real Textract responses and Word's PDFs are fixtures. The tests check structure,
+No AWS account or Word needed: the real Textract responses and the PDFs are fixtures (the PDF tests are skipped
+without pdfplumber). The tests check structure,
 response shapes, parser compatibility (textractor, trp) and agreement with the real responses, which must not drop
 below the numbers above. They also test the benchmark's scorer and check that every win it reports still holds. To add
 ground truth or a format, see [docs/adding-a-format.md](docs/adding-a-format.md).

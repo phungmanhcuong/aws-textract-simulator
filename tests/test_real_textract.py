@@ -10,7 +10,7 @@ from textract_simulator import analyze_document, paginate
 from textract_simulator.evaluation import agreement, by_page, rates
 
 # measured on the 10 fixture documents (27 pages); thresholds sit at or just under the measured values
-MIN = {"words": 0.98, "lines": 0.96, "layout": 0.93, "table_shape": 0.77, "table_type": 0.83, "table_title": 0.83,
+MIN = {"words": 0.98, "lines": 0.96, "layout": 0.94, "table_shape": 0.77, "table_type": 0.83, "table_title": 0.83,
        "table_footer": 0.77, "cell_text": 0.84, "cell_entities": 0.96, "selection": 1.0,
        # share of matched boxes whose intersection over union with the real box is at least 0.5 / 0.75
        "word_box_iou50": 0.92, "word_box_iou75": 0.85, "line_box_iou75": 0.86, "cell_box_iou75": 0.85,

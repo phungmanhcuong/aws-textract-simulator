@@ -38,13 +38,64 @@
   - 2 of 4 list items in `lease_summary`;
   - OCR slips in `product_catalog` (98.0% printed words) and `meeting_agenda`.
 
+### Round 3 (first run with code 7fdf692, ten new documents: 5 .docx exported by Word, 5 PDFs made by ReportLab)
+
+The .docx simulator against the PDF route, on the 5 Word documents:
+
+- **No content measure is clearly different with 5 documents.**
+  - Ahead: table cell texts (99.8% vs 97.1%), tables found and table shapes (100% vs 83.3%), list items (100% vs
+    87.5%).
+  - Behind: heading precision (88.3% vs 100%) and printed words (99.7% vs 100%).
+- **Positions:** the PDF route is clearly better again (7.23 vs 0.36 pt).
+- **The misses repeat the open causes of round 2:**
+  - Signature tables: the simulator marks the first row as a column header and returns the party names as
+    SECTION_HEADER blocks; the truth and real Textract have neither (`rental_application`, `vehicle_inspection`; in
+    `vehicle_inspection` real Textract returned no table there at all).
+  - `board_resolution` numbers five sub-items "(a)", "(b)", "(c)" as `lease_summary` did. Word again prints them as
+    plain paragraphs; the simulator prints the labels and indents the items (79.2 pt from the page edge, where Word's
+    items start at 61.2 pt), so its lines and its page break move (5.8 pt median position error).
+  - `safety_audit`: the page breaks differ from Word's (95.8% of the words on the right page, 28.7 pt median); the
+    cause was not investigated.
+
+The PDF simulator against the PDF route, on all 10 PDFs (both read the same PDF):
+
+- **No measure is clearly different with 10 documents.**
+- **On the 5 Word PDFs** it matched or beat real Textract on every structure measure:
+  - tables found and table shapes: 100% vs 83.3%;
+  - header rows: 100% vs 83.3%;
+  - list items: 100% vs 87.5%;
+  - cell texts: 100% vs 97.1%.
+- **On the 5 ReportLab PDFs** (a producer the rules had not seen) it lost:
+  - checkbox states: 0% vs 100%;
+  - list items: 50% vs 100%;
+  - table shapes: 70% vs 90%;
+  - heading precision: 86.7% vs 100%.
+- **Five causes, fixed after the run.** These documents are no longer unseen, so the fixes are not confirmed:
+  - ReportLab fills its checkbox squares white. The reader took only unfilled squares for checkboxes and turned the
+    others into ruling lines, which also split the attendance table into 121 rows by 7 columns.
+  - ReportLab writes "•" in Helvetica as code 127, which pdfminer cannot map ("(cid:127)"), so no bullet was seen.
+  - Right-aligned amounts in a borderless table do not share a left edge, so the table broke up and its bold rows
+    became headings.
+  - A title wrapped onto two lines (16 pt) was not taken for a title (the rule allowed one line).
+  - "Session Date and Venue:" in bold before a plain date was taken for a heading (most of its characters are bold).
+- **Left as is:** in `utility_bill` the company name above the title is LAYOUT_HEADER in real output and TITLE here.
+  One document is not enough for a rule.
+- **Real Textract's misses:**
+  - a table missed or given the wrong rows or columns in `price_quotation` and `vehicle_inspection`;
+  - `quarterly_budget`'s borderless variance table (the simulator's too, at first);
+  - 2 of 4 list items in `board_resolution`.
+- **Time:** the PDF simulator read the 10 PDFs in 1.3 s; real Textract took 52 s for the 21 pages (about $0.32).
+
 ### Reading
 
 - **What a document says.** Both routes print the words almost perfectly (99.7-100%) and get headings, checkboxes and
   merged cells right on these documents.
-- **Table structure.** This is where the simulator leads: in both rounds real Textract got the rows or columns of some
-  tables wrong (5 of 10 documents, then 2 of 10), while the simulator got every table's shape right. The lead is
-  clear in round 1 and not clear in round 2 with 10 documents.
+- **Table structure.** This is where the simulator leads: in every round real Textract got the rows or columns of
+  some tables wrong (5 of 10 documents, then 2 of 10, then 2 of 5), while the simulator got every table's shape
+  right. The lead is clear in round 1 and not clear in rounds 2 and 3.
+- **PDF.** Reading the PDF's text layer gives the exact words. On Word's PDFs the structure rules did as well as
+  Textract or better on unseen documents. On a producer the rules had not seen (ReportLab), five reader and layout
+  rules were missing; a new round, ideally with another producer, would show whether more are.
 - **Where the text is printed.** The PDF route is better here: it reads the real render, while the simulator
   estimates the layout.
 - **Cost.** The simulator is free, takes about 0.03 s per document, and needs no Word and no AWS account. The PDF route

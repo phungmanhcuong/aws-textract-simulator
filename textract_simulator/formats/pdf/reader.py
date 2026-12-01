@@ -123,9 +123,24 @@ def _word(chars: list) -> Optional[PdfWord]:
                    sum(_is_italic(_font_name(c["fontname"])) for c in body) * 2 > len(body))
 
 
+# glyph codes pdfminer cannot map to Unicode in a standard (not embedded) font: ReportLab writes "•" as code 127 of
+# its WinAnsi encoding, which the standard WinAnsiEncoding leaves undefined
+_UNMAPPED = {"(cid:127)": "\u2022"}
+
+
+def _white(colour) -> bool:
+    """A fill colour that paints white (gray 1, RGB 1 1 1, CMYK 0 0 0 0)."""
+    if colour is None:
+        return False
+    v = tuple(colour) if isinstance(colour, (list, tuple)) else (colour,)
+    return (len(v) in (1, 3) and all(x >= 0.98 for x in v)) or (len(v) == 4 and all(x <= 0.02 for x in v))
+
+
 def read_page(page, idx: int) -> PdfPage:
     """One pdfplumber page -> PdfPage."""
     pg = PdfPage(idx, float(page.width), float(page.height))
+    for c in page.chars:
+        c["text"] = _UNMAPPED.get(c["text"], c["text"])
     words = page.extract_words(keep_blank_chars=False, use_text_flow=False, return_chars=True,
                                x_tolerance=3, y_tolerance=3)
     for w in words:
@@ -157,8 +172,11 @@ def read_page(page, idx: int) -> PdfPage:
                 pg.hsegs.append(Seg(True, (r["top"] + r["bottom"]) / 2, r["x0"], r["x1"]))
             else:
                 pg.vsegs.append(Seg(False, (r["x0"] + r["x1"]) / 2, r["top"], r["bottom"]))
-        elif r.get("stroke") and not r.get("fill") and 5.0 <= w <= 16.0 and 5.0 <= h <= 16.0 and abs(w - h) < 2.0:
+        elif (r.get("stroke") and (not r.get("fill") or _white(r.get("non_stroking_color")))
+              and 5.0 <= w <= 16.0 and 5.0 <= h <= 16.0 and abs(w - h) < 2.0):
+            # a small empty square (unfilled, or filled white as ReportLab draws one) is a drawn checkbox
             pg.checkboxes.append(Checkbox(r["x0"], r["top"], r["x1"], r["bottom"], False))
+            continue
         elif r.get("stroke"):
             pg.hsegs += [Seg(True, r["top"], r["x0"], r["x1"]), Seg(True, r["bottom"], r["x0"], r["x1"])]
             pg.vsegs += [Seg(False, r["x0"], r["top"], r["bottom"]), Seg(False, r["x1"], r["top"], r["bottom"])]
