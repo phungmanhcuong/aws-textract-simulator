@@ -5,5 +5,18 @@
   "rental_application": 0.97,
   "safety_audit": 0.97,
   "vehicle_inspection": 1.13
- }
+ },
+ "textract": {
+  "board_resolution": 5.26,
+  "price_quotation": 4.99,
+  "quarterly_budget": 4.58,
+  "rental_application": 5.16,
+  "research_brief": 4.9,
+  "safety_audit": 7.9,
+  "training_attendance": 6.79,
+  "utility_bill": 4.99,
+  "vehicle_inspection": 5.45,
+  "warranty_registration": 2.4
+ },
+ "textract_pages": 21
 }
