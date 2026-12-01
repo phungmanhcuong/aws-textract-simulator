@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import itertools
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, Optional
 
 from lxml import etree
@@ -750,8 +750,8 @@ class _Reader:
                 if cb is not None:
                     if not self._suppressed():
                         c = cb.find(W14_CHECKED)
-                        out.append(_Tok("chk", font=self.font(rbase),
-                                        data=c is not None and _true(c.get(q("w14:val")))))
+                        on = c is not None and _true(c.get(q("w14:val")))
+                        out.append(_Tok("chk", font=self._checkbox_font(ch, cb, on, rbase), data=on))
                     continue
                 content = ch.find(SDTCONTENT)
                 if content is not None:
@@ -773,7 +773,7 @@ class _Reader:
                     for t in ch.iter(MT):
                         self._text(t.text or "", font, out)
 
-    def _run(self, r, out: list, rbase: dict):
+    def _run_props(self, r, rbase: dict) -> dict:
         direct = _props(r.find(RPR))
         props = rbase
         cs = (direct.get("rStyle") or {}).get("val")
@@ -781,7 +781,20 @@ class _Reader:
             props = _merge(props, self.styles.layer(cs, "rPr"))
         if direct:
             props = _merge(props, direct)
-        self._run_items(r, out, self.font(props))
+        return props
+
+    def _run(self, r, out: list, rbase: dict):
+        self._run_items(r, out, self.font(self._run_props(r, rbase)))
+
+    def _checkbox_font(self, sdt, cb, on: bool, rbase: dict) -> _Font:
+        """A content-control checkbox prints in the typeface of its checked/unchecked state (MS Gothic by default,
+        as in Word's PDF) at the size of the run it shows."""
+        content = sdt.find(SDTCONTENT)
+        r = next(content.iter(R), None) if content is not None else None
+        props = self._run_props(r, rbase) if r is not None else rbase
+        state = cb.find(q("w14:checkedState" if on else "w14:uncheckedState"))
+        face = state.get(q("w14:font")) if state is not None else None
+        return replace(self.font(props), family=face or "MS Gothic")
 
     def _run_items(self, items, out: list, font: _Font):
         for ch in items:

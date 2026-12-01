@@ -7,6 +7,7 @@ from __future__ import annotations
 import bisect
 import hashlib
 import re
+import struct
 import uuid
 from typing import Callable
 
@@ -24,13 +25,27 @@ class _Ids:
         return str(uuid.UUID(bytes=h[:16], version=4))
 
 
-def _geom(x, y, w, h, pw, ph) -> dict:
+_F32 = struct.Struct("<f")
+
+
+def _f32(v: float) -> float:
+    """Real Textract coordinates are float32 values (127,980 of 127,980 in the real responses)."""
+    return _F32.unpack(_F32.pack(v))[0]
+
+
+def _geom(x, y, w, h, pw, ph, word: bool = False) -> dict:
     l = min(max(x / pw, 0.0), 1.0)
     t = min(max(y / ph, 0.0), 1.0)
     r = min(max((x + w) / pw, l), 1.0)
     b = min(max((y + h) / ph, t), 1.0)
-    return {"BoundingBox": {"Width": r - l, "Height": b - t, "Left": l, "Top": t},
-            "Polygon": [{"X": l, "Y": t}, {"X": r, "Y": t}, {"X": r, "Y": b}, {"X": l, "Y": b}]}
+    W, H, L, T, R, B = (_f32(v) for v in (r - l, b - t, l, t, r, b))
+    g = {"BoundingBox": {"Width": W, "Height": H, "Left": L, "Top": T},
+         "Polygon": [{"X": L, "Y": T}, {"X": R, "Y": T}, {"X": R, "Y": B}, {"X": L, "Y": B}]}
+    if word:
+        # real WORD blocks carry RotationAngle 0.0 in their Geometry (7,568 of 7,568, sync and async); no other
+        # block type has it
+        g["RotationAngle"] = 0.0
+    return g
 
 
 def _cluster(values, tol=3.0) -> list:
@@ -181,7 +196,7 @@ def _table_blocks(to: _TableOut, page: _Page, ids: _Ids, conf: float, G: Callabl
             words = list(embedded[kind].words)
         if not words:
             continue
-        b = fin({"BlockType": kind, "Confidence": conf, "Geometry": G(*_union((w.x, w.y, w.w, w.h) for w in words)),
+        b = fin({"BlockType": kind, "Confidence": conf, "Geometry": G(*_union(w.ink() for w in words)),
                  "Id": ids(), "Relationships": [{"Type": "CHILD", "Ids": [w.id for w in words]}]})
         extra.append(b)
         rels.append({"Type": kind, "Ids": [b["Id"]]})
@@ -213,10 +228,10 @@ def _layout_blocks(recs: list, ids: _Ids, conf: float, G: Callable, fin: Callabl
             while i < len(recs) and recs[i].kind == "LIST_ITEM":
                 group.append(recs[i])
                 i += 1
-            items = [fin({"BlockType": "LAYOUT_TEXT", "Confidence": conf, "Geometry": G(*g.bbox()), "Id": ids(),
+            items = [fin({"BlockType": "LAYOUT_TEXT", "Confidence": conf, "Geometry": G(*g.ink()), "Id": ids(),
                           "Relationships": [{"Type": "CHILD", "Ids": [l.id for l in g.lines]}]}) for g in group]
             out.append(fin({"BlockType": "LAYOUT_LIST", "Confidence": conf,
-                            "Geometry": G(*_union(g.bbox() for g in group)), "Id": ids(),
+                            "Geometry": G(*_union(g.ink() for g in group)), "Id": ids(),
                             "Relationships": [{"Type": "CHILD", "Ids": [b["Id"] for b in items]}]}))
             out.extend(items)
             continue
@@ -229,10 +244,10 @@ def _layout_blocks(recs: list, ids: _Ids, conf: float, G: Callable, fin: Callabl
                 i += 1
             lines = [l for g in group for l in g.lines]
             out.append(fin({"BlockType": "LAYOUT_KEY_VALUE", "Confidence": conf,
-                            "Geometry": G(*_union(g.bbox() for g in group)), "Id": ids(),
+                            "Geometry": G(*_union(g.ink() for g in group)), "Id": ids(),
                             "Relationships": [{"Type": "CHILD", "Ids": [l.id for l in lines]}]}))
             continue
-        b = {"BlockType": "LAYOUT_" + rec.kind, "Confidence": conf, "Geometry": G(*rec.bbox()), "Id": ids()}
+        b = {"BlockType": "LAYOUT_" + rec.kind, "Confidence": conf, "Geometry": G(*rec.ink()), "Id": ids()}
         if rec.lines:
             b["Relationships"] = [{"Type": "CHILD", "Ids": [l.id for l in rec.lines]}]
         out.append(fin(b))
@@ -264,7 +279,7 @@ def _emit(pages: list, feats: set, mode: str, conf: float, seed: bytes) -> dict:
     blocks: list = []
     for pg in pages:
         pnum = pg.idx + 1
-        G = lambda x, y, w, h, _pw=pg.pw, _ph=pg.ph: _geom(x, y, w, h, _pw, _ph)
+        G = lambda x, y, w, h, word=False, _pw=pg.pw, _ph=pg.ph: _geom(x, y, w, h, _pw, _ph, word)
 
         def fin(b, _p=pnum):
             if with_page:
@@ -280,10 +295,10 @@ def _emit(pages: list, feats: set, mode: str, conf: float, seed: bytes) -> dict:
                 w.id = ids()
         out = [page_block]
         out += [fin({"BlockType": "LINE", "Confidence": conf, "Text": " ".join(w.text for w in l.words),
-                     "Geometry": G(*l.box()), "Id": l.id,
+                     "Geometry": G(*l.ink()), "Id": l.id,
                      "Relationships": [{"Type": "CHILD", "Ids": [w.id for w in l.words]}]}) for l in lines]
         out += [fin({"BlockType": "WORD", "Confidence": conf, "Text": w.text, "TextType": "PRINTED",
-                     "Geometry": G(w.x, w.y, w.w, w.h), "Id": w.id}) for l in lines for w in l.words]
+                     "Geometry": G(*w.ink(), word=True), "Id": w.id}) for l in lines for w in l.words]
         children = [l.id for l in lines]
         if "TABLES" in feats:
             sel_all, tab_all, extra_all = [], [], []

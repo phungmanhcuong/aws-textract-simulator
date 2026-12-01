@@ -14,8 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from textract_simulator import analyze_document                      # noqa: E402
-from textract_simulator.evaluation import agreement, by_page, rates   # noqa: E402
+from textract_simulator import analyze_document                                  # noqa: E402
+from textract_simulator.evaluation import BOX_KINDS, agreement, by_page, rates   # noqa: E402
 
 FIXTURES = ROOT / "tests" / "fixtures"
 
@@ -59,6 +59,15 @@ def main():
     print(f"{'TOTAL':24s} {docs_ok}/{ndocs:<3d} " + " ".join(f"{pct(r[k]):>11s}" for k in cols)
           + f"   {r['mean_left_error']:.4f}   {r['mean_top_error']:.4f}")
     print("layout classes, real -> simulated:", {f"{a}->{b}": n for (a, b), n in conf.most_common()})
+    print("\nboxes of matched blocks (total): mean |difference| in points on a 612 x 792 page, share with IoU >= 0.5 / 0.75")
+    print(f"{'block':9s} {'n':>5s}   left    top  width height   IoU>=.5 IoU>=.75")
+    for kind in BOX_KINDS:
+        n = total[kind + "_n"]
+        if n:
+            d = [total[f"{kind}_d{k}"] / n * (612 if k in ("Left", "Width") else 792)
+                 for k in ("Left", "Top", "Width", "Height")]
+            print(f"{kind:9s} {n:5d} " + " ".join(f"{v:6.2f}" for v in d)
+                  + f"   {pct(r[kind + '_box_iou50'])}  {pct(r[kind + '_box_iou75'])}")
     if a.json:
         Path(a.json).write_text(json.dumps({"documents": rows, "total": r, "page_count_ok": f"{docs_ok}/{ndocs}"}, indent=1))
 

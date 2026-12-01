@@ -18,6 +18,20 @@ def test_well_formed_with_real_field_order(name, mode, field_orders):
     assert structure_errors(resp, async_shape=(mode == "async"), field_orders=field_orders) == []
 
 
+def test_geometry_like_real():
+    """Real Textract coordinates are float32 values; only WORD Geometry carries RotationAngle (0.0)."""
+    import struct
+    f32 = lambda v: struct.unpack("<f", struct.pack("<f", v))[0] == v
+    for name in DOCS:
+        for b in analyze_document(doc_path(name), response="sync")["Blocks"]:
+            g = b["Geometry"]
+            values = list(g["BoundingBox"].values()) + [v for p in g["Polygon"] for v in p.values()]
+            assert all(f32(v) for v in values), (name, b["BlockType"])
+            assert list(g) == (["BoundingBox", "Polygon", "RotationAngle"] if b["BlockType"] == "WORD"
+                               else ["BoundingBox", "Polygon"])
+            assert g.get("RotationAngle", 0.0) == 0.0
+
+
 def test_deterministic():
     a = analyze_document(doc_path("invoice"))
     b = analyze_document(doc_path("invoice").read_bytes(), filename="invoice.docx")

@@ -15,7 +15,7 @@ column counts the real cases seen.
 |---|---|
 | Synchronous AnalyzeDocument blocks carry **no** `Page` field (the API reference says `Page` is returned by synchronous and asynchronous operations) | 27 of 27 sync responses |
 | Asynchronous GetDocumentAnalysis: top-level `DocumentMetadata`, `JobStatus`, `NextToken`, `Blocks`, `AnalyzeDocumentModelVersion`; `Page` on every block; pages of 1,000 blocks split mid-page; `NextToken` absent on the last page | async job: parts of 1,000 + 544 blocks |
-| Per page: PAGE, all LINEs, all WORDs, SELECTION_ELEMENTs, then each TABLE with its CELLs and MERGED_CELLs, then TABLE_TITLE / TABLE_FOOTER, then LAYOUT_* in reading order | all 31 pages |
+| Per page: PAGE, all LINEs, all WORDs, SELECTION_ELEMENTs, then each TABLE with its CELLs and MERGED_CELLs, then TABLE_TITLE / TABLE_FOOTER, then LAYOUT_* in reading order | all 31 real page responses (27 sync, 4 async) |
 | PAGE children: LINE, TABLE and LAYOUT_* ids (list items included); WORD, CELL, SELECTION_ELEMENT and TABLE_TITLE are not page children | all pages |
 | Field names and their order per block type | 18,088 of 18,088 simulated blocks (sync and async) have a field sequence seen in the real responses |
 | `AnalyzeDocumentModelVersion` is `"1.0"`; WORD has `TextType: "PRINTED"`; PAGE has no `Confidence` | all responses |
@@ -60,6 +60,21 @@ column counts the real cases seen.
 | STRUCTURED_TABLE vs SEMI_STRUCTURED_TABLE follows the presence of a column-header row | 15 of 18 tables |
 | One Word table split into two TABLEs; a nested table read as extra rows; a bold first row not taken as header while a plain one was | HR form, s2, s4: model decisions |
 
+## Geometry
+
+| Real behaviour | Evidence |
+|---|---|
+| Every coordinate is a float32 value | 127,980 of 127,980 values |
+| WORD Geometry is `BoundingBox`, `Polygon`, `RotationAngle` (0.0); every other block has `BoundingBox`, `Polygon` only | 7,568 of 7,568 WORDs (sync and async); 0 of 3,097 other blocks |
+| Polygon: the four box corners (top-left, top-right, bottom-right, bottom-left) | corner offset at most 0.00004 (PAGE 0.00018) |
+| PAGE box is (0, 0, 1, 1) | 30 of 31 real page responses (27 sync, 4 async); contract page 4 has Top 0.0072, Height 0.9908 (not predictable) |
+| A WORD box hugs the ink: its top follows the tallest glyph (capitals, digits, ascenders; i/j dot; "t"; x-height; punctuation only) and its bottom the lowest (baseline; comma; descender) | fitted on 6,607 matched WORDs, Calibri and Cambria; 2-fold cross-validation by document: height error 0.0024 → 0.0003 and 0.0022 → 0.0006 of the page |
+| A LINE box is the union of its WORD boxes | 1,255 of 1,255 |
+| TABLE and MERGED_CELL boxes are the union of their CELLs; a CELL box is its grid cell, not its text | TABLE 13 of 18 exact, all within 0.0002; MERGED_CELL 8 of 16 exact, all within 0.0002 |
+| A text layout block covers its LINEs (within 0.33 pt per edge) and the printed marks that are not WORDs: the bullet of a list item, the "____" runs of a key/value block | 19 of 19 list items start at the bullet (about 18 pt left of the text); 3 of 3 key/value blocks end where the "____" run ends (480.6 vs 480.6, 472.2 vs 471.9, 473.8 vs 473.3 pt) |
+| A checkbox box is the ink of its glyph: plain ☐/☒ print in Segoe UI Symbol (advance 0.861 em; box 0.07 em right of the glyph origin, top 0.72 em above the baseline, 0.70 x 0.70 em); content-control checkboxes in MS Gothic (advance 1.0 em; 0.12 em, 0.74 em, 0.71 x 0.70 em) | 88 of 88, measured against the glyph positions in Word's PDF |
+| Coordinates are not exactly the PDF's: on s2 the real row pitch is 15.07-15.11 pt where Word's PDF (and the simulator) has 15.12 pt, so the bottom rows are 3-4 pt off (not predictable) | s2 pages 1-2, 70 rows |
+
 ## How Word lays the page out (needed for positions and page breaks)
 
 Measured against Word for Mac's own PDF export and the real Textract word boxes:
@@ -75,14 +90,34 @@ Measured against Word for Mac's own PDF export and the real Textract word boxes:
 - an empty paragraph that only carries a continuous section break takes no height;
 - the empty paragraph after a nested table in a cell takes no height;
 - paragraph borders take their width plus their spacing;
-- line heights (single spacing, em): Calibri 1.22, Cambria 1.17, Arial and Times New Roman 1.15, Symbol 1.262,
-  symbol-font checkbox glyphs 1.33;
+- line heights (single spacing, em): Calibri 1.22, Cambria 1.17, Symbol 1.262, symbol-font checkbox glyphs 1.33;
+  Arial and Times New Roman 1.15 are not measured (no test document uses them);
 - character widths: Calibri measured from Word's PDFs (`tools/measure_font_widths.py`) and scaled by 0.995, a factor
   fitted on the real line breaks (92.2% → 94.8% identical lines); Cambria from Times metrics x 1.09 (fitted);
   Arial = Helvetica metrics.
 
 ## Agreement now
 
-`python tools/real_report.py` over the 10 fixture documents (31 pages): page count 10 of 10; words 98.2%; lines 96.3%;
+`python tools/real_report.py` over the 10 fixture documents (27 pages): page count 10 of 10; words 98.2%; lines 96.3%;
 layout classes 93.9%; table shape 77.8%; table type 83.3%; table title 83.3%; table footer 77.8%; cell text 84.2%; cell
-entity types 96.6%; selection elements 100%; mean word box error 0.0031 (left) and 0.0016 (top) of the page.
+entity types 96.6%; selection elements 100%.
+
+Boxes of matched blocks, mean |difference| in points on the 612 x 792 page, and the share whose intersection over union
+(IoU) with the real box reaches 0.5 / 0.75. "Before" is the fixed font-size band (0.75 em above to 0.20 em below the
+baseline) and the 0.8 em checkbox square used until the geometry rules above:
+
+| Block | n | Left | Top | Width | Height | IoU ≥ 0.5 | IoU ≥ 0.75 | IoU ≥ 0.75 before |
+|---|---|---|---|---|---|---|---|---|
+| WORD | 6,607 | 1.85 | 0.72 (before 1.25) | 0.40 | 0.18 (before 1.82) | 91.2% | 80.6% | 46.5% |
+| LINE | 1,209 | 0.33 | 1.22 (before 1.31) | 0.81 | 0.26 (before 1.19) | 87.0% | 74.4% | 64.5% |
+| CELL | 562 | 0.82 | 1.65 | 2.44 | 0.33 | 98.6% | 77.8% | 77.8% |
+| layout blocks | 230 | 0.80 (before 2.26) | 0.99 (before 0.92) | 5.06 (before 7.27) | 0.80 (before 1.04) | 97.0% | 89.1% | 89.1% |
+| SELECTION_ELEMENT | 88 | 0.30 (before 1.21) | 1.62 (before 1.27) | 0.09 (before 1.05) | 0.14 (before 1.13) | 65.9% | 31.8% | 14.8% |
+
+WORD medians: left 0.41 pt, top 0.26 pt, width 0.28 pt, height 0.13 pt; 78.7% of WORDs within 1 pt on the left edge.
+The mean left error comes from line breaks: 1.7% of WORDs are more than 10 pt off horizontally, where a line breaks
+at another word than in the real output.
+What is left is layout, not box rules: per-page drift of the real coordinates (the checkbox top error is s2: 1.93 pt
+there, 0.43 pt on the HR form), line breaks, a 14 pt pull quote 5.8 pt lower than real (newsletter), the invoice body
+1.8 pt higher than real, and layout blocks that real Textract groups differently (a header table read as separate
+blocks, two columns of label lines read as one block).

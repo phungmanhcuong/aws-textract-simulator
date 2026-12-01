@@ -6,10 +6,16 @@ from typing import Any, Optional
 
 
 class _WordOut:
-    __slots__ = ("text", "x", "y", "w", "h", "id")
+    """x, y, w, h: the layout box (font ascent to descent) that row and cell decisions use. iy, ih: top and height of
+    the box the WORD's Geometry gets (real Textract boxes the ink); the layout box when a format gives none."""
+    __slots__ = ("text", "x", "y", "w", "h", "id", "iy", "ih")
 
-    def __init__(self, text, x, y, w, h):
+    def __init__(self, text, x, y, w, h, ink: Optional[tuple] = None):
         self.text, self.x, self.y, self.w, self.h, self.id = text, x, y, w, h, None
+        self.iy, self.ih = ink if ink is not None else (y, h)
+
+    def ink(self) -> tuple:
+        return (self.x, self.iy, self.w, self.ih)
 
 
 class _SelOut:
@@ -31,13 +37,18 @@ def _union(boxes) -> tuple:
 
 
 class _LineOut:
-    __slots__ = ("words", "id")
+    """marks: boxes of printed glyphs on the line that are not WORDs (bullets, "____" runs)."""
+    __slots__ = ("words", "id", "marks")
 
     def __init__(self, words):
-        self.words, self.id = words, None
+        self.words, self.id, self.marks = words, None, []
 
     def box(self):
         return _union((w.x, w.y, w.w, w.h) for w in self.words)
+
+    def ink(self):
+        """A real LINE box is the union of its WORD boxes (1,255 of 1,255 in the real responses)."""
+        return _union(w.ink() for w in self.words)
 
 
 @dataclass
@@ -49,6 +60,13 @@ class _Rec:
 
     def bbox(self):
         return self.box if self.box else _union(l.box() for l in self.lines)
+
+    def ink(self):
+        """Output box: a real text layout block covers its LINE boxes (within 0.33 pt per edge) and the printed marks
+        that are not WORDs (the bullet of 19 of 19 list items, the "____" runs of 3 of 3 key/value blocks)."""
+        if self.box:
+            return self.box
+        return _union([l.ink() for l in self.lines] + [m for l in self.lines for m in l.marks])
 
 
 @dataclass

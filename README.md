@@ -6,7 +6,7 @@ Textract does not accept, as if the document had been printed to PDF, so code wr
 those files unchanged.
 
 Each format is one simulator plugged into a shared core. The first one, **`.docx`**, is validated against real
-Textract output: 10 Word documents, 31 pages, real responses kept in this repository.
+Textract output: 10 Word documents, 27 pages, real responses kept in this repository.
 
 > Not affiliated with Amazon Web Services. "Amazon Textract" is a trademark of Amazon.com, Inc. or its affiliates.
 
@@ -57,7 +57,7 @@ Text inside embedded pictures is read only if you pass a reader:
 
 | Format | Status | Validation |
 |---|---|---|
-| `.docx` (Word 2007+) | supported | 10 documents / 31 pages against real Textract output of Word's PDF export ([findings](docs/real-textract-findings.md)) |
+| `.docx` (Word 2007+) | supported | 10 documents / 27 pages against real Textract output of Word's PDF export ([findings](docs/real-textract-findings.md)) |
 | `.pdf` `.png` `.jpg` `.tiff` | refused | Textract reads them natively: call Textract |
 | others | not yet | see [adding a format](docs/adding-a-format.md); a format is listed only after the same real-output validation |
 
@@ -66,7 +66,7 @@ Text inside embedded pictures is read only if you pass a reader:
 `python tools/real_report.py` compares the simulator with real AnalyzeDocument responses (LAYOUT + TABLES) for the
 PDF that Microsoft Word exports from each fixture document. Real output is the reference.
 
-| Measure (10 `.docx`, 31 pages) | Agreement |
+| Measure (10 `.docx`, 27 pages) | Agreement |
 |---|---|
 | Page count | 10 / 10 documents |
 | WORD texts, in order | 98.2% |
@@ -75,13 +75,21 @@ PDF that Microsoft Word exports from each fixture document. Real output is the r
 | Tables: shape / type / title / footer | 77.8% / 83.3% / 83.3% / 77.8% |
 | Table cells: text / entity types | 84.2% / 96.6% |
 | Checkboxes (SELECTION_ELEMENT, status) | 100% (88 of 88) |
-| Mean word box error, left / top | 0.31% / 0.16% of the page |
-| Field names and order | 18,088 of 18,088 blocks (sync and async) use a field sequence seen in real responses |
+| WORD boxes: median error left / top / width / height | 0.41 / 0.26 / 0.28 / 0.13 pt |
+| Boxes with IoU ≥ 0.75 against the real box: WORD / LINE / CELL / layout / checkbox | 80.6% / 74.4% / 77.8% / 89.1% / 31.8% |
+| Field names and order | 18,088 of 18,088 blocks (sync and async) use a field sequence seen in real responses, Geometry included |
 
 The response shape matches the real responses exactly (sync and async, block and field order, PAGE children,
-1,000-block async pages). The differences left are mostly decisions of Textract's own model that nothing in the file
-predicts, e.g. a single line on a page called LAYOUT_HEADER, or one Word table returned as two TABLEs. The per-document
-report and every rule with its evidence are in [docs/real-textract-findings.md](docs/real-textract-findings.md).
+1,000-block async pages, float32 coordinates, `RotationAngle` on WORDs only). The differences left are mostly
+decisions of Textract's own model that nothing in the file predicts, e.g. a single line on a page called
+LAYOUT_HEADER, or one Word table returned as two TABLEs. The per-document report and every rule with its evidence are
+in [docs/real-textract-findings.md](docs/real-textract-findings.md).
+
+**Geometry.** Boxes follow how real Textract draws them: a WORD box hugs the ink (its top and bottom depend on the
+letters in the word), a LINE box is the union of its WORDs, a layout block covers its LINEs plus the bullets and
+"____" runs that are not WORDs, a CELL is its grid cell, a checkbox box is the ink of its glyph. What is left is
+layout: line breaks that differ, real coordinates that drift a few points against the PDF on some pages (the checkbox
+IoU above is mostly that), and blocks Textract groups differently.
 
 ## How it works (`.docx`)
 
@@ -93,7 +101,7 @@ report and every rule with its evidence are in [docs/real-textract-findings.md](
    saved in the file when present.
 3. **Emit** Textract blocks with the conventions seen in real output: how text is read (dashes, quotes, bullets,
    separators, signature lines), row-major line order, layout classes, table grids, merged cells, entity types,
-   titles and footers.
+   titles and footers, and boxes drawn the way real Textract draws them.
 
 ```
 textract_simulator/
@@ -109,8 +117,11 @@ docs/                      real-Textract findings, adding a format
 
 ## Limits
 
-- Positions and page breaks are computed, not rendered. They are measured to be close for Calibri, Cambria, Arial and
-  Times New Roman; other fonts (including Aptos, the Word 365 default) use scaled metrics and can wrap differently.
+- Positions and page breaks are computed, not rendered. Character widths and WORD box heights are measured against
+  real output for Calibri and Cambria, the fonts of the test documents. Other fonts (Arial, Times New Roman, Aptos,
+  the Word 365 default, and the rest) use scaled metrics: not measured, and they can wrap differently.
+- Checkbox boxes are measured for ☐/☒ printed in Segoe UI Symbol and MS Gothic; Wingdings symbols and legacy form
+  checkboxes use the Segoe UI Symbol values.
 - `Confidence` is one value for all blocks (default 99.0); real Textract varies it per block (WORD/LINE ~100, CELL
   ~91, layout ~85-98).
 - FORMS, QUERIES and SIGNATURES are not simulated.

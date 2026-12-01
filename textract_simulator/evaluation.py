@@ -42,11 +42,13 @@ def text_of(b: dict, B: dict) -> str:
 
 
 def key_orders(responses: Iterable[dict]) -> dict:
-    """{BlockType: {field-name sequence without "Page"}} seen in (real) responses."""
+    """{BlockType: {field-name sequence without "Page"}, "Geometry:" + BlockType: {Geometry field sequence}} seen in
+    (real) responses."""
     seen = collections.defaultdict(set)
     for r in responses:
         for b in r["Blocks"]:
             seen[b["BlockType"]].add(tuple(k for k in b if k != "Page"))
+            seen["Geometry:" + b["BlockType"]].add(tuple(b["Geometry"]))
     return seen
 
 
@@ -75,6 +77,9 @@ def structure_errors(resp: dict, async_shape: bool = True, field_orders: Optiona
             keys = tuple(k for k in b if k != "Page")
             if b["BlockType"] in field_orders and keys not in field_orders[b["BlockType"]]:
                 errs.append(f"{b['BlockType']} field order {keys}")
+            gkeys, gtype = tuple(b["Geometry"]), "Geometry:" + b["BlockType"]
+            if gtype in field_orders and gkeys not in field_orders[gtype]:
+                errs.append(f"{b['BlockType']} Geometry fields {gkeys}")
         if async_shape != ("Page" in b):
             errs.append(f"{b['BlockType']} {'without' if async_shape else 'with'} Page")
     child_of = collections.defaultdict(list)
@@ -144,8 +149,9 @@ def table_grid(t: dict, B: dict) -> dict:
               for rel in t["Relationships"] if rel["Type"] == "MERGED_CELL" for i in rel["Ids"] if i in B]
     extra = {rel["Type"]: [norm(text_of(B[i], B)) for i in rel["Ids"] if i in B]
              for rel in t["Relationships"] if rel["Type"] in ("TABLE_TITLE", "TABLE_FOOTER")}
+    boxes = {(c["RowIndex"] - 1, c["ColumnIndex"] - 1): c["Geometry"]["BoundingBox"] for c in cells}
     return {"rows": nr, "cols": nc, "grid": grid, "ents": ents, "merged": sorted(merged), "type": t.get("EntityTypes"),
-            "top": round(t["Geometry"]["BoundingBox"]["Top"], 3), **extra}
+            "top": round(t["Geometry"]["BoundingBox"]["Top"], 3), "boxes": boxes, **extra}
 
 
 def layout_items(blocks: list, B: dict) -> list:
@@ -161,16 +167,38 @@ def best_match(text: str, cands: list):
     return best, score
 
 
+BOX_KINDS = ("word", "line", "cell", "layout", "checkbox")
+
+
+def _box_pair(s: collections.Counter, kind: str, a: dict, b: dict):
+    """Add how far a simulated BoundingBox (a) is from its real counterpart (b): |difference| of each field, and
+    whether the intersection over union reaches 0.5 and 0.75."""
+    ix = min(a["Left"] + a["Width"], b["Left"] + b["Width"]) - max(a["Left"], b["Left"])
+    iy = min(a["Top"] + a["Height"], b["Top"] + b["Height"]) - max(a["Top"], b["Top"])
+    inter = max(ix, 0.0) * max(iy, 0.0)
+    union = a["Width"] * a["Height"] + b["Width"] * b["Height"] - inter
+    iou = inter / union if union > 0 else 0.0
+    s[kind + "_n"] += 1
+    s[kind + "_iou50"] += iou >= 0.5
+    s[kind + "_iou75"] += iou >= 0.75
+    for k in ("Left", "Top", "Width", "Height"):
+        s[f"{kind}_d{k}"] += abs(a[k] - b[k])
+
+
 def agreement(simulated: dict, real_pages: list) -> tuple:
     """Compare a simulated response with real per-page block lists (real is the reference).
 
     Returns (counts, layout_confusion): counts holds pages_ok, words_real/words_match, lines_real/lines_match,
     layout_real/layout_match, tables_real/tables_ours/tables_shape/tables_type/tables_title/tables_footer,
-    cells_real/cells_text/cells_ent, sel_real/sel_match, geo_n/geo_left/geo_top (sums of |difference|)."""
+    cells_real/cells_text/cells_ent, sel_real/sel_match, and for the boxes of matched blocks of each kind in
+    BOX_KINDS: <kind>_n, <kind>_iou50, <kind>_iou75 and <kind>_dLeft/_dTop/_dWidth/_dHeight (sums of |difference|).
+    Matching: WORDs by text alignment, LINEs by identical text, CELLs by position in a table of the same shape, layout
+    blocks by text and class, SELECTION_ELEMENTs in reading order."""
     our_pages = by_page(simulated)
     s = collections.Counter()
     conf = collections.Counter()
     s["pages_ok"] = int(len(our_pages) == len(real_pages))
+    box = lambda b: b["Geometry"]["BoundingBox"]
     for o, r in zip(our_pages, real_pages):
         OB, RB = {b["Id"]: b for b in o}, {b["Id"]: b for b in r}
         ow_b = [b for b in o if b["BlockType"] == "WORD"]
@@ -180,14 +208,17 @@ def agreement(simulated: dict, real_pages: list) -> tuple:
         for m in sm.get_matching_blocks():
             s["words_match"] += m.size
             for k in range(m.size):
-                a, b = ow_b[m.a + k]["Geometry"]["BoundingBox"], rw_b[m.b + k]["Geometry"]["BoundingBox"]
-                s["geo_n"] += 1
-                s["geo_left"] += abs(a["Left"] - b["Left"])
-                s["geo_top"] += abs(a["Top"] - b["Top"])
-        ol = {norm(b["Text"]) for b in o if b["BlockType"] == "LINE"}
-        rl = [norm(b["Text"]) for b in r if b["BlockType"] == "LINE"]
+                _box_pair(s, "word", box(ow_b[m.a + k]), box(rw_b[m.b + k]))
+        ol = collections.defaultdict(list)
+        for b in o:
+            if b["BlockType"] == "LINE":
+                ol[norm(b["Text"])].append(b)
+        rl = [b for b in r if b["BlockType"] == "LINE"]
         s["lines_real"] += len(rl)
-        s["lines_match"] += sum(t in ol for t in rl)
+        s["lines_match"] += sum(norm(b["Text"]) in ol for b in rl)
+        for b in rl:
+            if ol.get(norm(b["Text"])):
+                _box_pair(s, "line", box(ol[norm(b["Text"])].pop(0)), box(b))
         olay = layout_items(o, OB)
         for kind, t, b in layout_items(r, RB):
             if kind == "LIST":          # judged through its items
@@ -197,6 +228,8 @@ def agreement(simulated: dict, real_pages: list) -> tuple:
             s["layout_real"] += 1
             s["layout_match"] += int(got == kind)
             conf[(kind, got)] += 1
+            if m and sc >= 0.6 and got == kind:
+                _box_pair(s, "layout", box(m[2]), box(b))
         rt = sorted([table_grid(b, RB) for b in r if b["BlockType"] == "TABLE"], key=lambda x: x["top"])
         ot = sorted([table_grid(b, OB) for b in o if b["BlockType"] == "TABLE"], key=lambda x: x["top"])
         s["tables_real"] += len(rt)
@@ -206,7 +239,8 @@ def agreement(simulated: dict, real_pages: list) -> tuple:
             if near is None or abs(near["top"] - t["top"]) > 0.03:
                 s["cells_real"] += t["rows"] * t["cols"]
                 continue
-            s["tables_shape"] += int((near["rows"], near["cols"]) == (t["rows"], t["cols"]))
+            same_shape = (near["rows"], near["cols"]) == (t["rows"], t["cols"])
+            s["tables_shape"] += int(same_shape)
             s["tables_type"] += int(near["type"] == t["type"])
             s["tables_title"] += int(near.get("TABLE_TITLE") == t.get("TABLE_TITLE"))
             s["tables_footer"] += int(near.get("TABLE_FOOTER") == t.get("TABLE_FOOTER"))
@@ -216,19 +250,34 @@ def agreement(simulated: dict, real_pages: list) -> tuple:
                     if i < near["rows"] and j < near["cols"]:
                         s["cells_text"] += int(near["grid"][i][j] == t["grid"][i][j])
                         s["cells_ent"] += int(near["ents"][i][j] == t["ents"][i][j])
-        rs = sorted(b["SelectionStatus"] for b in r if b["BlockType"] == "SELECTION_ELEMENT")
-        os_ = sorted(b["SelectionStatus"] for b in o if b["BlockType"] == "SELECTION_ELEMENT")
+                    if same_shape and (i, j) in near["boxes"] and (i, j) in t["boxes"]:
+                        _box_pair(s, "cell", near["boxes"][(i, j)], t["boxes"][(i, j)])
+        reading = lambda b: (round(box(b)["Top"], 2), box(b)["Left"])
+        rsel = sorted((b for b in r if b["BlockType"] == "SELECTION_ELEMENT"), key=reading)
+        osel = sorted((b for b in o if b["BlockType"] == "SELECTION_ELEMENT"), key=reading)
+        rs = sorted(b["SelectionStatus"] for b in rsel)
+        os_ = sorted(b["SelectionStatus"] for b in osel)
         s["sel_real"] += len(rs)
         s["sel_match"] += sum((collections.Counter(rs) & collections.Counter(os_)).values())
+        if len(rsel) == len(osel):
+            for a, b in zip(osel, rsel):
+                _box_pair(s, "checkbox", box(a), box(b))
     return s, conf
 
 
 def rates(s: collections.Counter) -> dict:
-    """Agreement rates (0-1) and mean box errors from agreement() counts (summed over documents if you like)."""
+    """Agreement rates (0-1) and mean box errors from agreement() counts (summed over documents if you like).
+    mean_*_error: WORD boxes, page fractions; <kind>_box_iou50/75: share of matched boxes of that kind whose
+    intersection over union with the real box is at least 0.5/0.75."""
     r = lambda a, b: (s[a] / s[b]) if s[b] else None
-    return {"words": r("words_match", "words_real"), "lines": r("lines_match", "lines_real"),
-            "layout": r("layout_match", "layout_real"), "table_shape": r("tables_shape", "tables_real"),
-            "table_type": r("tables_type", "tables_real"), "table_title": r("tables_title", "tables_real"),
-            "table_footer": r("tables_footer", "tables_real"), "cell_text": r("cells_text", "cells_real"),
-            "cell_entities": r("cells_ent", "cells_real"), "selection": r("sel_match", "sel_real"),
-            "mean_left_error": r("geo_left", "geo_n"), "mean_top_error": r("geo_top", "geo_n")}
+    out = {"words": r("words_match", "words_real"), "lines": r("lines_match", "lines_real"),
+           "layout": r("layout_match", "layout_real"), "table_shape": r("tables_shape", "tables_real"),
+           "table_type": r("tables_type", "tables_real"), "table_title": r("tables_title", "tables_real"),
+           "table_footer": r("tables_footer", "tables_real"), "cell_text": r("cells_text", "cells_real"),
+           "cell_entities": r("cells_ent", "cells_real"), "selection": r("sel_match", "sel_real")}
+    for k in ("Left", "Top", "Width", "Height"):
+        out[f"mean_{k.lower()}_error"] = r("word_d" + k, "word_n")
+    for kind in BOX_KINDS:
+        out[kind + "_box_iou50"] = r(kind + "_iou50", kind + "_n")
+        out[kind + "_box_iou75"] = r(kind + "_iou75", kind + "_n")
+    return out

@@ -4,6 +4,7 @@ from __future__ import annotations
 import functools
 import unicodedata
 from dataclasses import dataclass
+from typing import Optional
 
 
 # ----------------------------------------------------------------------------------------------- fonts
@@ -89,3 +90,45 @@ def _char_w(ch: str, font: _Font) -> float:
 
 def _line_h(font: _Font) -> float:
     return font.size * _family(font.family)[2]
+
+
+# ----------------------------------------------------------------------------------------------- ink boxes
+# A real Textract WORD box hugs the ink: its top follows the tallest glyph in the word and its bottom the lowest.
+# Values in em relative to the baseline as laid out here, by glyph class (top: T capitals, digits, ascenders and tall
+# punctuation; I i/j dot; t; X x-height; P low punctuation only. bottom: B on the baseline; C comma or semicolon;
+# D descender). Medians over 6,607 WORDs matched with real Textract output for Word's PDF export of the test documents;
+# 2-fold cross-validation by document: mean WORD height error 0.0024 -> 0.0003 and 0.0022 -> 0.0006 of the page.
+# Measured for Calibri (sans) and Cambria (serif); other fonts take the values of their kind (not measured). The tests
+# hold no Cambria word that is only punctuation or has a comma and no descender: those two values are scaled from
+# Calibri.
+_TALL = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789bdfhkl'\"!?/\\()[]{}|#$%&@*^")
+_LOW_PUNCT = frozenset(".,:;-_")
+_DESCENDERS = frozenset("gjpqy()[]{}|Q$@/")
+_INK = {"sans": ((0.708, 0.699, 0.651, 0.542, 0.345), (0.023, 0.151, 0.190)),       # Calibri
+        "serif": ((0.680, 0.632, 0.561, 0.480, 0.306), (0.092, 0.248, 0.295))}      # Cambria
+
+
+def _ink(text: str, font: _Font) -> tuple:
+    """(height above, depth below) the baseline in points of the box real Textract puts around this WORD."""
+    tops, bottoms = _INK["serif" if _family(font.family)[0] == "serif" else "sans"]
+    top = 4
+    for c in text:
+        if c in _TALL or (ord(c) > 127 and unicodedata.category(c)[0] in "LS"):
+            top = 0
+            break
+        top = min(top, 1 if c in "ij" else 2 if c == "t" else 4 if c in _LOW_PUNCT else 3)
+    bottom = 2 if any(c in _DESCENDERS for c in text) else 1 if any(c in ",;" for c in text) else 0
+    return tops[top] * font.size, bottoms[bottom] * font.size
+
+
+# Checkbox glyphs, in em: (advance width, left bearing, top above the baseline, width, height) of the box real
+# Textract returns, measured against the glyph positions in Word's PDF export (88 of 88 SELECTION_ELEMENTs). Word
+# prints a plain ☐/☒ character of a text font in Segoe UI Symbol and a content-control checkbox in MS Gothic.
+# Other checkbox fonts (Wingdings symbols, legacy form fields) take the Segoe UI Symbol values: not measured.
+_CHECKBOX = {"segoe": (0.861, 0.07, 0.72, 0.70, 0.70), "gothic": (1.0, 0.12, 0.74, 0.71, 0.70)}
+_CHECKBOX_FONTS = ("gothic", "mincho", "meiryo", "simsun", "malgun", "ms song")
+
+
+def _checkbox(font: Optional[_Font]) -> tuple:
+    f = font.family.lower() if font is not None else ""
+    return _CHECKBOX["gothic" if any(k in f for k in _CHECKBOX_FONTS) else "segoe"]

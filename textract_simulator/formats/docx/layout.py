@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
-from ...core.fonts import _char_w, _line_h
+from ...core.fonts import _char_w, _checkbox, _ink, _line_h
 from ...core.model import TableInfo, _CellOut, _LineOut, _Page, _Rec, _SelOut, _TableOut, _WordOut, _union
 from ...core.ocr import reading_kind
 from .reader import _HEADING, _Img, _Para, _Reader, _TCell, _Table, _Tok, _fmt_num, _num, _on, _true, _tw
@@ -112,7 +112,7 @@ class _Wrap:
         self.x, self.pending = x + w, 0.0
 
     def word(self, toks, kind=None):
-        """Place one word. Real Textract output on Word PDFs (31 pages): a lone "|" is not a WORD and splits the
+        """Place one word. Real Textract output on Word PDFs (27 pages): a lone "|" is not a WORD and splits the
         LINE (8/8); runs of underscores are not WORDs (8/8); em/en dashes are read as "-" (40/40)."""
         text = "".join(t.ch for t in toks)
         w = sum(_char_w(t.ch, t.font) for t in toks)
@@ -200,9 +200,10 @@ class _Wrap:
                 img = tok.data
                 self._place("img", img.w, img.h, img, tok.font)
             elif k == "chk":
+                # advance of the checkbox glyph in Word's PDF: 0.861 em (Segoe UI Symbol), 1.0 em (MS Gothic); the
+                # space after it is the document's own
                 s = tok.font.size if tok.font else 10.0
-                self._place("chk", 0.8 * s, 0.8 * s, tok.data, tok.font)
-                self.pending += 0.25 * s
+                self._place("chk", _checkbox(tok.font)[0] * s, 0.8 * s, tok.data, tok.font)
             elif k == "flt":
                 self.cur.floats.append((tok.data, self.x + self.pending))
         if buf:
@@ -479,11 +480,20 @@ class _Layout:
         page = self.page
         base = y0 + ln.base
         segs: list = []
+        marks: list = []
         last_end, last_size = None, 0.0
         for kind, x, w, h, payload, font in ln.items:
             ax = x0 + x
+            if kind == "blank" and font is not None:
+                if set(payload) <= {"_"}:
+                    # the stroke of a "____" run: real key/value blocks end 0.31-0.33 em below its baseline
+                    marks.append((ax, base + 0.2 * font.size, w, 0.12 * font.size))
+                else:
+                    up, down = _ink("x", font)          # a bullet sits within the x-height
+                    marks.append((ax, base - up, w, up + down))
             if kind == "w":
-                wo = _WordOut(payload, ax, base - _ASC * h, w, (_ASC + _DESC) * h)
+                up, down = _ink(payload, font) if font is not None else (_ASC * h, _DESC * h)
+                wo = _WordOut(payload, ax, base - _ASC * h, w, (_ASC + _DESC) * h, ink=(base - up, up + down))
                 if last_end is None or ax - last_end > _GAP * max(h, last_size):
                     segs.append([])
                 segs[-1].append(wo)
@@ -495,12 +505,19 @@ class _Layout:
             elif kind == "img":
                 self.figure(payload, ax, base - h, w, h, zone, in_table=cell is not None)
             elif kind == "chk" and cell is not None:
-                cell.sels.append(_SelOut(ax, base - h, w, h, payload))
+                s = font.size if font is not None else h / 0.8
+                _, bearing, top, bw, bh = _checkbox(font)
+                cell.sels.append(_SelOut(ax + bearing * s, base - top * s, bw * s, bh * s, payload))
         page.fn_ids.extend(ln.fns)
         if zone == "body" and self.fields_now is None:
             for kind, nid in ln.fns:
                 self.reserve_note(kind, nid)
         outs = [_LineOut(s) for s in segs]
+        for m in marks:
+            # to the nearest LINE of this row (a label's "____" follows it; a bullet leads the text)
+            gaps = [max(0.0, o.box()[0] - (m[0] + m[2]), m[0] - (o.box()[0] + o.box()[2])) for o in outs]
+            if outs:
+                outs[gaps.index(min(gaps))].marks.append(m)
         page.lines[zone].extend(outs)
         for c in self.collectors:
             c.extend(outs)

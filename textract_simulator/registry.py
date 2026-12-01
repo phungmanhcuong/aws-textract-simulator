@@ -70,7 +70,7 @@ def _register_builtin() -> None:
     from .formats import docx as _docx
     register_format(FormatSimulator(
         _docx.NAME, _docx.EXTENSIONS, _docx.simulate, _docx.sniff,
-        "10 documents / 31 pages compared with real AnalyzeDocument output of Word's PDF export"))
+        "10 documents / 27 pages compared with real AnalyzeDocument output of Word's PDF export"))
 
 
 _register_builtin()
