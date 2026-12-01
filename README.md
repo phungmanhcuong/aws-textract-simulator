@@ -67,7 +67,7 @@ with such pages raises `UnsupportedFormatError`.
 | Format | Status | Validation |
 |---|---|---|
 | `.docx` (Word 2007+) | supported | 10 documents / 27 pages against real Textract output of Word's PDF export ([findings](docs/real-textract-findings.md)) |
-| `.pdf` | supported (`[pdf]` extra) | text layer + layout; 30 Word PDFs / 64 pages against real Textract output of the same PDFs, and a fresh round of Word and reportlab PDFs ([benchmark](benchmarks/docx_vs_pdf_textract/RESULTS.md)) |
+| `.pdf` | supported (`[pdf]` extra) | text layer + layout; built on 30 Word PDFs / 64 pages against real Textract output of the same PDFs (`tests/test_pdf.py`) |
 | `.png` `.jpg` `.tiff` | refused | images: call Textract |
 | others | not yet | see [adding a format](docs/adding-a-format.md); a format is listed only after the same real-output validation |
 
