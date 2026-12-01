@@ -5,13 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "aws-textract-simulator"
 version = "0.1.0"
-description = "Amazon Textract-shaped JSON (AnalyzeDocument LAYOUT + TABLES) for document formats Textract does not accept, starting with .docx"
+description = "Amazon Textract-shaped JSON (AnalyzeDocument LAYOUT + TABLES) for .docx, and for PDFs read from their text layer instead of OCR"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
 dependencies = ["python-docx>=1.1,<2"]
-keywords = ["textract", "aws", "docx", "ocr", "document-ai", "layout", "tables"]
+keywords = ["textract", "aws", "docx", "pdf", "ocr", "document-ai", "layout", "tables"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Topic :: Text Processing",
@@ -20,6 +20,7 @@ classifiers = [
 
 [project.optional-dependencies]
 test = ["pytest>=7", "amazon-textract-textractor>=1.7", "amazon-textract-response-parser>=1.0", "pandas", "tabulate"]
+pdf = ["pdfplumber>=0.11"]
 tools = ["pymupdf>=1.23"]
 
 [project.scripts]

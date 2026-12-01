@@ -1,8 +1,8 @@
 """Which document formats the simulator stands in for, and how a document's format is recognised.
 
 A format simulator is a function simulate(data, feats, response, confidence, ocr_images) -> dict that returns the
-response Amazon Textract would give for the document printed to PDF. Formats Textract reads natively (PDF, PNG, JPEG,
-TIFF) are refused: send those to Textract.
+response Amazon Textract would give for the document as printed. PDF is simulated from its text layer (pages without
+one go to the OCR function); images (PNG, JPEG, TIFF) are refused: send those to Textract.
 """
 from __future__ import annotations
 
@@ -10,11 +10,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Optional
 
-TEXTRACT_NATIVE = (".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff")
+TEXTRACT_NATIVE = (".png", ".jpg", ".jpeg", ".tif", ".tiff")
 
 
 class UnsupportedFormatError(ValueError):
-    """The document's format has no simulator (or Textract reads it natively)."""
+    """The document's format has no simulator (an image, which Textract reads natively), or a PDF page has no text
+    layer and no OCR function was given."""
 
 
 @dataclass(frozen=True)
@@ -61,16 +62,20 @@ def detect_format(data: bytes, filename: Optional[str] = None) -> FormatSimulato
     for sim in _BY_NAME.values():
         if sim.sniff is not None and sim.sniff(data):
             return sim
-    if data[:5] == b"%PDF-" or data[:4] in (b"\x89PNG", b"II*\x00", b"MM\x00*") or data[:3] == b"\xff\xd8\xff":
-        raise UnsupportedFormatError("this is a PDF/PNG/JPEG/TIFF, which Amazon Textract reads natively")
+    if data[:4] in (b"\x89PNG", b"II*\x00", b"MM\x00*") or data[:3] == b"\xff\xd8\xff":
+        raise UnsupportedFormatError("this is a PNG/JPEG/TIFF image, which Amazon Textract reads natively")
     raise UnsupportedFormatError(f"unrecognised document format; registered: {sorted(_BY_NAME)}")
 
 
 def _register_builtin() -> None:
     from .formats import docx as _docx
+    from .formats import pdf as _pdf
     register_format(FormatSimulator(
         _docx.NAME, _docx.EXTENSIONS, _docx.simulate, _docx.sniff,
         "10 documents / 27 pages compared with real AnalyzeDocument output of Word's PDF export"))
+    register_format(FormatSimulator(
+        _pdf.NAME, _pdf.EXTENSIONS, _pdf.simulate, _pdf.sniff,
+        "PDFs with a text layer, compared with real AnalyzeDocument output of the same PDF (needs pdfplumber)"))
 
 
 _register_builtin()

@@ -183,7 +183,9 @@ def _table_blocks(to: _TableOut, page: _Page, ids: _Ids, conf: float, G: Callabl
     if merged:
         rels.append({"Type": "MERGED_CELL", "Ids": [b["Id"] for b in merged]})
     extra = []
-    for kind, placed, flag in (("TABLE_TITLE", info.title_placed, to.first), ("TABLE_FOOTER", info.footer_placed, to.last)):
+    # a title is looked up on the fragment's own page: the first page's title, or (PDF: real output on these files) the
+    # page header just above a table that continues at the top of a page
+    for kind, placed, flag in (("TABLE_TITLE", info.title_placed, True), ("TABLE_FOOTER", info.footer_placed, to.last)):
         words = []
         if kind == "TABLE_TITLE" and kind in embedded:
             # an embedded title row wins over a heading above (meeting minutes: "Action items" row, not "4. Action Items")

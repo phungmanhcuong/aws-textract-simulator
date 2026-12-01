@@ -19,6 +19,25 @@
       "page_text_f1": 1.0,
       "position_pt": 0.5192661541653976
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 1.0,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": null,
+      "header_rows": 1.0,
+      "checkbox_state": null,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": null,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.01744776941642014
+     },
+     "pages": 2,
+     "simulator_seconds": 0.05255804106127471,
+     "pdf_simulator_seconds": 0.5931189160328358,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -34,9 +53,7 @@
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.4568794475623108
-     },
-     "pages": 2,
-     "simulator_seconds": 0.05312541592866182
+     }
     },
     "insurance_claim": {
      "simulator": {
@@ -55,6 +72,25 @@
       "page_text_f1": 1.0,
       "position_pt": 0.4750827804381226
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 1.0,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": 1.0,
+      "header_rows": 1.0,
+      "checkbox_state": 1.0,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": null,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.037229585872197
+     },
+     "pages": 2,
+     "simulator_seconds": 0.01843474991619587,
+     "pdf_simulator_seconds": 0.10619754204526544,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -70,9 +106,7 @@
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.28272302532962346
-     },
-     "pages": 2,
-     "simulator_seconds": 0.018666749936528504
+     }
     },
     "lab_report": {
      "simulator": {
@@ -91,6 +125,25 @@
       "page_text_f1": 1.0,
       "position_pt": 0.33394907850938915
      },
+     "pdf_simulator": {
+      "text_f1": 0.9861111111111112,
+      "number_f1": 0.967741935483871,
+      "cell_f1": 0.9692307692307692,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": null,
+      "header_rows": 1.0,
+      "checkbox_state": null,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": 1.0,
+      "page_count": 1.0,
+      "page_text_f1": 0.9861111111111112,
+      "position_pt": 0.037053694552627685
+     },
+     "pages": 1,
+     "simulator_seconds": 0.01818725001066923,
+     "pdf_simulator_seconds": 0.11565599997993559,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -106,9 +159,7 @@
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.21252556626386096
-     },
-     "pages": 1,
-     "simulator_seconds": 0.01740883302409202
+     }
     },
     "medical_intake": {
      "simulator": {
@@ -127,6 +178,25 @@
       "page_text_f1": 1.0,
       "position_pt": 0.6136662707243172
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 1.0,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": null,
+      "header_rows": 1.0,
+      "checkbox_state": 1.0,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": 1.0,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.008822486101334678
+     },
+     "pages": 2,
+     "simulator_seconds": 0.01941050007008016,
+     "pdf_simulator_seconds": 0.11129079107195139,
      "pdf_route": {
       "text_f1": 0.9951534733441034,
       "number_f1": 0.9333333333333333,
@@ -142,9 +212,7 @@
       "page_count": 1.0,
       "page_text_f1": 0.9951534733441034,
       "position_pt": 0.38891580913550683
-     },
-     "pages": 2,
-     "simulator_seconds": 0.027291332953609526
+     }
     },
     "policy_excerpt": {
      "simulator": {
@@ -163,6 +231,25 @@
       "page_text_f1": 1.0,
       "position_pt": 1.646506389308045
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 1.0,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": null,
+      "header_rows": 1.0,
+      "checkbox_state": null,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": 1.0,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.90299942383919
+     },
+     "pages": 2,
+     "simulator_seconds": 0.02281562495045364,
+     "pdf_simulator_seconds": 0.16726808296516538,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -178,9 +265,7 @@
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.507519446359517
-     },
-     "pages": 2,
-     "simulator_seconds": 0.02268358296714723
+     }
     },
     "product_spec": {
      "simulator": {
@@ -199,6 +284,25 @@
       "page_text_f1": 1.0,
       "position_pt": 0.5255212702246923
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 1.0,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": 1.0,
+      "header_rows": 0.5,
+      "checkbox_state": null,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": 1.0,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.007848056568998396
+     },
+     "pages": 1,
+     "simulator_seconds": 0.017239082953892648,
+     "pdf_simulator_seconds": 0.1030341669684276,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -214,9 +318,7 @@
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.3994579894567335
-     },
-     "pages": 1,
-     "simulator_seconds": 0.017706415965221822
+     }
     },
     "project_status": {
      "simulator": {
@@ -235,6 +337,25 @@
       "page_text_f1": 1.0,
       "position_pt": 0.6190673805081822
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 1.0,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": 1.0,
+      "header_rows": 0.6666666666666666,
+      "checkbox_state": null,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": 1.0,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.009091773750222814
+     },
+     "pages": 2,
+     "simulator_seconds": 0.02447758405469358,
+     "pdf_simulator_seconds": 0.17671149992384017,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -250,9 +371,7 @@
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.36068996385022817
-     },
-     "pages": 2,
-     "simulator_seconds": 0.02446404204238206
+     }
     },
     "purchase_order": {
      "simulator": {
@@ -271,6 +390,25 @@
       "page_text_f1": 1.0,
       "position_pt": 0.7056560971949546
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 1.0,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": 1.0,
+      "header_rows": 1.0,
+      "checkbox_state": null,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": 1.0,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.008335822998321855
+     },
+     "pages": 1,
+     "simulator_seconds": 0.018754208111204207,
+     "pdf_simulator_seconds": 0.11234479199629277,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -286,9 +424,7 @@
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.406190205986419
-     },
-     "pages": 1,
-     "simulator_seconds": 0.019269000040367246
+     }
     },
     "shipping_manifest": {
      "simulator": {
@@ -307,6 +443,25 @@
       "page_text_f1": 1.0,
       "position_pt": 0.548331573698172
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 0.9921875,
+      "tables_found": 0.75,
+      "table_shape": 0.75,
+      "merge_recall": null,
+      "header_rows": 0.75,
+      "checkbox_state": null,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": null,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.03304549300931176
+     },
+     "pages": 2,
+     "simulator_seconds": 0.0710177089786157,
+     "pdf_simulator_seconds": 0.5059687920147553,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -322,9 +477,7 @@
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.20190801631682542
-     },
-     "pages": 2,
-     "simulator_seconds": 0.05919129203539342
+     }
     },
     "travel_itinerary": {
      "simulator": {
@@ -343,6 +496,25 @@
       "page_text_f1": 1.0,
       "position_pt": 4.944379047810152
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 1.0,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": null,
+      "header_rows": 1.0,
+      "checkbox_state": null,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": 0.9,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.00915353787800357
+     },
+     "pages": 1,
+     "simulator_seconds": 0.021775208064354956,
+     "pdf_simulator_seconds": 0.1368463330436498,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -358,9 +530,7 @@
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.3999908036499652
-     },
-     "pages": 1,
-     "simulator_seconds": 0.021781292045488954
+     }
     }
    },
    "verdicts": {
@@ -517,6 +687,162 @@
      "low": -1.6412592366666061,
      "high": -0.1834981377552655,
      "verdict": "PDF route better"
+    }
+   },
+   "verdicts_pdf": {
+    "text_f1": {
+     "label": "T1 printed words, F1",
+     "group": "content",
+     "n": 10,
+     "simulator": 0.9986111111111111,
+     "pdf_route": 0.9995153473344104,
+     "difference": -0.0009042362232992262,
+     "low": -0.004166666666666652,
+     "high": 0.001453957996768973,
+     "verdict": "no clear difference"
+    },
+    "number_f1": {
+     "label": "T2 printed words with a digit, F1",
+     "group": "content",
+     "n": 10,
+     "simulator": 0.9967741935483871,
+     "pdf_route": 0.9933333333333334,
+     "difference": 0.0034408602150537647,
+     "low": -0.009677419354838701,
+     "high": 0.019999999999999997,
+     "verdict": "no clear difference"
+    },
+    "cell_f1": {
+     "label": "T3 table cell texts in order, F1",
+     "group": "content",
+     "n": 10,
+     "simulator": 0.996141826923077,
+     "pdf_route": 0.9656733643027156,
+     "difference": 0.030468462620361358,
+     "low": 0.009027777777777779,
+     "high": 0.0550912852969815,
+     "verdict": "simulator better"
+    },
+    "tables_found": {
+     "label": "T3 tables found",
+     "group": "content",
+     "n": 10,
+     "simulator": 0.975,
+     "pdf_route": 0.8916666666666666,
+     "difference": 0.08333333333333334,
+     "low": 0.0,
+     "high": 0.2,
+     "verdict": "no clear difference"
+    },
+    "table_shape": {
+     "label": "T3 tables with the right rows and columns",
+     "group": "content",
+     "n": 10,
+     "simulator": 0.975,
+     "pdf_route": 0.7833333333333333,
+     "difference": 0.19166666666666668,
+     "low": 0.06666666666666668,
+     "high": 0.3166666666666667,
+     "verdict": "simulator better"
+    },
+    "merge_recall": {
+     "label": "T4 merged cells found",
+     "group": "content",
+     "n": 4,
+     "simulator": 1.0,
+     "pdf_route": 1.0,
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "verdict": "no clear difference"
+    },
+    "header_rows": {
+     "label": "T5 tables with the right header rows",
+     "group": "content",
+     "n": 10,
+     "simulator": 0.8916666666666666,
+     "pdf_route": 0.8583333333333334,
+     "difference": 0.03333333333333334,
+     "low": -0.11666666666666665,
+     "high": 0.18333333333333335,
+     "verdict": "no clear difference"
+    },
+    "checkbox_state": {
+     "label": "T6 checkbox states right",
+     "group": "content",
+     "n": 2,
+     "simulator": 1.0,
+     "pdf_route": 1.0,
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "verdict": "no clear difference"
+    },
+    "heading_recall": {
+     "label": "T7 headings found",
+     "group": "content",
+     "n": 10,
+     "simulator": 1.0,
+     "pdf_route": 1.0,
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "verdict": "no clear difference"
+    },
+    "heading_precision": {
+     "label": "T7 heading blocks that are headings",
+     "group": "content",
+     "n": 10,
+     "simulator": 1.0,
+     "pdf_route": 1.0,
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "verdict": "no clear difference"
+    },
+    "list_recall": {
+     "label": "T8 list items found",
+     "group": "content",
+     "n": 7,
+     "simulator": 0.9857142857142858,
+     "pdf_route": 1.0,
+     "difference": -0.014285714285714282,
+     "low": -0.04285714285714285,
+     "high": 0.0,
+     "verdict": "no clear difference"
+    },
+    "page_count": {
+     "label": "P1 page count right",
+     "group": "layout",
+     "n": 10,
+     "simulator": 1.0,
+     "pdf_route": 1.0,
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "verdict": "no clear difference"
+    },
+    "page_text_f1": {
+     "label": "P2 printed words on the right page, F1",
+     "group": "layout",
+     "n": 10,
+     "simulator": 0.9986111111111111,
+     "pdf_route": 0.9995153473344104,
+     "difference": -0.0009042362232992262,
+     "low": -0.004166666666666652,
+     "high": 0.001453957996768973,
+     "verdict": "no clear difference"
+    },
+    "position_pt": {
+     "label": "P3 word centre to the printed word, median pt",
+     "group": "layout",
+     "n": 10,
+     "simulator": 0.10710276439866277,
+     "pdf_route": 0.36168002739109906,
+     "difference": 0.2545772629924362,
+     "low": 0.09353385341307208,
+     "high": 0.3707198226286889,
+     "verdict": "simulator better"
     }
    },
    "first_measured": {
@@ -1061,6 +1387,25 @@
       "page_text_f1": 1.0,
       "position_pt": 0.28250459518725735
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 1.0,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": 1.0,
+      "header_rows": 1.0,
+      "checkbox_state": null,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": null,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.39873077402001267
+     },
+     "pages": 2,
+     "simulator_seconds": 0.06110570905730128,
+     "pdf_simulator_seconds": 0.41199191694613546,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -1076,9 +1421,7 @@
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.2035203369654307
-     },
-     "pages": 2,
-     "simulator_seconds": 0.06295370904263109
+     }
     },
     "employee_timesheet": {
      "simulator": {
@@ -1097,6 +1440,25 @@
       "page_text_f1": 1.0,
       "position_pt": 0.4084551425081578
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 0.9834710743801653,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": 1.0,
+      "header_rows": 1.0,
+      "checkbox_state": 1.0,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": null,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.00788554203499267
+     },
+     "pages": 1,
+     "simulator_seconds": 0.022909958963282406,
+     "pdf_simulator_seconds": 0.15313966700341552,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -1112,9 +1474,7 @@
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.3476604257026989
-     },
-     "pages": 1,
-     "simulator_seconds": 0.023646291927434504
+     }
     },
     "event_registration": {
      "simulator": {
@@ -1133,6 +1493,25 @@
       "page_text_f1": 1.0,
       "position_pt": 0.6129601218975507
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 1.0,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": null,
+      "header_rows": 1.0,
+      "checkbox_state": 1.0,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": 1.0,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.0121248312168282
+     },
+     "pages": 2,
+     "simulator_seconds": 0.022788790985941887,
+     "pdf_simulator_seconds": 0.1531347909476608,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -1148,9 +1527,7 @@
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.37726518577451673
-     },
-     "pages": 2,
-     "simulator_seconds": 0.023119584075175226
+     }
     },
     "incident_report": {
      "simulator": {
@@ -1169,6 +1546,25 @@
       "page_text_f1": 1.0,
       "position_pt": 0.7766484731128275
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 0.975,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": null,
+      "header_rows": 1.0,
+      "checkbox_state": null,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": 1.0,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.03780564670984939
+     },
+     "pages": 2,
+     "simulator_seconds": 0.02238095796201378,
+     "pdf_simulator_seconds": 0.1389572499319911,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -1184,9 +1580,7 @@
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.2523351976904365
-     },
-     "pages": 2,
-     "simulator_seconds": 0.02283516596071422
+     }
     },
     "lease_summary": {
      "simulator": {
@@ -1205,6 +1599,25 @@
       "page_text_f1": 0.94,
       "position_pt": 40.97158204938338
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 1.0,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": null,
+      "header_rows": 1.0,
+      "checkbox_state": null,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": 1.0,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.9047632394448648
+     },
+     "pages": 3,
+     "simulator_seconds": 0.030973916058428586,
+     "pdf_simulator_seconds": 0.22277504089288414,
      "pdf_route": {
       "text_f1": 0.9981285090455396,
       "number_f1": 1.0,
@@ -1220,9 +1633,7 @@
       "page_count": 1.0,
       "page_text_f1": 0.9981285090455396,
       "position_pt": 0.4575644435002222
-     },
-     "pages": 3,
-     "simulator_seconds": 0.03166358300950378
+     }
     },
     "maintenance_checklist": {
      "simulator": {
@@ -1241,6 +1652,25 @@
       "page_text_f1": 1.0,
       "position_pt": 0.21131490869895608
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 0.95,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": null,
+      "header_rows": 1.0,
+      "checkbox_state": 1.0,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": null,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.03784722375718956
+     },
+     "pages": 2,
+     "simulator_seconds": 0.02162712498102337,
+     "pdf_simulator_seconds": 0.15825804194901139,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -1256,9 +1686,7 @@
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.2470233853914219
-     },
-     "pages": 2,
-     "simulator_seconds": 0.03701895894482732
+     }
     },
     "meeting_agenda": {
      "simulator": {
@@ -1277,6 +1705,25 @@
       "page_text_f1": 1.0,
       "position_pt": 3.1334433097766725
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 1.0,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": null,
+      "header_rows": 1.0,
+      "checkbox_state": null,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": 1.0,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.7403685435440868
+     },
+     "pages": 2,
+     "simulator_seconds": 0.01637508301064372,
+     "pdf_simulator_seconds": 0.0979548339964822,
      "pdf_route": {
       "text_f1": 0.9969135802469136,
       "number_f1": 1.0,
@@ -1292,9 +1739,7 @@
       "page_count": 1.0,
       "page_text_f1": 0.9969135802469136,
       "position_pt": 0.40262756923788817
-     },
-     "pages": 2,
-     "simulator_seconds": 0.016887333011254668
+     }
     },
     "product_catalog": {
      "simulator": {
@@ -1313,6 +1758,25 @@
       "page_text_f1": 1.0,
       "position_pt": 0.8121968707547156
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 0.9827586206896551,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": 1.0,
+      "header_rows": 1.0,
+      "checkbox_state": null,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": 1.0,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.01254864104746122
+     },
+     "pages": 2,
+     "simulator_seconds": 0.020065207965672016,
+     "pdf_simulator_seconds": 0.14339204202406108,
      "pdf_route": {
       "text_f1": 0.9798270893371758,
       "number_f1": 1.0,
@@ -1328,9 +1792,7 @@
       "page_count": 1.0,
       "page_text_f1": 0.9798270893371758,
       "position_pt": 0.40280928781741127
-     },
-     "pages": 2,
-     "simulator_seconds": 0.020582334022037685
+     }
     },
     "sales_report": {
      "simulator": {
@@ -1349,6 +1811,25 @@
       "page_text_f1": 1.0,
       "position_pt": 0.8708305488588597
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 1.0,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": 1.0,
+      "header_rows": 1.0,
+      "checkbox_state": null,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": 1.0,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.035728886713046706
+     },
+     "pages": 3,
+     "simulator_seconds": 0.029016709071584046,
+     "pdf_simulator_seconds": 0.1911063330480829,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -1364,9 +1845,7 @@
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.4643857780634649
-     },
-     "pages": 3,
-     "simulator_seconds": 0.02934837492648512
+     }
     },
     "supplier_onboarding": {
      "simulator": {
@@ -1385,6 +1864,25 @@
       "page_text_f1": 1.0,
       "position_pt": 0.4871023161548307
      },
+     "pdf_simulator": {
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 1.0,
+      "tables_found": 1.0,
+      "table_shape": 1.0,
+      "merge_recall": null,
+      "header_rows": 1.0,
+      "checkbox_state": 1.0,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
+      "list_recall": 1.0,
+      "page_count": 1.0,
+      "page_text_f1": 1.0,
+      "position_pt": 0.46037245154959494
+     },
+     "pages": 2,
+     "simulator_seconds": 0.04324816702865064,
+     "pdf_simulator_seconds": 0.18031550000887364,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -1400,9 +1898,7 @@
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.2612001367660316
-     },
-     "pages": 2,
-     "simulator_seconds": 0.02588208403903991
+     }
     }
    },
    "verdicts": {
@@ -1559,6 +2055,162 @@
      "low": -12.613540601966063,
      "high": -0.19363534556549591,
      "verdict": "PDF route better"
+    }
+   },
+   "verdicts_pdf": {
+    "text_f1": {
+     "label": "T1 printed words, F1",
+     "group": "content",
+     "n": 10,
+     "simulator": 1.0,
+     "pdf_route": 0.9974869178629628,
+     "difference": 0.0025130821370371037,
+     "low": 0.0,
+     "high": 0.0066691571494645555,
+     "verdict": "no clear difference"
+    },
+    "number_f1": {
+     "label": "T2 printed words with a digit, F1",
+     "group": "content",
+     "n": 10,
+     "simulator": 1.0,
+     "pdf_route": 1.0,
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "verdict": "no clear difference"
+    },
+    "cell_f1": {
+     "label": "T3 table cell texts in order, F1",
+     "group": "content",
+     "n": 10,
+     "simulator": 0.9891229695069821,
+     "pdf_route": 0.9726771532692563,
+     "difference": 0.016445816237725785,
+     "low": 0.0,
+     "high": 0.03781273124809914,
+     "verdict": "no clear difference"
+    },
+    "tables_found": {
+     "label": "T3 tables found",
+     "group": "content",
+     "n": 10,
+     "simulator": 1.0,
+     "pdf_route": 1.0,
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "verdict": "no clear difference"
+    },
+    "table_shape": {
+     "label": "T3 tables with the right rows and columns",
+     "group": "content",
+     "n": 10,
+     "simulator": 1.0,
+     "pdf_route": 0.9333333333333333,
+     "difference": 0.06666666666666668,
+     "low": 0.0,
+     "high": 0.16666666666666669,
+     "verdict": "no clear difference"
+    },
+    "merge_recall": {
+     "label": "T4 merged cells found",
+     "group": "content",
+     "n": 4,
+     "simulator": 1.0,
+     "pdf_route": 1.0,
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "verdict": "no clear difference"
+    },
+    "header_rows": {
+     "label": "T5 tables with the right header rows",
+     "group": "content",
+     "n": 10,
+     "simulator": 1.0,
+     "pdf_route": 1.0,
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "verdict": "no clear difference"
+    },
+    "checkbox_state": {
+     "label": "T6 checkbox states right",
+     "group": "content",
+     "n": 4,
+     "simulator": 1.0,
+     "pdf_route": 1.0,
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "verdict": "no clear difference"
+    },
+    "heading_recall": {
+     "label": "T7 headings found",
+     "group": "content",
+     "n": 10,
+     "simulator": 1.0,
+     "pdf_route": 1.0,
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "verdict": "no clear difference"
+    },
+    "heading_precision": {
+     "label": "T7 heading blocks that are headings",
+     "group": "content",
+     "n": 10,
+     "simulator": 1.0,
+     "pdf_route": 0.975,
+     "difference": 0.025,
+     "low": 0.0,
+     "high": 0.075,
+     "verdict": "no clear difference"
+    },
+    "list_recall": {
+     "label": "T8 list items found",
+     "group": "content",
+     "n": 7,
+     "simulator": 1.0,
+     "pdf_route": 0.9285714285714286,
+     "difference": 0.07142857142857142,
+     "low": 0.0,
+     "high": 0.21428571428571427,
+     "verdict": "no clear difference"
+    },
+    "page_count": {
+     "label": "P1 page count right",
+     "group": "layout",
+     "n": 10,
+     "simulator": 1.0,
+     "pdf_route": 1.0,
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "verdict": "no clear difference"
+    },
+    "page_text_f1": {
+     "label": "P2 printed words on the right page, F1",
+     "group": "layout",
+     "n": 10,
+     "simulator": 1.0,
+     "pdf_route": 0.9974869178629628,
+     "difference": 0.0025130821370371037,
+     "low": 0.0,
+     "high": 0.0066691571494645555,
+     "verdict": "no clear difference"
+    },
+    "position_pt": {
+     "label": "P3 word centre to the printed word, median pt",
+     "group": "layout",
+     "n": 10,
+     "simulator": 0.2648175780037927,
+     "pdf_route": 0.3416391746909523,
+     "difference": 0.0768215966871596,
+     "low": -0.12109457702471849,
+     "high": 0.26630115066212456,
+     "verdict": "no clear difference"
     }
    },
    "first_measured": {
@@ -2105,6 +2757,25 @@
      "page_text_f1": 1.0,
      "position_pt": 0.5753952798238814
     },
+    "pdf_simulator": {
+     "text_f1": 1.0,
+     "number_f1": 1.0,
+     "cell_f1": null,
+     "tables_found": null,
+     "table_shape": null,
+     "merge_recall": null,
+     "header_rows": null,
+     "checkbox_state": null,
+     "heading_recall": null,
+     "heading_precision": null,
+     "list_recall": null,
+     "page_count": 1.0,
+     "page_text_f1": 1.0,
+     "position_pt": 0.012711331900878657
+    },
+    "pages": 4,
+    "simulator_seconds": 0.04791458393447101,
+    "pdf_simulator_seconds": 0.26511904201470315,
     "pdf_route": {
      "text_f1": 0.9946768060836502,
      "number_f1": 1.0,
@@ -2120,9 +2791,7 @@
      "page_count": 1.0,
      "page_text_f1": 0.9946768060836502,
      "position_pt": 0.38176199553987256
-    },
-    "pages": 4,
-    "simulator_seconds": 0.03437274997122586
+    }
    },
    "financial_report": {
     "simulator": {
@@ -2141,6 +2810,25 @@
      "page_text_f1": 1.0,
      "position_pt": 0.7112153819108017
     },
+    "pdf_simulator": {
+     "text_f1": 1.0,
+     "number_f1": 1.0,
+     "cell_f1": null,
+     "tables_found": null,
+     "table_shape": null,
+     "merge_recall": null,
+     "header_rows": null,
+     "checkbox_state": null,
+     "heading_recall": null,
+     "heading_precision": null,
+     "list_recall": null,
+     "page_count": 1.0,
+     "page_text_f1": 1.0,
+     "position_pt": 0.008793256807472104
+    },
+    "pages": 4,
+    "simulator_seconds": 0.055947417044080794,
+    "pdf_simulator_seconds": 0.47249866696074605,
     "pdf_route": {
      "text_f1": 0.971542025148908,
      "number_f1": 0.9672977624784854,
@@ -2156,9 +2844,7 @@
      "page_count": 1.0,
      "page_text_f1": 0.971542025148908,
      "position_pt": 0.3656575727662469
-    },
-    "pages": 4,
-    "simulator_seconds": 0.06941674998961389
+    }
    },
    "hr_form": {
     "simulator": {
@@ -2177,6 +2863,25 @@
      "page_text_f1": 1.0,
      "position_pt": 0.8188712415184056
     },
+    "pdf_simulator": {
+     "text_f1": 1.0,
+     "number_f1": 1.0,
+     "cell_f1": null,
+     "tables_found": null,
+     "table_shape": null,
+     "merge_recall": null,
+     "header_rows": null,
+     "checkbox_state": null,
+     "heading_recall": null,
+     "heading_precision": null,
+     "list_recall": null,
+     "page_count": 1.0,
+     "page_text_f1": 1.0,
+     "position_pt": 0.008484058566741856
+    },
+    "pages": 2,
+    "simulator_seconds": 0.019741708994843066,
+    "pdf_simulator_seconds": 0.14712137507740408,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -2192,9 +2897,7 @@
      "page_count": 1.0,
      "page_text_f1": 1.0,
      "position_pt": 0.4205313493841022
-    },
-    "pages": 2,
-    "simulator_seconds": 0.020413042046129704
+    }
    },
    "invoice": {
     "simulator": {
@@ -2213,6 +2916,25 @@
      "page_text_f1": 1.0,
      "position_pt": 0.58902441123306
     },
+    "pdf_simulator": {
+     "text_f1": 1.0,
+     "number_f1": 1.0,
+     "cell_f1": null,
+     "tables_found": null,
+     "table_shape": null,
+     "merge_recall": null,
+     "header_rows": null,
+     "checkbox_state": null,
+     "heading_recall": null,
+     "heading_precision": null,
+     "list_recall": null,
+     "page_count": 1.0,
+     "page_text_f1": 1.0,
+     "position_pt": 0.011644548476418933
+    },
+    "pages": 1,
+    "simulator_seconds": 0.01494829193688929,
+    "pdf_simulator_seconds": 0.08383354195393622,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -2228,9 +2950,7 @@
      "page_count": 1.0,
      "page_text_f1": 1.0,
      "position_pt": 0.4135770301022429
-    },
-    "pages": 1,
-    "simulator_seconds": 0.015369707951322198
+    }
    },
    "meeting_minutes": {
     "simulator": {
@@ -2249,6 +2969,25 @@
      "page_text_f1": 1.0,
      "position_pt": 0.5119589704103817
     },
+    "pdf_simulator": {
+     "text_f1": 1.0,
+     "number_f1": 1.0,
+     "cell_f1": null,
+     "tables_found": null,
+     "table_shape": null,
+     "merge_recall": null,
+     "header_rows": null,
+     "checkbox_state": null,
+     "heading_recall": null,
+     "heading_precision": null,
+     "list_recall": null,
+     "page_count": 1.0,
+     "page_text_f1": 1.0,
+     "position_pt": 0.01327491485804597
+    },
+    "pages": 2,
+    "simulator_seconds": 0.017506791977211833,
+    "pdf_simulator_seconds": 0.10704458295367658,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -2264,9 +3003,7 @@
      "page_count": 1.0,
      "page_text_f1": 1.0,
      "position_pt": 0.4424029246128979
-    },
-    "pages": 2,
-    "simulator_seconds": 0.01745479099918157
+    }
    },
    "newsletter": {
     "simulator": {
@@ -2285,6 +3022,25 @@
      "page_text_f1": 1.0,
      "position_pt": 2.1563859297080197
     },
+    "pdf_simulator": {
+     "text_f1": 1.0,
+     "number_f1": 1.0,
+     "cell_f1": null,
+     "tables_found": null,
+     "table_shape": null,
+     "merge_recall": null,
+     "header_rows": null,
+     "checkbox_state": null,
+     "heading_recall": null,
+     "heading_precision": null,
+     "list_recall": null,
+     "page_count": 1.0,
+     "page_text_f1": 1.0,
+     "position_pt": 0.013960671562470217
+    },
+    "pages": 1,
+    "simulator_seconds": 0.036066583008505404,
+    "pdf_simulator_seconds": 0.1056435420177877,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -2300,9 +3056,7 @@
      "page_count": 1.0,
      "page_text_f1": 1.0,
      "position_pt": 0.47138583244872573
-    },
-    "pages": 1,
-    "simulator_seconds": 0.01699329202529043
+    }
    },
    "s1_report": {
     "simulator": {
@@ -2321,6 +3075,25 @@
      "page_text_f1": 0.9925558312655087,
      "position_pt": 1.8265883773273541
     },
+    "pdf_simulator": {
+     "text_f1": 1.0,
+     "number_f1": 1.0,
+     "cell_f1": null,
+     "tables_found": null,
+     "table_shape": null,
+     "merge_recall": null,
+     "header_rows": null,
+     "checkbox_state": null,
+     "heading_recall": null,
+     "heading_precision": null,
+     "list_recall": null,
+     "page_count": 1.0,
+     "page_text_f1": 1.0,
+     "position_pt": 0.7742619931384659
+    },
+    "pages": 2,
+    "simulator_seconds": 0.01285991701297462,
+    "pdf_simulator_seconds": 0.05773020803462714,
     "pdf_route": {
      "text_f1": 0.9925558312655087,
      "number_f1": 0.9615384615384616,
@@ -2336,9 +3109,7 @@
      "page_count": 1.0,
      "page_text_f1": 0.9925558312655087,
      "position_pt": 0.45808196833025505
-    },
-    "pages": 2,
-    "simulator_seconds": 0.013209708034992218
+    }
    },
    "s2_long_table": {
     "simulator": {
@@ -2357,6 +3128,25 @@
      "page_text_f1": 1.0,
      "position_pt": 0.48100730438026956
     },
+    "pdf_simulator": {
+     "text_f1": 1.0,
+     "number_f1": 1.0,
+     "cell_f1": null,
+     "tables_found": null,
+     "table_shape": null,
+     "merge_recall": null,
+     "header_rows": null,
+     "checkbox_state": null,
+     "heading_recall": null,
+     "heading_precision": null,
+     "list_recall": null,
+     "page_count": 1.0,
+     "page_text_f1": 1.0,
+     "position_pt": 0.7742446576664517
+    },
+    "pages": 4,
+    "simulator_seconds": 0.02458450000267476,
+    "pdf_simulator_seconds": 0.22792166704311967,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -2372,9 +3162,7 @@
      "page_count": 1.0,
      "page_text_f1": 1.0,
      "position_pt": 0.4472695505526909
-    },
-    "pages": 4,
-    "simulator_seconds": 0.024491375079378486
+    }
    },
    "s3_plain": {
     "simulator": {
@@ -2393,6 +3181,25 @@
      "page_text_f1": 1.0,
      "position_pt": 1.3620743757670475
     },
+    "pdf_simulator": {
+     "text_f1": 1.0,
+     "number_f1": 1.0,
+     "cell_f1": null,
+     "tables_found": null,
+     "table_shape": null,
+     "merge_recall": null,
+     "header_rows": null,
+     "checkbox_state": null,
+     "heading_recall": null,
+     "heading_precision": null,
+     "list_recall": null,
+     "page_count": 1.0,
+     "page_text_f1": 1.0,
+     "position_pt": 1.039198992586492
+    },
+    "pages": 6,
+    "simulator_seconds": 0.05231554200872779,
+    "pdf_simulator_seconds": 0.45427220792043954,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -2408,9 +3215,7 @@
      "page_count": 1.0,
      "page_text_f1": 1.0,
      "position_pt": 0.5191144386999432
-    },
-    "pages": 6,
-    "simulator_seconds": 0.06903841707389802
+    }
    },
    "s4_tables": {
     "simulator": {
@@ -2429,6 +3234,25 @@
      "page_text_f1": 1.0,
      "position_pt": 0.9609430369525448
     },
+    "pdf_simulator": {
+     "text_f1": 1.0,
+     "number_f1": 1.0,
+     "cell_f1": null,
+     "tables_found": null,
+     "table_shape": null,
+     "merge_recall": null,
+     "header_rows": null,
+     "checkbox_state": null,
+     "heading_recall": null,
+     "heading_precision": null,
+     "list_recall": null,
+     "page_count": 1.0,
+     "page_text_f1": 1.0,
+     "position_pt": 0.7742473731423556
+    },
+    "pages": 1,
+    "simulator_seconds": 0.007795542012900114,
+    "pdf_simulator_seconds": 0.028419833979569376,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -2444,9 +3268,7 @@
      "page_count": 1.0,
      "page_text_f1": 1.0,
      "position_pt": 0.569798608727619
-    },
-    "pages": 1,
-    "simulator_seconds": 0.008996666059829295
+    }
    }
   },
   "verdicts": {
@@ -2504,6 +3326,63 @@
     "low": -0.9126472047123795,
     "high": -0.24724874475355912,
     "verdict": "PDF route better"
+   }
+  },
+  "verdicts_pdf": {
+   "text_f1": {
+    "label": "T1 printed words, F1",
+    "group": "content",
+    "n": 10,
+    "simulator": 1.0,
+    "pdf_route": 0.9958774662498067,
+    "difference": 0.004122533750193313,
+    "low": 0.0,
+    "high": 0.010026226202225864,
+    "verdict": "no clear difference"
+   },
+   "number_f1": {
+    "label": "T2 printed words with a digit, F1",
+    "group": "content",
+    "n": 10,
+    "simulator": 1.0,
+    "pdf_route": 0.9928836224016948,
+    "difference": 0.007116377598305301,
+    "low": 0.0,
+    "high": 0.01750297894876206,
+    "verdict": "no clear difference"
+   },
+   "page_count": {
+    "label": "P1 page count right",
+    "group": "layout",
+    "n": 10,
+    "simulator": 1.0,
+    "pdf_route": 1.0,
+    "difference": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "verdict": "no clear difference"
+   },
+   "page_text_f1": {
+    "label": "P2 printed words on the right page, F1",
+    "group": "layout",
+    "n": 10,
+    "simulator": 1.0,
+    "pdf_route": 0.9958774662498067,
+    "difference": 0.004122533750193313,
+    "low": 0.0,
+    "high": 0.010026226202225864,
+    "verdict": "no clear difference"
+   },
+   "position_pt": {
+    "label": "P3 word centre to the printed word, median pt",
+    "group": "layout",
+    "n": 10,
+    "simulator": 0.3430821798705793,
+    "pdf_route": 0.4489581271164596,
+    "difference": 0.10587594724588034,
+    "low": -0.1408356402408606,
+    "high": 0.3325078528940482,
+    "verdict": "no clear difference"
    }
   }
  }

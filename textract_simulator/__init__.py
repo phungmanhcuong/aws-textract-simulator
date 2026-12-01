@@ -1,12 +1,12 @@
-"""aws-textract-simulator: Amazon Textract-shaped output for document formats Textract does not accept.
+"""aws-textract-simulator: Amazon Textract-shaped output without OCR, for .docx and for PDF.
 
-Amazon Textract reads PDF, PNG, JPEG and TIFF. For other formats (first: .docx) this package returns the JSON that
-Textract's AnalyzeDocument / GetDocumentAnalysis would return for the same document printed to PDF, so code written
-for Textract responses can take those files unchanged.
+For .docx (laid out as Word prints it) and for PDF (read from its text layer; pages without one go to an OCR function
+you pass), this package returns what Textract's AnalyzeDocument / GetDocumentAnalysis would return for the printed
+document, so code written for Textract responses can take those files unchanged.
 
     from textract_simulator import analyze_document
     response = analyze_document("contract.docx")                       # like GetDocumentAnalysis, LAYOUT + TABLES
-    response = analyze_document("contract.docx", response="sync")      # like AnalyzeDocument
+    response = analyze_document("contract.pdf", response="sync")       # like AnalyzeDocument (needs the [pdf] extra)
 """
 from __future__ import annotations
 
@@ -36,17 +36,20 @@ def _read(document, filename: Optional[str]):
 def analyze_document(document, feature_types=FEATURE_TYPES, response: str = "async", confidence: float = 99.0,
                      ocr_images: Optional[Callable[[bytes], dict]] = None, filename: Optional[str] = None,
                      format: Optional[str] = None) -> dict:
-    """Textract-shaped response for a document in a format Textract does not accept.
+    """Textract-shaped response for a .docx or PDF document (images are refused: send them to Textract).
 
     document       path, bytes or binary file object
     feature_types  any of "LAYOUT", "TABLES" (as boto3 FeatureTypes); empty gives the DetectDocumentText shape
     response       "async": like GetDocumentAnalysis (JobStatus, Page on every block), all pages in one dict
                    (paginate() splits it into 1,000-block pages); "sync": like AnalyzeDocument (no Page field)
     confidence     the value of every Confidence field (0-100)
-    ocr_images     optional callable(image_bytes) -> Textract response, to read text inside embedded pictures,
-                   e.g. lambda b: boto3.client("textract").detect_document_text(Document={"Bytes": b})
+    ocr_images     optional callable(image_bytes) -> Textract response, e.g.
+                   lambda b: boto3.client("textract").detect_document_text(Document={"Bytes": b}); reads text
+                   inside embedded pictures, and for a PDF the pages without a text layer (scans): such a page is
+                   rendered at 200 dpi and that page of the returned response is used as it is (without the
+                   function a PDF with such pages raises UnsupportedFormatError)
     filename       name used to pick the format when `document` is bytes or a file object
-    format         force a format by name ("docx") instead of detecting it
+    format         force a format by name ("docx", "pdf") instead of detecting it
     """
     feats = {f.upper() for f in (feature_types or ())}
     unknown = feats - set(FEATURE_TYPES)

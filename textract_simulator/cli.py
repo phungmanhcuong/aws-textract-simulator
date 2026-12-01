@@ -11,9 +11,9 @@ from . import UnsupportedFormatError, analyze_document, paginate, supported_form
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="textract-simulator",
-                                 description="Amazon Textract-shaped JSON for formats Textract does not accept "
+                                 description="Amazon Textract-shaped JSON without OCR "
                                              f"(supported: {', '.join(supported_formats())}).")
-    ap.add_argument("document", help="input file, e.g. report.docx")
+    ap.add_argument("document", help="input file, e.g. report.docx or report.pdf")
     ap.add_argument("-o", "--output", help="output .json (default: stdout)")
     ap.add_argument("--features", default="LAYOUT,TABLES", help='comma list of LAYOUT,TABLES; "" for text only')
     ap.add_argument("--response", choices=("async", "sync"), default="async")

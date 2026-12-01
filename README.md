@@ -1,22 +1,25 @@
 # aws-textract-simulator
 
-Amazon Textract reads PDF, PNG, JPEG and TIFF only. This package returns the JSON that Textract's
-**AnalyzeDocument / GetDocumentAnalysis (FeatureTypes `LAYOUT` + `TABLES`)** would return for documents in formats
-Textract does not accept, as if the document had been printed to PDF, so code written for Textract responses can take
-those files unchanged.
+This package returns the JSON that Amazon Textract's **AnalyzeDocument / GetDocumentAnalysis (FeatureTypes
+`LAYOUT` + `TABLES`)** would return for a document, without OCR, so code written for Textract responses can take
+the document unchanged:
 
-Each format is one simulator plugged into a shared core. The first one, **`.docx`**, is validated against real
-Textract output: 10 Word documents, 27 pages, real responses kept in this repository.
+- **`.docx`**, which Textract does not accept: laid out the way Word prints it.
+- **PDF**: the words are read from the PDF's text layer (exact, no OCR slips) and the structure from the page layout.
+  Pages without a text layer (scans) go to an OCR function you pass, for example a Textract call.
+
+Each format is one simulator plugged into a shared core, and each is validated against real Textract output kept in
+this repository.
 
 > Not affiliated with Amazon Web Services. "Amazon Textract" is a trademark of Amazon.com, Inc. or its affiliates.
 
 ## Install
 
 ```bash
-pip install git+https://github.com/phungmanhcuong/aws-textract-simulator
+pip install "aws-textract-simulator[pdf] @ git+https://github.com/phungmanhcuong/aws-textract-simulator"
 ```
 
-Python 3.10+, one dependency (`python-docx`).
+Python 3.10+. `.docx` needs only `python-docx`; the `pdf` extra adds `pdfplumber` (MIT).
 
 ## Use
 
@@ -27,6 +30,7 @@ resp = analyze_document("contract.docx")                       # like GetDocumen
 resp = analyze_document("contract.docx", response="sync")      # like AnalyzeDocument: no Page field
 resp = analyze_document(data, filename="contract.docx")        # bytes or a file object work too
 resp = analyze_document("contract.docx", ["TABLES"])           # FeatureTypes subset
+resp = analyze_document("statement.pdf")                       # PDF: words from the text layer
 text = detect_document_text("contract.docx")                   # PAGE / LINE / WORD only
 pages = paginate(resp)                                         # GetDocumentAnalysis pages of 1,000 blocks + NextToken
 ```
@@ -43,22 +47,28 @@ from textract_simulator import UnsupportedFormatError, analyze_document
 
 def analyze(path):
     try:
-        return analyze_document(path)                           # .docx (and future formats)
-    except UnsupportedFormatError:                              # PDF / PNG / JPEG / TIFF: real Textract
+        return analyze_document(path, ocr_images=ocr)           # .docx, PDF (scanned pages via ocr)
+    except UnsupportedFormatError:                              # PNG / JPEG / TIFF: real Textract
         return analyze_with_textract(path)                      # your existing call
+
+def ocr(image_png: bytes) -> dict:                              # a scanned PDF page or a picture
+    return boto3.client("textract").analyze_document(Document={"Bytes": image_png},
+                                                     FeatureTypes=["LAYOUT", "TABLES"])
 ```
 
 The response feeds the usual parsers unchanged, e.g.
 `textractor.parsers.response_parser.parse(resp)` (amazon-textract-textractor) or `trp.Document(resp)`.
-Text inside embedded pictures is read only if you pass a reader:
-`analyze_document(path, ocr_images=lambda b: boto3.client("textract").detect_document_text(Document={"Bytes": b}))`.
+Text inside embedded pictures, and a PDF page without a text layer, are read only through `ocr_images`. A scanned
+page is rendered at 200 dpi and that page of the function's response is used as it is. Without the function, a PDF
+with such pages raises `UnsupportedFormatError`.
 
 ## Supported formats
 
 | Format | Status | Validation |
 |---|---|---|
 | `.docx` (Word 2007+) | supported | 10 documents / 27 pages against real Textract output of Word's PDF export ([findings](docs/real-textract-findings.md)) |
-| `.pdf` `.png` `.jpg` `.tiff` | refused | Textract reads them natively: call Textract |
+| `.pdf` | supported (`[pdf]` extra) | text layer + layout; 30 Word PDFs / 64 pages against real Textract output of the same PDFs, and a fresh round of Word and reportlab PDFs ([benchmark](benchmarks/docx_vs_pdf_textract/RESULTS.md)) |
+| `.png` `.jpg` `.tiff` | refused | images: call Textract |
 | others | not yet | see [adding a format](docs/adding-a-format.md); a format is listed only after the same real-output validation |
 
 ## How close is it to real Textract?

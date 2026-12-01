@@ -158,11 +158,13 @@ def layout_items(blocks: list, B: dict) -> list:
     return [(b["BlockType"][7:], norm(text_of(b, B)), b) for b in blocks if b["BlockType"].startswith("LAYOUT_")]
 
 
-def best_match(text: str, cands: list):
+def best_match(text: str, cands: list, prefer: Optional[str] = None):
+    """The candidate (kind, text, block) whose text is most like `text`; on a tie the one of kind `prefer` (a list
+    of one item has the same text as its item)."""
     best, score = None, 0.0
     for kind, t, b in cands:
         s = difflib.SequenceMatcher(None, text, t, autojunk=False).ratio() if text and t else 0.0
-        if s > score:
+        if s > score or (best is not None and s == score and prefer and kind == prefer and best[0] != prefer):
             best, score = (kind, t, b), s
     return best, score
 
@@ -223,7 +225,7 @@ def agreement(simulated: dict, real_pages: list) -> tuple:
         for kind, t, b in layout_items(r, RB):
             if kind == "LIST":          # judged through its items
                 continue
-            m, sc = best_match(t, olay) if t else (None, 0)
+            m, sc = best_match(t, olay, prefer=kind) if t else (None, 0)
             got = m[0] if (m and sc >= 0.6) else ("FIGURE" if kind == "FIGURE" and any(k == "FIGURE" for k, *_ in olay) else "-")
             s["layout_real"] += 1
             s["layout_match"] += int(got == kind)

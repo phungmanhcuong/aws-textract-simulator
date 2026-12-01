@@ -1,0 +1,808 @@
+"""Lay PDF pages out into the page model that core.emit turns into Textract blocks.
+
+The text and its positions come from the PDF; this module decides how Textract groups them: header and footer zones,
+LINEs, tables (from rulings, or from column-aligned rows), paragraphs and their layout classes, figures and checkboxes.
+"""
+from __future__ import annotations
+
+import collections
+import re
+from dataclasses import dataclass, field
+from typing import Optional
+
+from ...core.fonts import _checkbox, _Font, _ink
+from ...core.model import TableInfo, _CellOut, _LineOut, _Page, _Rec, _SelOut, _TableOut, _WordOut
+from ...core.ocr import reading_kind
+from .reader import BULLETS, PdfPage, PdfWord
+
+GAP = 1.8           # a gap wider than this many font sizes starts a new LINE (as in the .docx layout)
+SNAP = 2.5          # rulings closer than this (pt) are one line
+JOIN = 4.0          # collinear ruling pieces this close join up, and a line ending this close to another touches it
+                    # (Word draws some cell borders as pieces with 2.9 pt gaps that start 2.7 pt off the row line)
+PAGE_NO = re.compile(r"^\s*(page\s+)?\d{1,4}(\s*(of|/)\s*\d{1,4})?\s*$|^\s*-\s*\d{1,4}\s*-\s*$", re.I)
+NUM_LABEL = re.compile(r"^(\(?\d{1,3}[.)]|\d{1,3}(\.\d{1,3})+\.?|\(?[a-zA-Z][.)]|\([ivxlcdm]{1,6}\)|[ivxlcdm]{1,6}\.)$")
+CAPTION = re.compile(r"^(table|figure|exhibit|chart)\s+\d+", re.I)
+NOTE = re.compile(r"^(sources?|notes?)\s*:", re.I)
+BLANK = re.compile(r"_{3,}")       # a fill-in blank ("____" in a sign-off table is 4 long)
+LABEL = re.compile(r"^\s*([^:\n]{1,40}?)\s*:")
+
+
+@dataclass
+class _Sect:
+    page_w: float
+    page_h: float
+
+
+@dataclass
+class _Seg:
+    """Words of one visual row that Textract reads as one LINE (no wide gap and no "|" between them)."""
+    words: list                                     # PdfWord, left to right
+    marks: list = field(default_factory=list)       # (x0, top, x1, bottom) of bullets and "____" runs
+    bullet: bool = False
+    out: Optional[_LineOut] = None
+
+    @property
+    def x0(self):
+        return min([w.x0 for w in self.words] + [m[0] for m in self.marks])
+
+    @property
+    def x1(self):
+        return max([w.x1 for w in self.words] + [m[2] for m in self.marks])
+
+    @property
+    def top(self):
+        return min(w.top for w in self.words)
+
+    @property
+    def bottom(self):
+        return max(w.bottom for w in self.words)
+
+    @property
+    def base(self):
+        return max(w.base for w in self.words)
+
+    @property
+    def size(self):
+        return max(w.size for w in self.words)
+
+    @property
+    def bold(self):
+        n = sum(len(w.text) for w in self.words)
+        return n > 0 and sum(len(w.text) for w in self.words if w.bold) * 2 > n
+
+    @property
+    def text(self):
+        return " ".join(w.text for w in self.words)
+
+
+@dataclass
+class _Unit:
+    """LINEs that a paragraph takes together: one LINE, or a label and its value in a borderless table row."""
+    segs: list
+    key: Optional[tuple] = None     # (table, column pair) in a borderless table
+    row: int = 0
+
+    @property
+    def x0(self):
+        return min(s.x0 for s in self.segs)
+
+    @property
+    def base(self):
+        return max(s.base for s in self.segs)
+
+    @property
+    def size(self):
+        return max(s.size for s in self.segs)
+
+
+@dataclass
+class _Grid:
+    xs: list
+    ys: list
+    regions: list           # (r0, r1, c0, c1)
+    page: int
+
+    @property
+    def box(self):
+        return self.xs[0], self.ys[0], self.xs[-1], self.ys[-1]
+
+
+# ----------------------------------------------------------------------------------------------- rows and LINEs
+def _rows(words: list) -> list:
+    """Words grouped into visual rows by baseline, left to right."""
+    rows: list = []
+    for w in sorted(words, key=lambda w: (w.base, w.x0)):
+        for row in rows:
+            ref = row[0]
+            if abs(w.base - ref.base) <= 0.35 * max(w.size, ref.size) and w.top < ref.bottom and ref.top < w.bottom:
+                row.append(w)
+                break
+        else:
+            rows.append([w])
+    return [sorted(r, key=lambda w: w.x0) for r in sorted(rows, key=lambda r: min(w.base for w in r))]
+
+
+def _segments(row: list) -> list:
+    """A visual row cut into LINEs: a gap wider than 1.8 font sizes or a lone "|" starts a new LINE; bullets and
+    "____" runs are not WORDs (marks of the LINE they lead or follow)."""
+    segs: list = []
+    cur: Optional[_Seg] = None
+    pending_bullet = None
+    last_end, last_size = None, 0.0
+    for w in row:
+        if w.text and all(c in BULLETS for c in w.text):
+            pending_bullet = (w.x0, w.top, w.x1, w.bottom)
+            last_end = None
+            continue
+        kind, text = reading_kind(w.text)
+        if kind == "sep":
+            last_end = None
+            cur = None
+            continue
+        if kind == "blank":
+            if cur is not None:
+                cur.marks.append((w.x0, w.top, w.x1, w.bottom))
+            continue
+        if cur is None or pending_bullet is not None or last_end is None or w.x0 - last_end > GAP * max(w.size, last_size):
+            cur = _Seg([])
+            segs.append(cur)
+            if pending_bullet is not None:
+                cur.marks.append(pending_bullet)
+                cur.bullet = True
+                pending_bullet = None
+        cur.words.append(PdfWord(text, w.x0, w.x1, w.top, w.bottom, w.base, w.size, w.font, w.bold, w.italic))
+        last_end, last_size = w.x1, w.size
+    return [s for s in segs if s.words]
+
+
+def _line(seg: _Seg) -> _LineOut:
+    words = []
+    for w in seg.words:
+        f = _Font(w.size, w.font, w.bold, w.italic)
+        up, down = _ink(w.text, f)
+        words.append(_WordOut(w.text, w.x0, w.top, w.x1 - w.x0, w.bottom - w.top, ink=(w.base - up, up + down)))
+    out = _LineOut(words)
+    out.marks = list(seg.marks)
+    seg.out = out
+    return out
+
+
+# ----------------------------------------------------------------------------------------------- tables
+def _merge(segs: list, horizontal: bool) -> list:
+    out: list = []
+    for s in sorted(segs, key=lambda s: s.pos):
+        group = [g for g in out if abs(g[0] - s.pos) <= SNAP and s.a <= g[2] + JOIN and g[1] <= s.b + JOIN]
+        if group:
+            g = group[0]
+            g[0], g[1], g[2] = (g[0] + s.pos) / 2, min(g[1], s.a), max(g[2], s.b)
+        else:
+            out.append([s.pos, s.a, s.b])
+    return out
+
+
+def _cluster(values: list, tol: float = SNAP) -> list:
+    out: list = []
+    for v in sorted(values):
+        if out and v - out[-1][-1] <= tol:
+            out[-1].append(v)
+        else:
+            out.append([v])
+    return [sum(g) / len(g) for g in out]
+
+
+def _grids(pg: PdfPage) -> list:
+    """Tables drawn with rulings: connected horizontal and vertical lines give the grid; a missing edge between two
+    grid units merges them into one cell."""
+    hs, vs = _merge(pg.hsegs, True), _merge(pg.vsegs, False)
+    touch = lambda h, v: h[1] - JOIN <= v[0] <= h[2] + JOIN and v[1] - JOIN <= h[0] <= v[2] + JOIN
+    seen_h, grids = set(), []
+    for i in range(len(hs)):
+        if i in seen_h:
+            continue
+        comp_h, comp_v, todo = {i}, set(), [("h", i)]
+        while todo:
+            kind, k = todo.pop()
+            if kind == "h":
+                for j, v in enumerate(vs):
+                    if j not in comp_v and touch(hs[k], v):
+                        comp_v.add(j)
+                        todo.append(("v", j))
+            else:
+                for j, h in enumerate(hs):
+                    if j not in comp_h and touch(h, vs[k]):
+                        comp_h.add(j)
+                        todo.append(("h", j))
+        seen_h |= comp_h
+        ys = _cluster([hs[k][0] for k in comp_h])
+        xs = _cluster([vs[k][0] for k in comp_v])
+        if len(xs) < 2 or len(ys) < 2 or (len(xs) - 1) * (len(ys) - 1) < 2:
+            continue
+        H = [hs[k] for k in comp_h]
+        V = [vs[k] for k in comp_v]
+
+        def covered(segs, pos, a, b):
+            need = (b - a) * 0.6
+            return any(abs(s[0] - pos) <= SNAP and min(s[2], b) - max(s[1], a) >= need for s in segs)
+
+        nr, nc = len(ys) - 1, len(xs) - 1
+        parent = list(range(nr * nc))
+
+        def find(u):
+            while parent[u] != u:
+                parent[u] = parent[parent[u]]
+                u = parent[u]
+            return u
+
+        for r in range(nr):
+            for c in range(nc):
+                if c + 1 < nc and not covered(V, xs[c + 1], ys[r], ys[r + 1]):
+                    parent[find(r * nc + c + 1)] = find(r * nc + c)
+                if r + 1 < nr and not covered(H, ys[r + 1], xs[c], xs[c + 1]):
+                    parent[find((r + 1) * nc + c)] = find(r * nc + c)
+        groups = collections.defaultdict(list)
+        for u in range(nr * nc):
+            groups[find(u)].append(u)
+        regions = []
+        for units in groups.values():
+            rr = [u // nc for u in units]
+            cc = [u % nc for u in units]
+            regions.append((min(rr), max(rr) + 1, min(cc), max(cc) + 1))
+        if len(regions) < 2:
+            continue
+        grids.append(_Grid(xs, ys, sorted(regions), pg.idx))
+    return grids
+
+
+def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
+    """Borderless tables: two or more consecutive rows of two or more LINEs whose left edges share column starts."""
+    cand = []
+    for row in rows:
+        segs = _segments(row)
+        cand.append((row, segs))
+    grids, i = [], 0
+    while i < len(cand):
+        row, segs = cand[i]
+        if len(segs) < 2 or any(s.bullet for s in segs):
+            i += 1
+            continue
+        block = [(row, segs)]
+        cols = [s.x0 for s in segs]
+        j = i + 1
+        while j < len(cand):
+            r2, s2 = cand[j]
+            prev = block[-1][0]
+            pitch = min(w.base for w in r2) - max(w.base for w in prev)
+            if len(s2) < 2 or pitch > 3.2 * max(w.size for w in r2):
+                break
+            shared = sum(any(abs(s.x0 - c) <= 4.0 for c in cols) for s in s2)
+            if shared < 2 or shared < len(s2) - 1:
+                break
+            cols = sorted(set(cols) | {s.x0 for s in s2 if not any(abs(s.x0 - c) <= 4.0 for c in cols)})
+            block.append((r2, s2))
+            j += 1
+        if len(block) >= 2:
+            starts = _cluster([s.x0 for _, ss in block for s in ss], 4.0)
+            # two columns of running text are not a table: some column must hold short cells
+            widths = collections.defaultdict(list)
+            for _, ss in block:
+                for s in ss:
+                    widths[min(range(len(starts)), key=lambda k: abs(starts[k] - s.x0))].append(s.x1 - s.x0)
+            short = any(sorted(v)[len(v) // 2] < 0.3 * pg.width for v in widths.values())
+            if len(starts) >= 2 and short:
+                top = min(w.top for r, _ in block for w in r) - 2.0
+                bottom = max(w.bottom for r, _ in block for w in r) + 2.0
+                xs = [starts[0] - 2.0] + [(starts[k] - 2.0) for k in range(1, len(starts))] + \
+                     [max(s.x1 for _, ss in block for s in ss) + 2.0]
+                ys = [top]
+                for (r1, _), (r2, _) in zip(block, block[1:]):
+                    ys.append((max(w.bottom for w in r1) + min(w.top for w in r2)) / 2)
+                ys.append(bottom)
+                regions = [(r, r + 1, c, c + 1) for r in range(len(ys) - 1) for c in range(len(xs) - 1)]
+                g = _Grid(xs, ys, regions, pg.idx)
+                if not any(_overlap(g.box, t.box) for t in taken):
+                    grids.append(g)
+        i = j if len(block) >= 2 else i + 1
+    return grids
+
+
+def _inside_word(w: _WordOut, s: "_Seg") -> bool:
+    return s.out is not None and w in s.out.words
+
+
+def _overlap(a, b) -> bool:
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+def _inside(w, box) -> bool:
+    cx, cy = (w.x0 + w.x1) / 2, (w.top + w.bottom) / 2
+    return box[0] - 1 <= cx <= box[2] + 1 and box[1] - 1 <= cy <= box[3] + 1
+
+
+# ----------------------------------------------------------------------------------------------- page layout
+class _PdfLayout:
+    def __init__(self, pdf_pages: list):
+        self.src = pdf_pages
+        self.pages: list = []
+        sizes = collections.Counter()
+        for p in pdf_pages:
+            for w in p.words:
+                sizes[round(w.size * 2) / 2] += len(w.text)
+        self.body_size = sizes.most_common(1)[0][0] if sizes else 11.0
+        self.title_used = False
+        self.group_ids = iter(range(1, 1 << 30))
+
+    # zones ------------------------------------------------------------------------------------
+    def _zone_keys(self) -> collections.Counter:
+        """How many pages print each header/footer candidate (same band, same height, digits masked)."""
+        seen = collections.Counter()
+        for p in self.src:
+            keys = set()
+            for row in _rows(p.words):
+                for s in _segments(row):
+                    k = self._key(s, p)
+                    if k:
+                        keys.add(k)
+            seen.update(keys)
+        return seen
+
+    @staticmethod
+    def _key(s: _Seg, p: PdfPage):
+        """Header/footer candidate: band, distance from that page edge (so portrait and landscape pages agree), text
+        with digits masked."""
+        band = "head" if s.bottom <= 0.16 * p.height else "foot" if s.top >= 0.85 * p.height else None
+        if band is None:
+            return None
+        edge = s.top if band == "head" else p.height - s.bottom
+        return band, round(edge / 4), re.sub(r"\d+", "#", s.text.lower())
+
+    def _row_zone(self, segs: list, p: PdfPage, repeats: collections.Counter) -> str:
+        """A visual row is header or footer only when all its LINEs are."""
+        zones = {self._zone(s, p, repeats) for s in segs}
+        return "body" if ("body" in zones or not zones) else zones.pop()
+
+    def _zone(self, s: _Seg, p: PdfPage, repeats: collections.Counter) -> str:
+        k = self._key(s, p)
+        if k is None:
+            return "body"
+        band = k[0]
+        if len(self.src) > 1 and repeats[k] >= 2:
+            return band
+        if PAGE_NO.match(s.text) and (s.top >= 0.88 * p.height or s.bottom <= 0.08 * p.height):
+            return band
+        # footnotes: small print at the foot of the page (real Textract: LAYOUT_FOOTER)
+        if band == "foot" and s.size <= 0.92 * self.body_size:
+            return band
+        # by position alone only on a single page or page 1 (real headers on single pages end above 7.5% of the page,
+        # titles below it); on later pages a line at the top is a heading or list item that moved there
+        if len(self.src) == 1 or p.idx == 0:
+            if band == "head" and s.bottom <= 0.075 * p.height:
+                return "head"
+            if band == "foot" and s.top >= 0.93 * p.height:
+                return "foot"
+        return "body"
+
+    # build ------------------------------------------------------------------------------------
+    def run(self) -> list:
+        repeats = self._zone_keys()
+        prev_grid = None
+        for p in self.src:
+            page = _Page(p.idx, _Sect(p.width, p.height), p.idx + 1, 0, p.idx == 0)
+            self.pages.append(page)
+            ruled = _grids(p)
+            rest = [w for w in p.words if not any(_inside(w, g.box) for g in ruled)]
+            body_rows = [row for row in _rows(rest) if self._row_zone(_segments(row), p, repeats) == "body"]
+            free = _aligned_grids(body_rows, p, ruled)
+            # LINEs outside ruled tables, by zone (a borderless table's text is also running text for LAYOUT)
+            segs_by_zone = {"head": [], "body": [], "foot": []}
+            for row in _rows(rest):
+                segs = _segments(row)
+                z = self._row_zone(segs, p, repeats)
+                for s in segs:
+                    page.lines[z].append(_line(s))
+                    segs_by_zone[z].append(s)
+            tables = []
+            for g in sorted(ruled + free, key=lambda g: (g.ys[0], g.xs[0])):
+                if any(g is f for f in free):
+                    tables.append(self._free_table(g, p, page, segs_by_zone["body"]))
+                else:
+                    tables.append(self._table(g, p, page, prev_grid))
+            prev_grid = next((t for t in reversed(tables) if t["ruled"]), None)
+            # a borderless label/value grid is running text for LAYOUT; a borderless data table or signature grid
+            # gets its own layout blocks, like a ruled one
+            kv = [t["grid"] for t in tables if t["kind"] == "kv"]
+            own = [t for t in tables if t["kind"] in ("data", "form") and not t["ruled"]]
+            taken = {id(s) for t in own for s in segs_by_zone["body"] if _inside(s, t["box"])}
+            # paragraphs and roles
+            body = self._paragraphs(self._units([s for s in segs_by_zone["body"] if id(s) not in taken], kv))
+            paras = {"body": body}
+            for z in ("head", "foot"):
+                paras[z] = self._paragraphs([_Unit([s]) for s in segs_by_zone[z]])
+            for z in ("head", "foot"):
+                for para, _ in paras[z]:
+                    text = " ".join(s.text for s in para)
+                    kind = "PAGE_NUMBER" if PAGE_NO.match(text) else ("HEADER" if z == "head" else "FOOTER")
+                    page.recs[z].append(_Rec(kind, [s.out for s in para]))
+            items = [("p", pa) for pa in body] + [("t", t) for t in tables if t["ruled"] or t["kind"] != "kv"]
+            items += [("f", im) for im in p.images if (im[2] - im[0]) >= 12 and (im[3] - im[1]) >= 12]
+            kinds = {}
+            for kind, it in self._reading_order(items, p):
+                if kind == "p":
+                    recs = self._para_recs(it[0], p, it[1])
+                    kinds[id(it[0])] = recs[0].kind
+                    page.recs["body"].extend(recs)
+                elif kind == "t":
+                    page.recs["body"].extend(self._table_recs(it))
+                else:
+                    page.recs["body"].append(_Rec("FIGURE", [], (it[0], it[1], it[2] - it[0], it[3] - it[1])))
+            self._mark_form_runs(page.recs["body"])
+            self._titles_and_footers([(pa, kinds.get(id(pa), "TEXT")) for pa, _ in body], paras["head"], tables, page)
+        return self.pages
+
+    def _table(self, g: _Grid, p: PdfPage, page: _Page, prev):
+        words = [w for w in p.words if _inside(w, g.box)]
+        info = TableInfo()
+        first = True
+        if prev is not None and prev["grid"].page == g.page - 1 and len(prev["grid"].xs) == len(g.xs) and \
+                all(abs(a - b) <= 2.0 for a, b in zip(prev["grid"].xs, g.xs)) and g.ys[0] <= 0.25 * p.height:
+            info, first = prev["out"].info, False
+            prev["out"].last = False
+        cells, lines = [], []
+        unit_of = {}
+        for k, (r0, r1, c0, c1) in enumerate(g.regions):
+            for r in range(r0, r1):
+                for c in range(c0, c1):
+                    unit_of[(r, c)] = k
+        by_region = collections.defaultdict(list)
+        for w in words:
+            cx, cy = (w.x0 + w.x1) / 2, (w.top + w.bottom) / 2
+            r = max(0, min(len(g.ys) - 2, next((i for i in range(len(g.ys) - 1) if cy < g.ys[i + 1]), len(g.ys) - 2)))
+            c = max(0, min(len(g.xs) - 2, next((i for i in range(len(g.xs) - 1) if cx < g.xs[i + 1]), len(g.xs) - 2)))
+            by_region[unit_of.get((r, c), 0)].append(w)
+        for k, (r0, r1, c0, c1) in enumerate(g.regions):
+            x, y = g.xs[c0], g.ys[r0]
+            w_, h_ = g.xs[c1] - x, g.ys[r1] - y
+            cell = _CellOut(x, y, w_, h_, r0, r1 - r0, False, None)
+            cell_words = by_region.get(k, [])
+            for row in _rows(cell_words):
+                for s in _segments(row):
+                    out = _line(s)
+                    page.lines["body"].append(out)
+                    lines.append(out)
+                    cell.words.extend(out.words)
+            texts = [w for w in cell_words if w.text.strip()]
+            cell.bold = bool(texts) and all(w.bold for w in texts)
+            area = max(w_ * h_, 1.0)
+            cell.shaded = any(f.tinted and max(0.0, min(f.x1, x + w_) - max(f.x0, x)) *
+                              max(0.0, min(f.bottom, y + h_) - max(f.top, y)) >= 0.5 * area for f in p.fills)
+            for cb in p.checkboxes:
+                if x <= (cb.x0 + cb.x1) / 2 <= x + w_ and y <= (cb.top + cb.bottom) / 2 <= y + h_:
+                    cell.sels.append(self._selection(cb))
+            cells.append(cell)
+        to = _TableOut(info, cells, list(g.ys), first, True, lines)
+        if not first and prev is not None:
+            a = [_cell_key(c) for c in prev["out"].cells if c.row == 0]
+            b = [_cell_key(c) for c in cells if c.row == 0]
+            if a and a == b:
+                info.first_row_styled = True
+                for c in prev["out"].cells + cells:
+                    if c.row == 0:
+                        c.header = True
+        page.tables.append(to)
+        texts = " ".join(w.text for w in words)
+        form = bool(BLANK.search(texts))
+        if form:
+            # a signature table has no column header row in real output (2 of 2), even with a bold first row
+            for c in cells:
+                c.bold = c.shaded = False
+        return {"grid": g, "out": to, "lines": lines, "form": form, "page": page,
+                "box": g.box, "cells": cells, "ruled": True, "kind": "form" if form else "data"}
+
+    def _free_table(self, g: _Grid, p: PdfPage, page: _Page, segs: list) -> dict:
+        """A borderless table: a TABLE over the LINEs already laid out as running text (its layout blocks are
+        LAYOUT_TEXT in real output, not LAYOUT_TABLE)."""
+        lines = [s.out for s in segs if s.out is not None and _inside(s, g.box)]
+        cells = []
+        for r0, r1, c0, c1 in g.regions:
+            x, y = g.xs[c0], g.ys[r0]
+            w_, h_ = g.xs[c1] - x, g.ys[r1] - y
+            cell = _CellOut(x, y, w_, h_, r0, r1 - r0, False, None)
+            for ln in lines:
+                for wd in ln.words:
+                    if x <= wd.x + wd.w / 2 <= x + w_ and y <= wd.y + wd.h / 2 <= y + h_:
+                        cell.words.append(wd)
+            cell.bold = False
+            for cb in p.checkboxes:
+                if x <= (cb.x0 + cb.x1) / 2 <= x + w_ and y <= (cb.top + cb.bottom) / 2 <= y + h_:
+                    cell.sels.append(self._selection(cb))
+            cells.append(cell)
+        to = _TableOut(TableInfo(), cells, list(g.ys), True, True, lines)
+        page.tables.append(to)
+        inside = [s for s in segs if _inside(s, g.box)]
+        form = any(BLANK.search(s.text) or any((m[2] - m[0]) > 20 for m in s.marks) for s in inside)
+        ncols = len(g.xs) - 1
+        labels = [s for s in inside if ncols % 2 == 0 and
+                  max((i for i in range(ncols) if s.x0 >= g.xs[i] - 1.0), default=0) % 2 == 0]
+        label_like = sum(s.text.rstrip().endswith(":") or s.bold for s in labels)
+        kind = "form" if form else "kv" if labels and label_like >= 0.6 * len(labels) else "data"
+        for c in cells:
+            texts = [w for w in c.words]
+            c.bold = not form and bool(texts) and all(any(s.bold for s in inside if _inside_word(w, s)) for w in texts)
+        return {"grid": g, "out": to, "lines": lines, "form": form, "page": page, "box": g.box, "cells": cells,
+                "ruled": False, "kind": kind}
+
+    @staticmethod
+    def _selection(cb) -> _SelOut:
+        if cb.base is not None and cb.size:
+            _, bearing, top, bw, bh, _, _ = _checkbox(_Font(cb.size, cb.font))
+            return _SelOut(cb.x0 + bearing * cb.size, cb.base - top * cb.size, bw * cb.size, bh * cb.size, cb.checked)
+        return _SelOut(cb.x0, cb.top, cb.x1 - cb.x0, cb.bottom - cb.top, cb.checked)
+
+    # paragraphs -------------------------------------------------------------------------------
+    @staticmethod
+    def _units(segs: list, free: list) -> list:
+        """What paragraphs are built from: one LINE each, except in a borderless table, where a label LINE and the
+        value LINE beside it (column pairs 1-2, 3-4, ... of a table with an even number of columns) are one unit;
+        real Textract stacks such pairs row after row into one LAYOUT_TEXT ("Patient Name: Marcus Vance Date of
+        Birth: ...")."""
+        loc = {}
+        for gi, g in enumerate(free):
+            pairs = (len(g.xs) - 1) % 2 == 0
+            for s in segs:
+                if _inside(s, g.box):
+                    cy = (s.top + s.bottom) / 2
+                    r = next((i for i in range(len(g.ys) - 1) if cy < g.ys[i + 1]), len(g.ys) - 2)
+                    c = max(0, max((i for i in range(len(g.xs) - 1) if s.x0 >= g.xs[i] - 1.0), default=0))
+                    loc[id(s)] = (gi, r, c // 2 if pairs else c)
+        units, used = [], set()
+        for s in sorted(segs, key=lambda s: (s.base, s.x0)):
+            if id(s) in used:
+                continue
+            if id(s) in loc:
+                gi, r, k = loc[id(s)]
+                mates = sorted((t for t in segs if loc.get(id(t)) == (gi, r, k) and id(t) not in used), key=lambda t: t.x0)
+                used.update(id(t) for t in mates)
+                units.append(_Unit(mates, (gi, k), r))
+            else:
+                used.add(id(s))
+                units.append(_Unit([s]))
+        return units
+
+    def _paragraphs(self, units: list) -> list:
+        """(LINEs, in a borderless table) per paragraph: LINEs in the same column with a normal line pitch and the
+        same font; a list item's wrapped lines start where its text starts; table pairs stack row after row. A line
+        continues the one above only if its first word would not have fitted at the end of that line."""
+        flat = [s for u in units for s in u.segs]
+
+        def right_edge(x0: float) -> float:
+            return max((s.x1 for s in flat if abs(s.x0 - x0) <= 3.0), default=0.0)
+
+        def wrapped(last: _Seg, s: _Seg, start: float) -> bool:
+            first = s.words[0]
+            room = max(right_edge(last.x0), right_edge(start)) - last.x1
+            return room < 0.25 * first.size + (first.x1 - first.x0) + 1.0
+
+        paras: list = []
+        for u in sorted(units, key=lambda u: (u.base, u.x0)):
+            best = None
+            for para in paras:
+                last = para[-1]
+                pitch = u.base - last.base
+                if not (0 < pitch <= 1.62 * max(u.size, last.size)):
+                    continue
+                if u.key is not None or last.key is not None:
+                    if u.key == last.key and u.row == last.row + 1 and (best is None or last.base > best[-1].base):
+                        best = para
+                    continue
+                s, ls = u.segs[0], last.segs[0]
+                if abs(s.size - ls.size) > 0.6 or s.bold != ls.bold or s.bullet or _numbered(s):
+                    continue
+                if min(s.x1, ls.x1) - max(s.x0, ls.x0) <= 0:
+                    continue
+                start = _text_start(para[0].segs[0])
+                if (abs(s.x0 - ls.x0) <= 3.0 or abs(s.x0 - start) <= 3.0) and wrapped(last.segs[-1], s, start):
+                    if best is None or last.base > best[-1].base:
+                        best = para
+            if best is not None:
+                best.append(u)
+            else:
+                paras.append([u])
+        return [([s for u in para for s in u.segs], para[0].key is not None) for para in paras]
+
+    def _para_recs(self, para: list, p: PdfPage, in_table: bool = False) -> list:
+        text = " ".join(s.text for s in para).strip()
+        lines = [s.out for s in para]
+        first = para[0]
+        if in_table:
+            return [_Rec("TEXT", lines)]
+        if first.bullet:
+            return [_Rec("LIST_ITEM", lines)]
+        words = text.split()
+        big = first.size >= 1.15 * self.body_size
+        if len(para) == 1 and 0 < len(words) <= 12 and text[-1:] not in ".:;," and (first.bold or big) \
+                and not CAPTION.match(text) and not _form_line(first):
+            # a numbered heading ("1. Executive Summary") is a section header, not a list item (4 of 4)
+            if p.idx == 0 and not self.title_used and not self._body_seen:
+                self.title_used = True
+                return [_Rec("TITLE", lines)]
+            return [_Rec("SECTION_HEADER", lines)]
+        if _numbered(first):
+            return [_Rec("LIST_ITEM", lines)]
+        if p.idx == 0:
+            self._body_seen = True
+        rec = _Rec("TEXT", lines)
+        rec.form = len(para) == 1 and _form_line(first)
+        rec.blank = bool(BLANK.search(text)) or any(m for s in para for m in s.marks if (m[2] - m[0]) > 20)
+        return [rec]
+
+    _body_seen = False
+
+    def _table_recs(self, t: dict) -> list:
+        if not t["form"]:
+            box = t["box"]
+            return [_Rec("TABLE", t["lines"], (box[0], box[1], box[2] - box[0], box[3] - box[1]))]
+        # a signature table: party names as section headers, the rest one key/value block (as real Textract)
+        recs = []
+        for c in sorted(t["cells"], key=lambda c: (c.row, c.x)):
+            ls = [ln for ln in t["lines"] if ln.words and ln.words[0] in c.words]
+            if not ls:
+                continue
+            text = " ".join(w.text for ln in ls for w in ln.words)
+            bold = c.bold and len(text.split()) <= 12 and text[-1:] not in ".:;,"
+            recs.append(_Rec("SECTION_HEADER" if bold else "KEY_VALUE", ls))
+        return recs
+
+    def _mark_form_runs(self, recs: list):
+        """Stacked "Label: value" lines form one block: LAYOUT_KEY_VALUE when the run holds a "____" blank, else
+        one LAYOUT_TEXT (the .docx rule, from real Textract output)."""
+        i = 0
+        while i < len(recs):
+            if not getattr(recs[i], "form", False) and not (recs[i].kind == "TEXT" and getattr(recs[i], "blank", False)):
+                i += 1
+                continue
+            j = i
+            while j < len(recs) and recs[j].kind == "TEXT" and (getattr(recs[j], "form", False)
+                                                               or getattr(recs[j], "blank", False)):
+                j += 1
+            run = recs[i:j]
+            blank = any(getattr(r, "blank", False) for r in run)
+            if len(run) >= 2 or blank:
+                gid = next(self.group_ids)
+                for r in run:
+                    r.group = gid
+                    if blank:
+                        r.kind = "KEY_VALUE"
+            i = max(j, i + 1)
+
+    def _titles_and_footers(self, paras: list, head: list, tables: list, page: _Page):
+        """TABLE_TITLE as in real output on these PDFs: the section heading above the table together with the
+        paragraph between them (an intro sentence or a "Table N" caption); a lone heading or caption directly above;
+        none under the document's title; for a table at the top of a page, the page header just above it.
+        TABLE_FOOTER: a "Source:" / "Note:" paragraph directly below."""
+        for t in tables:
+            x0, top, x1, bottom = t["box"]
+            near = lambda pa: min(pa[-1].x1, x1) > max(pa[0].x0, x0) or min(s.x1 for s in pa) > x0
+            above = sorted([(pa, k) for pa, k in paras if pa[-1].bottom <= top + 2 and near(pa)],
+                           key=lambda pk: -pk[0][-1].bottom)
+            title = None
+            if above:
+                p1, k1 = above[0]
+                gap1 = top - p1[-1].bottom
+                p2, k2 = above[1] if len(above) > 1 else (None, None)
+                if gap1 <= 4.0 * p1[-1].size:
+                    if k1 == "TITLE":
+                        title = None
+                    elif k1 == "SECTION_HEADER":
+                        title = p1
+                    elif p2 is not None and k2 == "SECTION_HEADER" and p1[0].top - p2[-1].bottom <= 4.0 * p1[0].size \
+                            and len(p1) <= 4:
+                        title = p2 + p1
+                    elif CAPTION.match(p1[0].text):
+                        title = p1
+            if title is None and not above and top <= 0.2 * page.ph and head:
+                lines = [s for pa, _ in head for s in pa if s.bottom <= top + 2 and top - s.bottom <= 60]
+                if lines:
+                    title = lines
+            placed = t["out"].info.title_placed or []
+            if title is not None and not any(pg is page for pg, _ in placed):
+                t["out"].info.title_placed = placed + [(page, [s.out for s in title])]
+            below = sorted([pa for pa, _ in paras if pa[0].top >= bottom - 2], key=lambda pa: pa[0].top)
+            if below and below[0][0].top - bottom <= 3.0 * below[0][0].size and NOTE.match(below[0][0].text):
+                t["out"].info.footer_placed = [(page, [s.out for s in below[0]])]
+
+    @staticmethod
+    def _reading_order(items: list, p: PdfPage) -> list:
+        """Layout blocks in reading order: top to bottom; side-by-side blocks in a band of columns are read column by
+        column (left column first), as real Textract orders layout blocks."""
+        def box(kind, it):
+            if kind == "p":
+                segs = it[0]
+                return min(s.x0 for s in segs), min(s.top for s in segs), max(s.x1 for s in segs), \
+                    max(s.bottom for s in segs)
+            if kind == "t":
+                return it["box"]
+            return it
+        boxed = sorted(((box(k, it), k, it) for k, it in items), key=lambda b: (b[0][1], b[0][0]))
+        out, band = [], []
+        width = max(1.0, max((b[0][2] for b in boxed), default=1.0) - min((b[0][0] for b in boxed), default=0.0))
+
+        def flush():
+            if not band:
+                return
+            mid = p.width / 2
+            left = [b for b in band if b[0][2] <= mid + 12]
+            right = [b for b in band if b not in left]
+            if left and right and all(r[0][0] >= mid - 12 for r in right):
+                out.extend(sorted(left, key=lambda b: b[0][1]) + sorted(right, key=lambda b: b[0][1]))
+            else:
+                out.extend(sorted(band, key=lambda b: (b[0][1], b[0][0])))
+            band.clear()
+
+        for b in boxed:
+            full = (b[0][2] - b[0][0]) >= 0.55 * width
+            if full:
+                flush()
+                out.append(b)
+            else:
+                band.append(b)
+        flush()
+        return [(k, it) for _, k, it in out]
+
+
+def _cell_key(c: _CellOut) -> str:
+    return " ".join(w.text for w in c.words)
+
+
+def _numbered(s: _Seg) -> bool:
+    if len(s.words) < 2:
+        return False
+    a, b = s.words[0], s.words[1]
+    return bool(NUM_LABEL.match(a.text)) and b.x0 - a.x1 >= 3.0
+
+
+def _text_start(s: _Seg) -> float:
+    """Where a list item's text starts (after its label), for its wrapped lines."""
+    if s.bullet:
+        return s.words[0].x0
+    if _numbered(s):
+        return s.words[1].x0
+    return s.x0
+
+
+def _form_line(s: _Seg) -> bool:
+    """A "Label: value" line with a bold label of at most three words and a plain value, or a "____" blank."""
+    text = s.text
+    if BLANK.search(text) or any((m[2] - m[0]) > 20 for m in s.marks):
+        return True
+    m = LABEL.match(text)
+    if not m or len(m.group(1).split()) > 3:
+        return False
+    n = len(m.group(0).split())
+    label, value = s.words[:n], s.words[n:]
+    return bool(label) and all(w.bold for w in label) and bool(value) and not all(w.bold for w in value)
+
+
+def ocr_lines(resp: dict, box: tuple) -> list:
+    """LINEs of a Textract response for a picture, placed into the picture's box on the page (x0, top, x1, bottom)."""
+    by_id = {b["Id"]: b for b in resp.get("Blocks", [])}
+    x0, top, x1, bottom = box
+    w, h = x1 - x0, bottom - top
+    outs = []
+    for b in resp.get("Blocks", []):
+        if b.get("BlockType") != "LINE":
+            continue
+        words = []
+        for rel in b.get("Relationships") or []:
+            if rel.get("Type") != "CHILD":
+                continue
+            for wid in rel["Ids"]:
+                wb = by_id.get(wid)
+                if wb and wb.get("BlockType") == "WORD":
+                    bb = wb["Geometry"]["BoundingBox"]
+                    words.append(_WordOut(wb.get("Text", ""), x0 + bb["Left"] * w, top + bb["Top"] * h,
+                                          bb["Width"] * w, bb["Height"] * h))
+        if words:
+            outs.append(_LineOut(words))
+    return outs
+
+
+__all__ = ["_PdfLayout", "ocr_lines"]

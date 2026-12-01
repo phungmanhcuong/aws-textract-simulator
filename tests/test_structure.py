@@ -71,9 +71,11 @@ def test_format_detection():
     assert "docx" in supported_formats()
     data = doc_path("invoice").read_bytes()
     assert json.dumps(analyze_document(data)) == json.dumps(analyze_docx(doc_path("invoice")))
-    for payload, filename in ((b"%PDF-1.7", None), (b"\x89PNG\r\n", None), (b"abc", "scan.tiff"), (b"abc", None)):
+    # images go to Textract; PDF is a format of its own now (tests/test_pdf.py)
+    for payload, filename in ((b"\x89PNG\r\n", None), (b"abc", "scan.tiff"), (b"abc", "photo.jpg"), (b"abc", None)):
         with pytest.raises(UnsupportedFormatError):
             analyze_document(payload, filename=filename)
+    assert "pdf" in supported_formats()
 
 
 def test_must_fail_checks_are_caught():

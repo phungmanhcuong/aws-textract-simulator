@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Score two routes to Textract-shaped output for .docx files against ground truth that neither route produced.
 
-  simulator   analyze_document(<doc>.docx, response="sync") from this package: reads the .docx
-  PDF route   real Amazon Textract AnalyzeDocument (FeatureTypes LAYOUT + TABLES) on the PDF Microsoft Word exports
-              from the same .docx, one synchronous call per page (responses in real/)
+  simulator       analyze_document(<doc>.docx, response="sync") from this package: reads the .docx
+  PDF simulator   analyze_document(<doc>.pdf, response="sync"): reads the PDF's text layer
+  PDF route       real Amazon Textract AnalyzeDocument (FeatureTypes LAYOUT + TABLES) on the same PDF, one
+                  synchronous call per page (responses in real/)
+Each simulator is compared with the PDF route; a document that exists only as a PDF has no .docx comparison.
 
 Each round<N>/ folder holds one batch of test documents (documents/, the Word PDFs in pdf/, the PDF route's responses
 in real/, the generators in generators/) and its ground truth:
@@ -330,28 +332,41 @@ def round_docs(rd: Path) -> list:
 
 
 def score_round(rd: Path) -> dict:
-    return score_set(round_docs(rd), rd / "documents", rd / "truth", rd / "real", True)
+    return score_set(round_docs(rd), rd / "documents", rd / "truth", rd / "real", True, rd / "pdf")
 
 
-def score_set(names: list, docx_dir: Path, layer_dir: Path, real_dir: Path, with_truth: bool) -> dict:
+def _timed(path: Path):
+    t0 = time.perf_counter()
+    resp = simulator_response(path)
+    return resp, time.perf_counter() - t0
+
+
+def score_set(names: list, docx_dir: Path, layer_dir: Path, real_dir: Path, with_truth: bool,
+              pdf_dir: Path = None) -> dict:
     rows = {}
     for name in names:
         layer = json.loads((layer_dir / f"{name}.text.json").read_text())
         truth = json.loads((layer_dir / f"{name}.truth.json").read_text()) if with_truth else None
-        t0 = time.perf_counter()
-        sim = simulator_response(docx_dir / f"{name}.docx")
-        secs = time.perf_counter() - t0
-        rows[name] = {"simulator": measure(sim, layer, truth),
-                      "pdf_route": measure(pdf_route_response(name, real_dir), layer, truth),
-                      "pages": len(layer["pages"]), "simulator_seconds": secs}
+        row = {"simulator": None, "pdf_simulator": None, "pages": len(layer["pages"]), "simulator_seconds": 0.0,
+               "pdf_simulator_seconds": 0.0,
+               "pdf_route": measure(pdf_route_response(name, real_dir), layer, truth)}
+        if (docx_dir / f"{name}.docx").exists():
+            sim, row["simulator_seconds"] = _timed(docx_dir / f"{name}.docx")
+            row["simulator"] = measure(sim, layer, truth)
+        if pdf_dir is not None and (pdf_dir / f"{name}.pdf").exists():
+            sim, row["pdf_simulator_seconds"] = _timed(pdf_dir / f"{name}.pdf")
+            row["pdf_simulator"] = measure(sim, layer, truth)
+        rows[name] = row
     return rows
 
 
-def verdicts(rows: dict, keys: list) -> dict:
+def verdicts(rows: dict, keys: list, route: str = "simulator") -> dict:
+    """route ("simulator" = .docx, or "pdf_simulator") against the PDF route, per measure."""
     out = {}
+    have = [r for r in rows.values() if r.get(route) is not None]
     for k, label, group, higher in MEASURES:
         if k in keys:
-            c = compare([r["simulator"][k] for r in rows.values()], [r["pdf_route"][k] for r in rows.values()], higher)
+            c = compare([r[route][k] for r in have], [r["pdf_route"][k] for r in have], higher)
             if c:
                 out[k] = {"label": label, "group": group, **c}
     return out
@@ -367,8 +382,8 @@ def _dfmt(k: str, v: float) -> str:
     return f"{v:+.2f} pt" if k == "position_pt" else f"{100 * v:+.1f}"
 
 
-def verdict_table(vs: dict) -> str:
-    lines = ["| Measure | Simulator | PDF route | Simulator minus PDF route [95% interval] | Documents | Verdict |",
+def verdict_table(vs: dict, name: str = "Simulator") -> str:
+    lines = [f"| Measure | {name} | PDF route | {name} minus PDF route [95% interval] | Documents | Verdict |",
              "|---|---|---|---|---|---|"]
     for k, v in vs.items():
         diff = f"{_dfmt(k, v['difference'])} [{_dfmt(k, v['low'])}, {_dfmt(k, v['high'])}]"
@@ -379,12 +394,14 @@ def verdict_table(vs: dict) -> str:
     return "\n".join(lines)
 
 
-def document_table(rows: dict, keys: list) -> str:
+def document_table(rows: dict, keys: list, route: str = "simulator") -> str:
     labels = {k: label.split(" ", 1)[0] for k, label, *_ in MEASURES}
     lines = ["| Document | Pages | " + " | ".join(f"{labels[k]} {k}" for k in keys) + " |",
              "|---|---|" + "---|" * len(keys)]
     for name, r in rows.items():
-        cells = [f"{_fmt(k, r['simulator'][k])} / {_fmt(k, r['pdf_route'][k])}" for k in keys]
+        if r.get(route) is None:
+            continue
+        cells = [f"{_fmt(k, r[route][k])} / {_fmt(k, r['pdf_route'][k])}" for k in keys]
         lines.append(f"| {name} | {r['pages']} | " + " | ".join(cells) + " |")
     return "\n".join(lines)
 
@@ -398,16 +415,21 @@ def main():
     for rd in rounds():
         rows = score_round(rd)
         first = json.loads((rd / "first_measured.json").read_text()) if (rd / "first_measured.json").exists() else None
-        res["rounds"][rd.name] = {"documents": rows, "verdicts": verdicts(rows, keys), "first_measured": first}
+        res["rounds"][rd.name] = {"documents": rows, "verdicts": verdicts(rows, keys),
+                                  "verdicts_pdf": verdicts(rows, keys, "pdf_simulator"), "first_measured": first}
         print(f"{rd.name}: {len(rows)} documents, {sum(r['pages'] for r in rows.values())} pages (current code)")
-        print(verdict_table(res["rounds"][rd.name]["verdicts"]))
+        print(verdict_table(res["rounds"][rd.name]["verdicts"], ".docx simulator"))
+        print(verdict_table(res["rounds"][rd.name]["verdicts_pdf"], "PDF simulator"))
     claim = [r for r in res["rounds"] if (HERE / r / "first_measured.json").exists()][-1:]
     res["claim_round"] = claim[0] if claim else None
     tnames = sorted(p.name[:-len(".text.json")] for p in (HERE / "tuning").glob("*.text.json"))
-    tuning = score_set(tnames, FIXTURES / "documents", HERE / "tuning", FIXTURES / "real" / "sync", False)
-    res["tuning"] = {"documents": tuning, "verdicts": verdicts(tuning, list(TEXT_ONLY))}
+    tuning = score_set(tnames, FIXTURES / "documents", HERE / "tuning", FIXTURES / "real" / "sync", False,
+                       FIXTURES / "pdf")
+    res["tuning"] = {"documents": tuning, "verdicts": verdicts(tuning, list(TEXT_ONLY)),
+                     "verdicts_pdf": verdicts(tuning, list(TEXT_ONLY), "pdf_simulator")}
     print(f"\ntuning documents (the simulator was built on them): {len(tuning)}")
-    print(verdict_table(res["tuning"]["verdicts"]))
+    print(verdict_table(res["tuning"]["verdicts"], ".docx simulator"))
+    print(verdict_table(res["tuning"]["verdicts_pdf"], "PDF simulator"))
     if a.write:
         (HERE / "results.json").write_text(json.dumps(res, indent=1))
         (HERE / "RESULTS.md").write_text(report(res, keys))
