@@ -1,0 +1,291 @@
+{
+ "document": "medical_intake.docx",
+ "headings": [
+  {
+   "text": "New Patient Medical Intake Form",
+   "level": 0
+  },
+  {
+   "text": "Patient Information",
+   "level": 1
+  },
+  {
+   "text": "Medical History",
+   "level": 1
+  },
+  {
+   "text": "Current Medications",
+   "level": 1
+  },
+  {
+   "text": "Known Allergies",
+   "level": 1
+  },
+  {
+   "text": "Patient Consent and Acknowledgment",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Penicillin - generalized hives and mild facial swelling (moderate allergic reaction).",
+   "label": null
+  },
+  {
+   "text": "Natural rubber latex - localized contact dermatitis on hands after glove exposure.",
+   "label": null
+  },
+  {
+   "text": "Birch and alder tree pollen - seasonal nasal congestion and ocular itching.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Condition",
+     "Yes",
+     "No"
+    ],
+    [
+     "Hypertension (High Blood Pressure)",
+     "",
+     ""
+    ],
+    [
+     "Type 1 or Type 2 Diabetes",
+     "",
+     ""
+    ],
+    [
+     "Asthma or Chronic Bronchitis",
+     "",
+     ""
+    ],
+    [
+     "Coronary Artery Disease",
+     "",
+     ""
+    ],
+    [
+     "Thyroid Disorder",
+     "",
+     ""
+    ],
+    [
+     "Seasonal Allergic Rhinitis",
+     "",
+     ""
+    ],
+    [
+     "Gastroesophageal Reflux (GERD)",
+     "",
+     ""
+    ],
+    [
+     "Migraine Headaches",
+     "",
+     ""
+    ],
+    [
+     "Kidney or Liver Disease",
+     "",
+     ""
+    ],
+    [
+     "Anxiety or Depression",
+     "",
+     ""
+    ],
+    [
+     "Major Surgery Within Past 10 Years",
+     "",
+     ""
+    ],
+    [
+     "History of Blood Clots (DVT or PE)",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Medication",
+     "Dose",
+     "Frequency"
+    ],
+    [
+     "Lisinopril",
+     "10 mg",
+     "Once daily in the morning"
+    ],
+    [
+     "Albuterol HFA Inhaler",
+     "90 mcg (2 puffs)",
+     "As needed for shortness of breath"
+    ],
+    [
+     "Cetirizine Hydrochloride",
+     "10 mg",
+     "Once daily during spring allergy season"
+    ],
+    [
+     "Sumatriptan",
+     "50 mg",
+     "At migraine onset (maximum 200 mg per day)"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Signature: ____________________________",
+     "Date: ____________________"
+    ],
+    [
+     "Printed Name: _________________________",
+     "Staff Initials: ____________"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "content_control"
+  }
+ ]
+}

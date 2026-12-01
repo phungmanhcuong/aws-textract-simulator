@@ -1,0 +1,173 @@
+{
+ "document": "policy_excerpt.docx",
+ "headings": [
+  {
+   "text": "Enterprise Information Security Policy (Excerpt)",
+   "level": 0
+  },
+  {
+   "text": "Purpose and Scope",
+   "level": 1
+  },
+  {
+   "text": "Recent Policy Revision",
+   "level": 2
+  },
+  {
+   "text": "Access Control and Data Protection",
+   "level": 1
+  },
+  {
+   "text": "Identity and Privilege Governance",
+   "level": 2
+  },
+  {
+   "text": "Data Classification and Cryptography",
+   "level": 2
+  },
+  {
+   "text": "Incident Response and Compliance",
+   "level": 1
+  },
+  {
+   "text": "Escalation and Remediation Standards",
+   "level": 2
+  },
+  {
+   "text": "Definitions",
+   "level": 1
+  },
+  {
+   "text": "Notes",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "All production and corporate information systems must enforce least-privilege access based on approved job roles.",
+   "label": "1."
+  },
+  {
+   "text": "Privileged accounts require phishing-resistant multi-factor authentication prior to session establishment.",
+   "label": "1.1"
+  },
+  {
+   "text": "Hardware security keys supporting FIDO2 are mandatory for cloud root and domain administrator identities.",
+   "label": "(a)"
+  },
+  {
+   "text": "SMS-based one-time passcodes are prohibited for privileged administrative access.",
+   "label": "(b)"
+  },
+  {
+   "text": "Interactive administrative sessions must terminate automatically after 15 minutes of inactivity.",
+   "label": "(c)"
+  },
+  {
+   "text": "System owners must complete quarterly access recertification and revoke orphaned entitlements within 48 hours.",
+   "label": "1.2"
+  },
+  {
+   "text": "Every corporate repository must carry one of four sensitivity labels: Public, Internal, Confidential, or Restricted.",
+   "label": "2."
+  },
+  {
+   "text": "Confidential and Restricted records must be encrypted both in transit and at rest using approved cryptographic modules.",
+   "label": "2.1"
+  },
+  {
+   "text": "External APIs and web portals must enforce TLS 1.3 with forward-secret cipher suites.",
+   "label": "(a)"
+  },
+  {
+   "text": "Database volumes and object storage buckets must use AES-256 encryption with annual key rotation.",
+   "label": "(b)"
+  },
+  {
+   "text": "Unencrypted removable storage media may not be used to transport Confidential or Restricted information.",
+   "label": "2.2"
+  },
+  {
+   "text": "Personnel must report suspected security incidents or lost devices to the Security Operations Center immediately upon discovery.",
+   "label": "3."
+  },
+  {
+   "text": "Severity 1 incidents trigger emergency containment within 30 minutes of triage confirmation.",
+   "label": "3.1"
+  },
+  {
+   "text": "Isolate compromised endpoints from internal corporate subnets and external gateways.",
+   "label": "(a)"
+  },
+  {
+   "text": "Preserve volatile memory snapshots and authentication logs for forensic chain-of-custody review.",
+   "label": "(b)"
+  },
+  {
+   "text": "Notify Legal Counsel and Privacy Officers whenever personal data exposure is suspected.",
+   "label": "(c)"
+  },
+  {
+   "text": "Critical vulnerabilities rated CVSS 9.0 or higher must be remediated or mitigated with compensating controls within 72 hours.",
+   "label": "3.2"
+  },
+  {
+   "text": "Post-incident root cause analyses must be completed and archived within ten business days of incident closure.",
+   "label": "3.3"
+  },
+  {
+   "text": "Control baselines align with NIST Special Publication 800-53 Revision 5, Access Control (AC) and System and Communications Protection (SC) families.",
+   "label": "1."
+  },
+  {
+   "text": "Third-party coverage applies to contractors and managed service providers operating under a signed Master Services Agreement and Data Processing Addendum.",
+   "label": "2."
+  },
+  {
+   "text": "Policy exceptions require joint written approval from the Chief Information Security Officer and VP of Legal Compliance, valid for no more than 180 calendar days.",
+   "label": "3."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Term",
+     "Meaning"
+    ],
+    [
+     "Confidential Data",
+     "Non-public business information whose unauthorized disclosure could cause material financial or competitive harm."
+    ],
+    [
+     "Least Privilege",
+     "Security principle restricting user and service accounts to the minimum permissions required to perform authorized duties."
+    ],
+    [
+     "Multi-Factor Authentication",
+     "Verification requiring at least two independent credential factors from knowledge, possession, or inherence categories."
+    ],
+    [
+     "Privileged Account",
+     "An administrative or service identity capable of modifying system configurations, security controls, or access policies."
+    ],
+    [
+     "Remediation Window",
+     "Maximum elapsed time permitted between verified vulnerability discovery and deployment of an approved fix."
+    ],
+    [
+     "Restricted Data",
+     "Highly sensitive regulated records including payment credentials, health records, and cryptographic private keys."
+    ],
+    [
+     "Security Operations Center",
+     "Dedicated 24/7 monitoring and incident response team responsible for threat detection and containment."
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

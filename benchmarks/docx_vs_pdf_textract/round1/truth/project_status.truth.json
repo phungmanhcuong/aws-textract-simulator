@@ -1,0 +1,212 @@
+{
+ "document": "project_status.docx",
+ "headings": [
+  {
+   "text": "Project Atlas - Monthly Executive Status Report",
+   "level": 0
+  },
+  {
+   "text": "Executive Summary",
+   "level": 1
+  },
+  {
+   "text": "Key Accomplishments",
+   "level": 2
+  },
+  {
+   "text": "Priorities for Next Reporting Cycle",
+   "level": 2
+  },
+  {
+   "text": "Workstream Status",
+   "level": 1
+  },
+  {
+   "text": "Program Milestones",
+   "level": 1
+  },
+  {
+   "text": "Risk Register",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Completed production cloud landing zone provisioning across EU-West and US-East regions.",
+   "label": null
+  },
+  {
+   "text": "Signed off on canonical customer and billing data schema with finance stakeholders.",
+   "label": null
+  },
+  {
+   "text": "Passed independent OWASP penetration test for the customer identity portal with zero critical findings.",
+   "label": null
+  },
+  {
+   "text": "Trained 42 regional super-users on the updated order-to-cash workflow.",
+   "label": null
+  },
+  {
+   "text": "Resolve remaining 1,420 duplicate vendor records in the legacy SAP staging extract.",
+   "label": "1."
+  },
+  {
+   "text": "Complete automated nightly reconciliation between Atlas billing and the general ledger.",
+   "label": "2."
+  },
+  {
+   "text": "Execute full-volume 50,000-order synthetic load test prior to pilot readiness review.",
+   "label": "3."
+  },
+  {
+   "text": "Finalize cutover runbook and rollback checkpoints with EMEA operations leads.",
+   "label": "4."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Workstream",
+     "Owner",
+     "Status",
+     "Comment"
+    ],
+    [
+     "Cloud Infrastructure",
+     "Nadia Benali",
+     "Green",
+     "Multi-region cluster failover validated under 90 seconds."
+    ],
+    [
+     "ERP Integration",
+     "Maja Lindqvist",
+     "Amber",
+     "API batch throughput throttled at 70% of target; tuning underway."
+    ],
+    [
+     "Identity & SSO",
+     "Sofia Alvarez",
+     "Green",
+     "Okta SAML federation verified for all 12 business units."
+    ],
+    [
+     "Data Migration",
+     "Kenji Takahashi",
+     "Red",
+     "Legacy vendor deduplication behind schedule by 8 business days."
+    ],
+    [
+     "Quality Assurance",
+     "Rachel Patel",
+     "Amber",
+     "Regression suite 82% automated; blocked on staging refresh."
+    ],
+    [
+     "Change Management",
+     "Tom Lindholm",
+     "Green",
+     "EMEA pilot training curriculum and playbooks approved."
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Phase",
+     "Milestone",
+     "Target Date",
+     "Owner"
+    ],
+    [
+     "Phase 1: Discovery",
+     "Enterprise Architecture Sign-Off",
+     "Apr 18, 2025",
+     "R. Patel"
+    ],
+    [
+     "Phase 2: Integration",
+     "Core ERP Connector Complete",
+     "Jun 06, 2025",
+     "M. Lindqvist"
+    ],
+    [
+     null,
+     "Identity SSO Federation Live",
+     "Jun 20, 2025",
+     "S. Alvarez"
+    ],
+    [
+     null,
+     "End-to-End Load Test Passed",
+     "Jul 04, 2025",
+     "K. Takahashi"
+    ],
+    [
+     "Phase 3: Rollout",
+     "EMEA Pilot Site Go-Live",
+     "Jul 25, 2025",
+     "D. Okafor"
+    ],
+    [
+     "Phase 4: Closure",
+     "Global Cutover and Handover",
+     "Aug 15, 2025",
+     "D. Okafor"
+    ]
+   ],
+   "merges": [
+    [
+     2,
+     0,
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "caption": "Table 1: Project Atlas Active Risks and Mitigation Plans",
+   "header_rows": 1,
+   "cells": [
+    [
+     "ID",
+     "Risk Description",
+     "Severity",
+     "Mitigation Plan"
+    ],
+    [
+     "R-01",
+     "Legacy vendor duplicates delay cutover mock run.",
+     "High",
+     "Added two data stewards and daily automated profiling checks."
+    ],
+    [
+     "R-02",
+     "ERP sandbox rate limits stall performance testing.",
+     "Medium",
+     "Vendor provisioned dedicated high-throughput test tenant for June."
+    ],
+    [
+     "R-03",
+     "Key payroll interface engineer scheduled on leave.",
+     "Medium",
+     "Completed cross-training handover and shadow pairing in May."
+    ],
+    [
+     "R-04",
+     "Regional tax rule updates pending July statute.",
+     "Low",
+     "Externalized VAT lookup tables for zero-code configuration update."
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

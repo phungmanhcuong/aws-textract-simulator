@@ -1,0 +1,158 @@
+{
+ "document": "product_spec.docx",
+ "headings": [
+  {
+   "text": "VX-400 INDUSTRIAL EDGE GATEWAY SPECIFICATION",
+   "level": 0
+  },
+  {
+   "text": "System Overview",
+   "level": 1
+  },
+  {
+   "text": "Architecture and Connectivity",
+   "level": 2
+  },
+  {
+   "text": "Environmental and Compliance",
+   "level": 2
+  },
+  {
+   "text": "Electrical and Mechanical Specifications",
+   "level": 1
+  },
+  {
+   "text": "Key Hardware and Firmware Features",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Hardware TPM 2.0 cryptographic module with secure boot and X.509 certificate storage.",
+   "label": null
+  },
+  {
+   "text": "Native protocol drivers for Modbus TCP/RTU, OPC UA, EtherNet/IP, and MQTT Sparkplug B.",
+   "label": null
+  },
+  {
+   "text": "Dual redundant DC power inputs with automatic failover switching under 2 milliseconds.",
+   "label": null
+  },
+  {
+   "text": "Integrated DIN-rail clip and wall-mount flange kit included in standard packaging.",
+   "label": null
+  },
+  {
+   "text": "Watchdog timer with hardware-enforced recovery and local store-and-forward ring buffer.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 2,
+   "cells": [
+    [
+     "Electrical",
+     null,
+     null,
+     "Mechanical",
+     null
+    ],
+    [
+     "Input Voltage",
+     "Max Power",
+     "Isolation Rating",
+     "Enclosure Material",
+     "IP Rating"
+    ],
+    [
+     "12 - 24 V DC",
+     "18 W",
+     "2.5 kV RMS",
+     "Anodized Aluminum",
+     "IP65"
+    ],
+    [
+     "24 - 48 V DC",
+     "24 W",
+     "3.0 kV RMS",
+     "Anodized Aluminum",
+     "IP65"
+    ],
+    [
+     "100 - 240 V AC",
+     "30 W",
+     "4.0 kV RMS",
+     "316 Stainless Steel",
+     "IP67"
+    ],
+    [
+     "12 - 48 V DC PoE+",
+     "25.5 W",
+     "2.5 kV RMS",
+     "Die-Cast Zinc Alloy",
+     "IP66"
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     1,
+     3
+    ],
+    [
+     0,
+     3,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "caption": "Table 1: Physical Dimensions and Net Weight by Model Variant",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Model Variant",
+     "Width (mm)",
+     "Height (mm)",
+     "Depth (mm)",
+     "Net Weight (g)"
+    ],
+    [
+     "VX-400A",
+     "140",
+     "105",
+     "42",
+     "620"
+    ],
+    [
+     "VX-400B",
+     "140",
+     "105",
+     "48",
+     "680"
+    ],
+    [
+     "VX-400E",
+     "165",
+     "120",
+     "55",
+     "1,150"
+    ],
+    [
+     "VX-400H",
+     "150",
+     "110",
+     "46",
+     "790"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

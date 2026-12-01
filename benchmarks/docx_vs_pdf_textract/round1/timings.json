@@ -1,0 +1,27 @@
+{
+ "word_export": {
+  "bank_statement": 2.93,
+  "insurance_claim": 0.85,
+  "lab_report": 1.24,
+  "medical_intake": 1.1,
+  "policy_excerpt": 0.91,
+  "product_spec": 0.96,
+  "project_status": 1.0,
+  "purchase_order": 1.17,
+  "shipping_manifest": 1.35,
+  "travel_itinerary": 1.01
+ },
+ "textract": {
+  "bank_statement": 6.74,
+  "insurance_claim": 4.61,
+  "lab_report": 2.55,
+  "medical_intake": 4.86,
+  "policy_excerpt": 5.32,
+  "product_spec": 2.84,
+  "project_status": 4.99,
+  "purchase_order": 2.98,
+  "shipping_manifest": 8.03,
+  "travel_itinerary": 3.17
+ },
+ "textract_pages": 16
+}

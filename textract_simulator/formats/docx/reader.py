@@ -352,6 +352,7 @@ class _TCell:
     content: list
     mar: dict
     shaded: bool
+    width: Optional[float] = None      # the cell's own width (w:tcW in twips), in points
 
 
 @dataclass
@@ -715,11 +716,13 @@ class _Reader:
                 for k, alt in (("left", "start"), ("right", "end"), ("top", "top"), ("bottom", "bottom")):
                     if k in tm or alt in tm:
                         cmar[k] = tm.get(k, tm.get(alt))
+                tcw = _find(tcpr, "w:tcW")
+                cell_w = _tw(tcw.get(q("w:w"))) if tcw is not None and (tcw.get(q("w:type")) or "dxa") == "dxa" else 0.0
                 cells.append(_TCell(max(1, _num(_val(_find(tcpr, "w:gridSpan")), 1)),
                                     None if vm is None else (_val(vm) or "continue"),
                                     _val(_find(tcpr, "w:vAlign")) or "top",
                                     self.read_story(tc, tsid), cmar,
-                                    (fill or "auto").lower() not in ("auto", "ffffff")))
+                                    (fill or "auto").lower() not in ("auto", "ffffff"), cell_w or None))
             rows.append(_TRow(cells, _flag(_find(trpr, "w:tblHeader")), _num(_val(_find(trpr, "w:gridBefore"))),
                               _num(_val(_find(trpr, "w:gridAfter"))), height))
         cell_paras = [p for row in rows for c in row.cells for p in c.content if isinstance(p, _Para)]

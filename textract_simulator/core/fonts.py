@@ -122,10 +122,15 @@ def _ink(text: str, font: _Font) -> tuple:
 
 
 # Checkbox glyphs, in em: (advance width, left bearing, top above the baseline, width, height) of the box real
-# Textract returns, measured against the glyph positions in Word's PDF export (88 of 88 SELECTION_ELEMENTs). Word
-# prints a plain ☐/☒ character of a text font in Segoe UI Symbol and a content-control checkbox in MS Gothic.
-# Other checkbox fonts (Wingdings symbols, legacy form fields) take the Segoe UI Symbol values: not measured.
-_CHECKBOX = {"segoe": (0.861, 0.07, 0.72, 0.70, 0.70), "gothic": (1.0, 0.12, 0.74, 0.71, 0.70)}
+# Textract returns, measured against the glyph positions in Word's PDF export (88 of 88 SELECTION_ELEMENTs), then the
+# glyph's ascent and descent for the line height. A line holding the glyph is as tall as the largest ascent plus the
+# largest descent of its fonts (text: 0.95 em ascent): Word's PDF row pitches, less a 0.5 pt border, at 11 pt were
+# 15.36 / 14.88 pt with Calibri text (probe) and 15.12 / 14.76 pt with Cambria text (s2), all four fitted by these
+# values. Word prints a plain ☐/☒ character of a text font in Segoe UI Symbol and a content-control checkbox in MS
+# Gothic. Other checkbox fonts (Wingdings symbols, legacy form fields) take the Segoe UI Symbol values: not measured.
+_CHECKBOX = {"segoe": (0.861, 0.07, 0.72, 0.70, 0.70, 1.082, 0.247),
+             "gothic": (1.0, 0.12, 0.74, 0.71, 0.70, 1.038, 0.258)}
+_TEXT_ASCENT = 0.95
 _CHECKBOX_FONTS = ("gothic", "mincho", "meiryo", "simsun", "malgun", "ms song")
 
 

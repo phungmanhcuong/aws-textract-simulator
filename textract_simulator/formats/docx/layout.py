@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
-from ...core.fonts import _char_w, _checkbox, _ink, _line_h
+from ...core.fonts import _TEXT_ASCENT, _char_w, _checkbox, _ink, _line_h
 from ...core.model import TableInfo, _CellOut, _LineOut, _Page, _Rec, _SelOut, _TableOut, _WordOut, _union
 from ...core.ocr import reading_kind
 from .reader import _HEADING, _Img, _Para, _Reader, _TCell, _Table, _Tok, _fmt_num, _num, _on, _true, _tw
@@ -223,9 +223,12 @@ class _Wrap:
             # bullet glyphs, separators and underscores are not WORDs but still set the line height
             fonts = [it[5] for it in ln.items if it[0] in ("w", "blank", "sep") and it[5] is not None] or [self.para.mark_font]
             nat = max(_line_h(f) for f in fonts)
-            # checkbox glyphs come from a symbol font (Segoe UI Symbol, MS Gothic) with taller lines: Word's PDF
-            # shows a 14.68 pt line for an 11 pt glyph, about 1.33 em
-            nat = max([nat] + [1.33 * it[5].size for it in ln.items if it[0] == "chk" and it[5] is not None])
+            # a checkbox glyph's symbol font is taller: largest ascent + largest descent of the line's fonts
+            chk = [it[5] for it in ln.items if it[0] == "chk" and it[5] is not None]
+            if chk:
+                asc = max([_TEXT_ASCENT * f.size for f in fonts] + [_checkbox(g)[5] * g.size for g in chk])
+                desc = max([_line_h(f) - _TEXT_ASCENT * f.size for f in fonts] + [_checkbox(g)[6] * g.size for g in chk])
+                nat = max(nat, asc + desc)
             size = max(f.size for f in fonts)
             img = max((it[3] for it in ln.items if it[0] == "img"), default=0.0)
             if rule == "exact" and val:
@@ -294,8 +297,10 @@ _PAGE_NO = re.compile(r"(?i)^\W*(page\s*)?([0-9]+|[ivxlcdm]+)(\s*(of|/)\s*[0-9]+
 
 
 class _Layout:
-    def __init__(self, rd: _Reader, sections: list, rendered: bool):
-        self.rd, self.sections, self.rendered = rd, sections, rendered
+    def __init__(self, rd: _Reader, sections: list, rendered: bool, hf: Optional[list] = None):
+        self.rd, self.sections, self.rendered, self.hf = rd, sections, rendered, hf
+        self.hf_h: dict = {}
+        self.body_bottom: dict = {}
         self.si, self.sect = 0, sections[0]
         self.pages: list = []
         self.collectors: list = []
@@ -324,8 +329,26 @@ class _Layout:
         return self.fits_at(self.y, h)
 
     def fits_at(self, y, h):
-        slack = self.sect.m_bottom * 0.75 if self.rendered else 0.5
-        return y + h <= self.page.ph - self.sect.m_bottom - self.page.fn_h + slack
+        # without Word's saved page breaks, a line or row must end within the body (no tolerance: with 0.5 pt a 37th
+        # s2 row that Word moved to page 2 stayed on page 1, and box agreement with real Textract was lower)
+        slack = self.sect.m_bottom * 0.75 if self.rendered else 0.0
+        return y + h <= self.body_bottom[self.page.idx] - self.page.fn_h + slack
+
+    def _hf_type(self, pg) -> str:
+        s = pg.sect
+        return "first" if (pg.first and s.title_pg) else "even" if (self.rd.even_odd and pg.number % 2 == 0) else "default"
+
+    def _hf_heights(self, pg) -> tuple:
+        """Heights of the page's header and footer stories (measured once per section and page type)."""
+        k = (pg.si, self._hf_type(pg))
+        if k not in self.hf_h:
+            hs = []
+            for kind in ("header", "footer"):
+                part = self.hf[pg.si][kind].get(k[1]) if self.hf and pg.si < len(self.hf) else None
+                width = pg.pw - pg.sect.m_left - pg.sect.m_right
+                hs.append(self.measure_story(self.rd.read_part_story(part, part.element), width)[1] if part else 0.0)
+            self.hf_h[k] = tuple(hs)
+        return self.hf_h[k]
 
     def reserve_note(self, kind, nid):
         """Footnotes take space at the bottom of the page of their reference (plus one separator line)."""
@@ -345,7 +368,13 @@ class _Layout:
         self.page = _Page(len(self.pages), self.sect, number, self.si, first)
         self.pages.append(self.page)
         self.col = 0
-        self.region_top = self.y = self.sect.m_top
+        # a header or footer taller than its margin moves the body: Word's PDF of a probe started the body where a
+        # 4-line (8-line) header ended, 89.8 (143.6) pt instead of the 72 pt margin, and ended it above a footer's
+        # top (45 and 37 lines a page instead of 48)
+        s = self.sect
+        head_h, foot_h = self._hf_heights(self.page)
+        self.body_bottom[self.page.idx] = min(self.page.ph - s.m_bottom, self.page.ph - s.footer - foot_h)
+        self.region_top = self.y = max(s.m_top, s.header + head_h)
         self.at_top, self.pending_after = True, 0.0
 
     def brk(self, kind):
@@ -506,7 +535,7 @@ class _Layout:
                 self.figure(payload, ax, base - h, w, h, zone, in_table=cell is not None)
             elif kind == "chk" and cell is not None:
                 s = font.size if font is not None else h / 0.8
-                _, bearing, top, bw, bh = _checkbox(font)
+                _, bearing, top, bw, bh, _, _ = _checkbox(font)
                 cell.sels.append(_SelOut(ax + bearing * s, base - top * s, bw * s, bh * s, payload))
         page.fn_ids.extend(ln.fns)
         if zone == "body" and self.fields_now is None:
@@ -683,7 +712,7 @@ class _Layout:
                 pending, prev = after, it
             else:
                 y += pending
-                tm = self.measure_table(it, width)
+                tm = self.measure_table(it, width, nested=cell)
                 entries.append(("t", it, tm, y))
                 y += tm.height
                 pending, prev = 0.0, None
@@ -711,9 +740,25 @@ class _Layout:
                                 rec=False, cell_recs=recs and zone != "body", owner=cell)
 
     # -- tables
-    def measure_table(self, tbl: _Table, avail: float) -> _TMeas:
+    def measure_table(self, tbl: _Table, avail: float, nested: bool = False) -> _TMeas:
         ncols = max([len(tbl.grid)] + [r.before + sum(c.span for c in r.cells) + r.after for r in tbl.rows] + [1])
         widths = list(tbl.grid) + [0.0] * (ncols - len(tbl.grid))
+        # Word sizes the columns from the cells' own widths (w:tcW) when w:tblGrid is clearly not their layout: in
+        # Word's PDF of a probe (grid 3 x 150 pt, cells 75 / 150 / 225 pt) the columns started at +75.1 / +225.1 pt
+        # (fixed layout) and +74.2 / +221.8 pt (autofit), not at the grid's +150 / +300 pt, although the cells were
+        # wider than the text. The grid stays when it is Word's own fitted layout of the cells: within 2% of them (files
+        # Word saved: grid 107.9 pt, cells 108 pt, its PDF 107.76 pt apart), or a table nested in a cell that the cells
+        # do not fit (cells 2 x 72 pt in 133 pt, grid 2 x 66.3 pt)
+        from_cells = [0.0] * ncols
+        for row in tbl.rows:
+            c = row.before
+            for cell in row.cells:
+                if cell.span == 1 and cell.width and c < ncols and not from_cells[c]:
+                    from_cells[c] = cell.width
+                c += cell.span
+        if (all(from_cells) and (not nested or sum(from_cells) <= avail + 0.5)
+                and any(abs(c - g) > 0.02 * c for c, g in zip(from_cells, widths))):
+            widths = from_cells
         known = [w for w in widths if w > 0]
         if not known:
             widths = [avail / ncols] * ncols
@@ -883,7 +928,7 @@ class _Layout:
             s = pg.sect
             self.fields_now = {"PAGE": _fmt_num(pg.number, s.pg_fmt), "NUMPAGES": str(total),
                                "SECTIONPAGES": str(per_section[pg.si])}
-            typ = "first" if (pg.first and s.title_pg) else "even" if (self.rd.even_odd and pg.number % 2 == 0) else "default"
+            typ = self._hf_type(pg)
             width = pg.pw - s.m_left - s.m_right
             for kind, zone in (("header", "head"), ("footer", "foot")):
                 part = hf[pg.si][kind].get(typ)
@@ -896,7 +941,7 @@ class _Layout:
             ids = list(dict.fromkeys(i for i in pg.fn_ids if i[0] == "fn"))
             if ids:
                 stories = [self.measure_story(self.rd.read_note("fn", nid), width) for _, nid in ids]
-                y = pg.ph - s.m_bottom - sum(h for _, h in stories)
+                y = self.body_bottom[pg.idx] - sum(h for _, h in stories)
                 for entries, h in stories:
                     # footnotes at the page bottom are LAYOUT_FOOTER in real Textract output
                     self.place_entries(entries, s.m_left, y, "foot")

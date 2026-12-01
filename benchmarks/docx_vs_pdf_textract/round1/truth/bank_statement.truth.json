@@ -1,0 +1,478 @@
+{
+ "document": "bank_statement.docx",
+ "headings": [
+  {
+   "text": "MONTHLY COMMERCIAL CHECKING STATEMENT",
+   "level": 0
+  },
+  {
+   "text": "Account Summary",
+   "level": 1
+  },
+  {
+   "text": "Transaction History",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Account Number",
+     "Statement Period",
+     "Opening Balance",
+     "Total Credits",
+     "Total Debits",
+     "Closing Balance"
+    ],
+    [
+     "8840-2910-44",
+     "Feb 1 - Feb 28, 2025",
+     "$42,500.00",
+     "$128,200.00",
+     "$88,520.00",
+     "$82,180.00"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Description",
+     "Debit",
+     "Credit",
+     "Balance"
+    ],
+    [
+     "2025-02-01",
+     "ACH Credit - Pacific Aerospace Corp (Ref #1001)",
+     "",
+     "$8,450.00",
+     "$50,950.00"
+    ],
+    [
+     "2025-02-01",
+     "Wire Debit - Apex Steel & Alloys (Ref #1002)",
+     "$3,210.00",
+     "",
+     "$47,740.00"
+    ],
+    [
+     "2025-02-01",
+     "ACH Debit - Puget Sound Energy (Ref #1003)",
+     "$640.00",
+     "",
+     "$47,100.00"
+    ],
+    [
+     "2025-02-02",
+     "Check #4102 - Northwest Freight Lines (Ref #1004)",
+     "$1,480.00",
+     "",
+     "$45,620.00"
+    ],
+    [
+     "2025-02-02",
+     "Merchant Settlement - Stripe Commercial (Ref #1005)",
+     "",
+     "$4,120.00",
+     "$49,740.00"
+    ],
+    [
+     "2025-02-02",
+     "ACH Debit -ADP Commercial Payroll (Ref #1006)",
+     "$9,850.00",
+     "",
+     "$39,890.00"
+    ],
+    [
+     "2025-02-03",
+     "ACH Credit - Soundview Medical Devices (Ref #1007)",
+     "",
+     "$6,300.00",
+     "$46,190.00"
+    ],
+    [
+     "2025-02-03",
+     "Card Purchase - Grainger Industrial (Ref #1008)",
+     "$415.00",
+     "",
+     "$45,775.00"
+    ],
+    [
+     "2025-02-03",
+     "ACH Debit - ComCast Business Fiber (Ref #1009)",
+     "$245.00",
+     "",
+     "$45,530.00"
+    ],
+    [
+     "2025-02-04",
+     "ACH Credit - Evergreen Robotics Inc (Ref #1010)",
+     "",
+     "$5,980.00",
+     "$51,510.00"
+    ],
+    [
+     "2025-02-04",
+     "Check #4103 - Metro Tool & Die Supply (Ref #1011)",
+     "$1,890.00",
+     "",
+     "$49,620.00"
+    ],
+    [
+     "2025-02-04",
+     "Wire Debit - Harborview Equipment Lease (Ref #1012)",
+     "$2,750.00",
+     "",
+     "$46,870.00"
+    ],
+    [
+     "2025-02-05",
+     "ACH Credit - Olympic Marine Systems (Ref #1013)",
+     "",
+     "$7,200.00",
+     "$54,070.00"
+    ],
+    [
+     "2025-02-05",
+     "ACH Debit - Travelers Commercial Ins (Ref #1014)",
+     "$1,120.00",
+     "",
+     "$52,950.00"
+    ],
+    [
+     "2025-02-05",
+     "Card Purchase - Uline Shipping Supplies (Ref #1015)",
+     "$530.00",
+     "",
+     "$52,420.00"
+    ],
+    [
+     "2025-02-06",
+     "ACH Credit - Pacific Aerospace Corp (Ref #1016)",
+     "",
+     "$8,450.00",
+     "$60,870.00"
+    ],
+    [
+     "2025-02-06",
+     "Wire Debit - Apex Steel & Alloys (Ref #1017)",
+     "$3,210.00",
+     "",
+     "$57,660.00"
+    ],
+    [
+     "2025-02-06",
+     "ACH Debit - Puget Sound Energy (Ref #1018)",
+     "$640.00",
+     "",
+     "$57,020.00"
+    ],
+    [
+     "2025-02-07",
+     "Check #4102 - Northwest Freight Lines (Ref #1019)",
+     "$1,480.00",
+     "",
+     "$55,540.00"
+    ],
+    [
+     "2025-02-07",
+     "Merchant Settlement - Stripe Commercial (Ref #1020)",
+     "",
+     "$4,120.00",
+     "$59,660.00"
+    ],
+    [
+     "2025-02-07",
+     "ACH Debit -ADP Commercial Payroll (Ref #1021)",
+     "$9,850.00",
+     "",
+     "$49,810.00"
+    ],
+    [
+     "2025-02-08",
+     "ACH Credit - Soundview Medical Devices (Ref #1022)",
+     "",
+     "$6,300.00",
+     "$56,110.00"
+    ],
+    [
+     "2025-02-08",
+     "Card Purchase - Grainger Industrial (Ref #1023)",
+     "$415.00",
+     "",
+     "$55,695.00"
+    ],
+    [
+     "2025-02-08",
+     "ACH Debit - ComCast Business Fiber (Ref #1024)",
+     "$245.00",
+     "",
+     "$55,450.00"
+    ],
+    [
+     "2025-02-09",
+     "ACH Credit - Evergreen Robotics Inc (Ref #1025)",
+     "",
+     "$5,980.00",
+     "$61,430.00"
+    ],
+    [
+     "2025-02-09",
+     "Check #4103 - Metro Tool & Die Supply (Ref #1026)",
+     "$1,890.00",
+     "",
+     "$59,540.00"
+    ],
+    [
+     "2025-02-09",
+     "Wire Debit - Harborview Equipment Lease (Ref #1027)",
+     "$2,750.00",
+     "",
+     "$56,790.00"
+    ],
+    [
+     "2025-02-10",
+     "ACH Credit - Olympic Marine Systems (Ref #1028)",
+     "",
+     "$7,200.00",
+     "$63,990.00"
+    ],
+    [
+     "2025-02-10",
+     "ACH Debit - Travelers Commercial Ins (Ref #1029)",
+     "$1,120.00",
+     "",
+     "$62,870.00"
+    ],
+    [
+     "2025-02-10",
+     "Card Purchase - Uline Shipping Supplies (Ref #1030)",
+     "$530.00",
+     "",
+     "$62,340.00"
+    ],
+    [
+     "2025-02-11",
+     "ACH Credit - Pacific Aerospace Corp (Ref #1031)",
+     "",
+     "$8,450.00",
+     "$70,790.00"
+    ],
+    [
+     "2025-02-11",
+     "Wire Debit - Apex Steel & Alloys (Ref #1032)",
+     "$3,210.00",
+     "",
+     "$67,580.00"
+    ],
+    [
+     "2025-02-11",
+     "ACH Debit - Puget Sound Energy (Ref #1033)",
+     "$640.00",
+     "",
+     "$66,940.00"
+    ],
+    [
+     "2025-02-12",
+     "Check #4102 - Northwest Freight Lines (Ref #1034)",
+     "$1,480.00",
+     "",
+     "$65,460.00"
+    ],
+    [
+     "2025-02-12",
+     "Merchant Settlement - Stripe Commercial (Ref #1035)",
+     "",
+     "$4,120.00",
+     "$69,580.00"
+    ],
+    [
+     "2025-02-12",
+     "ACH Debit -ADP Commercial Payroll (Ref #1036)",
+     "$9,850.00",
+     "",
+     "$59,730.00"
+    ],
+    [
+     "2025-02-13",
+     "ACH Credit - Soundview Medical Devices (Ref #1037)",
+     "",
+     "$6,300.00",
+     "$66,030.00"
+    ],
+    [
+     "2025-02-13",
+     "Card Purchase - Grainger Industrial (Ref #1038)",
+     "$415.00",
+     "",
+     "$65,615.00"
+    ],
+    [
+     "2025-02-13",
+     "ACH Debit - ComCast Business Fiber (Ref #1039)",
+     "$245.00",
+     "",
+     "$65,370.00"
+    ],
+    [
+     "2025-02-14",
+     "ACH Credit - Evergreen Robotics Inc (Ref #1040)",
+     "",
+     "$5,980.00",
+     "$71,350.00"
+    ],
+    [
+     "2025-02-14",
+     "Check #4103 - Metro Tool & Die Supply (Ref #1041)",
+     "$1,890.00",
+     "",
+     "$69,460.00"
+    ],
+    [
+     "2025-02-14",
+     "Wire Debit - Harborview Equipment Lease (Ref #1042)",
+     "$2,750.00",
+     "",
+     "$66,710.00"
+    ],
+    [
+     "2025-02-15",
+     "ACH Credit - Olympic Marine Systems (Ref #1043)",
+     "",
+     "$7,200.00",
+     "$73,910.00"
+    ],
+    [
+     "2025-02-15",
+     "ACH Debit - Travelers Commercial Ins (Ref #1044)",
+     "$1,120.00",
+     "",
+     "$72,790.00"
+    ],
+    [
+     "2025-02-15",
+     "Card Purchase - Uline Shipping Supplies (Ref #1045)",
+     "$530.00",
+     "",
+     "$72,260.00"
+    ],
+    [
+     "2025-02-16",
+     "ACH Credit - Pacific Aerospace Corp (Ref #1046)",
+     "",
+     "$8,450.00",
+     "$80,710.00"
+    ],
+    [
+     "2025-02-16",
+     "Wire Debit - Apex Steel & Alloys (Ref #1047)",
+     "$3,210.00",
+     "",
+     "$77,500.00"
+    ],
+    [
+     "2025-02-16",
+     "ACH Debit - Puget Sound Energy (Ref #1048)",
+     "$640.00",
+     "",
+     "$76,860.00"
+    ],
+    [
+     "2025-02-17",
+     "Check #4102 - Northwest Freight Lines (Ref #1049)",
+     "$1,480.00",
+     "",
+     "$75,380.00"
+    ],
+    [
+     "2025-02-17",
+     "Merchant Settlement - Stripe Commercial (Ref #1050)",
+     "",
+     "$4,120.00",
+     "$79,500.00"
+    ],
+    [
+     "2025-02-17",
+     "ACH Debit -ADP Commercial Payroll (Ref #1051)",
+     "$9,850.00",
+     "",
+     "$69,650.00"
+    ],
+    [
+     "2025-02-18",
+     "ACH Credit - Soundview Medical Devices (Ref #1052)",
+     "",
+     "$6,300.00",
+     "$75,950.00"
+    ],
+    [
+     "2025-02-18",
+     "Card Purchase - Grainger Industrial (Ref #1053)",
+     "$415.00",
+     "",
+     "$75,535.00"
+    ],
+    [
+     "2025-02-18",
+     "ACH Debit - ComCast Business Fiber (Ref #1054)",
+     "$245.00",
+     "",
+     "$75,290.00"
+    ],
+    [
+     "2025-02-19",
+     "ACH Credit - Evergreen Robotics Inc (Ref #1055)",
+     "",
+     "$5,980.00",
+     "$81,270.00"
+    ],
+    [
+     "2025-02-19",
+     "Check #4103 - Metro Tool & Die Supply (Ref #1056)",
+     "$1,890.00",
+     "",
+     "$79,380.00"
+    ],
+    [
+     "2025-02-19",
+     "Wire Debit - Harborview Equipment Lease (Ref #1057)",
+     "$2,750.00",
+     "",
+     "$76,630.00"
+    ],
+    [
+     "2025-02-20",
+     "ACH Credit - Olympic Marine Systems (Ref #1058)",
+     "",
+     "$7,200.00",
+     "$83,830.00"
+    ],
+    [
+     "2025-02-20",
+     "ACH Debit - Travelers Commercial Ins (Ref #1059)",
+     "$1,120.00",
+     "",
+     "$82,710.00"
+    ],
+    [
+     "2025-02-20",
+     "Card Purchase - Uline Shipping Supplies (Ref #1060)",
+     "$530.00",
+     "",
+     "$82,180.00"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

@@ -1,0 +1,224 @@
+{
+ "document": "purchase_order.docx",
+ "headings": [
+  {
+   "text": "PURCHASE ORDER",
+   "level": 0
+  },
+  {
+   "text": "Terms and Conditions",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Please reference PO-2025-08412 on all packing slips, commercial invoices, and shipping labels.",
+   "label": "1."
+  },
+  {
+   "text": "Deliveries are accepted Monday through Friday between 07:00 and 16:00 PST at Receiving Dock B.",
+   "label": "2."
+  },
+  {
+   "text": "All goods must meet ISO 9001 quality tolerances and include material certificates upon arrival.",
+   "label": "3."
+  },
+  {
+   "text": "Invoices are payable Net 30 Days from receipt and inspection of conforming goods.",
+   "label": "4."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "PO Number:",
+     "PO-2025-08412"
+    ],
+    [
+     "Order Date:",
+     "March 14, 2025"
+    ],
+    [
+     "Vendor:",
+     "Apex Precision Components Ltd."
+    ],
+    [
+     "Payment Terms:",
+     "Net 30 Days"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Ship To",
+     "Bill To"
+    ],
+    [
+     "Meridian West Distribution Center Attn: Receiving Dock B 1290 Logistics Way, Tacoma, WA 98421",
+     "Meridian Industrial Supply Co. Accounts Payable Department 4800 Harborview Parkway, Suite 300, Seattle, WA 98104"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Item",
+     "Description",
+     "Qty",
+     "Unit Price",
+     "Amount"
+    ],
+    [
+     "SKU-1042",
+     "Stainless Steel Ball Bearings (Box of 50)",
+     "10",
+     "$85.00",
+     "$850.00"
+    ],
+    [
+     "SKU-1188",
+     "High-Torque Servo Motor 24V DC",
+     "6",
+     "$320.00",
+     "$1,920.00"
+    ],
+    [
+     "SKU-2031",
+     "Anodized Aluminum Extrusion Rail 2m",
+     "25",
+     "$44.00",
+     "$1,100.00"
+    ],
+    [
+     "SKU-2190",
+     "Industrial Proximity Sensor M18",
+     "15",
+     "$62.00",
+     "$930.00"
+    ],
+    [
+     "SKU-3055",
+     "Shielded Control Cable 18 AWG (100m Spool)",
+     "8",
+     "$145.00",
+     "$1,160.00"
+    ],
+    [
+     "SKU-3412",
+     "Pneumatic Solenoid Valve Manifold 4-Port",
+     "4",
+     "$410.00",
+     "$1,640.00"
+    ],
+    [
+     "SKU-4019",
+     "Heavy-Duty Castor Wheel Set (4-Pack)",
+     "12",
+     "$75.00",
+     "$900.00"
+    ],
+    [
+     "SKU-4502",
+     "Digital Pressure Transducer 0-100 PSI",
+     "5",
+     "$230.00",
+     "$1,150.00"
+    ],
+    [
+     "SKU-5110",
+     "DIN Rail Power Supply 480W 24V",
+     "8",
+     "$195.00",
+     "$1,560.00"
+    ],
+    [
+     "SKU-5890",
+     "Nitrile O-Ring Assortment Kit (400-Piece)",
+     "20",
+     "$62.00",
+     "$1,240.00"
+    ],
+    [
+     "Subtotal",
+     null,
+     null,
+     null,
+     "$12,450.00"
+    ],
+    [
+     "Tax (8%)",
+     null,
+     null,
+     null,
+     "$996.00"
+    ],
+    [
+     "Shipping",
+     null,
+     null,
+     null,
+     "$275.00"
+    ],
+    [
+     "Total",
+     null,
+     null,
+     null,
+     "$13,721.00"
+    ]
+   ],
+   "merges": [
+    [
+     11,
+     0,
+     1,
+     4
+    ],
+    [
+     12,
+     0,
+     1,
+     4
+    ],
+    [
+     13,
+     0,
+     1,
+     4
+    ],
+    [
+     14,
+     0,
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Approved by: ____________________________",
+     "Date: ____________________________"
+    ],
+    [
+     "Authorized Buyer: _______________________",
+     "Department: ______________________"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

@@ -13,10 +13,10 @@ from textract_simulator.evaluation import agreement, by_page, rates
 MIN = {"words": 0.98, "lines": 0.96, "layout": 0.93, "table_shape": 0.77, "table_type": 0.83, "table_title": 0.83,
        "table_footer": 0.77, "cell_text": 0.84, "cell_entities": 0.96, "selection": 1.0,
        # share of matched boxes whose intersection over union with the real box is at least 0.5 / 0.75
-       "word_box_iou50": 0.91, "word_box_iou75": 0.80, "line_box_iou75": 0.74, "cell_box_iou75": 0.77,
-       "layout_box_iou75": 0.89, "checkbox_box_iou75": 0.31}
+       "word_box_iou50": 0.92, "word_box_iou75": 0.85, "line_box_iou75": 0.86, "cell_box_iou75": 0.85,
+       "layout_box_iou75": 0.91, "checkbox_box_iou75": 0.86}
 # mean |difference| of matched WORD boxes, page fractions
-MAX = {"mean_left_error": 0.0031, "mean_top_error": 0.0010, "mean_width_error": 0.0007, "mean_height_error": 0.0003}
+MAX = {"mean_left_error": 0.0031, "mean_top_error": 0.0009, "mean_width_error": 0.0007, "mean_height_error": 0.0003}
 
 
 @pytest.fixture(scope="module")

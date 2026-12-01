@@ -47,9 +47,10 @@ def simulate(data: bytes, feats: set, response: str, confidence: float,
         items.append(rd.read_para(etree.Element(P)))
     rendered = body.find(".//" + LRPB) is not None
     rd.has_title = any(isinstance(it, _Para) and "title" in it.names and it.text().strip() for it in items)
-    lay = _Layout(rd, sections, rendered)
+    hf = _header_footer_table(doc, sections)
+    lay = _Layout(rd, sections, rendered, hf)
     lay.run(items)
     lay.endnotes()
-    lay.decorate(_header_footer_table(doc, sections))
+    lay.decorate(hf)
     seed = hashlib.sha256(data + ",".join(sorted(feats)).encode() + response.encode()).digest()
     return _emit(lay.pages, feats, response, float(confidence), seed)

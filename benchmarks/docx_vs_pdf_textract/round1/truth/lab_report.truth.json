@@ -1,0 +1,149 @@
+{
+ "document": "lab_report.docx",
+ "headings": [
+  {
+   "text": "CLINICAL LABORATORY TEST REPORT",
+   "level": 0
+  },
+  {
+   "text": "Interpretation Notes",
+   "level": 1
+  },
+  {
+   "text": "Reference Notes",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Automated differential verified by Sysmex XN-1000 analyzer; manual slide review performed per laboratory protocol.",
+   "label": "1."
+  },
+  {
+   "text": "Low platelet count confirmed on citrate-anticoagulated specimen to exclude EDTA-induced pseudothrombocytopenia.",
+   "label": "2."
+  },
+  {
+   "text": "Fasting status (>= 8 hours) self-reported at phlebotomy draw; enzymatic hexokinase assay calibrated to NIST SRM 965.",
+   "label": "3."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Patient Name:",
+     "Marcus Vance",
+     "Accession ID:",
+     "LAB-2025-44109"
+    ],
+    [
+     "Date of Birth:",
+     "1978-06-19 (46 yrs)",
+     "Collection Date:",
+     "2025-03-10 07:45"
+    ],
+    [
+     "Sex:",
+     "Male",
+     "Received Date:",
+     "2025-03-10 09:12"
+    ],
+    [
+     "Ordering Physician:",
+     "Dr. Priya Nair, MD",
+     "Specimen Type:",
+     "Whole Blood / Serum"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Test",
+     "Result",
+     "Units",
+     "Reference Range",
+     "Flag"
+    ],
+    [
+     "WBC Count1",
+     "12.4",
+     "109/L",
+     "4.0 - 11.0",
+     "H"
+    ],
+    [
+     "RBC Count",
+     "4.72",
+     "1012/L",
+     "4.50 - 5.90",
+     ""
+    ],
+    [
+     "Hemoglobin",
+     "14.6",
+     "g/dL",
+     "13.5 - 17.5",
+     ""
+    ],
+    [
+     "Platelet Count2",
+     "138",
+     "109/L",
+     "150 - 400",
+     "L"
+    ],
+    [
+     "Sodium",
+     "140",
+     "mmol/L",
+     "136 - 145",
+     ""
+    ],
+    [
+     "Potassium",
+     "4.3",
+     "mmol/L",
+     "3.5 - 5.1",
+     ""
+    ],
+    [
+     "CO2 (Bicarbonate)",
+     "21",
+     "mmol/L",
+     "22 - 29",
+     "L"
+    ],
+    [
+     "Glucose, Fasting3",
+     "118",
+     "mg/dL",
+     "70 - 99",
+     "H"
+    ],
+    [
+     "HbA1c",
+     "6.3",
+     "%",
+     "4.0 - 5.6",
+     "H"
+    ],
+    [
+     "Creatinine",
+     "0.98",
+     "mg/dL",
+     "0.74 - 1.35",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

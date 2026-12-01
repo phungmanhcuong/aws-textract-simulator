@@ -1,0 +1,178 @@
+{
+ "document": "insurance_claim.docx",
+ "headings": [
+  {
+   "text": "COMMERCIAL PROPERTY & AUTO LOSS CLAIM FORM",
+   "level": 0
+  },
+  {
+   "text": "Type of Loss",
+   "level": 1
+  },
+  {
+   "text": "Incident Description",
+   "level": 1
+  },
+  {
+   "text": "Itemized Damages Schedule",
+   "level": 1
+  },
+  {
+   "text": "Claimant Declaration",
+   "level": 1
+  },
+  {
+   "text": "Authorization and Signatures",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Commercial Auto Collision",
+     "Theft or Vandalism"
+    ],
+    [
+     "Cargo & Transit Damage",
+     "Fire or Smoke Damage"
+    ],
+    [
+     "Water or Flood Intrusion",
+     "Weather / Windstorm Impact"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Item Code",
+     "Damage Category",
+     "Description of Loss",
+     "Claimed Amount"
+    ],
+    [
+     "Section A: Fleet Vehicle Repairs",
+     null,
+     null,
+     null
+    ],
+    [
+     "DMG-01",
+     "Tractor Unit",
+     "Front bumper, radiator assembly, and headlight housing replacement",
+     "$4,850.00"
+    ],
+    [
+     "DMG-02",
+     "Box Trailer",
+     "Rear door frame realignment and hydraulic liftgate cylinder repair",
+     "$3,200.00"
+    ],
+    [
+     "DMG-03",
+     "Towing & Recovery",
+     "Heavy-duty flatbed recovery from Milepost 284 to repair depot",
+     "$950.00"
+    ],
+    [
+     "Section B: Cargo & Transit Losses",
+     null,
+     null,
+     null
+    ],
+    [
+     "DMG-04",
+     "Palletized Electronics",
+     "14 damaged commercial barcode scanners (Invoice #INV-9921)",
+     "$3,640.00"
+    ],
+    [
+     "DMG-05",
+     "Inspection & Handling",
+     "Emergency transfer and certified marine/cargo surveyor inspection",
+     "$610.00"
+    ],
+    [
+     "Total Claimed Damages",
+     null,
+     null,
+     "$13,250.00"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     1,
+     4
+    ],
+    [
+     5,
+     0,
+     1,
+     4
+    ],
+    [
+     8,
+     0,
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Claimant Signature: _________________________",
+     "Date Signed: _________________________"
+    ],
+    [
+     "Printed Name & Title: _______________________",
+     "Assigned Adjuster: ___________________"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "content_control"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  }
+ ]
+}

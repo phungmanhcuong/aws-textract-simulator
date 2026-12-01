@@ -1,0 +1,198 @@
+{
+ "document": "travel_itinerary.docx",
+ "headings": [
+  {
+   "text": "Executive Business Travel Itinerary",
+   "level": 0
+  },
+  {
+   "text": "Traveler Overview",
+   "level": 1
+  },
+  {
+   "text": "Flight Schedule",
+   "level": 1
+  },
+  {
+   "text": "Day 1 - Monday, May 12 (Chicago)",
+   "level": 2
+  },
+  {
+   "text": "Day 2 - Tuesday, May 13 (Chicago)",
+   "level": 2
+  },
+  {
+   "text": "Day 3 - Wednesday, May 14 (Toronto)",
+   "level": 2
+  },
+  {
+   "text": "Day 4 - Thursday, May 15 (Toronto & Return)",
+   "level": 2
+  },
+  {
+   "text": "Emergency Contacts",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Tour outbound cold-chain bays with site director Marcus Bell.",
+   "label": null
+  },
+  {
+   "text": "Audit Q1 on-time dispatch metrics and carrier dwell logs.",
+   "label": null
+  },
+  {
+   "text": "Confirm summer surge staffing plan for lines 4 and 5.",
+   "label": null
+  },
+  {
+   "text": "Review intermodal rail capacity commitments at River Roast.",
+   "label": null
+  },
+  {
+   "text": "Confirm joint Q3 peak-season lane allocations.",
+   "label": null
+  },
+  {
+   "text": "Finalize linehaul base rates and fuel surcharge caps.",
+   "label": null
+  },
+  {
+   "text": "Align quarterly SLA penalty thresholds and claims turnaround.",
+   "label": null
+  },
+  {
+   "text": "Collect redlined master agreement for legal sign-off.",
+   "label": null
+  },
+  {
+   "text": "Evaluate autonomous pallet shuttles in staging zone B.",
+   "label": null
+  },
+  {
+   "text": "Verify 24-month capital payback model with finance lead.",
+   "label": null
+  },
+  {
+   "text": "Review updated HS tariff classifications with broker team.",
+   "label": null
+  },
+  {
+   "text": "Verify USMCA certificates of origin for Q2 shipments.",
+   "label": null
+  },
+  {
+   "text": "Resolve Windsor-Detroit bridge pre-clearance queue delays.",
+   "label": null
+  },
+  {
+   "text": "Present H2 North American network expansion roadmap.",
+   "label": null
+  },
+  {
+   "text": "Host open Q&A with operations and customer support leads.",
+   "label": null
+  },
+  {
+   "text": "Approve Q3 engineering and dispatch headcount requisitions.",
+   "label": null
+  },
+  {
+   "text": "Sign off on quarterly compliance and safety audit summary.",
+   "label": null
+  },
+  {
+   "text": "Submit consolidated trip receipts to corporate travel portal.",
+   "label": null
+  },
+  {
+   "text": "Depart Fairmont Royal York via UP Express to Pearson Terminal 1.",
+   "label": null
+  },
+  {
+   "text": "Clear US Customs Preclearance prior to boarding AC 7614.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Flight",
+     "From",
+     "To",
+     "Departs",
+     "Arrives",
+     "Seat"
+    ],
+    [
+     "UA 412",
+     "BOS (Boston)",
+     "ORD (Chicago)",
+     "May 12, 07:15",
+     "May 12, 08:55",
+     "4A"
+    ],
+    [
+     "AC 7582",
+     "ORD (Chicago)",
+     "YYZ (Toronto)",
+     "May 14, 07:40",
+     "May 14, 10:15",
+     "2C"
+    ],
+    [
+     "AC 7614",
+     "YYZ (Toronto)",
+     "BOS (Boston)",
+     "May 15, 17:30",
+     "May 15, 19:05",
+     "3A"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Role",
+     "Contact Name",
+     "Phone",
+     "Email"
+    ],
+    [
+     "24/7 Travel Desk",
+     "Apex Corporate Travel",
+     "+1 (800) 555-0199",
+     "urgent@apextravel.example.com"
+    ],
+    [
+     "Executive Assistant",
+     "Hannah Kowalski",
+     "+1 (617) 555-0142",
+     "h.kowalski@northwind.example.com"
+    ],
+    [
+     "Chicago Site Lead",
+     "Marcus Bell",
+     "+1 (312) 555-0185",
+     "m.bell@northwind.example.com"
+    ],
+    [
+     "Toronto Site Lead",
+     "Priya Subramanian",
+     "+1 (416) 555-0163",
+     "p.subramanian@northwind.example.com"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

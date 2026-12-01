@@ -1,0 +1,568 @@
+{
+ "document": "shipping_manifest.docx",
+ "headings": [
+  {
+   "text": "Commercial Ocean Freight Shipping Manifest",
+   "level": 0
+  },
+  {
+   "text": "Cargo Itemization",
+   "level": 1
+  },
+  {
+   "text": "Authorization and Carrier Receipt",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Shipper",
+     "Consignee"
+    ],
+    [
+     "Pacific Precision Components Ltd. 480 Harbor Industrial Parkway, Suite 210 Tacoma, WA 98421, United States Tel: +1 (253) 555-0148 | EIN: 91-4820319",
+     "EuroTech Industrial Systems GmbH Am Sandtorkai 64, HafenCity 20457 Hamburg, Germany Tel: +49 40 5550 8210 | EORI: DE482910374"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Manifest Number:",
+     "MNF-2025-88412",
+     "Bill of Lading:",
+     "BOL-PAC-992041"
+    ],
+    [
+     "Vessel / Voyage:",
+     "MV Northern Horizon / V-418E",
+     "Container No.:",
+     "MSCU 492817-3 (40' HC)"
+    ],
+    [
+     "Port of Loading:",
+     "Tacoma, WA (USTIW)",
+     "Port of Discharge:",
+     "Hamburg, Germany (DEHAM)"
+    ],
+    [
+     "Departure Date:",
+     "June 4, 2025",
+     "Estimated Arrival:",
+     "June 26, 2025"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Line",
+     "SKU",
+     "Description",
+     "Qty",
+     "Weight (kg)",
+     "Volume (m3)",
+     "HS Code"
+    ],
+    [
+     "1",
+     "PPC-1001",
+     "Hydraulic Ball Valve 2in (Rev-A)",
+     "12",
+     "76.8",
+     "0.48",
+     "8481.80"
+    ],
+    [
+     "2",
+     "PPC-1002",
+     "Stainless Needle Valve 1in (Rev-A)",
+     "26",
+     "83.2",
+     "0.52",
+     "8481.80"
+    ],
+    [
+     "3",
+     "PPC-1003",
+     "Deep Groove Ball Bearing 6208 (Rev-A)",
+     "40",
+     "72.0",
+     "0.40",
+     "8482.10"
+    ],
+    [
+     "4",
+     "PPC-1004",
+     "Tapered Roller Bearing Set (Rev-A)",
+     "16",
+     "72.0",
+     "0.48",
+     "8482.20"
+    ],
+    [
+     "5",
+     "PPC-1005",
+     "Pneumatic Linear Actuator 100mm (Rev-A)",
+     "30",
+     "168.0",
+     "1.50",
+     "8412.31"
+    ],
+    [
+     "6",
+     "PPC-1006",
+     "Rotary Vane Compressor Unit (Rev-A)",
+     "6",
+     "111.0",
+     "0.84",
+     "8414.80"
+    ],
+    [
+     "7",
+     "PPC-1007",
+     "Industrial Pressure Transmitter (Rev-A)",
+     "20",
+     "28.0",
+     "0.40",
+     "9026.20"
+    ],
+    [
+     "8",
+     "PPC-1008",
+     "Differential Flow Meter 3in (Rev-A)",
+     "34",
+     "244.8",
+     "2.04",
+     "9026.10"
+    ],
+    [
+     "9",
+     "PPC-1009",
+     "Variable Frequency Drive 5kW (Rev-A)",
+     "10",
+     "98.0",
+     "0.80",
+     "8504.40"
+    ],
+    [
+     "10",
+     "PPC-1010",
+     "DIN Rail Power Supply 24VDC (Rev-A)",
+     "24",
+     "50.4",
+     "0.48",
+     "8504.40"
+    ],
+    [
+     "11",
+     "PPC-1011",
+     "Programmable Logic Relay Module (Rev-A)",
+     "38",
+     "60.8",
+     "0.76",
+     "8537.10"
+    ],
+    [
+     "12",
+     "PPC-1012",
+     "Heavy-Duty Contactor 40A (Rev-A)",
+     "14",
+     "33.6",
+     "0.28",
+     "8536.49"
+    ],
+    [
+     "13",
+     "PPC-1013",
+     "Planetary Gearbox 10:1 Ratio (Rev-A)",
+     "28",
+     "397.6",
+     "2.52",
+     "8483.40"
+    ],
+    [
+     "14",
+     "PPC-1014",
+     "Flexible Jaw Shaft Coupling (Rev-A)",
+     "42",
+     "147.0",
+     "1.26",
+     "8483.60"
+    ],
+    [
+     "15",
+     "PPC-1015",
+     "Viton Mechanical Shaft Seal (Rev-A)",
+     "18",
+     "16.2",
+     "0.18",
+     "8484.20"
+    ],
+    [
+     "16",
+     "PPC-1016",
+     "Brazed Plate Heat Exchanger (Rev-A)",
+     "32",
+     "409.6",
+     "2.24",
+     "8419.50"
+    ],
+    [
+     "17",
+     "PPC-1017",
+     "Stainless Centrifugal Pump Head (Rev-A)",
+     "8",
+     "131.2",
+     "0.88",
+     "8413.70"
+    ],
+    [
+     "18",
+     "PPC-1018",
+     "Cartridge Hydraulic Filter Kit (Rev-A)",
+     "22",
+     "63.8",
+     "0.66",
+     "8421.29"
+    ],
+    [
+     "19",
+     "PPC-1019",
+     "NEMA 4X Control Enclosure (Rev-A)",
+     "36",
+     "414.0",
+     "4.32",
+     "8538.10"
+    ],
+    [
+     "20",
+     "PPC-1020",
+     "Shielded Servo Motor Cable 15m (Rev-A)",
+     "12",
+     "49.2",
+     "0.48",
+     "8544.49"
+    ],
+    [
+     "21",
+     "PPC-1021",
+     "Brushless DC Servo Motor 750W (Rev-A)",
+     "26",
+     "215.8",
+     "1.56",
+     "8501.52"
+    ],
+    [
+     "22",
+     "PPC-1022",
+     "Thermocouple Probe Type K (Rev-A)",
+     "40",
+     "32.0",
+     "0.40",
+     "9025.19"
+    ],
+    [
+     "23",
+     "PPC-1023",
+     "Aluminum Pneumatic Manifold 6-Port (Rev-A)",
+     "16",
+     "59.2",
+     "0.48",
+     "8481.90"
+    ],
+    [
+     "24",
+     "PPC-1024",
+     "Solenoid Directional Valve 24V (Rev-A)",
+     "30",
+     "78.0",
+     "0.60",
+     "8481.20"
+    ],
+    [
+     "25",
+     "PPC-1025",
+     "Precision Linear Guide Rail 1.2m (Rev-A)",
+     "6",
+     "41.4",
+     "0.30",
+     "8482.50"
+    ],
+    [
+     "26",
+     "PPC-1026",
+     "Hydraulic Ball Valve 2in (Rev-B)",
+     "20",
+     "128.0",
+     "0.80",
+     "8481.80"
+    ],
+    [
+     "27",
+     "PPC-1027",
+     "Stainless Needle Valve 1in (Rev-B)",
+     "34",
+     "108.8",
+     "0.68",
+     "8481.80"
+    ],
+    [
+     "28",
+     "PPC-1028",
+     "Deep Groove Ball Bearing 6208 (Rev-B)",
+     "10",
+     "18.0",
+     "0.10",
+     "8482.10"
+    ],
+    [
+     "29",
+     "PPC-1029",
+     "Tapered Roller Bearing Set (Rev-B)",
+     "24",
+     "108.0",
+     "0.72",
+     "8482.20"
+    ],
+    [
+     "30",
+     "PPC-1030",
+     "Pneumatic Linear Actuator 100mm (Rev-B)",
+     "38",
+     "212.8",
+     "1.90",
+     "8412.31"
+    ],
+    [
+     "31",
+     "PPC-1031",
+     "Rotary Vane Compressor Unit (Rev-B)",
+     "14",
+     "259.0",
+     "1.96",
+     "8414.80"
+    ],
+    [
+     "32",
+     "PPC-1032",
+     "Industrial Pressure Transmitter (Rev-B)",
+     "28",
+     "39.2",
+     "0.56",
+     "9026.20"
+    ],
+    [
+     "33",
+     "PPC-1033",
+     "Differential Flow Meter 3in (Rev-B)",
+     "42",
+     "302.4",
+     "2.52",
+     "9026.10"
+    ],
+    [
+     "34",
+     "PPC-1034",
+     "Variable Frequency Drive 5kW (Rev-B)",
+     "18",
+     "176.4",
+     "1.44",
+     "8504.40"
+    ],
+    [
+     "35",
+     "PPC-1035",
+     "DIN Rail Power Supply 24VDC (Rev-B)",
+     "32",
+     "67.2",
+     "0.64",
+     "8504.40"
+    ],
+    [
+     "36",
+     "PPC-1036",
+     "Programmable Logic Relay Module (Rev-B)",
+     "8",
+     "12.8",
+     "0.16",
+     "8537.10"
+    ],
+    [
+     "37",
+     "PPC-1037",
+     "Heavy-Duty Contactor 40A (Rev-B)",
+     "22",
+     "52.8",
+     "0.44",
+     "8536.49"
+    ],
+    [
+     "38",
+     "PPC-1038",
+     "Planetary Gearbox 10:1 Ratio (Rev-B)",
+     "36",
+     "511.2",
+     "3.24",
+     "8483.40"
+    ],
+    [
+     "39",
+     "PPC-1039",
+     "Flexible Jaw Shaft Coupling (Rev-B)",
+     "12",
+     "42.0",
+     "0.36",
+     "8483.60"
+    ],
+    [
+     "40",
+     "PPC-1040",
+     "Viton Mechanical Shaft Seal (Rev-B)",
+     "26",
+     "23.4",
+     "0.26",
+     "8484.20"
+    ],
+    [
+     "41",
+     "PPC-1041",
+     "Brazed Plate Heat Exchanger (Rev-B)",
+     "40",
+     "512.0",
+     "2.80",
+     "8419.50"
+    ],
+    [
+     "42",
+     "PPC-1042",
+     "Stainless Centrifugal Pump Head (Rev-B)",
+     "16",
+     "262.4",
+     "1.76",
+     "8413.70"
+    ],
+    [
+     "43",
+     "PPC-1043",
+     "Cartridge Hydraulic Filter Kit (Rev-B)",
+     "30",
+     "87.0",
+     "0.90",
+     "8421.29"
+    ],
+    [
+     "44",
+     "PPC-1044",
+     "NEMA 4X Control Enclosure (Rev-B)",
+     "6",
+     "69.0",
+     "0.72",
+     "8538.10"
+    ],
+    [
+     "45",
+     "PPC-1045",
+     "Shielded Servo Motor Cable 15m (Rev-B)",
+     "20",
+     "82.0",
+     "0.80",
+     "8544.49"
+    ],
+    [
+     "46",
+     "PPC-1046",
+     "Brushless DC Servo Motor 750W (Rev-B)",
+     "34",
+     "282.2",
+     "2.04",
+     "8501.52"
+    ],
+    [
+     "47",
+     "PPC-1047",
+     "Thermocouple Probe Type K (Rev-B)",
+     "10",
+     "8.0",
+     "0.10",
+     "9025.19"
+    ],
+    [
+     "48",
+     "PPC-1048",
+     "Aluminum Pneumatic Manifold 6-Port (Rev-B)",
+     "24",
+     "88.8",
+     "0.72",
+     "8481.90"
+    ],
+    [
+     "49",
+     "PPC-1049",
+     "Solenoid Directional Valve 24V (Rev-B)",
+     "38",
+     "98.8",
+     "0.76",
+     "8481.20"
+    ],
+    [
+     "50",
+     "PPC-1050",
+     "Precision Linear Guide Rail 1.2m (Rev-B)",
+     "14",
+     "96.6",
+     "0.70",
+     "8482.50"
+    ],
+    [
+     "Total Cargo (50 Lines)",
+     null,
+     null,
+     "1,182",
+     "6,802.4",
+     "51.94",
+     ""
+    ]
+   ],
+   "merges": [
+    [
+     51,
+     0,
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Shipper Signature: ________________________",
+     "Carrier Signature: ________________________"
+    ],
+    [
+     "Printed Name: ____________________________",
+     "Printed Name: ____________________________"
+    ],
+    [
+     "Date & Stamp: ____________________________",
+     "Date & Stamp: ____________________________"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}
