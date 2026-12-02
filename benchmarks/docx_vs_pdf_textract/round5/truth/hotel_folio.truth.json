@@ -1,0 +1,289 @@
+{
+ "document": "hotel_folio.pdf",
+ "headings": [
+  {
+   "text": "Guest Folio & Tax Invoice",
+   "level": 0
+  },
+  {
+   "text": "Itemized Charges",
+   "level": 1
+  },
+  {
+   "text": "Account Summary",
+   "level": 1
+  },
+  {
+   "text": "Payment Method",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Guest name",
+     "Claire Henderson"
+    ],
+    [
+     "Company",
+     "Northwind Industrial Components Inc."
+    ],
+    [
+     "Folio number",
+     "HV-2026-09418"
+    ],
+    [
+     "Confirmation code",
+     "CNF-774120"
+    ],
+    [
+     "Room number",
+     "1108 (Deluxe King, Bay View)"
+    ],
+    [
+     "Arrival date",
+     "May 11, 2026"
+    ],
+    [
+     "Departure date",
+     "May 16, 2026 (5 nights)"
+    ],
+    [
+     "Guests",
+     "1 Adult"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Description",
+     "Reference",
+     "Charges",
+     "Credits"
+    ],
+    [
+     "2026-05-11",
+     "Advance room deposit",
+     "PAY-8810",
+     "",
+     "$350.00"
+    ],
+    [
+     "2026-05-11",
+     "Airport shuttle transfer",
+     "TRN-4012",
+     "$45.00",
+     ""
+    ],
+    [
+     "2026-05-11",
+     "Harbor Bistro dinner",
+     "POS-1184",
+     "$68.50",
+     ""
+    ],
+    [
+     "2026-05-11",
+     "Room charge",
+     "RM-1108-1",
+     "$260.00",
+     ""
+    ],
+    [
+     "2026-05-12",
+     "Breakfast buffet",
+     "POS-1209",
+     "$28.00",
+     ""
+    ],
+    [
+     "2026-05-12",
+     "Valet laundry and pressing",
+     "HK-0314",
+     "$36.50",
+     ""
+    ],
+    [
+     "2026-05-12",
+     "Room charge",
+     "RM-1108-2",
+     "$260.00",
+     ""
+    ],
+    [
+     "2026-05-13",
+     "Breakfast buffet",
+     "POS-1261",
+     "$28.00",
+     ""
+    ],
+    [
+     "2026-05-13",
+     "Business center printing",
+     "BC-0082",
+     "$14.00",
+     ""
+    ],
+    [
+     "2026-05-13",
+     "Room service dinner",
+     "POS-1298",
+     "$54.00",
+     ""
+    ],
+    [
+     "2026-05-13",
+     "Room charge",
+     "RM-1108-3",
+     "$260.00",
+     ""
+    ],
+    [
+     "2026-05-14",
+     "Breakfast buffet",
+     "POS-1315",
+     "$28.00",
+     ""
+    ],
+    [
+     "2026-05-14",
+     "Spa and fitness day pass",
+     "SPA-0441",
+     "$40.00",
+     ""
+    ],
+    [
+     "2026-05-14",
+     "Harbor Bistro client lunch",
+     "POS-1342",
+     "$78.00",
+     ""
+    ],
+    [
+     "2026-05-14",
+     "Room charge",
+     "RM-1108-4",
+     "$260.00",
+     ""
+    ],
+    [
+     "2026-05-15",
+     "Room charge",
+     "RM-1108-5",
+     "$260.00",
+     ""
+    ],
+    [
+     "2026-05-15",
+     "Municipal occupancy tax (10% of room)",
+     "TAX-501",
+     "$130.00",
+     ""
+    ],
+    [
+     "2026-05-15",
+     "State hospitality levy (5 nights)",
+     "TAX-502",
+     "$30.00",
+     ""
+    ],
+    [
+     "2026-05-15",
+     "Corporate loyalty credit",
+     "CRD-2041",
+     "",
+     "$50.00"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Room Charges",
+     "Incidentals",
+     "Taxes & Fees",
+     "Total Charges",
+     "Total Credits"
+    ],
+    [
+     "$1,300.00",
+     "$420.00",
+     "$160.00",
+     "$1,880.00",
+     "$400.00"
+    ],
+    [
+     "Balance due",
+     null,
+     null,
+     null,
+     "$1,480.00"
+    ]
+   ],
+   "merges": [
+    [
+     2,
+     0,
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Method",
+     "Selected",
+     "Settlement Notes"
+    ],
+    [
+     "Card",
+     "",
+     "Visa ending 4821 — authorized at check-in"
+    ],
+    [
+     "Cash",
+     "",
+     "Settled in USD at front desk prior to departure"
+    ],
+    [
+     "Invoice",
+     "",
+     "Direct bill to approved corporate account (Net 30)"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  }
+ ]
+}

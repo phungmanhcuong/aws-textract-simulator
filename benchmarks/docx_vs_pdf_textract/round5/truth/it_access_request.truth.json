@@ -1,0 +1,337 @@
+{
+ "document": "it_access_request.pdf",
+ "headings": [
+  {
+   "text": "IT System Access Request Form",
+   "level": 0
+  },
+  {
+   "text": "Requester Details",
+   "level": 1
+  },
+  {
+   "text": "Requested System Permissions",
+   "level": 1
+  },
+  {
+   "text": "Business Justification",
+   "level": 1
+  },
+  {
+   "text": "Data Governance & Security Acknowledgment",
+   "level": 1
+  },
+  {
+   "text": "Approvals",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Request ID",
+     "IAM-2026-0418",
+     "Request Date",
+     "May 18, 2026"
+    ],
+    [
+     "Employee Name",
+     "Hannah Lindqvist",
+     "Employee ID",
+     "EMP-08412"
+    ],
+    [
+     "Department",
+     "Financial Operations",
+     "Cost Center",
+     "CC-4100"
+    ],
+    [
+     "Job Title",
+     "Senior Revenue Analyst",
+     "Work Location",
+     "Chicago HQ"
+    ],
+    [
+     "Direct Manager",
+     "Robert Takahashi",
+     "Effective Date",
+     "June 1, 2026"
+    ],
+    [
+     "Employment Type",
+     "Full-Time Regular",
+     "Request Type",
+     "Role Modification"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "System",
+     "Read",
+     "Write",
+     "Admin"
+    ],
+    [
+     "ERP General Ledger (SAP S/4HANA)",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Billing & Invoicing Portal",
+     "",
+     "",
+     ""
+    ],
+    [
+     "CRM Customer Account Records",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Enterprise Data Warehouse (Analytics)",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Revenue Recognition Engine",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Expense Management System",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Document Repository (Finance SharePoint)",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Treasury Banking Gateway",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Payroll & HRIS Portal",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Production Cloud Console (AWS)",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Role",
+     "Approver Name",
+     "Signature",
+     "Date"
+    ],
+    [
+     "Line Manager",
+     "Robert Takahashi",
+     "____________",
+     ""
+    ],
+    [
+     "Finance Data Owner",
+     "Denise Morales",
+     "____________",
+     ""
+    ],
+    [
+     "Information Security",
+     "Arjun Patel",
+     "____________",
+     ""
+    ],
+    [
+     "IT Provisioning Lead",
+     "Kevin O'Connor",
+     "____________",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  }
+ ]
+}

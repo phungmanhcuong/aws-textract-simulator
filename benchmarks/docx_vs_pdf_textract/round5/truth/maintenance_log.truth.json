@@ -1,0 +1,344 @@
+{
+ "document": "maintenance_log.pdf",
+ "headings": [
+  {
+   "text": "Preventive Maintenance Log — CNC Milling Center",
+   "level": 0
+  },
+  {
+   "text": "Equipment Details",
+   "level": 1
+  },
+  {
+   "text": "Maintenance Activity Log",
+   "level": 1
+  },
+  {
+   "text": "Hours Summary",
+   "level": 1
+  },
+  {
+   "text": "Supervisor Sign-off",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Asset ID",
+     "CNC-M402"
+    ],
+    [
+     "Equipment Model",
+     "Haas VF-4SS Vertical Machining Center"
+    ],
+    [
+     "Serial Number",
+     "SN-1198472"
+    ],
+    [
+     "Facility Location",
+     "Building B, Machining Bay 3"
+    ],
+    [
+     "Log Period",
+     "2025-01-01 to 2025-06-30"
+    ],
+    [
+     "Maintenance Supervisor",
+     "David Kowalski"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Task",
+     "Technician",
+     "Hours",
+     "Status"
+    ],
+    [
+     "2025-01-06",
+     "Inspect spindle taper and clean drawbar assembly",
+     "R. Patel",
+     "1.5",
+     "Done"
+    ],
+    [
+     "2025-01-10",
+     "Check way lube reservoir and flush distribution lines",
+     "M. Chen",
+     "1.0",
+     "Done"
+    ],
+    [
+     "2025-01-15",
+     "Replace primary coolant filter cartridge",
+     "S. Alvarez",
+     "0.5",
+     "Done"
+    ],
+    [
+     "2025-01-22",
+     "Verify X and Y axis backlash with dial indicator",
+     "R. Patel",
+     "2.0",
+     "Done"
+    ],
+    [
+     "2025-01-29",
+     "Clean chip auger chute and inspect drive chain tension",
+     "T. Okafor",
+     "1.5",
+     "Done"
+    ],
+    [
+     "2025-02-04",
+     "Test emergency stop circuit and enclosure door interlocks",
+     "M. Chen",
+     "1.0",
+     "Done"
+    ],
+    [
+     "2025-02-11",
+     "Inspect air pressure regulator and drain moisture trap",
+     "S. Alvarez",
+     "0.5",
+     "Done"
+    ],
+    [
+     "2025-02-18",
+     "Calibrate automatic tool changer arm alignment",
+     "R. Patel",
+     "2.5",
+     "Done"
+    ],
+    [
+     "2025-02-25",
+     "Check spindle chiller glycol concentration and flow rate",
+     "T. Okafor",
+     "1.0",
+     "Done"
+    ],
+    [
+     "2025-03-03",
+     "Vacuum electrical cabinet intake screens and replace mats",
+     "M. Chen",
+     "1.0",
+     "Done"
+    ],
+    [
+     "2025-03-10",
+     "Inspect Z-axis ballscrew wiper seals for wear",
+     "R. Patel",
+     "1.5",
+     "Done"
+    ],
+    [
+     "2025-03-17",
+     "Skim tramp oil from coolant sump and verify concentration",
+     "S. Alvarez",
+     "1.0",
+     "Done"
+    ],
+    [
+     "2025-03-24",
+     "Measure spindle bearing vibration at 10,000 RPM",
+     "R. Patel",
+     "2.0",
+     "Done"
+    ],
+    [
+     "2025-03-31",
+     "Replace worn tool carousel pocket retention clips",
+     "T. Okafor",
+     "1.5",
+     "Done"
+    ],
+    [
+     "2025-04-07",
+     "Torque check vise mounting bolts and table T-slots",
+     "M. Chen",
+     "1.0",
+     "Done"
+    ],
+    [
+     "2025-04-14",
+     "Inspect hydraulic counterbalance pressure gauge",
+     "S. Alvarez",
+     "1.0",
+     "Done"
+    ],
+    [
+     "2025-04-21",
+     "Flush through-spindle coolant high-pressure manifold",
+     "R. Patel",
+     "2.0",
+     "Done"
+    ],
+    [
+     "2025-04-28",
+     "Clean optical encoder scales and verify homing repeatability",
+     "M. Chen",
+     "2.5",
+     "Done"
+    ],
+    [
+     "2025-05-05",
+     "Lubricate side-mount tool changer cam follower bearings",
+     "T. Okafor",
+     "1.5",
+     "Done"
+    ],
+    [
+     "2025-05-12",
+     "Inspect flexible cable carrier hoses for abrasion",
+     "S. Alvarez",
+     "1.0",
+     "Done"
+    ],
+    [
+     "2025-05-19",
+     "Test spindle orientation repeatability for rigid tapping",
+     "R. Patel",
+     "1.5",
+     "Done"
+    ],
+    [
+     "2025-05-26",
+     "Replace coolant tank level float switch assembly",
+     "T. Okafor",
+     "1.5",
+     "Pending"
+    ],
+    [
+     "2025-06-02",
+     "Perform semi-annual geometric squareness verification",
+     "R. Patel",
+     "3.0",
+     "Pending"
+    ],
+    [
+     "2025-06-06",
+     "Rebuild secondary washdown coolant pump seal kit",
+     "S. Alvarez",
+     "2.0",
+     "Deferred"
+    ],
+    [
+     "2025-06-10",
+     "Inspect servo amplifier cooling fans and terminal lugs",
+     "M. Chen",
+     "1.5",
+     "Pending"
+    ],
+    [
+     "2025-06-14",
+     "Replace enclosure window polycarbonate safety panel",
+     "T. Okafor",
+     "2.0",
+     "Deferred"
+    ],
+    [
+     "2025-06-18",
+     "Backup CNC controller parameters and tool offset tables",
+     "M. Chen",
+     "0.5",
+     "Pending"
+    ],
+    [
+     "2025-06-21",
+     "Inspect pneumatic drawbar piston stroke and air leak rate",
+     "R. Patel",
+     "1.5",
+     "Pending"
+    ],
+    [
+     "2025-06-25",
+     "Overhaul rotary fourth-axis brake clamp assembly",
+     "R. Patel",
+     "3.5",
+     "Deferred"
+    ],
+    [
+     "2025-06-28",
+     "Replace mist collector HEPA final filter element",
+     "S. Alvarez",
+     "1.0",
+     "Pending"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Status",
+     "Task Count",
+     "Share of Tasks",
+     "Hours"
+    ],
+    [
+     "Done",
+     "21",
+     "70.0%",
+     "29.0"
+    ],
+    [
+     "Pending",
+     "6",
+     "20.0%",
+     "9.0"
+    ],
+    [
+     "Deferred",
+     "3",
+     "10.0%",
+     "7.5"
+    ],
+    [
+     "Total hours",
+     null,
+     null,
+     "45.5"
+    ]
+   ],
+   "merges": [
+    [
+     4,
+     0,
+     1,
+     3
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  }
+ ]
+}

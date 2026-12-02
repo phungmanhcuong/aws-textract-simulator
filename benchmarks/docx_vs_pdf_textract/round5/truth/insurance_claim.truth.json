@@ -1,0 +1,260 @@
+{
+ "document": "insurance_claim.pdf",
+ "headings": [
+  {
+   "text": "Commercial Property Insurance Claim Form",
+   "level": 0
+  },
+  {
+   "text": "Claim Details",
+   "level": 1
+  },
+  {
+   "text": "Incident Checklist",
+   "level": 1
+  },
+  {
+   "text": "Itemized Damage Schedule",
+   "level": 1
+  },
+  {
+   "text": "Required Supporting Documents",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Signed commercial property proof-of-loss statement certified by an authorized corporate officer and dated within thirty days of the incident.",
+   "label": "1."
+  },
+  {
+   "text": "Original purchase invoices, capital asset ledger entries, or manufacturer serial number records verifying ownership for every listed equipment item.",
+   "label": "2."
+  },
+  {
+   "text": "Itemized repair quotes or replacement estimates from licensed commercial kitchen technicians showing labor hours and replacement part numbers.",
+   "label": "3."
+  },
+  {
+   "text": "Timestamped color photographs documenting overall room conditions, water line intrusion points, and close-up views of each damaged appliance.",
+   "label": "4."
+  },
+  {
+   "text": "Municipal utility incident report or licensed plumber diagnostic invoice describing the root cause of the supply line failure and mitigation steps.",
+   "label": "5."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Claim Number",
+     "CLM-2025-09142"
+    ],
+    [
+     "Policy Number",
+     "CP-774018-B"
+    ],
+    [
+     "Policyholder",
+     "Crestline Bakery & Cafe Inc."
+    ],
+    [
+     "Date of Loss",
+     "2025-04-03"
+    ],
+    [
+     "Date Reported",
+     "2025-04-04"
+    ],
+    [
+     "Loss Location",
+     "418 Alder Street, Portland, OR 97204"
+    ],
+    [
+     "Assigned Adjuster",
+     "Marcus Vance"
+    ],
+    [
+     "Total Claimed Amount",
+     "$11,850.00"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Question",
+     "Yes",
+     "No"
+    ],
+    [
+     "Was the municipal fire department or utility emergency crew dispatched to the premises?",
+     "",
+     ""
+    ],
+    [
+     "Did any employee or customer sustain a bodily injury during the incident?",
+     "",
+     ""
+    ],
+    [
+     "Were temporary mitigation repairs completed to prevent secondary water damage?",
+     "",
+     ""
+    ],
+    [
+     "Has the property experienced a similar water or electrical loss in the past five years?",
+     "",
+     ""
+    ],
+    [
+     "Are photographs of the damaged equipment available prior to disposal or repair?",
+     "",
+     ""
+    ],
+    [
+     "Is any third-party contractor or landlord potentially responsible for the pipe failure?",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Item",
+     "Description",
+     "Purchase date",
+     "Estimated cost"
+    ],
+    [
+     "Commercial Deck Oven",
+     "Main heating element and control board damaged by water surge",
+     "2022-08-19",
+     "$3,450.00"
+    ],
+    [
+     null,
+     "Refractory baking stone deck replacement and temperature calibration",
+     "2022-08-19",
+     "$1,200.00"
+    ],
+    [
+     "Walk-In Cooler Compressor",
+     "Condenser unit shorted during municipal utility outage",
+     "2023-03-11",
+     "$2,650.00"
+    ],
+    [
+     "POS Terminal Bundle",
+     "Front-counter touchscreen terminal and thermal receipt printer",
+     "2024-01-22",
+     "$1,450.00"
+    ],
+    [
+     null,
+     "Rear kitchen display monitor and managed Ethernet switch",
+     "2024-01-22",
+     "$850.00"
+    ],
+    [
+     "Dry-Goods Shelving and Stock",
+     "Water-damaged stainless steel racks and sealed flour inventory",
+     "2024-11-05",
+     "$2,250.00"
+    ],
+    [
+     "Total Estimated Cost",
+     "",
+     "",
+     "$11,850.00"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     2,
+     1
+    ],
+    [
+     4,
+     0,
+     2,
+     1
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  }
+ ]
+}

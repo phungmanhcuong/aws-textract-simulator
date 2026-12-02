@@ -1,0 +1,546 @@
+{
+ "document": "product_catalog.pdf",
+ "headings": [
+  {
+   "text": "Alder & Brass Commercial Kitchen Supply — 2026 Catalog",
+   "level": 0
+  },
+  {
+   "text": "Stainless Steel Cookware",
+   "level": 1
+  },
+  {
+   "text": "Food Storage Containers",
+   "level": 1
+  },
+  {
+   "text": "Commercial Bakeware",
+   "level": 1
+  },
+  {
+   "text": "Tabletop & Serving Ware",
+   "level": 1
+  },
+  {
+   "text": "Ordering Notes",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Minimum wholesale purchase order is $250.00 before freight and taxes.",
+   "label": null
+  },
+  {
+   "text": "Volume discounts apply automatically: 5% off orders over $2,500 and 10% off orders over $7,500.",
+   "label": null
+  },
+  {
+   "text": "In-stock items ship within two business days from our Newark, Dallas, or Portland warehouses.",
+   "label": null
+  },
+  {
+   "text": "Orders exceeding $1,500 qualify for complimentary standard dock-to-dock LTL freight within the contiguous United States.",
+   "label": null
+  },
+  {
+   "text": "Damaged or short-shipped cartons must be noted on the carrier bill of lading and reported within five business days.",
+   "label": null
+  },
+  {
+   "text": "Approved commercial accounts receive Net 30 payment terms; new accounts require prepayment by card or ACH.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Stainless Steel Cookware — Sizes and Unit Pricing",
+   "header_rows": 1,
+   "cells": [
+    [
+     "SKU",
+     "Product",
+     "Size",
+     "Price"
+    ],
+    [
+     "CW-101",
+     "Tri-Ply Heavy Stock Pot with Lid",
+     "12 Qt (26 cm)",
+     "$78.00"
+    ],
+    [
+     null,
+     null,
+     "20 Qt (32 cm)",
+     "$114.00"
+    ],
+    [
+     null,
+     null,
+     "32 Qt (38 cm)",
+     "$162.00"
+    ],
+    [
+     "CW-108",
+     "Straight-Sided Saute Pan",
+     "3 Qt (24 cm)",
+     "$46.50"
+    ],
+    [
+     null,
+     null,
+     "5 Qt (28 cm)",
+     "$62.00"
+    ],
+    [
+     null,
+     null,
+     "7 Qt (32 cm)",
+     "$79.50"
+    ],
+    [
+     "CW-115",
+     "Riveted Commercial Fry Pan",
+     "10 in (25 cm)",
+     "$34.00"
+    ],
+    [
+     null,
+     null,
+     "12 in (30 cm)",
+     "$43.50"
+    ],
+    [
+     "CW-122",
+     "Tapered Reduction Saucepan",
+     "2 Qt (18 cm)",
+     "$31.00"
+    ],
+    [
+     null,
+     null,
+     "4 Qt (22 cm)",
+     "$42.00"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     3,
+     1
+    ],
+    [
+     1,
+     1,
+     3,
+     1
+    ],
+    [
+     4,
+     0,
+     3,
+     1
+    ],
+    [
+     4,
+     1,
+     3,
+     1
+    ],
+    [
+     7,
+     0,
+     2,
+     1
+    ],
+    [
+     7,
+     1,
+     2,
+     1
+    ],
+    [
+     9,
+     0,
+     2,
+     1
+    ],
+    [
+     9,
+     1,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "caption": "Table 2: Commercial Food Storage Containers — Sizes and Unit Pricing",
+   "header_rows": 1,
+   "cells": [
+    [
+     "SKU",
+     "Product",
+     "Size",
+     "Price"
+    ],
+    [
+     "FS-204",
+     "Clear Square Polycarbonate Container",
+     "4 Qt",
+     "$8.50"
+    ],
+    [
+     null,
+     null,
+     "8 Qt",
+     "$13.25"
+    ],
+    [
+     null,
+     null,
+     "12 Qt",
+     "$17.90"
+    ],
+    [
+     "FS-212",
+     "Round Translucent Ingredient Tub",
+     "6 Qt",
+     "$7.20"
+    ],
+    [
+     null,
+     null,
+     "12 Qt",
+     "$11.80"
+    ],
+    [
+     "FS-220",
+     "Heavy-Duty Bulk Ingredient Bin with Lid",
+     "21 Gal (Mobile)",
+     "$148.00"
+    ],
+    [
+     null,
+     null,
+     "27 Gal (Mobile)",
+     "$174.00"
+    ],
+    [
+     null,
+     null,
+     "36 Gal (Mobile)",
+     "$212.00"
+    ],
+    [
+     "FS-231",
+     "Steam Table Polycarbonate Food Pan",
+     "1/3 Size, 4 in Deep",
+     "$9.40"
+    ],
+    [
+     null,
+     null,
+     "1/2 Size, 6 in Deep",
+     "$13.60"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     3,
+     1
+    ],
+    [
+     1,
+     1,
+     3,
+     1
+    ],
+    [
+     4,
+     0,
+     2,
+     1
+    ],
+    [
+     4,
+     1,
+     2,
+     1
+    ],
+    [
+     6,
+     0,
+     3,
+     1
+    ],
+    [
+     6,
+     1,
+     3,
+     1
+    ],
+    [
+     9,
+     0,
+     2,
+     1
+    ],
+    [
+     9,
+     1,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "caption": "Table 3: Commercial Aluminum Bakeware — Sizes and Unit Pricing",
+   "header_rows": 1,
+   "cells": [
+    [
+     "SKU",
+     "Product",
+     "Size",
+     "Price"
+    ],
+    [
+     "BK-305",
+     "Wire-Reinforced Aluminum Sheet Pan",
+     "Quarter Size (9 x 13 in)",
+     "$8.90"
+    ],
+    [
+     null,
+     null,
+     "Half Size (13 x 18 in)",
+     "$13.50"
+    ],
+    [
+     null,
+     null,
+     "Full Size (18 x 26 in)",
+     "$21.50"
+    ],
+    [
+     "BK-314",
+     "Anodized Round Layer Cake Pan",
+     "8 in Diameter x 2 in",
+     "$11.20"
+    ],
+    [
+     null,
+     null,
+     "10 in Diameter x 2 in",
+     "$14.80"
+    ],
+    [
+     "BK-322",
+     "Aluminized Steel Pullman Loaf Pan",
+     "9 x 4 x 4 in",
+     "$18.40"
+    ],
+    [
+     null,
+     null,
+     "13 x 4 x 4 in",
+     "$24.60"
+    ],
+    [
+     null,
+     null,
+     "16 x 4 x 4 in",
+     "$29.90"
+    ],
+    [
+     "BK-330",
+     "Perforated Baguette Baking Tray",
+     "4-Channel (18 x 26 in)",
+     "$28.50"
+    ],
+    [
+     null,
+     null,
+     "5-Channel (18 x 26 in)",
+     "$31.50"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     3,
+     1
+    ],
+    [
+     1,
+     1,
+     3,
+     1
+    ],
+    [
+     4,
+     0,
+     2,
+     1
+    ],
+    [
+     4,
+     1,
+     2,
+     1
+    ],
+    [
+     6,
+     0,
+     3,
+     1
+    ],
+    [
+     6,
+     1,
+     3,
+     1
+    ],
+    [
+     9,
+     0,
+     2,
+     1
+    ],
+    [
+     9,
+     1,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "caption": "Table 4: Tabletop & Serving Ware — Sizes and Unit Pricing",
+   "header_rows": 1,
+   "cells": [
+    [
+     "SKU",
+     "Product",
+     "Size",
+     "Price"
+    ],
+    [
+     "TS-402",
+     "Vitrified White Porcelain Rim Plate (Case of 12)",
+     "7 in Appetizer",
+     "$42.00"
+    ],
+    [
+     null,
+     null,
+     "10.5 in Dinner",
+     "$68.00"
+    ],
+    [
+     null,
+     null,
+     "12 in Charger",
+     "$84.00"
+    ],
+    [
+     "TS-411",
+     "Double-Wall Insulated Beverage Server",
+     "1.0 L (34 oz)",
+     "$36.50"
+    ],
+    [
+     null,
+     null,
+     "1.5 L (50 oz)",
+     "$44.00"
+    ],
+    [
+     "TS-419",
+     "Satin Stainless Oval Banquet Platter",
+     "14 in",
+     "$19.50"
+    ],
+    [
+     null,
+     null,
+     "18 in",
+     "$26.80"
+    ],
+    [
+     null,
+     null,
+     "22 in",
+     "$34.50"
+    ],
+    [
+     "TS-427",
+     "Roll-Top Rectangular Chafer with Fuel Holders",
+     "4 Qt Half-Size",
+     "$118.00"
+    ],
+    [
+     null,
+     null,
+     "8 Qt Full-Size",
+     "$169.00"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     3,
+     1
+    ],
+    [
+     1,
+     1,
+     3,
+     1
+    ],
+    [
+     4,
+     0,
+     2,
+     1
+    ],
+    [
+     4,
+     1,
+     2,
+     1
+    ],
+    [
+     6,
+     0,
+     3,
+     1
+    ],
+    [
+     6,
+     1,
+     3,
+     1
+    ],
+    [
+     9,
+     0,
+     2,
+     1
+    ],
+    [
+     9,
+     1,
+     2,
+     1
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

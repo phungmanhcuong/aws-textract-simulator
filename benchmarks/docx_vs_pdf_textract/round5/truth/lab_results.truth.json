@@ -1,0 +1,198 @@
+{
+ "document": "lab_results.pdf",
+ "headings": [
+  {
+   "text": "Laboratory Diagnostic Report",
+   "level": 0
+  },
+  {
+   "text": "Analytical Results",
+   "level": 1
+  },
+  {
+   "text": "Clinical Comments",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Fasting glucose is mildly elevated above the standard reference interval; confirm fasting status and repeat in 3 months.",
+   "label": null
+  },
+  {
+   "text": "Total cholesterol exceeds the target upper limit of 5.2 mmol/L; consider full fasting lipid profiling and dietary review.",
+   "label": null
+  },
+  {
+   "text": "Complete haematology panel indices fall within expected adult male reference intervals with no abnormal morphology observed.",
+   "label": null
+  },
+  {
+   "text": "All specimens arrived intact within required temperature bounds and passed automated haemolysis and lipaemia checks.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Test",
+     "Result",
+     "Units",
+     "Reference range",
+     "Flag"
+    ],
+    [
+     "Haematology",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Haemoglobin",
+     "146",
+     "g/L",
+     "135 - 175",
+     ""
+    ],
+    [
+     "White Blood Cell Count",
+     "6.8",
+     "x10^9/L",
+     "4.0 - 11.0",
+     ""
+    ],
+    [
+     "Platelets",
+     "242",
+     "x10^9/L",
+     "150 - 400",
+     ""
+    ],
+    [
+     "Red Blood Cell Count",
+     "4.95",
+     "x10^12/L",
+     "4.50 - 5.90",
+     ""
+    ],
+    [
+     "Haematocrit",
+     "0.43",
+     "L/L",
+     "0.40 - 0.50",
+     ""
+    ],
+    [
+     "Mean Corpuscular Volume",
+     "87",
+     "fL",
+     "80 - 96",
+     ""
+    ],
+    [
+     "Neutrophils",
+     "3.9",
+     "x10^9/L",
+     "1.8 - 7.5",
+     ""
+    ],
+    [
+     "Biochemistry",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Fasting Glucose",
+     "6.4",
+     "mmol/L",
+     "3.9 - 5.5",
+     "H"
+    ],
+    [
+     "HbA1c",
+     "41",
+     "mmol/mol",
+     "20 - 42",
+     ""
+    ],
+    [
+     "Creatinine",
+     "84",
+     "umol/L",
+     "62 - 106",
+     ""
+    ],
+    [
+     "eGFR (CKD-EPI)",
+     "89",
+     "mL/min/1.73m2",
+     "> 60",
+     ""
+    ],
+    [
+     "Sodium",
+     "140",
+     "mmol/L",
+     "136 - 145",
+     ""
+    ],
+    [
+     "Potassium",
+     "4.3",
+     "mmol/L",
+     "3.5 - 5.1",
+     ""
+    ],
+    [
+     "ALT",
+     "28",
+     "U/L",
+     "10 - 45",
+     ""
+    ],
+    [
+     "AST",
+     "24",
+     "U/L",
+     "10 - 40",
+     ""
+    ],
+    [
+     "Total Cholesterol",
+     "5.8",
+     "mmol/L",
+     "0.0 - 5.2",
+     "H"
+    ],
+    [
+     "HDL Cholesterol",
+     "1.35",
+     "mmol/L",
+     "> 1.00",
+     ""
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     1,
+     5
+    ],
+    [
+     9,
+     0,
+     1,
+     5
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

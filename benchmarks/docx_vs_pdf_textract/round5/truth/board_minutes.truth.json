@@ -1,0 +1,176 @@
+{
+ "document": "board_minutes.pdf",
+ "headings": [
+  {
+   "text": "Meridian Logistics Group — Board of Directors Meeting Minutes",
+   "level": 0
+  },
+  {
+   "text": "1. Attendance",
+   "level": 1
+  },
+  {
+   "text": "2. Approval of Prior Minutes and CEO Update",
+   "level": 1
+  },
+  {
+   "text": "3. Q1 2026 Financial Review",
+   "level": 1
+  },
+  {
+   "text": "4. Action Items",
+   "level": 1
+  },
+  {
+   "text": "5. Resolutions Adopted",
+   "level": 1
+  },
+  {
+   "text": "6. Adjournment",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Margaret Chen (Board Chair)",
+   "label": null
+  },
+  {
+   "text": "David Okafor (Chief Executive Officer)",
+   "label": null
+  },
+  {
+   "text": "Patricia Alvarez (Chief Financial Officer)",
+   "label": null
+  },
+  {
+   "text": "Thomas Lindstrom (Independent Director)",
+   "label": null
+  },
+  {
+   "text": "Nadia Benali (Audit Committee Chair)",
+   "label": null
+  },
+  {
+   "text": "Kenneth Brooks (Compensation Committee Chair)",
+   "label": null
+  },
+  {
+   "text": "Priya Ramanathan (Independent Director)",
+   "label": null
+  },
+  {
+   "text": "Samuel Goldstein (Risk Committee Chair)",
+   "label": null
+  },
+  {
+   "text": "Helen Kowalski (Independent Director)",
+   "label": null
+  },
+  {
+   "text": "Marcus Reid (Chief Operating Officer)",
+   "label": null
+  },
+  {
+   "text": "Fiona Gallagher (General Counsel)",
+   "label": null
+  },
+  {
+   "text": "Daniel Cho (Corporate Secretary)",
+   "label": null
+  },
+  {
+   "text": "RESOLVED, that the Board hereby approves the Q1 2026 unaudited financial statements as presented by the Chief Financial Officer and authorizes management to distribute the quarterly shareholder summary report on May 4, 2026 following final Audit Committee sign-off.",
+   "label": "1."
+  },
+  {
+   "text": "RESOLVED, that capital expenditures of up to $3.2 million are authorized for Phase II automated sorting equipment at the Columbus distribution hub, subject to fixed-price vendor warranties, quarterly milestone reviews by the Chief Operating Officer, and compliance with the 2026 capital allocation policy.",
+   "label": "2."
+  },
+  {
+   "text": "RESOLVED, that the Chief Executive Officer and General Counsel are authorized to negotiate and execute a five-year commercial lease for up to 140,000 square feet of temperature-controlled warehouse space in Indianapolis, provided total annual base rent does not exceed $1.65 million during the initial term.",
+   "label": "3."
+  },
+  {
+   "text": "RESOLVED, that the revised Information Security and Vendor Access Governance Policy dated April 2026 is adopted effective immediately, requiring mandatory quarterly access recertification for all privileged enterprise systems and immediate remediation of critical audit findings within thirty calendar days.",
+   "label": "4."
+  },
+  {
+   "text": "RESOLVED, that the Board approves renewal of the company's $15.0 million revolving credit facility with First Harbor Bank through June 30, 2029 on the terms summarized in the Treasury memorandum distributed to directors prior to the meeting.",
+   "label": "5."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "No.",
+     "Action",
+     "Owner",
+     "Due date",
+     "Status"
+    ],
+    [
+     "AI-01",
+     "Finalize Newark cross-dock automation vendor contract and delivery milestones",
+     "Marcus Reid",
+     "2026-05-08",
+     "Completed"
+    ],
+    [
+     "AI-02",
+     "Deliver revised Midwest cold-storage lease sensitivity model to Audit Committee",
+     "Patricia Alvarez",
+     "2026-05-15",
+     "In progress"
+    ],
+    [
+     "AI-03",
+     "Complete SOC 2 Type II penetration remediation items for dispatch portal",
+     "Samuel Goldstein",
+     "2026-04-30",
+     "Overdue"
+    ],
+    [
+     "AI-04",
+     "Publish updated supplier fuel-surcharge index policy for enterprise contracts",
+     "David Okafor",
+     "2026-05-22",
+     "Completed"
+    ],
+    [
+     "AI-05",
+     "Prepare executive succession benchmark study for Compensation Committee",
+     "Kenneth Brooks",
+     "2026-06-05",
+     "In progress"
+    ],
+    [
+     "AI-06",
+     "Submit environmental emissions baseline audit for fleet electrification grant",
+     "Fiona Gallagher",
+     "2026-05-01",
+     "At risk"
+    ],
+    [
+     "AI-07",
+     "Approve Q3 regional driver recruitment budget and retention bonus structure",
+     "Marcus Reid",
+     "2026-05-29",
+     "On track"
+    ],
+    [
+     "AI-08",
+     "Review insurance cyber-liability coverage limits ahead of July renewal",
+     "Nadia Benali",
+     "2026-06-12",
+     "Pending review"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

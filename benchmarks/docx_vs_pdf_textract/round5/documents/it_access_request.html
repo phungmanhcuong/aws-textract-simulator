@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IT System Access Request Form</title>
+<style>
+@page {
+  size: letter;
+  margin: 0.72in 0.72in 0.85in 0.72in;
+  @bottom-center {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9pt;
+    color: #4b5563;
+  }
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.42;
+  color: #111827;
+  margin: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+h1 {
+  font-size: 16pt;
+  color: #111827;
+  margin: 0 0 6px 0;
+  border-bottom: 2px solid #1f2937;
+  padding-bottom: 6px;
+}
+.form-intro {
+  font-size: 9pt;
+  color: #4b5563;
+  margin: 0 0 12px 0;
+}
+h2 {
+  font-size: 11.5pt;
+  color: #1f2937;
+  margin: 16px 0 6px 0;
+}
+p {
+  margin: 6px 0 10px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0 12px 0;
+  font-size: 9pt;
+}
+tr {
+  break-inside: avoid;
+}
+table.borderless td {
+  border: none;
+  padding: 4px 8px 4px 0;
+  vertical-align: top;
+}
+table.borderless td.lbl {
+  font-weight: bold;
+  color: #374151;
+}
+table.bordered th,
+table.bordered td {
+  border: 1px solid #9ca3af;
+  padding: 6px 8px;
+  vertical-align: middle;
+}
+table.bordered thead th {
+  background-color: #e5e7eb;
+  color: #111827;
+  font-weight: bold;
+  text-align: left;
+}
+th.center,
+td.center {
+  text-align: center;
+}
+table.approvals td {
+  padding: 12px 8px;
+}
+</style>
+</head>
+<body>
+<h1>IT System Access Request Form</h1>
+
+<p class="form-intro">Identity &amp; Access Management (IAM) — Form IAM-204. Complete all sections and obtain required approvals prior to ticket provisioning.</p>
+
+<h2>Requester Details</h2>
+
+<table class="borderless">
+  <colgroup>
+    <col style="width: 18%;">
+    <col style="width: 32%;">
+    <col style="width: 18%;">
+    <col style="width: 32%;">
+  </colgroup>
+  <tbody>
+  <tr>
+    <td class="lbl">Request ID</td>
+    <td>IAM-2026-0418</td>
+    <td class="lbl">Request Date</td>
+    <td>May 18, 2026</td>
+  </tr>
+  <tr>
+    <td class="lbl">Employee Name</td>
+    <td>Hannah Lindqvist</td>
+    <td class="lbl">Employee ID</td>
+    <td>EMP-08412</td>
+  </tr>
+  <tr>
+    <td class="lbl">Department</td>
+    <td>Financial Operations</td>
+    <td class="lbl">Cost Center</td>
+    <td>CC-4100</td>
+  </tr>
+  <tr>
+    <td class="lbl">Job Title</td>
+    <td>Senior Revenue Analyst</td>
+    <td class="lbl">Work Location</td>
+    <td>Chicago HQ</td>
+  </tr>
+  <tr>
+    <td class="lbl">Direct Manager</td>
+    <td>Robert Takahashi</td>
+    <td class="lbl">Effective Date</td>
+    <td>June 1, 2026</td>
+  </tr>
+  <tr>
+    <td class="lbl">Employment Type</td>
+    <td>Full-Time Regular</td>
+    <td class="lbl">Request Type</td>
+    <td>Role Modification</td>
+  </tr>
+  </tbody>
+</table>
+
+<h2>Requested System Permissions</h2>
+
+<p>Select only the minimum privilege levels required for the requester&#x27;s assigned responsibilities. This submission requests 8 Read, 5 Write, and 1 Admin entitlements across 10 enterprise systems.</p>
+
+<table class="bordered">
+  <colgroup>
+    <col style="width: 58%;">
+    <col style="width: 14%;">
+    <col style="width: 14%;">
+    <col style="width: 14%;">
+  </colgroup>
+  <thead>
+  <tr>
+    <th>System</th>
+    <th class="center">Read</th>
+    <th class="center">Write</th>
+    <th class="center">Admin</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+    <td>ERP General Ledger (SAP S/4HANA)</td>
+    <td class="center"><input type="checkbox" checked></td>
+    <td class="center"><input type="checkbox" checked></td>
+    <td class="center"><input type="checkbox"></td>
+  </tr>
+  <tr>
+    <td>Billing &amp; Invoicing Portal</td>
+    <td class="center"><input type="checkbox" checked></td>
+    <td class="center"><input type="checkbox" checked></td>
+    <td class="center"><input type="checkbox"></td>
+  </tr>
+  <tr>
+    <td>CRM Customer Account Records</td>
+    <td class="center"><input type="checkbox" checked></td>
+    <td class="center"><input type="checkbox"></td>
+    <td class="center"><input type="checkbox"></td>
+  </tr>
+  <tr>
+    <td>Enterprise Data Warehouse (Analytics)</td>
+    <td class="center"><input type="checkbox" checked></td>
+    <td class="center"><input type="checkbox" checked></td>
+    <td class="center"><input type="checkbox"></td>
+  </tr>
+  <tr>
+    <td>Revenue Recognition Engine</td>
+    <td class="center"><input type="checkbox" checked></td>
+    <td class="center"><input type="checkbox" checked></td>
+    <td class="center"><input type="checkbox" checked></td>
+  </tr>
+  <tr>
+    <td>Expense Management System</td>
+    <td class="center"><input type="checkbox" checked></td>
+    <td class="center"><input type="checkbox"></td>
+    <td class="center"><input type="checkbox"></td>
+  </tr>
+  <tr>
+    <td>Document Repository (Finance SharePoint)</td>
+    <td class="center"><input type="checkbox" checked></td>
+    <td class="center"><input type="checkbox" checked></td>
+    <td class="center"><input type="checkbox"></td>
+  </tr>
+  <tr>
+    <td>Treasury Banking Gateway</td>
+    <td class="center"><input type="checkbox" checked></td>
+    <td class="center"><input type="checkbox"></td>
+    <td class="center"><input type="checkbox"></td>
+  </tr>
+  <tr>
+    <td>Payroll &amp; HRIS Portal</td>
+    <td class="center"><input type="checkbox"></td>
+    <td class="center"><input type="checkbox"></td>
+    <td class="center"><input type="checkbox"></td>
+  </tr>
+  <tr>
+    <td>Production Cloud Console (AWS)</td>
+    <td class="center"><input type="checkbox"></td>
+    <td class="center"><input type="checkbox"></td>
+    <td class="center"><input type="checkbox"></td>
+  </tr>
+  </tbody>
+</table>
+
+<h2>Business Justification</h2>
+
+<p>Effective June 1, 2026, Hannah Lindqvist transitions from Staff Accountant to Senior Revenue Analyst within Financial Operations. Her expanded duties include preparing monthly ASC 606 deferred revenue schedules, posting approved revenue journal adjustments in the ERP General Ledger, reconciling contract billing milestones against CRM records, and maintaining recognition rule templates in the Revenue Recognition Engine.</p>
+
+<p>Read-only access to the Treasury Banking Gateway and Expense Management System is required strictly for cash-receipt matching and quarter-end audit tie-outs. No access to Payroll, HRIS, or Production Cloud infrastructure is requested, maintaining strict segregation of duties under the company&#x27;s SOX internal control framework.</p>
+
+<h2>Data Governance &amp; Security Acknowledgment</h2>
+
+<p>All granted entitlements are subject to quarterly manager recertification and automated inactivity revocation after 90 days. The Admin entitlement for the Revenue Recognition Engine is scoped to configuration rules only and remains paired with mandatory dual-control approval before period close.</p>
+
+<h2>Approvals</h2>
+
+<table class="bordered approvals">
+  <colgroup>
+    <col style="width: 26%;">
+    <col style="width: 26%;">
+    <col style="width: 28%;">
+    <col style="width: 20%;">
+  </colgroup>
+  <thead>
+  <tr>
+    <th>Role</th>
+    <th>Approver Name</th>
+    <th>Signature</th>
+    <th>Date</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+    <td>Line Manager</td>
+    <td>Robert Takahashi</td>
+    <td class="center">____________</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Finance Data Owner</td>
+    <td>Denise Morales</td>
+    <td class="center">____________</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Information Security</td>
+    <td>Arjun Patel</td>
+    <td class="center">____________</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>IT Provisioning Lead</td>
+    <td>Kevin O&#x27;Connor</td>
+    <td class="center">____________</td>
+    <td></td>
+  </tr>
+  </tbody>
+</table>
+</body>
+</html>

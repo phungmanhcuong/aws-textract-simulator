@@ -1,0 +1,22 @@
+{
+ "chrome_print": {
+  "board_minutes": 5.87,
+  "hotel_folio": 0.45,
+  "it_access_request": 0.53,
+  "product_catalog": 0.45,
+  "survey_results": 0.45
+ },
+ "textract": {
+  "board_minutes": 6.19,
+  "course_syllabus": 5.42,
+  "hotel_folio": 4.52,
+  "insurance_claim": 4.83,
+  "it_access_request": 5.62,
+  "lab_results": 4.37,
+  "loan_amortization": 6.94,
+  "maintenance_log": 4.95,
+  "product_catalog": 5.25,
+  "survey_results": 5.34
+ },
+ "textract_pages": 21
+}

@@ -1,0 +1,190 @@
+{
+ "document": "survey_results.pdf",
+ "headings": [
+  {
+   "text": "2026 Annual Employee Engagement Survey Results",
+   "level": 0
+  },
+  {
+   "text": "Executive Summary",
+   "level": 1
+  },
+  {
+   "text": "Methodology and Participation",
+   "level": 2
+  },
+  {
+   "text": "Overall Sentiment Snapshot",
+   "level": 2
+  },
+  {
+   "text": "Likert Scale Response Distribution",
+   "level": 1
+  },
+  {
+   "text": "Core Workplace and Leadership Items",
+   "level": 2
+  },
+  {
+   "text": "Key Findings",
+   "level": 1
+  },
+  {
+   "text": "Recommended Action Plan",
+   "level": 1
+  },
+  {
+   "text": "Short-Term Priorities (Q2 – Q3 2026)",
+   "level": 2
+  },
+  {
+   "text": "Medium-Term Initiatives (Q4 2026 – Q1 2027)",
+   "level": 2
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Culture and alignment anchor employee engagement: 85% agreed or strongly agreed that the workplace promotes respect and inclusion, and 84% clearly connect their daily role to company objectives.",
+   "label": "I."
+  },
+  {
+   "text": "Frontline management performance improved year over year, with 77% reporting that direct managers provide clear and timely feedback following last year's coaching workshops.",
+   "label": "II."
+  },
+  {
+   "text": "Workload sustainability represents the sharpest risk factor: only 51% rated their workload sustainable, while 28% disagreed or strongly disagreed, concentrated primarily in client implementation and finance operations.",
+   "label": "III."
+  },
+  {
+   "text": "Cross-functional handoffs show persistent friction, with 23% expressing dissatisfaction with inter-departmental collaboration and citing unclear ownership during quarterly launches.",
+   "label": "IV."
+  },
+  {
+   "text": "Career progression (56% favorable) and recognition fairness (53% favorable) recorded the highest Neutral shares (22% and 24%), signaling an opportunity to publish clearer competency ladders.",
+   "label": "V."
+  },
+  {
+   "text": "Overall employer advocacy held steady at 76% favorable with only 10% unfavorable, indicating strong organizational loyalty despite operational strain.",
+   "label": "VI."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 2,
+   "cells": [
+    [
+     "Question",
+     "Responses (%)",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     "Strongly agree",
+     "Agree",
+     "Neutral",
+     "Disagree",
+     "Strongly disagree"
+    ],
+    [
+     "I understand how my role contributes to company goals.",
+     "38",
+     "46",
+     "10",
+     "4",
+     "2"
+    ],
+    [
+     "My direct manager provides clear and timely feedback.",
+     "34",
+     "43",
+     "13",
+     "7",
+     "3"
+    ],
+    [
+     "I have the tools and software required to work efficiently.",
+     "26",
+     "44",
+     "16",
+     "10",
+     "4"
+    ],
+    [
+     "Cross-departmental teams collaborate effectively on shared projects.",
+     "18",
+     "37",
+     "22",
+     "16",
+     "7"
+    ],
+    [
+     "Senior leadership communicates strategic priorities transparently.",
+     "24",
+     "41",
+     "19",
+     "11",
+     "5"
+    ],
+    [
+     "My workload is sustainable over the long term.",
+     "15",
+     "36",
+     "21",
+     "19",
+     "9"
+    ],
+    [
+     "I see realistic opportunities for career growth within the company.",
+     "21",
+     "35",
+     "22",
+     "14",
+     "8"
+    ],
+    [
+     "My workplace environment promotes respect and inclusion.",
+     "42",
+     "43",
+     "9",
+     "4",
+     "2"
+    ],
+    [
+     "Recognition and rewards fairly reflect individual contributions.",
+     "19",
+     "34",
+     "24",
+     "15",
+     "8"
+    ],
+    [
+     "I would recommend this organization as a strong place to work.",
+     "31",
+     "45",
+     "14",
+     "6",
+     "4"
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     5
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

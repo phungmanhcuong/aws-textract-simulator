@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guest Folio &amp; Tax Invoice</title>
+<style>
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.38;
+  color: #1f2933;
+  margin: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.hotel-header {
+  border-bottom: 2px solid #243b53;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+.hotel-name {
+  font-size: 15pt;
+  font-weight: bold;
+  color: #102a43;
+}
+.hotel-meta {
+  font-size: 9pt;
+  color: #486581;
+}
+h1 {
+  font-size: 15pt;
+  color: #102a43;
+  margin: 10px 0 10px 0;
+}
+h2 {
+  font-size: 11pt;
+  color: #243b53;
+  margin: 14px 0 6px 0;
+  border-bottom: 1px solid #d9e2ec;
+  padding-bottom: 2px;
+}
+p {
+  margin: 6px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0 10px 0;
+  font-size: 9pt;
+}
+tr {
+  break-inside: avoid;
+}
+table.borderless td {
+  border: none;
+  padding: 2.5px 6px 2.5px 0;
+  vertical-align: top;
+}
+table.borderless td.lbl {
+  font-weight: bold;
+  color: #334e68;
+}
+table.grid th,
+table.grid td {
+  border: 1px solid #9fb3c8;
+  padding: 4.5px 6px;
+  vertical-align: middle;
+}
+table.grid thead th {
+  background-color: #e6eff6;
+  color: #102a43;
+  font-weight: bold;
+  text-align: left;
+}
+.num {
+  text-align: right;
+}
+.center {
+  text-align: center;
+}
+.balance-row td {
+  background-color: #f0f4f8;
+  font-weight: bold;
+  color: #102a43;
+}
+.footnote {
+  font-size: 8.5pt;
+  color: #486581;
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+<div class="hotel-header">
+  <div class="hotel-name">Harborview Grand Hotel</div>
+  <div class="hotel-meta">420 Embarcadero Plaza, Suite 100, Seattle, WA 98101</div>
+  <div class="hotel-meta">Telephone: +1 (206) 555-0194 | Reservations: +1 (206) 555-0140</div>
+</div>
+
+<h1>Guest Folio &amp; Tax Invoice</h1>
+
+<table class="borderless">
+  <colgroup>
+    <col style="width: 26%;">
+    <col style="width: 74%;">
+  </colgroup>
+  <tbody>
+  <tr>
+    <td class="lbl">Guest name</td>
+    <td>Claire Henderson</td>
+  </tr>
+  <tr>
+    <td class="lbl">Company</td>
+    <td>Northwind Industrial Components Inc.</td>
+  </tr>
+  <tr>
+    <td class="lbl">Folio number</td>
+    <td>HV-2026-09418</td>
+  </tr>
+  <tr>
+    <td class="lbl">Confirmation code</td>
+    <td>CNF-774120</td>
+  </tr>
+  <tr>
+    <td class="lbl">Room number</td>
+    <td>1108 (Deluxe King, Bay View)</td>
+  </tr>
+  <tr>
+    <td class="lbl">Arrival date</td>
+    <td>May 11, 2026</td>
+  </tr>
+  <tr>
+    <td class="lbl">Departure date</td>
+    <td>May 16, 2026 (5 nights)</td>
+  </tr>
+  <tr>
+    <td class="lbl">Guests</td>
+    <td>1 Adult</td>
+  </tr>
+  </tbody>
+</table>
+
+<h2>Itemized Charges</h2>
+
+<table class="grid">
+  <colgroup>
+    <col style="width: 15%;">
+    <col style="width: 41%;">
+    <col style="width: 16%;">
+    <col style="width: 14%;">
+    <col style="width: 14%;">
+  </colgroup>
+  <thead>
+  <tr>
+    <th>Date</th>
+    <th>Description</th>
+    <th>Reference</th>
+    <th class="num">Charges</th>
+    <th class="num">Credits</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+    <td>2026-05-11</td>
+    <td>Advance room deposit</td>
+    <td>PAY-8810</td>
+    <td class="num"></td>
+    <td class="num">$350.00</td>
+  </tr>
+  <tr>
+    <td>2026-05-11</td>
+    <td>Airport shuttle transfer</td>
+    <td>TRN-4012</td>
+    <td class="num">$45.00</td>
+    <td class="num"></td>
+  </tr>
+  <tr>
+    <td>2026-05-11</td>
+    <td>Harbor Bistro dinner</td>
+    <td>POS-1184</td>
+    <td class="num">$68.50</td>
+    <td class="num"></td>
+  </tr>
+  <tr>
+    <td>2026-05-11</td>
+    <td>Room charge</td>
+    <td>RM-1108-1</td>
+    <td class="num">$260.00</td>
+    <td class="num"></td>
+  </tr>
+  <tr>
+    <td>2026-05-12</td>
+    <td>Breakfast buffet</td>
+    <td>POS-1209</td>
+    <td class="num">$28.00</td>
+    <td class="num"></td>
+  </tr>
+  <tr>
+    <td>2026-05-12</td>
+    <td>Valet laundry and pressing</td>
+    <td>HK-0314</td>
+    <td class="num">$36.50</td>
+    <td class="num"></td>
+  </tr>
+  <tr>
+    <td>2026-05-12</td>
+    <td>Room charge</td>
+    <td>RM-1108-2</td>
+    <td class="num">$260.00</td>
+    <td class="num"></td>
+  </tr>
+  <tr>
+    <td>2026-05-13</td>
+    <td>Breakfast buffet</td>
+    <td>POS-1261</td>
+    <td class="num">$28.00</td>
+    <td class="num"></td>
+  </tr>
+  <tr>
+    <td>2026-05-13</td>
+    <td>Business center printing</td>
+    <td>BC-0082</td>
+    <td class="num">$14.00</td>
+    <td class="num"></td>
+  </tr>
+  <tr>
+    <td>2026-05-13</td>
+    <td>Room service dinner</td>
+    <td>POS-1298</td>
+    <td class="num">$54.00</td>
+    <td class="num"></td>
+  </tr>
+  <tr>
+    <td>2026-05-13</td>
+    <td>Room charge</td>
+    <td>RM-1108-3</td>
+    <td class="num">$260.00</td>
+    <td class="num"></td>
+  </tr>
+  <tr>
+    <td>2026-05-14</td>
+    <td>Breakfast buffet</td>
+    <td>POS-1315</td>
+    <td class="num">$28.00</td>
+    <td class="num"></td>
+  </tr>
+  <tr>
+    <td>2026-05-14</td>
+    <td>Spa and fitness day pass</td>
+    <td>SPA-0441</td>
+    <td class="num">$40.00</td>
+    <td class="num"></td>
+  </tr>
+  <tr>
+    <td>2026-05-14</td>
+    <td>Harbor Bistro client lunch</td>
+    <td>POS-1342</td>
+    <td class="num">$78.00</td>
+    <td class="num"></td>
+  </tr>
+  <tr>
+    <td>2026-05-14</td>
+    <td>Room charge</td>
+    <td>RM-1108-4</td>
+    <td class="num">$260.00</td>
+    <td class="num"></td>
+  </tr>
+  <tr>
+    <td>2026-05-15</td>
+    <td>Room charge</td>
+    <td>RM-1108-5</td>
+    <td class="num">$260.00</td>
+    <td class="num"></td>
+  </tr>
+  <tr>
+    <td>2026-05-15</td>
+    <td>Municipal occupancy tax (10% of room)</td>
+    <td>TAX-501</td>
+    <td class="num">$130.00</td>
+    <td class="num"></td>
+  </tr>
+  <tr>
+    <td>2026-05-15</td>
+    <td>State hospitality levy (5 nights)</td>
+    <td>TAX-502</td>
+    <td class="num">$30.00</td>
+    <td class="num"></td>
+  </tr>
+  <tr>
+    <td>2026-05-15</td>
+    <td>Corporate loyalty credit</td>
+    <td>CRD-2041</td>
+    <td class="num"></td>
+    <td class="num">$50.00</td>
+  </tr>
+  </tbody>
+</table>
+
+<h2>Account Summary</h2>
+
+<table class="grid">
+  <colgroup>
+    <col style="width: 20%;">
+    <col style="width: 20%;">
+    <col style="width: 20%;">
+    <col style="width: 20%;">
+    <col style="width: 20%;">
+  </colgroup>
+  <thead>
+  <tr>
+    <th class="num">Room Charges</th>
+    <th class="num">Incidentals</th>
+    <th class="num">Taxes &amp; Fees</th>
+    <th class="num">Total Charges</th>
+    <th class="num">Total Credits</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+    <td class="num">$1,300.00</td>
+    <td class="num">$420.00</td>
+    <td class="num">$160.00</td>
+    <td class="num">$1,880.00</td>
+    <td class="num">$400.00</td>
+  </tr>
+  <tr>
+    <td colspan="4" class="num"><strong>Balance due</strong></td>
+    <td class="num"><strong>$1,480.00</strong></td>
+  </tr>
+  </tbody>
+</table>
+
+<h2>Payment Method</h2>
+
+<table class="grid">
+  <colgroup>
+    <col style="width: 20%;">
+    <col style="width: 14%;">
+    <col style="width: 66%;">
+  </colgroup>
+  <thead>
+  <tr>
+    <th>Method</th>
+    <th class="center">Selected</th>
+    <th>Settlement Notes</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+    <td>Card</td>
+    <td class="center"><input type="checkbox" checked></td>
+    <td>Visa ending 4821 — authorized at check-in</td>
+  </tr>
+  <tr>
+    <td>Cash</td>
+    <td class="center"><input type="checkbox"></td>
+    <td>Settled in USD at front desk prior to departure</td>
+  </tr>
+  <tr>
+    <td>Invoice</td>
+    <td class="center"><input type="checkbox"></td>
+    <td>Direct bill to approved corporate account (Net 30)</td>
+  </tr>
+  </tbody>
+</table>
+
+<p class="footnote">Thank you for staying at Harborview Grand Hotel. Please review all charges before departure and contact the front desk with any billing inquiries within 14 days of checkout.</p>
+</body>
+</html>
