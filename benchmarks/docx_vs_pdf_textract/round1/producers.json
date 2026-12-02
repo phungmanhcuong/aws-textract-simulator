@@ -1,0 +1,12 @@
+{
+ "bank_statement": "word",
+ "insurance_claim": "word",
+ "lab_report": "word",
+ "medical_intake": "word",
+ "policy_excerpt": "word",
+ "product_spec": "word",
+ "project_status": "word",
+ "purchase_order": "word",
+ "shipping_manifest": "word",
+ "travel_itinerary": "word"
+}

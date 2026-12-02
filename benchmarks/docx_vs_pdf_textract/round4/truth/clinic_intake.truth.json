@@ -1,0 +1,449 @@
+{
+ "document": "clinic_intake.pdf",
+ "headings": [
+  {
+   "text": "New Patient Medical Intake Form",
+   "level": 0
+  },
+  {
+   "text": "Patient Information",
+   "level": 1
+  },
+  {
+   "text": "Medical History",
+   "level": 1
+  },
+  {
+   "text": "Allergies and Adverse Reactions",
+   "level": 1
+  },
+  {
+   "text": "Consent and Authorization",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Condition",
+     "Yes",
+     "No"
+    ],
+    [
+     "Hypertension (High Blood Pressure)",
+     "",
+     ""
+    ],
+    [
+     "Type 1 or Type 2 Diabetes",
+     "",
+     ""
+    ],
+    [
+     "Asthma or Reactive Airway Disease",
+     "",
+     ""
+    ],
+    [
+     "Coronary Artery Disease",
+     "",
+     ""
+    ],
+    [
+     "Hypothyroidism or Thyroid Disorder",
+     "",
+     ""
+    ],
+    [
+     "Chronic Migraine Headaches",
+     "",
+     ""
+    ],
+    [
+     "Seasonal Allergic Rhinitis",
+     "",
+     ""
+    ],
+    [
+     "Osteoarthritis or Joint Disorder",
+     "",
+     ""
+    ],
+    [
+     "Gastroesophageal Reflux Disease (GERD)",
+     "",
+     ""
+    ],
+    [
+     "History of Kidney Stones",
+     "",
+     ""
+    ],
+    [
+     "Obstructive Sleep Apnea",
+     "",
+     ""
+    ],
+    [
+     "Iron-Deficiency Anemia",
+     "",
+     ""
+    ],
+    [
+     "Prior Inpatient Surgery (Last 10 Years)",
+     "",
+     ""
+    ],
+    [
+     "History of Blood Clots (DVT / PE)",
+     "",
+     ""
+    ],
+    [
+     "Current Tobacco or Nicotine Use",
+     "",
+     ""
+    ],
+    [
+     "Autoimmune or Connective Tissue Disorder",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Allergen",
+     "Confirmed",
+     "No Reaction",
+     "Observed Reaction / Notes"
+    ],
+    [
+     "Penicillin / Amoxicillin",
+     "",
+     "",
+     "Generalized hives and mild facial flushing"
+    ],
+    [
+     "Sulfonamide Antibiotics",
+     "",
+     "",
+     "No known reaction"
+    ],
+    [
+     "Natural Rubber Latex",
+     "",
+     "",
+     "Contact dermatitis on hands"
+    ],
+    [
+     "Peanuts and Tree Nuts",
+     "",
+     "",
+     "No known reaction"
+    ],
+    [
+     "Shellfish",
+     "",
+     "",
+     "No known reaction"
+    ],
+    [
+     "Aspirin / NSAIDs",
+     "",
+     "",
+     "No known reaction"
+    ],
+    [
+     "Iodinated Contrast Media",
+     "",
+     "",
+     "Transient nausea and skin rash in 2019"
+    ],
+    [
+     "Codeine / Opioid Analgesics",
+     "",
+     "",
+     "No known reaction"
+    ],
+    [
+     "Medical Adhesive Tape",
+     "",
+     "",
+     "Local redness after prolonged wear"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "bank_statement": "pymupdf",
+ "clinic_intake": "chrome",
+ "employee_timesheet": "pymupdf",
+ "event_agenda": "pymupdf",
+ "freight_invoice": "chrome",
+ "packing_list": "pymupdf",
+ "policy_handbook": "chrome",
+ "project_status": "chrome",
+ "sales_report": "chrome",
+ "vendor_onboarding": "pymupdf"
+}

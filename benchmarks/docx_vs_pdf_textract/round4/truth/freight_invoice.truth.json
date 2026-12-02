@@ -1,0 +1,309 @@
+{
+ "document": "freight_invoice.pdf",
+ "headings": [
+  {
+   "text": "Freight Invoice",
+   "level": 0
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Invoice No.",
+     "INV-2025-08419"
+    ],
+    [
+     "Date",
+     "2025-10-14"
+    ],
+    [
+     "Due date",
+     "2025-11-13"
+    ],
+    [
+     "Customer",
+     "Alderbrook Industrial Supply Co. (Acct #AIS-4402)"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Line",
+     "Description",
+     "Weight kg",
+     "Rate",
+     "Amount"
+    ],
+    [
+     "1",
+     "Hydraulic Control Valve Assemblies — Pallet A1",
+     "180",
+     "$2.40",
+     "$432.00"
+    ],
+    [
+     "2",
+     "CNC Machined Aluminum Housings — Crate 02",
+     "240",
+     "$2.25",
+     "$540.00"
+    ],
+    [
+     "3",
+     "Industrial Pressure Transmitters — Boxed Lot",
+     "65",
+     "$3.40",
+     "$221.00"
+    ],
+    [
+     "4",
+     "Stainless Steel Flange Kits (316L) — Pallet B1",
+     "310",
+     "$1.95",
+     "$604.50"
+    ],
+    [
+     "5",
+     "Brushless Servo Motors 2.4 kW — Crate 05",
+     "195",
+     "$2.60",
+     "$507.00"
+    ],
+    [
+     "6",
+     "Rotary Screw Compressor Spare Filters — Carton Set",
+     "85",
+     "$3.10",
+     "$263.50"
+    ],
+    [
+     "7",
+     "Reinforced Braided Hydraulic Hose Reels",
+     "220",
+     "$2.15",
+     "$473.00"
+    ],
+    [
+     "8",
+     "High-Torque Planetary Gearboxes — Crate 08",
+     "275",
+     "$2.35",
+     "$646.25"
+    ],
+    [
+     "9",
+     "PLC Expansion I/O Modules — Anti-Static Cases",
+     "45",
+     "$4.20",
+     "$189.00"
+    ],
+    [
+     "10",
+     "Heavy-Duty Conveyor Roller Bearings — Pallet C2",
+     "340",
+     "$1.85",
+     "$629.00"
+    ],
+    [
+     "11",
+     "Pneumatic Solenoid Manifold Blocks",
+     "95",
+     "$2.90",
+     "$275.50"
+    ],
+    [
+     "12",
+     "Precision Ground Linear Guide Rails (2.5m)",
+     "260",
+     "$2.50",
+     "$650.00"
+    ],
+    [
+     "13",
+     "Variable Frequency Drive Enclosures — Crate 11",
+     "210",
+     "$2.45",
+     "$514.50"
+    ],
+    [
+     "14",
+     "Heat Exchanger Titanium Plate Packs",
+     "165",
+     "$2.80",
+     "$462.00"
+    ],
+    [
+     "15",
+     "Industrial Ethernet Managed Switches",
+     "55",
+     "$3.90",
+     "$214.50"
+    ],
+    [
+     "16",
+     "Cast Iron Centrifugal Pump Casings — Pallet D1",
+     "390",
+     "$1.75",
+     "$682.50"
+    ],
+    [
+     "17",
+     "Calibration Torque Wrench Sets — Hard Cases",
+     "70",
+     "$3.55",
+     "$248.50"
+    ],
+    [
+     "18",
+     "Thermal Imaging Inspection Cameras — Foam Crate",
+     "40",
+     "$4.50",
+     "$180.00"
+    ],
+    [
+     "19",
+     "Epoxy Coated Cable Tray Sections — Bundle 19",
+     "290",
+     "$1.90",
+     "$551.00"
+    ],
+    [
+     "20",
+     "Three-Phase Isolation Transformers — Skid 20",
+     "350",
+     "$2.05",
+     "$717.50"
+    ],
+    [
+     "21",
+     "Ultrasonic Flow Meter Sensors — Boxed Units",
+     "60",
+     "$3.65",
+     "$219.00"
+    ],
+    [
+     "22",
+     "Hardened Alloy Drive Chains — Steel Drums",
+     "285",
+     "$2.00",
+     "$570.00"
+    ],
+    [
+     "23",
+     "Automated Lubrication Reservoir Units",
+     "135",
+     "$2.70",
+     "$364.50"
+    ],
+    [
+     "24",
+     "Silicone High-Temp Gasket Sheets — Pallet E3",
+     "115",
+     "$2.65",
+     "$304.75"
+    ],
+    [
+     "25",
+     "Explosion-Proof Junction Boxes — Crate 25",
+     "175",
+     "$2.55",
+     "$446.25"
+    ],
+    [
+     "26",
+     "Digital Panel Power Analyzers — Carton Lot",
+     "50",
+     "$4.10",
+     "$205.00"
+    ],
+    [
+     "27",
+     "Stainless Steel Sanitary Ball Valves",
+     "155",
+     "$2.75",
+     "$426.25"
+    ],
+    [
+     "28",
+     "Magnetic Particle Brake Assemblies — Skid 28",
+     "230",
+     "$2.30",
+     "$529.00"
+    ],
+    [
+     "29",
+     "Laser Distance Measurement Modules",
+     "45",
+     "$4.30",
+     "$193.50"
+    ],
+    [
+     "30",
+     "Vibration Isolation Mounting Pads — Pallet F1",
+     "250",
+     "$1.95",
+     "$487.50"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Code",
+     "Charge Summary",
+     "Basis",
+     "Rate",
+     "Amount"
+    ],
+    [
+     "FRT",
+     "Freight Charges Subtotal (30 lines)",
+     "5,380 kg",
+     "Itemized",
+     "$12,747.00"
+    ],
+    [
+     "FSC",
+     "Fuel Surcharge",
+     "$12,747.00",
+     "8.0%",
+     "$1,019.76"
+    ],
+    [
+     "CUS",
+     "Customs Clearance and Documentation Fee",
+     "1 entry",
+     "$345.00",
+     "$345.00"
+    ],
+    [
+     "Total due",
+     null,
+     null,
+     null,
+     "$14,111.76"
+    ]
+   ],
+   "merges": [
+    [
+     4,
+     0,
+     1,
+     4
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

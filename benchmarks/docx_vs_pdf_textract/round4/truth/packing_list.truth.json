@@ -1,0 +1,136 @@
+{
+ "document": "packing_list.pdf",
+ "headings": [
+  {
+   "text": "Export Packing List",
+   "level": 0
+  },
+  {
+   "text": "Shipper",
+   "level": 1
+  },
+  {
+   "text": "Consignee",
+   "level": 1
+  },
+  {
+   "text": "Shipment Contents",
+   "level": 1
+  },
+  {
+   "text": "Handling Instructions",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Keep all cartons upright and dry during ocean transit and warehouse staging; do not stack more than three pallets high.",
+   "label": "a)"
+  },
+  {
+   "text": "Cartons CTN-03 and CTN-05 contain electrostatic-sensitive optical and electronic assemblies; open only inside ESD-protected work areas.",
+   "label": "b)"
+  },
+  {
+   "text": "Inspect tamper-evident security seals on every carton upon arrival and report any external damage on the carrier delivery receipt within 24 hours.",
+   "label": "c)"
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Carton",
+     "Item code",
+     "Description",
+     "Qty",
+     "Net kg",
+     "Gross kg"
+    ],
+    [
+     "CTN-01",
+     "NS-4012",
+     "Brushless Servo Motor 400W, IP65 Rated",
+     "12",
+     "28.8",
+     "31.4"
+    ],
+    [
+     "CTN-02",
+     "NS-4018",
+     "Planetary Gearbox 10:1 Reduction Ratio",
+     "12",
+     "21.6",
+     "24.0"
+    ],
+    [
+     "CTN-03",
+     "NS-4105",
+     "Optical Rotary Encoder Kit, 2500 PPR",
+     "24",
+     "9.6",
+     "11.8"
+    ],
+    [
+     "CTN-04",
+     "NS-4220",
+     "Shielded Power & Feedback Cable 5m",
+     "36",
+     "16.2",
+     "18.5"
+    ],
+    [
+     "CTN-05",
+     "NS-4310",
+     "DIN-Rail Servo Drive Controller 240V",
+     "8",
+     "14.4",
+     "16.8"
+    ],
+    [
+     "CTN-06",
+     "NS-4402",
+     "Anodized Aluminum Mounting Bracket Set",
+     "40",
+     "12.0",
+     "13.8"
+    ],
+    [
+     "CTN-07",
+     "NS-4515",
+     "Precision Linear Guide Rail 800mm",
+     "10",
+     "26.5",
+     "29.5"
+    ],
+    [
+     "CTN-08",
+     "NS-4608",
+     "Industrial Emergency Stop Relay Module",
+     "16",
+     "8.8",
+     "10.6"
+    ],
+    [
+     "Totals",
+     null,
+     null,
+     "158",
+     "137.9",
+     "156.4"
+    ]
+   ],
+   "merges": [
+    [
+     9,
+     0,
+     1,
+     3
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Freight Invoice INV-2025-08419</title>
+  <style>
+@page {
+  size: A4;
+  margin: 16mm 15mm 20mm 15mm;
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9pt;
+    color: #555555;
+  }
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.35;
+  color: #1f2933;
+  margin: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.company-block {
+  border-bottom: 2px solid #1b365d;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+.company-name {
+  font-size: 14pt;
+  font-weight: bold;
+  color: #1b365d;
+}
+.company-detail {
+  font-size: 8.5pt;
+  color: #4a5568;
+}
+h1 {
+  font-size: 16pt;
+  color: #1b365d;
+  margin: 0 0 10px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+table.meta-table {
+  width: 62%;
+  margin-bottom: 14px;
+}
+table.meta-table td {
+  border: none;
+  padding: 2.5px 8px 2.5px 0;
+  vertical-align: top;
+}
+table.meta-table td.lbl {
+  font-weight: bold;
+  width: 28%;
+  color: #334e68;
+}
+table.bordered {
+  margin-bottom: 14px;
+}
+table.bordered thead {
+  display: table-header-group;
+}
+table.bordered tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+table.bordered th,
+table.bordered td {
+  border: 1px solid #8a99ad;
+  padding: 5.5px 7px;
+  vertical-align: top;
+}
+table.bordered th {
+  background-color: #e6eef7;
+  color: #102a43;
+  font-weight: bold;
+  text-align: left;
+}
+table.totals {
+  margin-top: 8px;
+  margin-bottom: 14px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+table.totals th,
+table.totals td {
+  border: 1px solid #8a99ad;
+  padding: 5.5px 7px;
+}
+table.totals th {
+  background-color: #f0f4f8;
+  color: #102a43;
+  text-align: left;
+}
+table.totals tr.grand-total td {
+  background-color: #e6eef7;
+  font-size: 10pt;
+}
+.num {
+  text-align: right;
+  white-space: nowrap;
+}
+.center {
+  text-align: center;
+}
+p.payment {
+  margin-top: 10px;
+  padding: 9px 11px;
+  background-color: #f7f9fc;
+  border: 1px solid #cbd5e1;
+  font-size: 9pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+  </style>
+</head>
+<body>
+<div class="company-block">
+  <div class="company-name">Meridian Global Freight Inc.</div>
+  <div class="company-detail">420 Harbor Parkway, Suite 310, Newark, NJ 07105, USA</div>
+  <div class="company-detail">Tel: +1 (973) 555-0148 | Billing: billing@meridianfreight.example | EIN: 42-8190432</div>
+</div>
+
+<h1>Freight Invoice</h1>
+
+<table class="meta-table">
+  <tbody>
+    <tr>
+      <td class="lbl">Invoice No.</td>
+      <td>INV-2025-08419</td>
+    </tr>
+    <tr>
+      <td class="lbl">Date</td>
+      <td>2025-10-14</td>
+    </tr>
+    <tr>
+      <td class="lbl">Due date</td>
+      <td>2025-11-13</td>
+    </tr>
+    <tr>
+      <td class="lbl">Customer</td>
+      <td>Alderbrook Industrial Supply Co. (Acct #AIS-4402)</td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="bordered">
+  <colgroup>
+    <col style="width: 7%;">
+    <col style="width: 53%;">
+    <col style="width: 13%;">
+    <col style="width: 12%;">
+    <col style="width: 15%;">
+  </colgroup>
+  <thead>
+    <tr>
+      <th class="center">Line</th>
+      <th>Description</th>
+      <th class="num">Weight kg</th>
+      <th class="num">Rate</th>
+      <th class="num">Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="center">1</td>
+      <td>Hydraulic Control Valve Assemblies — Pallet A1</td>
+      <td class="num">180</td>
+      <td class="num">$2.40</td>
+      <td class="num">$432.00</td>
+    </tr>
+    <tr>
+      <td class="center">2</td>
+      <td>CNC Machined Aluminum Housings — Crate 02</td>
+      <td class="num">240</td>
+      <td class="num">$2.25</td>
+      <td class="num">$540.00</td>
+    </tr>
+    <tr>
+      <td class="center">3</td>
+      <td>Industrial Pressure Transmitters — Boxed Lot</td>
+      <td class="num">65</td>
+      <td class="num">$3.40</td>
+      <td class="num">$221.00</td>
+    </tr>
+    <tr>
+      <td class="center">4</td>
+      <td>Stainless Steel Flange Kits (316L) — Pallet B1</td>
+      <td class="num">310</td>
+      <td class="num">$1.95</td>
+      <td class="num">$604.50</td>
+    </tr>
+    <tr>
+      <td class="center">5</td>
+      <td>Brushless Servo Motors 2.4 kW — Crate 05</td>
+      <td class="num">195</td>
+      <td class="num">$2.60</td>
+      <td class="num">$507.00</td>
+    </tr>
+    <tr>
+      <td class="center">6</td>
+      <td>Rotary Screw Compressor Spare Filters — Carton Set</td>
+      <td class="num">85</td>
+      <td class="num">$3.10</td>
+      <td class="num">$263.50</td>
+    </tr>
+    <tr>
+      <td class="center">7</td>
+      <td>Reinforced Braided Hydraulic Hose Reels</td>
+      <td class="num">220</td>
+      <td class="num">$2.15</td>
+      <td class="num">$473.00</td>
+    </tr>
+    <tr>
+      <td class="center">8</td>
+      <td>High-Torque Planetary Gearboxes — Crate 08</td>
+      <td class="num">275</td>
+      <td class="num">$2.35</td>
+      <td class="num">$646.25</td>
+    </tr>
+    <tr>
+      <td class="center">9</td>
+      <td>PLC Expansion I/O Modules — Anti-Static Cases</td>
+      <td class="num">45</td>
+      <td class="num">$4.20</td>
+      <td class="num">$189.00</td>
+    </tr>
+    <tr>
+      <td class="center">10</td>
+      <td>Heavy-Duty Conveyor Roller Bearings — Pallet C2</td>
+      <td class="num">340</td>
+      <td class="num">$1.85</td>
+      <td class="num">$629.00</td>
+    </tr>
+    <tr>
+      <td class="center">11</td>
+      <td>Pneumatic Solenoid Manifold Blocks</td>
+      <td class="num">95</td>
+      <td class="num">$2.90</td>
+      <td class="num">$275.50</td>
+    </tr>
+    <tr>
+      <td class="center">12</td>
+      <td>Precision Ground Linear Guide Rails (2.5m)</td>
+      <td class="num">260</td>
+      <td class="num">$2.50</td>
+      <td class="num">$650.00</td>
+    </tr>
+    <tr>
+      <td class="center">13</td>
+      <td>Variable Frequency Drive Enclosures — Crate 11</td>
+      <td class="num">210</td>
+      <td class="num">$2.45</td>
+      <td class="num">$514.50</td>
+    </tr>
+    <tr>
+      <td class="center">14</td>
+      <td>Heat Exchanger Titanium Plate Packs</td>
+      <td class="num">165</td>
+      <td class="num">$2.80</td>
+      <td class="num">$462.00</td>
+    </tr>
+    <tr>
+      <td class="center">15</td>
+      <td>Industrial Ethernet Managed Switches</td>
+      <td class="num">55</td>
+      <td class="num">$3.90</td>
+      <td class="num">$214.50</td>
+    </tr>
+    <tr>
+      <td class="center">16</td>
+      <td>Cast Iron Centrifugal Pump Casings — Pallet D1</td>
+      <td class="num">390</td>
+      <td class="num">$1.75</td>
+      <td class="num">$682.50</td>
+    </tr>
+    <tr>
+      <td class="center">17</td>
+      <td>Calibration Torque Wrench Sets — Hard Cases</td>
+      <td class="num">70</td>
+      <td class="num">$3.55</td>
+      <td class="num">$248.50</td>
+    </tr>
+    <tr>
+      <td class="center">18</td>
+      <td>Thermal Imaging Inspection Cameras — Foam Crate</td>
+      <td class="num">40</td>
+      <td class="num">$4.50</td>
+      <td class="num">$180.00</td>
+    </tr>
+    <tr>
+      <td class="center">19</td>
+      <td>Epoxy Coated Cable Tray Sections — Bundle 19</td>
+      <td class="num">290</td>
+      <td class="num">$1.90</td>
+      <td class="num">$551.00</td>
+    </tr>
+    <tr>
+      <td class="center">20</td>
+      <td>Three-Phase Isolation Transformers — Skid 20</td>
+      <td class="num">350</td>
+      <td class="num">$2.05</td>
+      <td class="num">$717.50</td>
+    </tr>
+    <tr>
+      <td class="center">21</td>
+      <td>Ultrasonic Flow Meter Sensors — Boxed Units</td>
+      <td class="num">60</td>
+      <td class="num">$3.65</td>
+      <td class="num">$219.00</td>
+    </tr>
+    <tr>
+      <td class="center">22</td>
+      <td>Hardened Alloy Drive Chains — Steel Drums</td>
+      <td class="num">285</td>
+      <td class="num">$2.00</td>
+      <td class="num">$570.00</td>
+    </tr>
+    <tr>
+      <td class="center">23</td>
+      <td>Automated Lubrication Reservoir Units</td>
+      <td class="num">135</td>
+      <td class="num">$2.70</td>
+      <td class="num">$364.50</td>
+    </tr>
+    <tr>
+      <td class="center">24</td>
+      <td>Silicone High-Temp Gasket Sheets — Pallet E3</td>
+      <td class="num">115</td>
+      <td class="num">$2.65</td>
+      <td class="num">$304.75</td>
+    </tr>
+    <tr>
+      <td class="center">25</td>
+      <td>Explosion-Proof Junction Boxes — Crate 25</td>
+      <td class="num">175</td>
+      <td class="num">$2.55</td>
+      <td class="num">$446.25</td>
+    </tr>
+    <tr>
+      <td class="center">26</td>
+      <td>Digital Panel Power Analyzers — Carton Lot</td>
+      <td class="num">50</td>
+      <td class="num">$4.10</td>
+      <td class="num">$205.00</td>
+    </tr>
+    <tr>
+      <td class="center">27</td>
+      <td>Stainless Steel Sanitary Ball Valves</td>
+      <td class="num">155</td>
+      <td class="num">$2.75</td>
+      <td class="num">$426.25</td>
+    </tr>
+    <tr>
+      <td class="center">28</td>
+      <td>Magnetic Particle Brake Assemblies — Skid 28</td>
+      <td class="num">230</td>
+      <td class="num">$2.30</td>
+      <td class="num">$529.00</td>
+    </tr>
+    <tr>
+      <td class="center">29</td>
+      <td>Laser Distance Measurement Modules</td>
+      <td class="num">45</td>
+      <td class="num">$4.30</td>
+      <td class="num">$193.50</td>
+    </tr>
+    <tr>
+      <td class="center">30</td>
+      <td>Vibration Isolation Mounting Pads — Pallet F1</td>
+      <td class="num">250</td>
+      <td class="num">$1.95</td>
+      <td class="num">$487.50</td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="totals">
+  <colgroup>
+    <col style="width: 7%;">
+    <col style="width: 53%;">
+    <col style="width: 13%;">
+    <col style="width: 12%;">
+    <col style="width: 15%;">
+  </colgroup>
+  <thead>
+    <tr>
+      <th class="center">Code</th>
+      <th>Charge Summary</th>
+      <th class="num">Basis</th>
+      <th class="num">Rate</th>
+      <th class="num">Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="center">FRT</td>
+      <td>Freight Charges Subtotal (30 lines)</td>
+      <td class="num">5,380 kg</td>
+      <td class="num">Itemized</td>
+      <td class="num">$12,747.00</td>
+    </tr>
+    <tr>
+      <td class="center">FSC</td>
+      <td>Fuel Surcharge</td>
+      <td class="num">$12,747.00</td>
+      <td class="num">8.0%</td>
+      <td class="num">$1,019.76</td>
+    </tr>
+    <tr>
+      <td class="center">CUS</td>
+      <td>Customs Clearance and Documentation Fee</td>
+      <td class="num">1 entry</td>
+      <td class="num">$345.00</td>
+      <td class="num">$345.00</td>
+    </tr>
+    <tr class="grand-total">
+      <td class="num" colspan="4"><strong>Total due</strong></td>
+      <td class="num"><strong>$14,111.76</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="payment">Payment Instructions: Please remit $14,111.76 in USD by 2025-11-13 via ACH or wire transfer to First Harbor Commercial Bank, Routing No. 021000089, Account No. 8842-1903-4417, SWIFT FHCBUS33. Include Invoice No. INV-2025-08419 in the payment reference and email remittance advice to billing@meridianfreight.example. Late balances accrue interest at 1.5% per month.</p>
+</body>
+</html>

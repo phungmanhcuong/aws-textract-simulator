@@ -1,0 +1,202 @@
+{
+ "document": "event_agenda.pdf",
+ "headings": [
+  {
+   "text": "Annual Cloud Architecture Summit 2025",
+   "level": 0
+  },
+  {
+   "text": "Day 1: Core Infrastructure and Reliability",
+   "level": 1
+  },
+  {
+   "text": "Morning and Afternoon Schedule",
+   "level": 2
+  },
+  {
+   "text": "Day 1 Speaker Notes",
+   "level": 2
+  },
+  {
+   "text": "Day 2: Data Platforms and Security",
+   "level": 1
+  },
+  {
+   "text": "Workshop and Breakout Schedule",
+   "level": 2
+  },
+  {
+   "text": "Day 2 Speaker Notes",
+   "level": 2
+  },
+  {
+   "text": "Venue Logistics",
+   "level": 2
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Dr. Maya Lin will distribute architecture reference blueprints after the morning keynote via the attendee portal.",
+   "label": null
+  },
+  {
+   "text": "Tomasz Kowalski's database migration session includes live benchmark walk-throughs covering three failure scenarios:",
+   "label": null
+  },
+  {
+   "text": "Cross-region replication lag spikes during peak checkout traffic.",
+   "label": null
+  },
+  {
+   "text": "Dual-write consistency checks and automated rollback triggers.",
+   "label": null
+  },
+  {
+   "text": "Schema lock contention mitigation on high-throughput ledger tables.",
+   "label": null
+  },
+  {
+   "text": "Priya Subramanian requests that attendees bring a laptop if they wish to inspect the sample OpenTelemetry collector configuration.",
+   "label": null
+  },
+  {
+   "text": "Marcus Vance's chaos engineering talk will reserve the final fifteen minutes for audience questions on game-day scheduling.",
+   "label": null
+  },
+  {
+   "text": "Sofia Alvarez will share anonymized query latency metrics from a 120-terabyte streaming ingestion deployment.",
+   "label": null
+  },
+  {
+   "text": "Kenji Takahashi's workload identity session assumes basic familiarity with mutual TLS certificates and SPIFFE IDs.",
+   "label": null
+  },
+  {
+   "text": "Nikhil Rao's Policy-as-Code lab seats sixty participants on a first-come basis; sandbox credentials are printed on seat cards.",
+   "label": null
+  },
+  {
+   "text": "Olivia Brooks will publish the Terraform key-rotation module immediately following the closing remarks.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Day 1 sessions",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Time",
+     "Session",
+     "Speaker",
+     "Room"
+    ],
+    [
+     "08:30 - 09:15",
+     "Registration and Welcome Coffee",
+     "Conference Host Team",
+     "Main Atrium"
+    ],
+    [
+     "09:15 - 10:15",
+     "Keynote: Designing Multi-Region Active-Active Systems",
+     "Dr. Maya Lin",
+     "Grand Hall A"
+    ],
+    [
+     "10:30 - 11:30",
+     "Zero-Downtime Database Migrations at Petabyte Scale",
+     "Tomasz Kowalski",
+     "Room 201"
+    ],
+    [
+     "11:45 - 12:30",
+     "Observability Pipelines with OpenTelemetry",
+     "Priya Subramanian",
+     "Room 204"
+    ],
+    [
+     "12:30 - 13:45",
+     "Networking Lunch and Partner Expo",
+     "All Attendees",
+     "Exhibition Floor"
+    ],
+    [
+     "13:45 - 14:45",
+     "Chaos Engineering Beyond Synthetic Fault Injection",
+     "Marcus Vance",
+     "Grand Hall A"
+    ],
+    [
+     "15:00 - 16:00",
+     "Kubernetes Cost Governance for Platform Teams",
+     "Hannah Lindqvist",
+     "Room 201"
+    ],
+    [
+     "16:15 - 17:00",
+     "Panel: Incident Postmortems That Change Culture",
+     "Moderator: David Chen",
+     "Grand Hall A"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 2: Day 2 sessions",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Time",
+     "Session",
+     "Speaker",
+     "Room"
+    ],
+    [
+     "09:00 - 10:00",
+     "Streaming Lakehouse Architectures in Production",
+     "Sofia Alvarez",
+     "Grand Hall A"
+    ],
+    [
+     "10:15 - 11:15",
+     "Zero-Trust Service Meshes and Workload Identity",
+     "Kenji Takahashi",
+     "Room 201"
+    ],
+    [
+     "11:30 - 12:30",
+     "Automated Supply-Chain Signing with Sigstore",
+     "Claire Beaumont",
+     "Room 204"
+    ],
+    [
+     "12:30 - 13:30",
+     "Lunch Break and Lightning Demos",
+     "Community Speakers",
+     "Exhibition Floor"
+    ],
+    [
+     "13:30 - 14:45",
+     "Hands-On Lab: Policy-as-Code with OPA",
+     "Nikhil Rao",
+     "Lab Suite B"
+    ],
+    [
+     "15:00 - 16:00",
+     "Practical Encryption Key Rotation Without Outages",
+     "Olivia Brooks",
+     "Room 201"
+    ],
+    [
+     "16:15 - 17:00",
+     "Closing Remarks and Architecture Awards",
+     "Summit Committee",
+     "Grand Hall A"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

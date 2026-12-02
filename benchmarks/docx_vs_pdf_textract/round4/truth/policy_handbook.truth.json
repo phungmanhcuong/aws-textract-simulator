@@ -1,0 +1,149 @@
+{
+ "document": "policy_handbook.pdf",
+ "headings": [
+  {
+   "text": "Northbridge Industrial Group — Employee Policy Handbook",
+   "level": 0
+  },
+  {
+   "text": "Workplace Standards and Business Ethics",
+   "level": 1
+  },
+  {
+   "text": "Professional Conduct and Mutual Respect",
+   "level": 2
+  },
+  {
+   "text": "Conflicts of Interest and External Engagements",
+   "level": 2
+  },
+  {
+   "text": "Performance Review and Corrective Action",
+   "level": 1
+  },
+  {
+   "text": "Information Security and Hybrid Work",
+   "level": 1
+  },
+  {
+   "text": "Operational Controls for Corporate and Remote Environments",
+   "level": 2
+  },
+  {
+   "text": "Annual Leave and Paid Time Off",
+   "level": 1
+  },
+  {
+   "text": "Scheduling, Approval, and Year-End Carryover",
+   "level": 2
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Informal Coaching and Verbal Guidance: The manager addresses early performance gaps promptly in a private one-on-one meeting.",
+   "label": "1."
+  },
+  {
+   "text": "Clarify specific role expectations and reference recent concrete work examples.",
+   "label": "a."
+  },
+  {
+   "text": "Agree on practical coaching resources, mentoring, or training adjustments.",
+   "label": "b."
+  },
+  {
+   "text": "Record a brief date-stamped summary in the manager notebook for follow-up in 30 days.",
+   "label": "c."
+  },
+  {
+   "text": "Written Performance Improvement Notice: Issued in coordination with Human Resources if informal coaching does not resolve the concern.",
+   "label": "2."
+  },
+  {
+   "text": "Define measurable 60-day deliverables and objective quality criteria in writing.",
+   "label": "a."
+  },
+  {
+   "text": "Schedule bi-weekly check-in reviews to track documented progress and remove blockers.",
+   "label": "b."
+  },
+  {
+   "text": "Allow the employee to attach written comments to the Human Resources personnel file.",
+   "label": "c."
+  },
+  {
+   "text": "Final Written Warning and Executive Review: Applied when serious policy breaches occur or written improvement milestones are missed.",
+   "label": "3."
+  },
+  {
+   "text": "Suspend discretionary bonus eligibility during the active 90-day monitoring window.",
+   "label": "a."
+  },
+  {
+   "text": "Require joint review by the department vice president and Human Resources director.",
+   "label": "b."
+  },
+  {
+   "text": "Separation of Employment: Executed if required standards remain unmet after formal notice, or immediately in cases of gross misconduct such as theft, fraud, or willful safety violations.",
+   "label": "4."
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Annual Paid Leave Entitlement by Completed Years of Service",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Tenure Tier",
+     "Vacation Days",
+     "Sick Days",
+     "Personal Days",
+     "Total Paid Days",
+     "Max Carryover"
+    ],
+    [
+     "0-2 Years",
+     "15",
+     "8",
+     "2",
+     "25",
+     "5"
+    ],
+    [
+     "3-5 Years",
+     "18",
+     "10",
+     "2",
+     "30",
+     "8"
+    ],
+    [
+     "6-9 Years",
+     "21",
+     "10",
+     "3",
+     "34",
+     "10"
+    ],
+    [
+     "10-14 Years",
+     "24",
+     "12",
+     "3",
+     "39",
+     "12"
+    ],
+    [
+     "15+ Years",
+     "27",
+     "12",
+     "4",
+     "43",
+     "15"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

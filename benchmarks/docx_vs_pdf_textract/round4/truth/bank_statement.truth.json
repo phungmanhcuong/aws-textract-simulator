@@ -1,0 +1,315 @@
+{
+ "document": "bank_statement.pdf",
+ "headings": [
+  {
+   "text": "Monthly Business Checking Statement",
+   "level": 0
+  },
+  {
+   "text": "Account Summary",
+   "level": 1
+  },
+  {
+   "text": "Transaction Activity",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Description",
+     "Debit",
+     "Credit",
+     "Balance"
+    ],
+    [
+     "10/01/2024",
+     "ACH Credit - Apex Retail Group",
+     "",
+     "$6,450.00",
+     "$31,300.00"
+    ],
+    [
+     "10/01/2024",
+     "Commercial Lease - Bayfront Plaza",
+     "$3,850.00",
+     "",
+     "$27,450.00"
+    ],
+    [
+     "10/02/2024",
+     "Pacific Gas & Electric AutoPay",
+     "$412.80",
+     "",
+     "$27,037.20"
+    ],
+    [
+     "10/03/2024",
+     "Card Purchase - Office Depot #412",
+     "$184.50",
+     "",
+     "$26,852.70"
+    ],
+    [
+     "10/03/2024",
+     "Wire Deposit - Summit Distribution",
+     "",
+     "$5,200.00",
+     "$32,052.70"
+    ],
+    [
+     "10/04/2024",
+     "Fleet Fuel Card Settlement",
+     "$632.40",
+     "",
+     "$31,420.30"
+    ],
+    [
+     "10/04/2024",
+     "Cloud Hosting - AWS US-West",
+     "$748.90",
+     "",
+     "$30,671.40"
+    ],
+    [
+     "10/05/2024",
+     "ACH Debit - Harbor Insurance Co",
+     "$925.00",
+     "",
+     "$29,746.40"
+    ],
+    [
+     "10/07/2024",
+     "Merchant Batch Settlement #1007",
+     "",
+     "$2,890.50",
+     "$32,636.90"
+    ],
+    [
+     "10/07/2024",
+     "UPS Ground Freight Billing",
+     "$514.20",
+     "",
+     "$32,122.70"
+    ],
+    [
+     "10/08/2024",
+     "Check #1408 - Westside Packaging",
+     "$1,180.00",
+     "",
+     "$30,942.70"
+    ],
+    [
+     "10/09/2024",
+     "ACH Credit - Redwood Medical Supply",
+     "",
+     "$4,150.00",
+     "$35,092.70"
+    ],
+    [
+     "10/10/2024",
+     "Telecom Fiber Service - Comcast",
+     "$265.00",
+     "",
+     "$34,827.70"
+    ],
+    [
+     "10/10/2024",
+     "Card Purchase - Grainger Industrial",
+     "$349.75",
+     "",
+     "$34,477.95"
+    ],
+    [
+     "10/11/2024",
+     "Biweekly Payroll - ADP Direct",
+     "$8,420.00",
+     "",
+     "$26,057.95"
+    ],
+    [
+     "10/11/2024",
+     "Payroll Tax Transfer - EFTPS",
+     "$2,145.60",
+     "",
+     "$23,912.35"
+    ],
+    [
+     "10/12/2024",
+     "Merchant Batch Settlement #1012",
+     "",
+     "$1,945.25",
+     "$25,857.60"
+    ],
+    [
+     "10/14/2024",
+     "ACH Debit - Cintas Uniform Service",
+     "$178.40",
+     "",
+     "$25,679.20"
+    ],
+    [
+     "10/15/2024",
+     "ACH Credit - Cascade Hardware Co",
+     "",
+     "$3,780.00",
+     "$29,459.20"
+    ],
+    [
+     "10/15/2024",
+     "Warehouse Security Monitoring",
+     "$145.00",
+     "",
+     "$29,314.20"
+    ],
+    [
+     "10/16/2024",
+     "Check #1409 - Metro Forklift Repair",
+     "$685.00",
+     "",
+     "$28,629.20"
+    ],
+    [
+     "10/17/2024",
+     "SaaS Billing - QuickBooks Online",
+     "$115.00",
+     "",
+     "$28,514.20"
+    ],
+    [
+     "10/17/2024",
+     "Wire Deposit - Pacific Coast Foods",
+     "",
+     "$6,100.00",
+     "$34,614.20"
+    ],
+    [
+     "10/18/2024",
+     "FedEx Express Commercial Account",
+     "$428.30",
+     "",
+     "$34,185.90"
+    ],
+    [
+     "10/19/2024",
+     "Card Purchase - Costco Business Ctr",
+     "$296.40",
+     "",
+     "$33,889.50"
+    ],
+    [
+     "10/21/2024",
+     "ACH Credit - Golden Gate Logistics",
+     "",
+     "$3,250.00",
+     "$37,139.50"
+    ],
+    [
+     "10/21/2024",
+     "Municipal Water & Sewer Utility",
+     "$162.15",
+     "",
+     "$36,977.35"
+    ],
+    [
+     "10/22/2024",
+     "Check #1410 - Bay Area Legal LLP",
+     "$1,450.00",
+     "",
+     "$35,527.35"
+    ],
+    [
+     "10/23/2024",
+     "Equipment Lease - Crown Lift Trucks",
+     "$980.00",
+     "",
+     "$34,547.35"
+    ],
+    [
+     "10/23/2024",
+     "Merchant Batch Settlement #1023",
+     "",
+     "$2,410.75",
+     "$36,958.10"
+    ],
+    [
+     "10/24/2024",
+     "Card Purchase - Uline Shipping Supp",
+     "$476.20",
+     "",
+     "$36,481.90"
+    ],
+    [
+     "10/25/2024",
+     "Biweekly Payroll - ADP Direct",
+     "$8,465.00",
+     "",
+     "$28,016.90"
+    ],
+    [
+     "10/25/2024",
+     "Payroll Tax Transfer - EFTPS",
+     "$2,161.40",
+     "",
+     "$25,855.50"
+    ],
+    [
+     "10/26/2024",
+     "ACH Credit - Northbay Distributors",
+     "",
+     "$4,920.00",
+     "$30,775.50"
+    ],
+    [
+     "10/28/2024",
+     "Commercial Auto Fleet Insurance",
+     "$740.00",
+     "",
+     "$30,035.50"
+    ],
+    [
+     "10/28/2024",
+     "Card Purchase - Home Depot Pro",
+     "$221.85",
+     "",
+     "$29,813.65"
+    ],
+    [
+     "10/29/2024",
+     "ACH Debit - Waste Management Corp",
+     "$194.00",
+     "",
+     "$29,619.65"
+    ],
+    [
+     "10/30/2024",
+     "Wire Deposit - Sierra Tech Systems",
+     "",
+     "$3,850.00",
+     "$33,469.65"
+    ],
+    [
+     "10/31/2024",
+     "Monthly Account Analysis Fee",
+     "$45.00",
+     "",
+     "$33,424.65"
+    ],
+    [
+     "10/31/2024",
+     "Interest Earned - Business Checking",
+     "",
+     "$24.80",
+     "$33,449.45"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

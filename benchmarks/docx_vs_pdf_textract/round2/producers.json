@@ -1,0 +1,12 @@
+{
+ "course_transcript": "word",
+ "employee_timesheet": "word",
+ "event_registration": "word",
+ "incident_report": "word",
+ "lease_summary": "word",
+ "maintenance_checklist": "word",
+ "meeting_agenda": "word",
+ "product_catalog": "word",
+ "sales_report": "word",
+ "supplier_onboarding": "word"
+}

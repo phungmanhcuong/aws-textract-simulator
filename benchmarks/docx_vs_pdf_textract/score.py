@@ -334,6 +334,23 @@ def round_docs(rd: Path) -> list:
     return sorted(p.name[:-len(".truth.json")] for p in (rd / "truth").glob("*.truth.json"))
 
 
+def producers(rd: Path) -> dict:
+    """Each document's PDF producer: round<N>/producers.json, else Word for a .docx and "pdf" for the rest."""
+    pf = rd / "producers.json"
+    if pf.exists():
+        return json.loads(pf.read_text())
+    return {n: "word" if (rd / "documents" / f"{n}.docx").exists() else "pdf" for n in round_docs(rd)}
+
+
+def by_producer(rows: dict, prod: dict, keys: list) -> dict:
+    out = {}
+    for p in sorted(set(prod.values())):
+        sub = {n: r for n, r in rows.items() if prod.get(n) == p}
+        out[p] = {"documents": sorted(sub), "verdicts": verdicts(sub, keys),
+                  "verdicts_pdf": verdicts(sub, keys, "pdf_simulator")}
+    return out
+
+
 def score_round(rd: Path, pdf: bool = True) -> dict:
     """pdf=False leaves the PDF simulator out (it needs pdfplumber, the [pdf] extra)."""
     return score_set(round_docs(rd), rd / "documents", rd / "truth", rd / "real", True, rd / "pdf" if pdf else None)
@@ -423,11 +440,18 @@ def first_run(name: str) -> None:
     rows = score_round(rd)
     first = {"code": git("rev-parse", "--short", "HEAD"),
              "note": f"{name} scored once, with the simulators as they were before these documents were seen",
-             "documents": rows, "verdicts": verdicts(rows, keys), "verdicts_pdf": verdicts(rows, keys, "pdf_simulator")}
+             "documents": rows, "verdicts": verdicts(rows, keys), "verdicts_pdf": verdicts(rows, keys, "pdf_simulator"),
+             "producers": producers(rd)}
+    first["by_producer"] = by_producer(rows, first["producers"], keys)
     out.write_text(json.dumps(first, indent=1))
     print(f"{name}: first run with code {first['code']}")
     print(verdict_table(first["verdicts"], ".docx simulator"))
     print(verdict_table(first["verdicts_pdf"], "PDF simulator"))
+    for p, v in first["by_producer"].items():
+        print(f"\n{p} ({len(v['documents'])} documents)")
+        if v["verdicts"]:
+            print(verdict_table(v["verdicts"], ".docx simulator"))
+        print(verdict_table(v["verdicts_pdf"], "PDF simulator"))
 
 
 def main():

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Run the PDF route for the benchmark documents and time it.
 
-    python benchmarks/docx_vs_pdf_textract/run_pdf_route.py round2 export              # Word: documents/ -> pdf/
+    python benchmarks/docx_vs_pdf_textract/run_pdf_route.py round2 export              # documents/ -> pdf/
     python benchmarks/docx_vs_pdf_textract/run_pdf_route.py round2 textract [--profile P] [--region R]   # -> real/
 
-export: Microsoft Word for Mac exports each .docx to PDF (tools/word_export.py, tracked changes accepted).
+export: each document goes to PDF through the producer named in round<N>/producers.json (default: every .docx through
+Word): Microsoft Word for Mac (tools/word_export.py, tracked changes accepted), Apple Pages (tools/pages_export.py) or
+headless Chrome for .html (tools/chrome_print.py); reportlab and pymupdf documents are written as PDF by their generator.
 textract: real Amazon Textract AnalyzeDocument (FeatureTypes LAYOUT + TABLES) on every PDF in pdf/ (Word's exports and
 documents made straight as PDF), one synchronous call per page through the AWS CLI (tools/run_textract.py); billed per
 page. Wall times go to round<N>/timings.json.
@@ -31,16 +33,24 @@ def main():
     rd = HERE / a.round
     tf = rd / "timings.json"
     timings = json.loads(tf.read_text()) if tf.exists() else {}
-    docs = sorted((rd / "documents").glob("*.docx"))
     per = {}
     if a.step == "export":
-        from word_export import export
-        for d in docs:
+        # producers.json names each document's PDF producer; without it every .docx goes through Word
+        pf = rd / "producers.json"
+        producers = (json.loads(pf.read_text()) if pf.exists()
+                     else {d.stem: "word" for d in sorted((rd / "documents").glob("*.docx"))})
+        tools = {"word": ("word_export", "export", ".docx"), "pages": ("pages_export", "export", ".docx"),
+                 "chrome": ("chrome_print", "print_pdf", ".html")}
+        for name, producer in sorted(producers.items()):
+            if producer not in tools:                      # reportlab, pymupdf: the generator wrote the PDF
+                continue
+            module, func, ext = tools[producer]
+            run = getattr(__import__(module), func)
             t0 = time.perf_counter()
-            export(d, rd / "pdf")
-            per[d.stem] = round(time.perf_counter() - t0, 2)
-            print(f"{d.stem}: {per[d.stem]} s")
-        timings["word_export"] = per
+            run(rd / "documents" / f"{name}{ext}", rd / "pdf")
+            per.setdefault(f"{module}", {})[name] = round(time.perf_counter() - t0, 2)
+            print(f"{name} ({producer}): {per[module][name]} s")
+        timings.update(per)
     else:
         import pymupdf
         pages = 0

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Orion Core Platform Modernization — Project Status Report</title>
+  <style>
+@page {
+  size: A4;
+  margin: 18mm 18mm;
+}
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10pt;
+  line-height: 1.45;
+  color: #1f2933;
+  margin: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+h1 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 17pt;
+  color: #102a43;
+  margin: 0 0 6px 0;
+  border-bottom: 2px solid #243b53;
+  padding-bottom: 6px;
+}
+.meta {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9pt;
+  color: #486581;
+  margin: 0 0 14px 0;
+}
+h2 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12.5pt;
+  color: #102a43;
+  margin: 16px 0 6px 0;
+}
+h3 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10.5pt;
+  color: #334e68;
+  margin: 10px 0 4px 0;
+}
+p {
+  margin: 0 0 8px 0;
+}
+table.zebra {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 14px 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9pt;
+  border-top: 2px solid #243b53;
+  border-bottom: 2px solid #243b53;
+}
+table.zebra caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: bold;
+  font-size: 9.5pt;
+  color: #243b53;
+  margin-bottom: 6px;
+}
+table.zebra thead th {
+  background-color: #243b53;
+  color: #ffffff;
+  font-weight: bold;
+  padding: 6px 7px;
+  border: none;
+  text-align: left;
+}
+table.zebra thead th.group-head {
+  text-align: center;
+  background-color: #334e68;
+}
+table.zebra thead th.sub-head {
+  background-color: #486581;
+  text-align: center;
+}
+table.zebra tbody td {
+  padding: 6px 7px;
+  border: none;
+}
+table.zebra tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+table.zebra tbody tr:nth-child(even) {
+  background-color: #e8eef5;
+}
+table.zebra tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.dt {
+  text-align: center;
+  white-space: nowrap;
+}
+ul {
+  margin: 6px 0 10px 20px;
+  padding: 0;
+}
+li {
+  margin-bottom: 5px;
+}
+ul ul {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+  </style>
+</head>
+<body>
+<h1>Orion Core Platform Modernization — Monthly Project Status Report</h1>
+
+<p class="meta">Reporting Period: October 2025 | Program Code: PRJ-4092 | Sponsor: Hannah Lindqvist | Overall Status: Amber</p>
+
+<h2>Executive Summary</h2>
+
+<h3>Budget and Financial Position</h3>
+
+<p>Through October 2025, the Orion Core Platform Modernization program has spent $812,500 against an approved baseline budget of $1,450,000. Current remaining forecast is $605,000, placing the Estimate at Completion at $1,417,500 — a favorable variance of $32,500 driven by lower cloud staging utilization during Phase 2.</p>
+
+<h3>Key Accomplishments This Period</h3>
+
+<p>Engineering completed the Core Ledger API freeze four days ahead of schedule and verified automated failover across two active availability zones. External security assessors finished gray-box testing on the customer identity federation gateway with zero critical findings.</p>
+
+<h2>Delivery Milestones</h2>
+
+<table class="zebra">
+  <caption>Table 1: Phase 2 Delivery Schedule and Milestone Tracking</caption>
+  <colgroup>
+    <col style="width: 32%;">
+    <col style="width: 13%;">
+    <col style="width: 13%;">
+    <col style="width: 13%;">
+    <col style="width: 13%;">
+    <col style="width: 16%;">
+  </colgroup>
+  <thead>
+    <tr>
+      <th rowspan="2">Milestone</th>
+      <th class="group-head" colspan="2">Plan</th>
+      <th class="group-head" colspan="2">Actual</th>
+      <th rowspan="2">Status</th>
+    </tr>
+    <tr>
+      <th class="sub-head">Start</th>
+      <th class="sub-head">End</th>
+      <th class="sub-head">Start</th>
+      <th class="sub-head">End</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Target Architecture Sign-Off</td>
+      <td class="dt">2025-05-05</td>
+      <td class="dt">2025-05-23</td>
+      <td class="dt">2025-05-05</td>
+      <td class="dt">2025-05-22</td>
+      <td>Completed</td>
+    </tr>
+    <tr>
+      <td>Identity Provider Migration</td>
+      <td class="dt">2025-05-26</td>
+      <td class="dt">2025-06-27</td>
+      <td class="dt">2025-05-27</td>
+      <td class="dt">2025-06-30</td>
+      <td>Completed</td>
+    </tr>
+    <tr>
+      <td>Core Ledger API Build</td>
+      <td class="dt">2025-06-30</td>
+      <td class="dt">2025-08-15</td>
+      <td class="dt">2025-07-01</td>
+      <td class="dt">2025-08-11</td>
+      <td>Completed</td>
+    </tr>
+    <tr>
+      <td>Historical Data Pipeline Cutover</td>
+      <td class="dt">2025-08-04</td>
+      <td class="dt">2025-09-12</td>
+      <td class="dt">2025-08-06</td>
+      <td class="dt">2025-09-19</td>
+      <td>Completed</td>
+    </tr>
+    <tr>
+      <td>External Security Penetration Test</td>
+      <td class="dt">2025-09-15</td>
+      <td class="dt">2025-10-03</td>
+      <td class="dt">2025-09-15</td>
+      <td class="dt">2025-10-02</td>
+      <td>Completed</td>
+    </tr>
+    <tr>
+      <td>Billing Reconciliation Adapter</td>
+      <td class="dt">2025-09-22</td>
+      <td class="dt">2025-10-24</td>
+      <td class="dt">2025-09-24</td>
+      <td class="dt">2025-10-29</td>
+      <td>Completed</td>
+    </tr>
+    <tr>
+      <td>User Acceptance Testing (UAT)</td>
+      <td class="dt">2025-10-20</td>
+      <td class="dt">2025-11-14</td>
+      <td class="dt">2025-10-21</td>
+      <td class="dt"></td>
+      <td>In Progress</td>
+    </tr>
+    <tr>
+      <td>Load and Soak Benchmarking</td>
+      <td class="dt">2025-11-03</td>
+      <td class="dt">2025-11-21</td>
+      <td class="dt">2025-11-04</td>
+      <td class="dt"></td>
+      <td>In Progress</td>
+    </tr>
+    <tr>
+      <td>Disaster Recovery Failover Drill</td>
+      <td class="dt">2025-11-17</td>
+      <td class="dt">2025-11-26</td>
+      <td class="dt"></td>
+      <td class="dt"></td>
+      <td>Scheduled</td>
+    </tr>
+    <tr>
+      <td>Production Cutover Weekend</td>
+      <td class="dt">2025-12-05</td>
+      <td class="dt">2025-12-07</td>
+      <td class="dt"></td>
+      <td class="dt"></td>
+      <td>Scheduled</td>
+    </tr>
+    <tr>
+      <td>Hypercare Exit and Handover</td>
+      <td class="dt">2025-12-08</td>
+      <td class="dt">2025-12-19</td>
+      <td class="dt"></td>
+      <td class="dt"></td>
+      <td>Scheduled</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Active Risks and Mitigation Plan</h2>
+
+<ul>
+  <li>Third-party settlement bank sandbox downtime may compress the final week of UAT regression cycles; a mock replay harness has been provisioned as fallback.</li>
+  <li>Legacy mainframe nightly batch dependencies could extend the December cutover window beyond the approved 36-hour freeze.
+    <ul>
+      <li>Parallel dual-run validation scripts require 6.5 hours on peak Friday closing volumes.</li>
+      <li>Mainframe COBOL extract jobs share tape-staging capacity with quarterly regulatory archiving.</li>
+      <li>Rollback checkpoint verification must finish before 04:00 UTC Sunday to meet Monday branch opening.</li>
+    </ul>
+  </li>
+  <li>Regional operations teams in Frankfurt and Singapore still require role-based training completion for 18 branch supervisors prior to go-live.</li>
+  <li>Elevated cross-region database replication lag observed during synthetic 3x load tests; engineering is tuning WAL compression and connection pooling.</li>
+  <li>Pending legal sign-off on updated data retention schedules for archived pre-2020 ledger records.</li>
+</ul>
+
+<h3>Governance and Escalation Thresholds</h3>
+
+<p>Any critical-path slip exceeding five business days or projected budget variance above $75,000 triggers an immediate Steering Committee review. The next Go/No-Go readiness checkpoint is scheduled for 2025-11-28.</p>
+</body>
+</html>

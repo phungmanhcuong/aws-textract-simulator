@@ -1,0 +1,206 @@
+{
+ "document": "project_status.pdf",
+ "headings": [
+  {
+   "text": "Orion Core Platform Modernization — Monthly Project Status Report",
+   "level": 0
+  },
+  {
+   "text": "Executive Summary",
+   "level": 1
+  },
+  {
+   "text": "Budget and Financial Position",
+   "level": 2
+  },
+  {
+   "text": "Key Accomplishments This Period",
+   "level": 2
+  },
+  {
+   "text": "Delivery Milestones",
+   "level": 1
+  },
+  {
+   "text": "Active Risks and Mitigation Plan",
+   "level": 1
+  },
+  {
+   "text": "Governance and Escalation Thresholds",
+   "level": 2
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Third-party settlement bank sandbox downtime may compress the final week of UAT regression cycles; a mock replay harness has been provisioned as fallback.",
+   "label": null
+  },
+  {
+   "text": "Legacy mainframe nightly batch dependencies could extend the December cutover window beyond the approved 36-hour freeze.",
+   "label": null
+  },
+  {
+   "text": "Parallel dual-run validation scripts require 6.5 hours on peak Friday closing volumes.",
+   "label": null
+  },
+  {
+   "text": "Mainframe COBOL extract jobs share tape-staging capacity with quarterly regulatory archiving.",
+   "label": null
+  },
+  {
+   "text": "Rollback checkpoint verification must finish before 04:00 UTC Sunday to meet Monday branch opening.",
+   "label": null
+  },
+  {
+   "text": "Regional operations teams in Frankfurt and Singapore still require role-based training completion for 18 branch supervisors prior to go-live.",
+   "label": null
+  },
+  {
+   "text": "Elevated cross-region database replication lag observed during synthetic 3x load tests; engineering is tuning WAL compression and connection pooling.",
+   "label": null
+  },
+  {
+   "text": "Pending legal sign-off on updated data retention schedules for archived pre-2020 ledger records.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Phase 2 Delivery Schedule and Milestone Tracking",
+   "header_rows": 2,
+   "cells": [
+    [
+     "Milestone",
+     "Plan",
+     null,
+     "Actual",
+     null,
+     "Status"
+    ],
+    [
+     null,
+     "Start",
+     "End",
+     "Start",
+     "End",
+     null
+    ],
+    [
+     "Target Architecture Sign-Off",
+     "2025-05-05",
+     "2025-05-23",
+     "2025-05-05",
+     "2025-05-22",
+     "Completed"
+    ],
+    [
+     "Identity Provider Migration",
+     "2025-05-26",
+     "2025-06-27",
+     "2025-05-27",
+     "2025-06-30",
+     "Completed"
+    ],
+    [
+     "Core Ledger API Build",
+     "2025-06-30",
+     "2025-08-15",
+     "2025-07-01",
+     "2025-08-11",
+     "Completed"
+    ],
+    [
+     "Historical Data Pipeline Cutover",
+     "2025-08-04",
+     "2025-09-12",
+     "2025-08-06",
+     "2025-09-19",
+     "Completed"
+    ],
+    [
+     "External Security Penetration Test",
+     "2025-09-15",
+     "2025-10-03",
+     "2025-09-15",
+     "2025-10-02",
+     "Completed"
+    ],
+    [
+     "Billing Reconciliation Adapter",
+     "2025-09-22",
+     "2025-10-24",
+     "2025-09-24",
+     "2025-10-29",
+     "Completed"
+    ],
+    [
+     "User Acceptance Testing (UAT)",
+     "2025-10-20",
+     "2025-11-14",
+     "2025-10-21",
+     "",
+     "In Progress"
+    ],
+    [
+     "Load and Soak Benchmarking",
+     "2025-11-03",
+     "2025-11-21",
+     "2025-11-04",
+     "",
+     "In Progress"
+    ],
+    [
+     "Disaster Recovery Failover Drill",
+     "2025-11-17",
+     "2025-11-26",
+     "",
+     "",
+     "Scheduled"
+    ],
+    [
+     "Production Cutover Weekend",
+     "2025-12-05",
+     "2025-12-07",
+     "",
+     "",
+     "Scheduled"
+    ],
+    [
+     "Hypercare Exit and Handover",
+     "2025-12-08",
+     "2025-12-19",
+     "",
+     "",
+     "Scheduled"
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     2
+    ],
+    [
+     0,
+     3,
+     1,
+     2
+    ],
+    [
+     0,
+     5,
+     2,
+     1
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

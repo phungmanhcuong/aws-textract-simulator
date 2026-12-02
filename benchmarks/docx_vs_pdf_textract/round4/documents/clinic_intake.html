@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>New Patient Medical Intake Form</title>
+  <style>
+@page {
+  size: letter;
+  margin: 0.6in 0.65in;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.38;
+  color: #1a202c;
+  margin: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.clinic-banner {
+  border-bottom: 2px solid #2b6cb0;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+.clinic-name {
+  font-size: 13pt;
+  font-weight: bold;
+  color: #2b6cb0;
+}
+.clinic-sub {
+  font-size: 8.5pt;
+  color: #4a5568;
+}
+h1 {
+  font-size: 15.5pt;
+  color: #1a365d;
+  margin: 0 0 10px 0;
+}
+h2 {
+  font-size: 11.5pt;
+  color: #2b6cb0;
+  border-bottom: 1px solid #cbd5e0;
+  padding-bottom: 3px;
+  margin: 14px 0 8px 0;
+}
+p {
+  margin: 0 0 5px 0;
+}
+p.kv {
+  margin: 0 0 3.5px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0 10px 0;
+}
+thead {
+  display: table-header-group;
+}
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+th, td {
+  border: 1px solid #a0aec0;
+  padding: 4.5px 7px;
+  vertical-align: middle;
+}
+th {
+  background-color: #ebf4ff;
+  color: #1a365d;
+  text-align: left;
+  font-weight: bold;
+}
+.cb-cell {
+  text-align: center;
+  width: 11%;
+}
+.glyph-cell {
+  text-align: center;
+  font-size: 12pt;
+  width: 14%;
+}
+input[type="checkbox"] {
+  margin: 0;
+  vertical-align: middle;
+}
+p.cb-line {
+  margin: 6px 0;
+}
+p.consent {
+  margin: 6px 0 10px 0;
+  text-align: left;
+}
+p.signature {
+  margin-top: 22px;
+  font-size: 10pt;
+  white-space: pre-wrap;
+}
+  </style>
+</head>
+<body>
+<div class="clinic-banner">
+  <div class="clinic-name">Westside Family Medical Clinic</div>
+  <div class="clinic-sub">1480 Cedar Avenue, Suite 200, Portland, OR 97205 | Tel: (503) 555-0194 | Fax: (503) 555-0199</div>
+</div>
+
+<h1>New Patient Medical Intake Form</h1>
+
+<h2>Patient Information</h2>
+
+<p class="kv"><b>Full Name:</b> Margaret Ellen Holloway</p>
+
+<p class="kv"><b>Date of Birth:</b> 1978-04-22</p>
+
+<p class="kv"><b>Legal Sex:</b> Female</p>
+
+<p class="kv"><b>Primary Phone:</b> (503) 555-0142</p>
+
+<p class="kv"><b>Email Address:</b> m.holloway@example.org</p>
+
+<p class="kv"><b>Home Address:</b> 2714 NW Thurman Street, Portland, OR 97210</p>
+
+<p class="kv"><b>Emergency Contact:</b> David Holloway (Spouse) — (503) 555-0188</p>
+
+<p class="kv"><b>Insurance Plan:</b> Pacific Northwest Health PPO — Policy #PNW-7749201</p>
+
+<h2>Medical History</h2>
+
+<p>Check Yes or No for each medical condition or history item listed below.</p>
+
+<table>
+  <colgroup>
+    <col style="width: 78%;">
+    <col style="width: 11%;">
+    <col style="width: 11%;">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Condition</th>
+      <th class="cb-cell">Yes</th>
+      <th class="cb-cell">No</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Hypertension (High Blood Pressure)</td>
+      <td class="cb-cell"><input type="checkbox" checked></td>
+      <td class="cb-cell"><input type="checkbox"></td>
+    </tr>
+    <tr>
+      <td>Type 1 or Type 2 Diabetes</td>
+      <td class="cb-cell"><input type="checkbox"></td>
+      <td class="cb-cell"><input type="checkbox" checked></td>
+    </tr>
+    <tr>
+      <td>Asthma or Reactive Airway Disease</td>
+      <td class="cb-cell"><input type="checkbox" checked></td>
+      <td class="cb-cell"><input type="checkbox"></td>
+    </tr>
+    <tr>
+      <td>Coronary Artery Disease</td>
+      <td class="cb-cell"><input type="checkbox"></td>
+      <td class="cb-cell"><input type="checkbox" checked></td>
+    </tr>
+    <tr>
+      <td>Hypothyroidism or Thyroid Disorder</td>
+      <td class="cb-cell"><input type="checkbox" checked></td>
+      <td class="cb-cell"><input type="checkbox"></td>
+    </tr>
+    <tr>
+      <td>Chronic Migraine Headaches</td>
+      <td class="cb-cell"><input type="checkbox"></td>
+      <td class="cb-cell"><input type="checkbox" checked></td>
+    </tr>
+    <tr>
+      <td>Seasonal Allergic Rhinitis</td>
+      <td class="cb-cell"><input type="checkbox" checked></td>
+      <td class="cb-cell"><input type="checkbox"></td>
+    </tr>
+    <tr>
+      <td>Osteoarthritis or Joint Disorder</td>
+      <td class="cb-cell"><input type="checkbox"></td>
+      <td class="cb-cell"><input type="checkbox" checked></td>
+    </tr>
+    <tr>
+      <td>Gastroesophageal Reflux Disease (GERD)</td>
+      <td class="cb-cell"><input type="checkbox"></td>
+      <td class="cb-cell"><input type="checkbox" checked></td>
+    </tr>
+    <tr>
+      <td>History of Kidney Stones</td>
+      <td class="cb-cell"><input type="checkbox"></td>
+      <td class="cb-cell"><input type="checkbox" checked></td>
+    </tr>
+    <tr>
+      <td>Obstructive Sleep Apnea</td>
+      <td class="cb-cell"><input type="checkbox"></td>
+      <td class="cb-cell"><input type="checkbox" checked></td>
+    </tr>
+    <tr>
+      <td>Iron-Deficiency Anemia</td>
+      <td class="cb-cell"><input type="checkbox" checked></td>
+      <td class="cb-cell"><input type="checkbox"></td>
+    </tr>
+    <tr>
+      <td>Prior Inpatient Surgery (Last 10 Years)</td>
+      <td class="cb-cell"><input type="checkbox" checked></td>
+      <td class="cb-cell"><input type="checkbox"></td>
+    </tr>
+    <tr>
+      <td>History of Blood Clots (DVT / PE)</td>
+      <td class="cb-cell"><input type="checkbox"></td>
+      <td class="cb-cell"><input type="checkbox" checked></td>
+    </tr>
+    <tr>
+      <td>Current Tobacco or Nicotine Use</td>
+      <td class="cb-cell"><input type="checkbox"></td>
+      <td class="cb-cell"><input type="checkbox" checked></td>
+    </tr>
+    <tr>
+      <td>Autoimmune or Connective Tissue Disorder</td>
+      <td class="cb-cell"><input type="checkbox"></td>
+      <td class="cb-cell"><input type="checkbox" checked></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Allergies and Adverse Reactions</h2>
+
+<p>Marked boxes indicate confirmed allergy status for each substance listed below.</p>
+
+<table>
+  <colgroup>
+    <col style="width: 27%;">
+    <col style="width: 14%;">
+    <col style="width: 14%;">
+    <col style="width: 45%;">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Allergen</th>
+      <th class="glyph-cell">Confirmed</th>
+      <th class="glyph-cell">No Reaction</th>
+      <th>Observed Reaction / Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Penicillin / Amoxicillin</td>
+      <td class="glyph-cell">☒</td>
+      <td class="glyph-cell">☐</td>
+      <td>Generalized hives and mild facial flushing</td>
+    </tr>
+    <tr>
+      <td>Sulfonamide Antibiotics</td>
+      <td class="glyph-cell">☐</td>
+      <td class="glyph-cell">☒</td>
+      <td>No known reaction</td>
+    </tr>
+    <tr>
+      <td>Natural Rubber Latex</td>
+      <td class="glyph-cell">☒</td>
+      <td class="glyph-cell">☐</td>
+      <td>Contact dermatitis on hands</td>
+    </tr>
+    <tr>
+      <td>Peanuts and Tree Nuts</td>
+      <td class="glyph-cell">☐</td>
+      <td class="glyph-cell">☒</td>
+      <td>No known reaction</td>
+    </tr>
+    <tr>
+      <td>Shellfish</td>
+      <td class="glyph-cell">☐</td>
+      <td class="glyph-cell">☒</td>
+      <td>No known reaction</td>
+    </tr>
+    <tr>
+      <td>Aspirin / NSAIDs</td>
+      <td class="glyph-cell">☐</td>
+      <td class="glyph-cell">☒</td>
+      <td>No known reaction</td>
+    </tr>
+    <tr>
+      <td>Iodinated Contrast Media</td>
+      <td class="glyph-cell">☒</td>
+      <td class="glyph-cell">☐</td>
+      <td>Transient nausea and skin rash in 2019</td>
+    </tr>
+    <tr>
+      <td>Codeine / Opioid Analgesics</td>
+      <td class="glyph-cell">☐</td>
+      <td class="glyph-cell">☒</td>
+      <td>No known reaction</td>
+    </tr>
+    <tr>
+      <td>Medical Adhesive Tape</td>
+      <td class="glyph-cell">☒</td>
+      <td class="glyph-cell">☐</td>
+      <td>Local redness after prolonged wear</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Consent and Authorization</h2>
+
+<p class="consent">I voluntarily consent to routine medical evaluation, diagnostic laboratory testing, and clinical care provided by the physicians and licensed staff of Westside Family Medical Clinic. I acknowledge that I have received a copy of the Notice of Privacy Practices and authorize the clinic to submit billing claims to my designated health insurance carrier on my behalf.</p>
+
+<p class="cb-line"><input type="checkbox" checked> I certify that the patient information, medical history, and allergy disclosures above are accurate.</p>
+
+<p class="cb-line"><input type="checkbox"> I opt in to automated SMS text appointment reminders sent to my primary phone number.</p>
+
+<p class="signature">Signature: ____________   Date: ________</p>
+</body>
+</html>

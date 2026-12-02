@@ -1,0 +1,153 @@
+{
+ "document": "employee_timesheet.pdf",
+ "headings": [
+  {
+   "text": "Weekly Employee Timesheet",
+   "level": 0
+  },
+  {
+   "text": "Employee Details",
+   "level": 1
+  },
+  {
+   "text": "Daily Time Log",
+   "level": 1
+  },
+  {
+   "text": "Supervisor Approval",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 2,
+   "cells": [
+    [
+     "Day",
+     "Regular",
+     null,
+     "Overtime",
+     null
+    ],
+    [
+     null,
+     "In",
+     "Out",
+     "In",
+     "Out"
+    ],
+    [
+     "Mon 10/14",
+     "08:00",
+     "16:00",
+     "",
+     ""
+    ],
+    [
+     "Tue 10/15",
+     "08:00",
+     "16:00",
+     "16:30",
+     "18:30"
+    ],
+    [
+     "Wed 10/16",
+     "08:00",
+     "16:00",
+     "",
+     ""
+    ],
+    [
+     "Thu 10/17",
+     "08:00",
+     "16:00",
+     "16:30",
+     "19:00"
+    ],
+    [
+     "Fri 10/18",
+     "08:00",
+     "16:00",
+     "",
+     ""
+    ],
+    [
+     "Sat 10/19",
+     "",
+     "",
+     "09:00",
+     "12:00"
+    ],
+    [
+     "Sun 10/20",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     2
+    ],
+    [
+     0,
+     3,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Decision",
+     "Selection"
+    ],
+    [
+     "Approved",
+     ""
+    ],
+    [
+     "Rejected",
+     ""
+    ],
+    [
+     "Needs review",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  }
+ ]
+}

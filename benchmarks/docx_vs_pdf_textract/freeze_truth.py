@@ -6,8 +6,9 @@
    simulator was built on (tests/fixtures/docx/pdf) -> tuning/<doc>.text.json.
 2. A check of each generator truth file against its document: every heading, list item and cell text must be printed,
    and merged spans must match the empty cells. For a .docx, table sizes and checkbox states must match the .docx, in
-   document order; for a document made straight as PDF, the states of its AcroForm checkboxes must match the truth's
-   "widget" checkboxes (a drawn checkbox has no object in the PDF to read).
+   document order; for an .html document (printed by Chrome), its table count and <input type="checkbox"> states; for
+   a document made straight as PDF, the states of its AcroForm checkboxes must match the truth's "widget" checkboxes
+   (a drawn checkbox has no object in the PDF to read).
 
     python benchmarks/docx_vs_pdf_textract/freeze_truth.py round2 [--check-only] [--tuning]
 """
@@ -68,6 +69,26 @@ def pdf_widgets(pdf: Path) -> list:
     return out
 
 
+def html_facts(path: Path) -> tuple:
+    """Number of tables and the states of the <input type="checkbox"> elements, in document order."""
+    from html.parser import HTMLParser
+
+    class P(HTMLParser):
+        tables, boxes = 0, []
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if tag == "table":
+                self.tables += 1
+            elif tag == "input" and (a.get("type") or "").lower() == "checkbox":
+                self.boxes.append("checked" in a)
+
+    p = P()
+    p.boxes = []
+    p.feed(path.read_text(encoding="utf-8"))
+    return p.tables, p.boxes
+
+
 def check(rd: Path, name: str) -> list:
     truth = json.loads((rd / "truth" / f"{name}.truth.json").read_text())
     layer = json.loads((rd / "truth" / f"{name}.text.json").read_text())
@@ -103,9 +124,17 @@ def check(rd: Path, name: str) -> list:
                                                        for i in range(r, r + rs) for j in range(c, c + cs)
                                                        if (i, j) != (r, c))):
                 problems.append(f"table {k + 1}: merge {m} does not match null cells")
+    html = rd / "documents" / f"{name}.html"
+    if d is None and html.exists():
+        n_tables, inputs = html_facts(html)
+        if n_tables != len(truth.get("tables") or []):
+            problems.append(f"tables: document {n_tables}, truth {len(truth.get('tables') or [])}")
     if d is not None:
         want = [(c["checked"], c["in_table"], c["kind"]) for c in truth.get("checkboxes") or []]
         have = docx_checkboxes(path)
+    elif html.exists():
+        want = [c["checked"] for c in truth.get("checkboxes") or [] if c.get("kind") == "input"]
+        have = inputs
     else:
         want = [c["checked"] for c in truth.get("checkboxes") or [] if c.get("kind") == "widget"]
         have = pdf_widgets(rd / "pdf" / f"{name}.pdf")

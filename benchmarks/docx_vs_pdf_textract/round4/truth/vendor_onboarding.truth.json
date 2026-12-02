@@ -1,0 +1,184 @@
+{
+ "document": "vendor_onboarding.pdf",
+ "headings": [
+  {
+   "text": "Vendor Onboarding and Compliance Form",
+   "level": 0
+  },
+  {
+   "text": "Vendor Information",
+   "level": 1
+  },
+  {
+   "text": "Onboarding Scope and Settlement Policy",
+   "level": 1
+  },
+  {
+   "text": "Audit and Review Schedule",
+   "level": 1
+  },
+  {
+   "text": "Compliance Documentation Checklist",
+   "level": 1
+  },
+  {
+   "text": "Vendor Declaration",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Legal Name",
+     "Silverline Cloud Analytics Inc.",
+     "Tax ID / EIN",
+     "84-2917465"
+    ],
+    [
+     "DBA Name",
+     "Silverline Analytics",
+     "Entity Type",
+     "Delaware C-Corporation"
+    ],
+    [
+     "Primary Contact",
+     "Elena Rostova",
+     "Phone Number",
+     "+1 (415) 555-0182"
+    ],
+    [
+     "Billing Email",
+     "ar@silverline-analytics.example",
+     "DUNS Number",
+     "08-419-2731"
+    ],
+    [
+     "Street Address",
+     "650 California St, Suite 2100",
+     "City / State / ZIP",
+     "San Francisco, CA 94108"
+    ],
+    [
+     "Payment Terms",
+     "Net 30 Days",
+     "Settlement Currency",
+     "USD ($)"
+    ],
+    [
+     "Depository Bank",
+     "First Pacific Business Bank",
+     "ACH Routing No.",
+     "121140399"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Requirement",
+     "Provided"
+    ],
+    [
+     "Signed IRS Form W-9 (or W-8BEN-E for non-US entities)",
+     ""
+    ],
+    [
+     "Certificate of Commercial General Liability Insurance ($2,000,000 aggregate)",
+     ""
+    ],
+    [
+     "SOC 2 Type II Audit Report or ISO/IEC 27001 Certificate",
+     ""
+    ],
+    [
+     "Executed Master Services Agreement (MSA)",
+     ""
+    ],
+    [
+     "Data Processing Addendum (DPA) and Subprocessor List",
+     ""
+    ],
+    [
+     "Voided Check or Bank Account Verification Letter",
+     ""
+    ],
+    [
+     "Workers Compensation Insurance Certificate",
+     ""
+    ],
+    [
+     "Anti-Bribery and Supplier Code of Conduct Acknowledgment",
+     ""
+    ],
+    [
+     "Completed Vendor Information Security Questionnaire",
+     ""
+    ],
+    [
+     "Business Continuity and Disaster Recovery Summary",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  }
+ ]
+}

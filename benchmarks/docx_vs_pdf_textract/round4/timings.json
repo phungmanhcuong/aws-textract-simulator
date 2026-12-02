@@ -1,0 +1,22 @@
+{
+ "chrome_print": {
+  "clinic_intake": 5.99,
+  "freight_invoice": 0.46,
+  "policy_handbook": 0.45,
+  "project_status": 0.45,
+  "sales_report": 0.45
+ },
+ "textract": {
+  "bank_statement": 5.63,
+  "clinic_intake": 5.05,
+  "employee_timesheet": 2.3,
+  "event_agenda": 4.9,
+  "freight_invoice": 5.12,
+  "packing_list": 2.49,
+  "policy_handbook": 7.87,
+  "project_status": 4.72,
+  "sales_report": 4.7,
+  "vendor_onboarding": 5.29
+ },
+ "textract_pages": 19
+}

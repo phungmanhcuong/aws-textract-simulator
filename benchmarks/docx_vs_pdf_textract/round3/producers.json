@@ -1,0 +1,12 @@
+{
+ "board_resolution": "word",
+ "price_quotation": "word",
+ "quarterly_budget": "reportlab",
+ "rental_application": "word",
+ "research_brief": "reportlab",
+ "safety_audit": "word",
+ "training_attendance": "reportlab",
+ "utility_bill": "reportlab",
+ "vehicle_inspection": "word",
+ "warranty_registration": "reportlab"
+}
