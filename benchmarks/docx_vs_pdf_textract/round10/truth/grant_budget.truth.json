@@ -1,0 +1,199 @@
+{
+ "document": "grant_budget.pdf",
+ "headings": [
+  {
+   "text": "Applied Watershed Monitoring Grant Budget Proposal",
+   "level": 0
+  },
+  {
+   "text": "1. Project Summary",
+   "level": 1
+  },
+  {
+   "text": "2. Direct Cost Schedule",
+   "level": 1
+  },
+  {
+   "text": "3. Budget Justification",
+   "level": 1
+  },
+  {
+   "text": "4. Financial Oversight and Reporting",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Personnel ($654,720 total): Supports four core project roles across 36 months, with annual 3.5% to 4.2% step adjustments and institutional fringe benefits calculated strictly at 24% of direct salaries ($126,720 total).",
+   "label": null
+  },
+  {
+   "text": "Principal Investigator and Lead Hydrologist: Oversee experimental site design, QA/QC protocols, peer-reviewed publications, and quarterly briefings for watershed utilities.",
+   "label": null
+  },
+  {
+   "text": "Field Research Technician and Data Systems Analyst: Maintain the 18 monitoring stations, perform monthly sensor verification, and operate the automated telemetry ingestion pipeline.",
+   "label": null
+  },
+  {
+   "text": "Equipment ($97,300 total): Covers initial purchase of eight multiparameter sondes, ruggedized cellular telemetry gateways with solar charging kits, one portable acoustic flow meter for discharge rating curves, and ongoing calibration reagents.",
+   "label": null
+  },
+  {
+   "text": "Year 2 and Year 3 Equipment Maintenance: Funds scheduled replacement of dissolved-oxygen optical caps, wiper brushes, and battery packs to maintain greater than 98% uptime.",
+   "label": null
+  },
+  {
+   "text": "Travel ($52,000 total): Covers vehicle mileage and overnight per diem for monthly sampling across all 18 regional sites, attendance for two staff at the Annual Watershed Research Conference, and three annual stakeholder workshops.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Three-Year Direct Cost Budget (USD)",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Category",
+     "Year 1",
+     "Year 2",
+     "Year 3",
+     "Total"
+    ],
+    [
+     "Personnel",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Principal Investigator (0.25 FTE)",
+     "$36,000",
+     "$37,500",
+     "$39,000",
+     "$112,500"
+    ],
+    [
+     "Lead Hydrologist (0.50 FTE)",
+     "$48,000",
+     "$49,500",
+     "$51,000",
+     "$148,500"
+    ],
+    [
+     "Field Research Technician (1.00 FTE)",
+     "$54,000",
+     "$55,800",
+     "$57,600",
+     "$167,400"
+    ],
+    [
+     "Data Systems Analyst (0.40 FTE)",
+     "$32,000",
+     "$33,200",
+     "$34,400",
+     "$99,600"
+    ],
+    [
+     "Fringe Benefits (24% of salaries)",
+     "$40,800",
+     "$42,240",
+     "$43,680",
+     "$126,720"
+    ],
+    [
+     "Equipment",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Multiparameter Water Quality Sondes (8 units)",
+     "$38,400",
+     "$4,800",
+     "$4,800",
+     "$48,000"
+    ],
+    [
+     "Cellular Telemetry Gateways and Solar Kits",
+     "$16,200",
+     "$2,400",
+     "$2,400",
+     "$21,000"
+    ],
+    [
+     "Portable Acoustic Flow Meter",
+     "$14,500",
+     "$0",
+     "$0",
+     "$14,500"
+    ],
+    [
+     "Field Calibration Standards and Spare Sensors",
+     "$4,200",
+     "$4,600",
+     "$5,000",
+     "$13,800"
+    ],
+    [
+     "Travel",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Regional Field Sampling Trips (18 sites)",
+     "$9,600",
+     "$10,200",
+     "$10,200",
+     "$30,000"
+    ],
+    [
+     "Annual Watershed Research Conference (2 staff)",
+     "$4,400",
+     "$4,600",
+     "$4,800",
+     "$13,800"
+    ],
+    [
+     "Stakeholder Advisory Workshops",
+     "$2,500",
+     "$2,500",
+     "$3,200",
+     "$8,200"
+    ],
+    [
+     "Total direct costs",
+     "$300,600",
+     "$247,340",
+     "$256,080",
+     "$804,020"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     1,
+     5
+    ],
+    [
+     7,
+     0,
+     1,
+     5
+    ],
+    [
+     12,
+     0,
+     1,
+     5
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

@@ -1,0 +1,120 @@
+{
+ "document": "account_statement_letter.pdf",
+ "headings": [
+  {
+   "text": "January 2025 Commercial Account Statement",
+   "level": 0
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Description",
+     "Amount"
+    ],
+    [
+     "2025-01-02",
+     "Incoming Wire - Cascade Retail Group",
+     "+$24,800.00"
+    ],
+    [
+     "2025-01-03",
+     "ACH Debit - Pacific Industrial Lease",
+     "-$8,450.00"
+    ],
+    [
+     "2025-01-05",
+     "ACH Credit - Northwest Supply Settlement",
+     "+$14,250.00"
+    ],
+    [
+     "2025-01-06",
+     "Payroll Funding - Biweekly Cycle 01",
+     "-$31,620.00"
+    ],
+    [
+     "2025-01-08",
+     "Check #4412 - Harbor Steel & Alloy",
+     "-$6,340.00"
+    ],
+    [
+     "2025-01-10",
+     "Incoming Wire - Meridian Distributors",
+     "+$19,500.00"
+    ],
+    [
+     "2025-01-11",
+     "ACH Debit - Puget Sound Commercial Power",
+     "-$1,875.50"
+    ],
+    [
+     "2025-01-13",
+     "Merchant Settlement - Batch 0113",
+     "+$7,640.25"
+    ],
+    [
+     "2025-01-15",
+     "ACH Debit - Commercial Liability Insurance",
+     "-$2,910.00"
+    ],
+    [
+     "2025-01-16",
+     "Check #4413 - Summit Packaging Solutions",
+     "-$4,180.00"
+    ],
+    [
+     "2025-01-17",
+     "Incoming Wire - Evergreen Hardware Co.",
+     "+$28,900.00"
+    ],
+    [
+     "2025-01-20",
+     "Payroll Funding - Biweekly Cycle 02",
+     "-$31,980.00"
+    ],
+    [
+     "2025-01-22",
+     "ACH Debit - Apex Cloud Infrastructure",
+     "-$1,640.00"
+    ],
+    [
+     "2025-01-24",
+     "ACH Credit - Olympic Parts Rebate",
+     "+$3,420.00"
+    ],
+    [
+     "2025-01-26",
+     "Check #4414 - Northstar Freight Lines",
+     "-$5,290.75"
+    ],
+    [
+     "2025-01-28",
+     "Incoming Wire - Timberline Builders",
+     "+$16,750.00"
+    ],
+    [
+     "2025-01-29",
+     "ACH Debit - Quarterly Equipment Maintenance",
+     "-$2,450.00"
+    ],
+    [
+     "2025-01-31",
+     "Monthly Commercial Account Analysis Fee",
+     "-$65.00"
+    ],
+    [
+     "",
+     "Net Change for Period",
+     "+$18,459.00"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

@@ -1,0 +1,148 @@
+{
+ "document": "volunteer_signup.pdf",
+ "headings": [
+  {
+   "text": "Riverside Community Cleanup Volunteer Sign-Up",
+   "level": 0
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Shift",
+     "Time",
+     "Role",
+     "Volunteers needed",
+     "Sign-up"
+    ],
+    [
+     "Shift 1",
+     "07:30 - 09:30",
+     "Site Setup and Tool Distribution",
+     "4",
+     ""
+    ],
+    [
+     "Shift 2",
+     "08:00 - 10:00",
+     "Volunteer Registration Desk",
+     "3",
+     ""
+    ],
+    [
+     "Shift 3",
+     "08:30 - 11:00",
+     "Riverbank Litter Collection Team A",
+     "8",
+     ""
+    ],
+    [
+     "Shift 4",
+     "08:30 - 11:00",
+     "Riverbank Litter Collection Team B",
+     "8",
+     ""
+    ],
+    [
+     "Shift 5",
+     "09:30 - 12:00",
+     "Native Sapling Planting Crew",
+     "6",
+     ""
+    ],
+    [
+     "Shift 6",
+     "10:00 - 12:30",
+     "Invasive Ivy Removal Squad",
+     "5",
+     ""
+    ],
+    [
+     "Shift 7",
+     "11:00 - 13:30",
+     "Refreshments and Water Station",
+     "3",
+     ""
+    ],
+    [
+     "Shift 8",
+     "12:00 - 14:30",
+     "Recycling Sorting and Weighing",
+     "4",
+     ""
+    ],
+    [
+     "Shift 9",
+     "13:00 - 15:30",
+     "Trail Mulching and Edging Crew",
+     "6",
+     ""
+    ],
+    [
+     "Shift 10",
+     "14:30 - 16:30",
+     "Equipment Return and Site Packdown",
+     "4",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  }
+ ]
+}

@@ -1,0 +1,306 @@
+{
+ "document": "supplier_comparison.pdf",
+ "headings": [
+  {
+   "text": "Enterprise Cloud Backup Supplier Comparison",
+   "level": 0
+  },
+  {
+   "text": "Recommendations",
+   "level": 1
+  },
+  {
+   "text": "Implementation Next Steps",
+   "level": 2
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Select Apex Vault Systems as the primary backup provider to balance strong security compliance, 2-hour recovery targets, and predictable annual licensing costs.",
+   "label": "1."
+  },
+  {
+   "text": "Negotiate a 36-month rate lock with Apex Vault Systems to lower additional storage fees from $18.50 to $16.50 per terabyte before signing the master agreement.",
+   "label": "2."
+  },
+  {
+   "text": "Schedule a two-week pilot migration for non-production workloads in March to verify automated failover testing and validate restore speeds prior to full cutover.",
+   "label": "3."
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Shortlisted Supplier Feature and Pricing Matrix",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Criterion",
+     "Apex Vault Systems",
+     "Crestline Data Services",
+     "HarborCloud Storage"
+    ],
+    [
+     "Annual Base Subscription",
+     "$48,000",
+     "$42,500",
+     "$54,000"
+    ],
+    [
+     "Additional Storage (per TB/mo)",
+     "$18.50",
+     "$22.00",
+     "$16.00"
+    ],
+    [
+     "Minimum Contract Term",
+     "24 months",
+     "12 months",
+     "36 months"
+    ],
+    [
+     "Guaranteed Uptime SLA",
+     "99.99%",
+     "99.95%",
+     "99.99%"
+    ],
+    [
+     "Recovery Time Objective (RTO)",
+     "2 hours",
+     "4 hours",
+     "1 hour"
+    ],
+    [
+     "Recovery Point Objective (RPO)",
+     "15 minutes",
+     "60 minutes",
+     "5 minutes"
+    ],
+    [
+     "SOC 2 Type II Certified",
+     "",
+     "",
+     ""
+    ],
+    [
+     "ISO 27001 Compliance",
+     "",
+     "",
+     ""
+    ],
+    [
+     "AES-256 Encryption at Rest",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Immutable Ransomware Snapshots",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Multi-Region Active Replication",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Automated Failover Testing",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Role-Based Access Control",
+     "",
+     "",
+     ""
+    ],
+    [
+     "HIPAA BAA Included",
+     "",
+     "",
+     ""
+    ],
+    [
+     "24/7 Live Phone Support",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Dedicated Account Engineer",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Average Onboarding Time",
+     "3 weeks",
+     "2 weeks",
+     "5 weeks"
+    ],
+    [
+     "Maximum Retention Window",
+     "7 years",
+     "5 years",
+     "10 years"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  }
+ ]
+}

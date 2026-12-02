@@ -1,0 +1,40 @@
+{
+ "document": "maintenance_request.pdf",
+ "headings": [
+  {
+   "text": "Facilities Maintenance Request",
+   "level": 0
+  },
+  {
+   "text": "Requester Information",
+   "level": 1
+  },
+  {
+   "text": "Priority Level",
+   "level": 1
+  },
+  {
+   "text": "Issue Description",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [],
+ "checkboxes": [
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  }
+ ]
+}

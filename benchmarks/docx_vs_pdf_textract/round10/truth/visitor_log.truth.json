@@ -1,0 +1,348 @@
+{
+ "document": "visitor_log.pdf",
+ "headings": [
+  {
+   "text": "Headquarters Visitor Sign-In Log",
+   "level": 0
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Name",
+     "Company",
+     "Host",
+     "Time in",
+     "Time out"
+    ],
+    [
+     "2025-02-10",
+     "Claire Donovan",
+     "Northstar Logistics",
+     "David Park",
+     "08:30",
+     "10:15"
+    ],
+    [
+     "2025-02-10",
+     "Arthur Pendelton",
+     "Cobalt Mechanical",
+     "Hannah Cho",
+     "08:55",
+     "11:05"
+    ],
+    [
+     "2025-02-10",
+     "Sonia Alvarez",
+     "Redwood Advisory",
+     "Marcus Vance",
+     "09:15",
+     "10:45"
+    ],
+    [
+     "2025-02-10",
+     "Trevor Lindholm",
+     "Summit Packaging",
+     "Priya Nair",
+     "09:40",
+     "12:00"
+    ],
+    [
+     "2025-02-10",
+     "Nadia Benali",
+     "Vanguard Controls",
+     "David Park",
+     "10:20",
+     "11:50"
+    ],
+    [
+     "2025-02-10",
+     "Gregory Walsh",
+     "Clearview Audit LLP",
+     "Karen Ortiz",
+     "11:10",
+     "14:30"
+    ],
+    [
+     "2025-02-10",
+     "Melissa Freeman",
+     "Bayside Catering",
+     "Lucas Bennett",
+     "11:45",
+     "13:15"
+    ],
+    [
+     "2025-02-10",
+     "Kenneth Osei",
+     "Pacific Fiber Net",
+     "Samuel Kim",
+     "13:30",
+     "16:10"
+    ],
+    [
+     "2025-02-11",
+     "Hannah Sterling",
+     "Keystone Legal",
+     "Karen Ortiz",
+     "08:40",
+     "10:30"
+    ],
+    [
+     "2025-02-11",
+     "Victor Ramirez",
+     "Metro Courier Co.",
+     "Lucas Bennett",
+     "09:05",
+     "09:35"
+    ],
+    [
+     "2025-02-11",
+     "Beatrice Hoffman",
+     "Oakridge Capital",
+     "Marcus Vance",
+     "09:30",
+     "11:20"
+    ],
+    [
+     "2025-02-11",
+     "Derek Takahashi",
+     "Apex Sensor Labs",
+     "Priya Nair",
+     "10:00",
+     "12:40"
+    ],
+    [
+     "2025-02-11",
+     "Lauren Gallagher",
+     "Harbor Staffing",
+     "Elena Ross",
+     "10:45",
+     "12:15"
+    ],
+    [
+     "2025-02-11",
+     "Omar Farouk",
+     "Atlas Cloud Corp",
+     "Samuel Kim",
+     "13:00",
+     "15:20"
+    ],
+    [
+     "2025-02-11",
+     "Patricia Mendez",
+     "Greenleaf Design",
+     "Hannah Cho",
+     "13:45",
+     "15:10"
+    ],
+    [
+     "2025-02-11",
+     "Raymond Brooks",
+     "Beacon Security",
+     "David Park",
+     "14:30",
+     "16:45"
+    ],
+    [
+     "2025-02-12",
+     "Caroline Wu",
+     "Meridian Freight",
+     "Priya Nair",
+     "08:25",
+     "10:05"
+    ],
+    [
+     "2025-02-12",
+     "Stephen Abbott",
+     "Granite Builders",
+     "Hannah Cho",
+     "09:00",
+     "11:45"
+    ],
+    [
+     "2025-02-12",
+     "Fiona McAllister",
+     "Brightpath Media",
+     "Elena Ross",
+     "09:40",
+     "11:10"
+    ],
+    [
+     "2025-02-12",
+     "Carlos Delgado",
+     "Solstice Energy",
+     "Marcus Vance",
+     "10:15",
+     "12:30"
+    ],
+    [
+     "2025-02-12",
+     "Rebecca Thornton",
+     "Silverline Print",
+     "Lucas Bennett",
+     "11:05",
+     "12:20"
+    ],
+    [
+     "2025-02-12",
+     "Jonathan Kalu",
+     "Ironclad Cyber",
+     "Samuel Kim",
+     "13:15",
+     "15:50"
+    ],
+    [
+     "2025-02-12",
+     "Natalie Kowal",
+     "Clearview Audit LLP",
+     "Karen Ortiz",
+     "13:40",
+     "16:30"
+    ],
+    [
+     "2025-02-12",
+     "Peter Lindstrom",
+     "Delta HVAC Group",
+     "David Park",
+     "14:20",
+     "16:00"
+    ],
+    [
+     "2025-02-13",
+     "Aisha Siddiqui",
+     "Pinnacle Health",
+     "Elena Ross",
+     "08:50",
+     "10:40"
+    ],
+    [
+     "2025-02-13",
+     "Martin Sorensen",
+     "Nordic Marine Co.",
+     "Marcus Vance",
+     "09:20",
+     "11:35"
+    ],
+    [
+     "2025-02-13",
+     "Diane Kowalski",
+     "Crestview Supply",
+     "Priya Nair",
+     "10:10",
+     "11:55"
+    ],
+    [
+     "2025-02-13",
+     "Albert Morales",
+     "Apex Sensor Labs",
+     "Samuel Kim",
+     "10:50",
+     "13:20"
+    ],
+    [
+     "2025-02-13",
+     "Jessica Harper",
+     "Cascade Telecom",
+     "David Park",
+     "12:30",
+     "14:45"
+    ],
+    [
+     "2025-02-13",
+     "Howard Zimmerman",
+     "Keystone Legal",
+     "Karen Ortiz",
+     "13:25",
+     "15:40"
+    ],
+    [
+     "2025-02-13",
+     "Valerie Cho",
+     "Redwood Advisory",
+     "Marcus Vance",
+     "14:10",
+     "16:15"
+    ],
+    [
+     "2025-02-13",
+     "Benjamin Ortiz",
+     "Metro Courier Co.",
+     "Lucas Bennett",
+     "15:05",
+     "15:30"
+    ],
+    [
+     "2025-02-14",
+     "Michelle Novak",
+     "Horizon Staffing",
+     "Elena Ross",
+     "08:35",
+     "10:25"
+    ],
+    [
+     "2025-02-14",
+     "Edward Sinclair",
+     "Cobalt Mechanical",
+     "Hannah Cho",
+     "09:10",
+     "11:30"
+    ],
+    [
+     "2025-02-14",
+     "Priyanka Rao",
+     "Atlas Cloud Corp",
+     "Samuel Kim",
+     "09:50",
+     "12:15"
+    ],
+    [
+     "2025-02-14",
+     "Timothy Bauer",
+     "Northstar Logistics",
+     "Priya Nair",
+     "10:30",
+     "12:05"
+    ],
+    [
+     "2025-02-14",
+     "Sandra Lindqvist",
+     "Oakridge Capital",
+     "Marcus Vance",
+     "11:15",
+     "13:00"
+    ],
+    [
+     "2025-02-14",
+     "George Pappas",
+     "Granite Builders",
+     "Hannah Cho",
+     "13:05",
+     "14:50"
+    ],
+    [
+     "2025-02-14",
+     "Stephanie Cole",
+     "Brightpath Media",
+     "Elena Ross",
+     "13:55",
+     "15:25"
+    ],
+    [
+     "2025-02-14",
+     "Douglas Mercer",
+     "Beacon Security",
+     "David Park",
+     "14:40",
+     "16:20"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

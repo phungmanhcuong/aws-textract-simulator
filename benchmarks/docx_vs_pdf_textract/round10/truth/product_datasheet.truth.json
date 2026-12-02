@@ -1,0 +1,195 @@
+{
+ "document": "product_datasheet.pdf",
+ "headings": [
+  {
+   "text": "AeroSense Pro X400 Industrial Air Quality Monitor",
+   "level": 0
+  },
+  {
+   "text": "Key Specifications",
+   "level": 1
+  },
+  {
+   "text": "Product Features",
+   "level": 1
+  },
+  {
+   "text": "Mechanical Dimensions",
+   "level": 1
+  },
+  {
+   "text": "Regulatory Compliance",
+   "level": 1
+  },
+  {
+   "text": "Ordering and Technical Support",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Multi-pollutant continuous sensing for indoor and outdoor sites",
+   "label": null
+  },
+  {
+   "text": "Simultaneous six-channel optical and electrochemical sampling at 1 Hz",
+   "label": null
+  },
+  {
+   "text": "Automatic baseline drift compensation across seasonal temperature shifts",
+   "label": null
+  },
+  {
+   "text": "Ruggedized industrial connectivity and resilient edge buffering",
+   "label": null
+  },
+  {
+   "text": "Automatic failover from Power over Ethernet to LTE-M cellular uplink",
+   "label": null
+  },
+  {
+   "text": "Non-volatile ring buffer preserves telemetry during prolonged outages",
+   "label": null
+  },
+  {
+   "text": "Modular maintenance with minimal operational downtime",
+   "label": null
+  },
+  {
+   "text": "Factory-calibrated sensor pods swap in under two minutes without tools",
+   "label": null
+  },
+  {
+   "text": "Onboard serial verification logs replacement dates automatically",
+   "label": null
+  },
+  {
+   "text": "Enterprise cybersecurity and building-management integration",
+   "label": null
+  },
+  {
+   "text": "Mutual TLS 1.3 transport encryption with hardware key storage",
+   "label": null
+  },
+  {
+   "text": "Native REST API and MQTT support for SCADA and BMS dashboards",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Particulates Measured",
+     "PM1.0, PM2.5, PM4.0, and PM10 (laser scattering)"
+    ],
+    [
+     "Gas Sensor Channels",
+     "CO2 (NDIR), TVOC, NO2, and O3 electrochemical cells"
+    ],
+    [
+     "PM2.5 Measurement Range",
+     "0 to 1,000 ug/m3 (resolution 0.1 ug/m3)"
+    ],
+    [
+     "Operating Temperature",
+     "-20 to 60 deg C (non-condensing)"
+    ],
+    [
+     "Operating Humidity",
+     "5% to 95% relative humidity"
+    ],
+    [
+     "Power Supply",
+     "12 to 24 VDC nominal, 3.6 W typical consumption"
+    ],
+    [
+     "Backup Battery",
+     "Internal LiFePO4 pack, 18-hour continuous runtime"
+    ],
+    [
+     "Communications",
+     "Ethernet (PoE), RS-485 Modbus RTU, and LTE-M cellular"
+    ],
+    [
+     "Data Logging Capacity",
+     "32 GB onboard flash (5 years at 1-minute intervals)"
+    ],
+    [
+     "Enclosure Rating",
+     "IP66 weatherproof anodized aluminum chassis"
+    ],
+    [
+     "Calibration Interval",
+     "12 months with tool-free sensor cartridge exchange"
+    ],
+    [
+     "Standard Warranty",
+     "3 years hardware replacement and firmware updates"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 1: Model Dimensions and Shipping Weight",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Model",
+     "Width",
+     "Depth",
+     "Height",
+     "Weight"
+    ],
+    [
+     "X400-Base",
+     "180 mm",
+     "95 mm",
+     "220 mm",
+     "1.45 kg"
+    ],
+    [
+     "X400-Pro",
+     "180 mm",
+     "110 mm",
+     "245 mm",
+     "1.80 kg"
+    ],
+    [
+     "X400-Outdoor",
+     "215 mm",
+     "135 mm",
+     "280 mm",
+     "2.65 kg"
+    ],
+    [
+     "X400-Rack",
+     "482 mm",
+     "210 mm",
+     "88 mm",
+     "3.20 kg"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  }
+ ]
+}

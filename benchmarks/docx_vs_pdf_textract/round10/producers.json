@@ -1,0 +1,12 @@
+{
+ "account_statement_letter": "pymupdf",
+ "exam_timetable": "reportlab",
+ "grant_budget": "reportlab",
+ "house_rules_notice": "reportlab",
+ "maintenance_request": "pymupdf",
+ "payroll_summary": "pymupdf",
+ "product_datasheet": "reportlab",
+ "supplier_comparison": "pymupdf",
+ "visitor_log": "pymupdf",
+ "volunteer_signup": "reportlab"
+}

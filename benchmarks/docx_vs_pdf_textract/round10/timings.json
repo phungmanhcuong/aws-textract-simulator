@@ -1,0 +1,15 @@
+{
+ "textract": {
+  "account_statement_letter": 4.85,
+  "exam_timetable": 5.37,
+  "grant_budget": 5.44,
+  "house_rules_notice": 2.72,
+  "maintenance_request": 2.27,
+  "payroll_summary": 4.58,
+  "product_datasheet": 4.77,
+  "supplier_comparison": 4.35,
+  "visitor_log": 4.89,
+  "volunteer_signup": 2.48
+ },
+ "textract_pages": 17
+}

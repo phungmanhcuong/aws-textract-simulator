@@ -1,0 +1,339 @@
+{
+ "document": "exam_timetable.pdf",
+ "headings": [
+  {
+   "text": "Spring 2026 Final Examination Timetable",
+   "level": 0
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Time",
+     "Course code",
+     "Course name",
+     "Room",
+     "Invigilator"
+    ],
+    [
+     "Monday 8 June",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "08 Jun 2026",
+     "09:00 - 12:00",
+     "CS-101",
+     "Introduction to Programming",
+     "Main Hall A",
+     "Dr. Eleanor Vance"
+    ],
+    [
+     "08 Jun 2026",
+     "09:00 - 12:00",
+     "MA-201",
+     "Linear Algebra and Matrices",
+     "Main Hall B",
+     "Prof. Marcus Reid"
+    ],
+    [
+     "08 Jun 2026",
+     "09:00 - 11:00",
+     "EE-104",
+     "Circuit Analysis Fundamentals",
+     "Lecture Room 12",
+     "Dr. Priya Nair"
+    ],
+    [
+     "08 Jun 2026",
+     "14:00 - 17:00",
+     "ME-210",
+     "Engineering Thermodynamics",
+     "Main Hall A",
+     "Prof. Thomas Keller"
+    ],
+    [
+     "08 Jun 2026",
+     "14:00 - 16:30",
+     "CE-205",
+     "Structural Mechanics I",
+     "Main Hall B",
+     "Dr. Hannah Brooks"
+    ],
+    [
+     "08 Jun 2026",
+     "14:00 - 16:00",
+     "ST-110",
+     "Probability for Engineers",
+     "Eng. Theatre 2",
+     "Dr. Samuel Ortiz"
+    ],
+    [
+     "Tuesday 9 June",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "09 Jun 2026",
+     "09:00 - 12:00",
+     "CS-204",
+     "Algorithms and Data Structures",
+     "Main Hall A",
+     "Prof. Claire Bennett"
+    ],
+    [
+     "09 Jun 2026",
+     "09:00 - 11:30",
+     "PH-202",
+     "Electromagnetism and Optics",
+     "Main Hall B",
+     "Dr. David Chen"
+    ],
+    [
+     "09 Jun 2026",
+     "09:00 - 11:00",
+     "CH-115",
+     "Applied Materials Chemistry",
+     "Science Hall 1",
+     "Dr. Rachel Foster"
+    ],
+    [
+     "09 Jun 2026",
+     "14:00 - 17:00",
+     "EE-212",
+     "Signals and Linear Systems",
+     "Main Hall A",
+     "Prof. Kenneth Park"
+    ],
+    [
+     "09 Jun 2026",
+     "14:00 - 16:00",
+     "ME-220",
+     "Fluid Mechanics I",
+     "Lecture Room 14",
+     "Dr. Olivia Grant"
+    ],
+    [
+     "09 Jun 2026",
+     "14:00 - 16:30",
+     "IE-208",
+     "Operations Research Methods",
+     "Eng. Theatre 1",
+     "Dr. Victor Morales"
+    ],
+    [
+     "Wednesday 10 June",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "10 Jun 2026",
+     "09:00 - 12:00",
+     "CS-301",
+     "Operating Systems Design",
+     "Main Hall A",
+     "Dr. Natalie Shaw"
+    ],
+    [
+     "10 Jun 2026",
+     "09:00 - 11:30",
+     "MA-305",
+     "Differential Equations",
+     "Main Hall B",
+     "Prof. Andrew Walsh"
+    ],
+    [
+     "10 Jun 2026",
+     "09:00 - 11:00",
+     "CE-302",
+     "Geotechnical Engineering",
+     "Lecture Room 11",
+     "Dr. Grace Kim"
+    ],
+    [
+     "10 Jun 2026",
+     "14:00 - 17:00",
+     "EE-310",
+     "Digital Microelectronics",
+     "Main Hall A",
+     "Prof. Simon Patel"
+    ],
+    [
+     "10 Jun 2026",
+     "14:00 - 16:30",
+     "ME-314",
+     "Heat and Mass Transfer",
+     "Main Hall B",
+     "Dr. Laura Jenkins"
+    ],
+    [
+     "10 Jun 2026",
+     "14:00 - 16:00",
+     "SE-220",
+     "Software Verification Testing",
+     "Eng. Theatre 2",
+     "Dr. Paul Henderson"
+    ],
+    [
+     "Thursday 11 June",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "11 Jun 2026",
+     "09:00 - 12:00",
+     "CS-312",
+     "Database Management Systems",
+     "Main Hall A",
+     "Prof. Rebecca Lin"
+    ],
+    [
+     "11 Jun 2026",
+     "09:00 - 11:30",
+     "EE-324",
+     "Control Systems Engineering",
+     "Main Hall B",
+     "Dr. George Miller"
+    ],
+    [
+     "11 Jun 2026",
+     "09:00 - 11:00",
+     "CE-318",
+     "Hydrology and Water Systems",
+     "Science Hall 2",
+     "Dr. Megan Turner"
+    ],
+    [
+     "11 Jun 2026",
+     "14:00 - 17:00",
+     "CS-325",
+     "Computer Networks and Security",
+     "Main Hall A",
+     "Dr. Ian Douglas"
+    ],
+    [
+     "11 Jun 2026",
+     "14:00 - 16:30",
+     "ME-330",
+     "Machine Component Design",
+     "Lecture Room 12",
+     "Prof. Julia Ross"
+    ],
+    [
+     "11 Jun 2026",
+     "14:00 - 16:00",
+     "IE-315",
+     "Quality Control Systems",
+     "Eng. Theatre 1",
+     "Dr. Eric Zimmerman"
+    ],
+    [
+     "Friday 12 June",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "12 Jun 2026",
+     "09:00 - 12:00",
+     "CS-402",
+     "Distributed Systems Architecture",
+     "Main Hall A",
+     "Prof. Owen Carter"
+    ],
+    [
+     "12 Jun 2026",
+     "09:00 - 11:30",
+     "EE-405",
+     "Power Systems Analysis",
+     "Main Hall B",
+     "Dr. Fiona Hughes"
+    ],
+    [
+     "12 Jun 2026",
+     "09:00 - 11:00",
+     "CE-410",
+     "Transportation Infrastructure",
+     "Lecture Room 14",
+     "Dr. Martin Alvarez"
+    ],
+    [
+     "12 Jun 2026",
+     "14:00 - 17:00",
+     "CS-418",
+     "Machine Learning Foundations",
+     "Main Hall A",
+     "Dr. Sophia Al-Mansoor"
+    ],
+    [
+     "12 Jun 2026",
+     "14:00 - 16:30",
+     "ME-412",
+     "Finite Element Modeling",
+     "Main Hall B",
+     "Prof. Daniel Wright"
+    ],
+    [
+     "12 Jun 2026",
+     "14:00 - 16:00",
+     "EN-400",
+     "Engineering Ethics and Law",
+     "Eng. Theatre 2",
+     "Dr. Carolyne Mercer"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     1,
+     6
+    ],
+    [
+     8,
+     0,
+     1,
+     6
+    ],
+    [
+     15,
+     0,
+     1,
+     6
+    ],
+    [
+     22,
+     0,
+     1,
+     6
+    ],
+    [
+     29,
+     0,
+     1,
+     6
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}
