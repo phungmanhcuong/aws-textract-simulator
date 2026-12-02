@@ -532,6 +532,15 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
                 block.append((r2, s2))
                 j += 1
                 continue
+            # a second line of the first cell (a dish's description under its name): tight under the row, in the first
+            # column, not bold, and the table goes on after it (or, at its end, in a smaller font)
+            if len(s2) == 1 and abs(s2[0].x0 - cols[0][0]) <= 4.0 and not s2[0].bold and not s2[0].bullet \
+                    and 0 < min(w.base for w in r2) - max(w.base for w in prev) <= 1.6 * max(w.size for w in prev) \
+                    and ((j + 1 < len(cand) and fits(r2, cand[j + 1][0]) and matches(cand[j + 1][1]))
+                         or s2[0].size < 0.95 * min(w.size for w in prev)) and len(block[-1][1]) >= 2:
+                block[-1] = (block[-1][0] + r2, block[-1][1] + s2)
+                j += 1
+                continue
             if not fits(prev, r2) or not matches(s2):
                 break
             cols += [(s.x0, s.x1) for s in s2 if col_of(s) is None]
@@ -596,10 +605,15 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
             # two side-by-side text blocks (shipper | consignee, two addresses) are text columns: two columns of wide
             # LINEs, the second starting at the middle of the page
             first_segs, rest_segs = block[0][1], [s for _, ss in block[1:] for s in ss]
-            if len(starts) == 2 and all(v[len(v) // 2] >= 0.2 * pg.width for v in widths) and \
-                    abs(starts[1] - pg.width / 2) <= 0.06 * pg.width and \
+            if len(starts) == 2 and all(v[len(v) // 2] >= 0.12 * pg.width for v in widths) and \
+                    abs(starts[1] - pg.width / 2) <= 0.12 * pg.width and \
                     not any(s.marks or BLANK.search(s.text) for _, ss in block for s in ss) and \
                     all(s.bold for s in first_segs) and not any(s.bold for s in rest_segs):
+                short = False
+            # KPI cards: rows of small labels over rows of large figures (one line 1.3 times the size of another)
+            # are not a table in real output
+            sizes = [statistics.median(s.size for s in ss) for _, ss in block]
+            if len(block) <= 6 and max(sizes) >= 1.3 * min(sizes):
                 short = False
             if len(starts) >= 2 and short:
                 top = min(w.top for r, _ in block for w in r) - 2.0
@@ -739,15 +753,21 @@ class _PdfLayout:
             page = _Page(p.idx, _Sect(p.width, p.height), p.idx + 1, 0, p.idx == 0)
             self.pages.append(page)
             ruled = _grids(p)
-            # a box with only an outer border (and rules between rows) whose text stands in aligned columns is a
-            # borderless table inside a frame: real Textract reads its columns from the text
-            ruled = [g for g in ruled if len(g.xs) > 2 or
-                     not _aligned_grids(_rows([w for w in p.words if _inside(w, g.box)]), p, [])]
+            # a ruled box of one column is not a table (real Textract: 0 of 182 tables have one column); text in
+            # aligned columns inside such a frame is a borderless table, found below like any other
+            frames = [g for g in ruled if len(g.xs) <= 2]
+            self.frames = frames
+            ruled = [g for g in ruled if len(g.xs) > 2]
             ruled += [g for g in _fill_grids(p) if not any(_overlap(g.box, r.box) for r in ruled)]
             ruled += _band_grids(p, ruled)
             rest = [w for w in p.words if not any(_inside(w, g.box) for g in ruled)]
             body_rows = [row for row in _rows(rest) if self._row_zone(_segments(row), p, repeats) == "body"]
-            free = _aligned_grids(body_rows, p, ruled)
+            # text in a frame forms a table only with text of the same frame (four label boxes are not a table)
+            in_frame = lambda w: next((k for k, f in enumerate(frames) if _inside(w, f.box)), None)
+            free = []
+            for k in [None] + list(range(len(frames))):
+                part = [[w for w in row if in_frame(w) == k] for row in body_rows]
+                free += _aligned_grids([r for r in part if r], p, ruled + free)
             # LINEs outside ruled tables, by zone (a borderless table's text is also running text for LAYOUT)
             segs_by_zone = {"head": [], "body": [], "foot": []}
             for row in _rows(rest):
@@ -959,7 +979,11 @@ class _PdfLayout:
                 if min(s.x1, ls.x1) - max(s.x0, ls.x0) <= 0:
                     continue
                 start = _text_start(para[0].segs[0])
-                if (abs(s.x0 - ls.x0) <= 3.0 or abs(s.x0 - start) <= 3.0) and wrapped(last.segs[-1], s, start):
+                # tightly stacked short lines (an address block: no paragraph spacing, no full stop) are one block
+                stacked = abs(s.x0 - ls.x0) <= 1.0 and pitch <= 1.3 * max(u.size, last.size) \
+                    and not ls.text.rstrip().endswith((".", ":")) and not _form_line(s) and not _form_line(ls)
+                if (abs(s.x0 - ls.x0) <= 3.0 or abs(s.x0 - start) <= 3.0) and \
+                        (wrapped(last.segs[-1], s, start) or stacked):
                     if best is None or last.base > best[-1].base:
                         best = para
             if best is not None:
@@ -983,13 +1007,22 @@ class _PdfLayout:
         # a display-size title may wrap: two or three lines in one size (real output: one LAYOUT_TITLE)
         wrapped = (2 <= len(para) <= 3 and len(words) <= 20 and first.size >= 1.3 * self.body_size
                    and all(abs(s.size - first.size) <= 0.6 for s in para))
+        # a bold section heading a little larger than the text may wrap in a narrow column (two lines)
+        wrapped = wrapped or (len(para) == 2 and len(words) <= 12 and bold and first.size >= 1.08 * self.body_size
+                              and abs(para[1].size - first.size) <= 0.6)
         # a "Label: value" line is text even when all of it is bold (real output 4 of 4), but a numbered label starts
         # a heading ("Section 2: Employment Classification", 3 of 3)
         m = LABEL.match(text)
         label_value = not big and bool(m) and bool(text.split(":", 1)[1].strip()) and \
             not re.search(r"\b(\d+(\.\d+)*|[IVXLC]+|[A-Z])$", m.group(1))
-        if (len(para) == 1 and 0 < len(words) <= 12 or wrapped) and text[-1:] not in ".:;," and (bold or big) \
-                and not CAPTION.match(text) and not _form_line(first) and not label_value:
+        # a large figure ("656,400 km", "$1.2M", "12 vehicles") is a value, not a heading
+        figure = bool(re.match(r"[\d$\u20ac\u00a3+-]", text)) and len(words) <= 3 and \
+            not any(t[:1].isupper() and t.isalpha() for t in words[1:])     # "1 Scope" is a numbered heading
+        # a bold line inside a drawn box (a label, a card) is the box's text, not a section heading
+        framed = not big and any(_inside(first.words[0], f.box) for f in getattr(self, "frames", []))
+        if not framed and (len(para) == 1 and 0 < len(words) <= 12 or wrapped) and text[-1:] not in ".:;," \
+                and (bold or big) \
+                and not CAPTION.match(text) and not _form_line(first) and not label_value and not figure:
             # a numbered heading ("1. Executive Summary") is a section header, not a list item (4 of 4)
             if p.idx == 0 and not self.title_used and not self._body_seen:
                 self.title_used = True
@@ -1076,6 +1109,9 @@ class _PdfLayout:
             placed = t["out"].info.title_placed or []
             if title is not None and not any(pg is page for pg, _ in placed):
                 t["out"].info.title_placed = placed + [(page, [s.out for s in title])]
+            # TABLE_FOOTER: a "Source:" / "Note:" paragraph directly below. Real output also takes other paragraphs
+            # close under a table (a "Label: ..." one within 25 pt: 15 of 20) but not consistently; widening the rule
+            # did not raise agreement on 80 PDFs (90.5 -> 90.5 / 89.9%), so it stays narrow
             below = sorted([pa for pa, _ in paras if pa[0].top >= bottom - 2], key=lambda pa: pa[0].top)
             if below and below[0][0].top - bottom <= 3.0 * below[0][0].size and NOTE.match(below[0][0].text):
                 t["out"].info.footer_placed = [(page, [s.out for s in below[0]])]
