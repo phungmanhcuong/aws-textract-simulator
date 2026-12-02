@@ -1,0 +1,255 @@
+{
+ "document": "sales_commission_report.pdf",
+ "headings": [
+  {
+   "text": "Quarterly Sales Commission Report - Q1 2025",
+   "level": 0
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": "Table 1: Representative Sales and Earned Commissions by Region",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Rep",
+     "Region",
+     "Sales",
+     "Rate",
+     "Commission"
+    ],
+    [
+     "North America Region",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Hannah Brooks",
+     "North America",
+     "$184,000.00",
+     "7.5%",
+     "$13,800.00"
+    ],
+    [
+     "Daniel Alvarez",
+     "North America",
+     "$226,000.00",
+     "8.0%",
+     "$18,080.00"
+    ],
+    [
+     "Rachel Kim",
+     "North America",
+     "$142,000.00",
+     "6.0%",
+     "$8,520.00"
+    ],
+    [
+     "Trevor Wallace",
+     "North America",
+     "$290,000.00",
+     "8.5%",
+     "$24,650.00"
+    ],
+    [
+     "Megan O'Connor",
+     "North America",
+     "$168,000.00",
+     "7.5%",
+     "$12,600.00"
+    ],
+    [
+     "Nathaniel Price",
+     "North America",
+     "$195,000.00",
+     "8.0%",
+     "$15,600.00"
+    ],
+    [
+     "Europe & UK Region",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Oliver Grant",
+     "Europe & UK",
+     "$210,000.00",
+     "8.0%",
+     "$16,800.00"
+    ],
+    [
+     "Claire Beaumont",
+     "Europe & UK",
+     "$176,000.00",
+     "7.5%",
+     "$13,200.00"
+    ],
+    [
+     "Lukas Weber",
+     "Europe & UK",
+     "$248,000.00",
+     "8.5%",
+     "$21,080.00"
+    ],
+    [
+     "Sofia Lindqvist",
+     "Europe & UK",
+     "$134,000.00",
+     "6.0%",
+     "$8,040.00"
+    ],
+    [
+     "Matteo Conti",
+     "Europe & UK",
+     "$162,000.00",
+     "7.5%",
+     "$12,150.00"
+    ],
+    [
+     "Freya Nielsen",
+     "Europe & UK",
+     "$188,000.00",
+     "8.0%",
+     "$15,040.00"
+    ],
+    [
+     "Asia-Pacific Region",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Kenneth Tan",
+     "Asia-Pacific",
+     "$232,000.00",
+     "8.5%",
+     "$19,720.00"
+    ],
+    [
+     "Priya Nair",
+     "Asia-Pacific",
+     "$192,000.00",
+     "8.0%",
+     "$15,360.00"
+    ],
+    [
+     "Haruto Sato",
+     "Asia-Pacific",
+     "$156,000.00",
+     "7.5%",
+     "$11,700.00"
+    ],
+    [
+     "Mei-Ling Zhou",
+     "Asia-Pacific",
+     "$204,000.00",
+     "8.0%",
+     "$16,320.00"
+    ],
+    [
+     "Liam Gallagher",
+     "Asia-Pacific",
+     "$128,000.00",
+     "6.0%",
+     "$7,680.00"
+    ],
+    [
+     "Aisha Rahman",
+     "Asia-Pacific",
+     "$172,000.00",
+     "7.5%",
+     "$12,900.00"
+    ],
+    [
+     "Latin America Region",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Carlos Mendoza",
+     "Latin America",
+     "$146,000.00",
+     "6.0%",
+     "$8,760.00"
+    ],
+    [
+     "Beatriz Silva",
+     "Latin America",
+     "$164,000.00",
+     "7.5%",
+     "$12,300.00"
+    ],
+    [
+     "Diego Morales",
+     "Latin America",
+     "$138,000.00",
+     "6.0%",
+     "$8,280.00"
+    ],
+    [
+     "Valeria Rojas",
+     "Latin America",
+     "$182,000.00",
+     "8.0%",
+     "$14,560.00"
+    ],
+    [
+     "Gabriel Costa",
+     "Latin America",
+     "$152,000.00",
+     "7.5%",
+     "$11,400.00"
+    ],
+    [
+     "Camila Herrera",
+     "Latin America",
+     "$124,000.00",
+     "6.0%",
+     "$7,440.00"
+    ],
+    [
+     "Grand Total",
+     "",
+     "$4,313,000.00",
+     "",
+     "$325,980.00"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     1,
+     5
+    ],
+    [
+     8,
+     0,
+     1,
+     5
+    ],
+    [
+     15,
+     0,
+     1,
+     5
+    ],
+    [
+     22,
+     0,
+     1,
+     5
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

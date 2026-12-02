@@ -1,0 +1,65 @@
+{
+ "document": "tenant_newsletter.pdf",
+ "headings": [
+  {
+   "text": "Harborview Commercial Plaza Autumn Operations and Building Update",
+   "level": 0
+  },
+  {
+   "text": "Main Lobby Flooring Refresh and Turnstile Schedule",
+   "level": 1
+  },
+  {
+   "text": "Seasonal HVAC Switchover and Energy Performance",
+   "level": 1
+  },
+  {
+   "text": "Autumn Preventive Maintenance Priorities",
+   "level": 1
+  },
+  {
+   "text": "Loading Dock Booking and Freight Rules",
+   "level": 1
+  },
+  {
+   "text": "Parking Garage LED Retrofit and EV Expansion",
+   "level": 1
+  },
+  {
+   "text": "Bicycle Cage Registration and Locker Renewals",
+   "level": 1
+  },
+  {
+   "text": "Semi-Annual Fire Safety Drill and Floor Wardens",
+   "level": 1
+  },
+  {
+   "text": "Holiday Hours and Management Office Contact",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Roof membrane seam inspection and storm drain clearing on October 18.",
+   "label": null
+  },
+  {
+   "text": "Domestic hot-water booster pump calibration and valve flushing on October 22.",
+   "label": null
+  },
+  {
+   "text": "Exterior window washing for east and north elevations from October 27 to October 30.",
+   "label": null
+  },
+  {
+   "text": "Standby diesel generator full-load transfer test on Saturday, November 1, at 6:30 AM.",
+   "label": null
+  },
+  {
+   "text": "Perimeter freeze-protection sensor verification in garage ramps on November 6.",
+   "label": null
+  }
+ ],
+ "tables": [],
+ "checkboxes": []
+}

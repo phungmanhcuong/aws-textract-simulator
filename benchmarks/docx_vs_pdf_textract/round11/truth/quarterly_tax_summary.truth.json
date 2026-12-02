@@ -1,0 +1,149 @@
+{
+ "document": "quarterly_tax_summary.pdf",
+ "headings": [
+  {
+   "text": "Meridian Precision Components Inc. Q3 2025 Quarterly Tax Summary",
+   "level": 0
+  },
+  {
+   "text": "Reporting Period Overview",
+   "level": 1
+  },
+  {
+   "text": "Accounting Basis and Nexus Footprint",
+   "level": 2
+  },
+  {
+   "text": "Taxable Income Adjustments",
+   "level": 2
+  },
+  {
+   "text": "Quarterly Tax Computation Schedule",
+   "level": 1
+  },
+  {
+   "text": "Quarterly Filing and Remittance Procedures",
+   "level": 1
+  },
+  {
+   "text": "Internal Controller Sign-Off Requirements",
+   "level": 2
+  },
+  {
+   "text": "Sequential Filing Steps",
+   "level": 2
+  },
+  {
+   "text": "Record Retention and Audit Readiness",
+   "level": 2
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Export the finalized Q3 2025 trial balance and lock sub-ledger posting periods in the ERP system to prevent retroactive journal entries.",
+   "label": "1."
+  },
+  {
+   "text": "Reconcile Lines 3 through 5 against third-party payroll provider Form 941 Schedule B deposit reports and confirm zero prior-deposit discrepancies.",
+   "label": "2."
+  },
+  {
+   "text": "Obtain written dual approval from the Corporate Controller and Vice President of Finance for the net remittance voucher of $242,000.00.",
+   "label": "3."
+  },
+  {
+   "text": "Initiate the federal corporate estimated installment (Line 1 net of Lines 7 and 8) and employer payroll settlements through the IRS EFTPS portal.",
+   "label": "4."
+  },
+  {
+   "text": "Submit state corporate excise vouchers and electronic funds transfers to the California Franchise Tax Board, Texas Comptroller, and Illinois Department of Revenue.",
+   "label": "5."
+  },
+  {
+   "text": "Remit the Oakridge municipal business assessment and county property installment through the county treasurer online ACH system.",
+   "label": "6."
+  },
+  {
+   "text": "Archive all payment confirmation numbers, stamped return PDFs, and bank debit advices in the Compliance Tax Vault under folder FY2025-Q3.",
+   "label": "7."
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Q3 2025 Federal, State, Payroll, and Local Tax Computation",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Line",
+     "Description",
+     "Amount"
+    ],
+    [
+     "1",
+     "Quarterly estimated federal corporate income tax at the 21.0% statutory rate on Q3 adjusted taxable income of $642,000.00. Calculated under the annualized income installment method per IRC Section 6655(e) using closed general-ledger trial balances through September 30, 2025.",
+     "$134,820.00"
+    ],
+    [
+     "2",
+     "Multi-state apportioned corporate excise and franchise tax across California, Texas, and Illinois single-sales-factor nexus jurisdictions.",
+     "$24,650.00"
+    ],
+    [
+     "3",
+     "Employer matching Social Security (OASDI) tax at 6.2% on $1,185,000.00 of Q3 eligible employee wages below the annual wage cap. Excludes senior management wages that surpassed the 2025 statutory Social Security wage base during Q1 and Q2 payroll cycles.",
+     "$73,470.00"
+    ],
+    [
+     "4",
+     "Employer matching Medicare payroll tax at 1.45% applied to total Q3 covered gross payroll of $1,420,000.00.",
+     "$20,590.00"
+    ],
+    [
+     "5",
+     "Quarterly federal (FUTA) and state (SUTA) unemployment insurance obligations for newly onboarded production technicians and warehouse staff.",
+     "$3,840.00"
+    ],
+    [
+     "6",
+     "Municipal business gross receipts levy and county tangible personal property installment for the Oakridge precision machining facility. Reflects the approved 2025 industrial equipment abatement credit of $1,250.00 issued by the county assessor on August 12, 2025.",
+     "$8,430.00"
+    ],
+    [
+     "Subtotal: Q3 Gross Tax Liability (Lines 1 through 6)",
+     null,
+     "$265,800.00"
+    ],
+    [
+     "7",
+     "Less: Section 41 federal research and development credit carryforward applied against Q3 corporate income tax.",
+     "($14,200.00)"
+    ],
+    [
+     "8",
+     "Less: Confirmed Q2 2025 EFTPS estimated tax overpayment carried forward per Form 1120-W reconciliation.",
+     "($9,600.00)"
+    ],
+    [
+     "Net Q3 Tax Remittance Due (Subtotal less Lines 7 and 8)",
+     null,
+     "$242,000.00"
+    ]
+   ],
+   "merges": [
+    [
+     7,
+     0,
+     1,
+     2
+    ],
+    [
+     10,
+     0,
+     1,
+     2
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

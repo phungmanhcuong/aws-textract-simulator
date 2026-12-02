@@ -1,0 +1,197 @@
+{
+ "document": "clinic_price_list.pdf",
+ "headings": [
+  {
+   "text": "Bayside Family Medical Clinic Standard Self-Pay Price List (2025)",
+   "level": 0
+  },
+  {
+   "text": "General Consultations and Preventive Visits",
+   "level": 1
+  },
+  {
+   "text": "Diagnostic Laboratory and Imaging Panels",
+   "level": 1
+  },
+  {
+   "text": "Immunizations and Travel Medicine",
+   "level": 1
+  },
+  {
+   "text": "Minor Outpatient Procedures and Wound Care",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": "Table 1: Standard Out-of-Pocket Fees for General Medical Consultations",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Service",
+     "Code",
+     "Price"
+    ],
+    [
+     "Comprehensive New Patient Primary Care Consultation Including Medical History Review and Baseline Physical Examination",
+     "CPT-99204",
+     "$215.00"
+    ],
+    [
+     "Established Patient Standard Follow-Up Visit for Acute Symptom Assessment",
+     "CPT-99213",
+     "$125.00"
+    ],
+    [
+     "Extended Established Patient Chronic Condition Management Consultation with Multi-Medication Reconciliation Plan",
+     "CPT-99214",
+     "$175.00"
+    ],
+    [
+     "Annual Adult Preventive Wellness Examination with Cardiovascular Risk Counseling and Age-Appropriate Screening Review",
+     "CPT-99396",
+     "$240.00"
+    ],
+    [
+     "Same-Day Urgent Nurse Practitioner Triage Visit",
+     "CPT-99212",
+     "$95.00"
+    ],
+    [
+     "Pre-Employment Physical Clearance Examination Including Vision Acuity Check and Official Employer Form Completion",
+     "BFM-1042",
+     "$145.00"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 2: In-Clinic Laboratory Blood Panels and Point-of-Care Diagnostics",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Service",
+     "Code",
+     "Price"
+    ],
+    [
+     "Comprehensive Metabolic Panel and Complete Blood Count with Automated Five-Part White Cell Differential",
+     "LAB-80053",
+     "$68.00"
+    ],
+    [
+     "Fasting Lipid Profile Including Total Cholesterol, HDL, Calculated LDL, and Triglycerides",
+     "LAB-80061",
+     "$45.00"
+    ],
+    [
+     "Glycated Hemoglobin A1c Point-of-Care Monitoring Test",
+     "LAB-83036",
+     "$38.00"
+    ],
+    [
+     "Thyroid Function Screening Panel Measuring Thyroid-Stimulating Hormone and Free Thyroxine Levels",
+     "LAB-84443",
+     "$72.00"
+    ],
+    [
+     "Twelve-Lead Resting Electrocardiogram Tracing with Physician Interpretation and Written Summary Report",
+     "IMG-93000",
+     "$95.00"
+    ],
+    [
+     "Digital Two-View Chest Radiograph Study with Board-Certified Radiologist Review",
+     "IMG-71046",
+     "$135.00"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 3: Routine Adult Vaccines and International Travel Consultation Fees",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Service",
+     "Code",
+     "Price"
+    ],
+    [
+     "Seasonal Quadrivalent Influenza Vaccination Including Clinical Screening and Nurse Administration Fee",
+     "VAC-90686",
+     "$48.00"
+    ],
+    [
+     "Tetanus, Diphtheria, and Acellular Pertussis Booster Dose (Tdap) with Immunization Registry Entry",
+     "VAC-90715",
+     "$78.00"
+    ],
+    [
+     "Hepatitis A and Hepatitis B Combined Adult Vaccine Dose",
+     "VAC-90636",
+     "$118.00"
+    ],
+    [
+     "Recombinant Zoster Shingles Vaccine Single Dose Including Cold-Chain Handling and Post-Injection Observation",
+     "VAC-90750",
+     "$225.00"
+    ],
+    [
+     "Pre-Travel Health Risk Assessment Consultation with Destination-Specific Prophylaxis Prescription Guidance",
+     "TRV-99402",
+     "$110.00"
+    ],
+    [
+     "Inactivated Typhoid Polysaccharide Injection for International Travelers",
+     "VAC-90691",
+     "$105.00"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 4: Scheduled Minor Clinic Procedures and Post-Procedure Dressings",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Service",
+     "Code",
+     "Price"
+    ],
+    [
+     "Simple Superficial Laceration Repair up to 2.5 Centimeters Using Local Anesthetic and Absorbable Sutures",
+     "PRC-12001",
+     "$260.00"
+    ],
+    [
+     "Cryotherapy Destruction of Benign Skin Lesions (First Lesion Through Third Lesion in Single Session)",
+     "PRC-17110",
+     "$155.00"
+    ],
+    [
+     "Bilateral Impacted Cerumen Ear Canal Irrigation and Otoscopic Clearance Verification",
+     "PRC-69209",
+     "$85.00"
+    ],
+    [
+     "Incision and Drainage of Uncomplicated Cutaneous Abscess with Sterile Packing and Follow-Up Dressing Kit",
+     "PRC-10060",
+     "$235.00"
+    ],
+    [
+     "Standard Suture or Surgical Staple Removal Visit",
+     "PRC-15853",
+     "$65.00"
+    ],
+    [
+     "Therapeutic Intramuscular Injection Administration Including Medication Verification and Fifteen-Minute Monitoring",
+     "PRC-96372",
+     "$52.00"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

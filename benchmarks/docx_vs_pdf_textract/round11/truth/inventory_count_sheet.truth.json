@@ -1,0 +1,165 @@
+{
+ "document": "inventory_count_sheet.pdf",
+ "headings": [
+  {
+   "text": "Warehouse Cycle Inventory Count Sheet",
+   "level": 0
+  },
+  {
+   "text": "Count Instructions",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Freeze all bin put-away and order picking transactions in Zone B prior to beginning the physical count.",
+   "label": null
+  },
+  {
+   "text": "Verify the physical shelf barcode against the Bin column before recording stock counts.",
+   "label": null
+  },
+  {
+   "text": "Count sealed master cartons by multiplying carton quantity by inner pack size, and count open partial cartons individually.",
+   "label": null
+  },
+  {
+   "text": "Write the physical count clearly in ink under Counted qty and compute Variance as Counted qty minus System qty.",
+   "label": null
+  },
+  {
+   "text": "Flag any variance exceeding 5 units or 10% of System qty for immediate supervisor recount before posting.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Zone B Physical Count Schedule",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Bin",
+     "SKU",
+     "Description",
+     "System qty",
+     "Counted qty",
+     "Variance"
+    ],
+    [
+     "B-01-A",
+     "FST-1042",
+     "M8x30 Stainless Hex Bolt (Box 100)",
+     "48",
+     "48",
+     "0"
+    ],
+    [
+     "B-01-B",
+     "FST-1088",
+     "M10 Nylon Insert Lock Nut (Box 200)",
+     "35",
+     "33",
+     "-2"
+    ],
+    [
+     "B-02-A",
+     "FST-2210",
+     "1/4-20 Zinc Fender Washer (Pack 50)",
+     "120",
+     "120",
+     "0"
+    ],
+    [
+     "B-02-C",
+     "ELC-3015",
+     "20A Single-Pole Circuit Breaker",
+     "64",
+     "66",
+     "+2"
+    ],
+    [
+     "B-03-A",
+     "ELC-3090",
+     "12 AWG THHN Copper Wire (500 ft Spool)",
+     "18",
+     "18",
+     "0"
+    ],
+    [
+     "B-03-B",
+     "ELC-4120",
+     "Weatherproof Duplex Outlet Box (Gray)",
+     "42",
+     "39",
+     "-3"
+    ],
+    [
+     "B-04-A",
+     "ELC-4405",
+     "LED High-Bay Fixture 150W 5000K",
+     "26",
+     "26",
+     "0"
+    ],
+    [
+     "B-04-B",
+     "CON-5012",
+     "3/4 in EMT Steel Conduit Coupling",
+     "210",
+     "205",
+     "-5"
+    ],
+    [
+     "B-05-A",
+     "CON-5084",
+     "1 in Liquid-Tight Conduit (100 ft)",
+     "14",
+     "15",
+     "+1"
+    ],
+    [
+     "B-05-B",
+     "CON-5190",
+     "4-Inch Octagon Steel Junction Box",
+     "85",
+     "",
+     ""
+    ],
+    [
+     "B-06-A",
+     "SAF-6021",
+     "Lockout Tagout Padlock Set (6-Pack)",
+     "19",
+     "",
+     ""
+    ],
+    [
+     "B-06-B",
+     "SAF-6110",
+     "Arc-Flash Safety Glasses (Clear)",
+     "72",
+     "",
+     ""
+    ],
+    [
+     "B-07-A",
+     "TOL-7044",
+     "Insulated Wire Stripper 10-22 AWG",
+     "31",
+     "",
+     ""
+    ],
+    [
+     "B-07-B",
+     "TOL-7180",
+     "Digital Clamp Multimeter True-RMS",
+     "12",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

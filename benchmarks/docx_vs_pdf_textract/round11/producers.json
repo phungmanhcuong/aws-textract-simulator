@@ -1,0 +1,12 @@
+{
+ "annual_general_meeting_notice": "reportlab",
+ "board_report_kpis": "chrome",
+ "clinic_price_list": "chrome",
+ "course_registration_form": "chrome",
+ "equipment_rental_agreement": "reportlab",
+ "inventory_count_sheet": "reportlab",
+ "quarterly_tax_summary": "chrome",
+ "safety_data_sheet_excerpt": "reportlab",
+ "sales_commission_report": "reportlab",
+ "tenant_newsletter": "chrome"
+}

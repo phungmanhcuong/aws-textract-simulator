@@ -1,0 +1,236 @@
+{
+ "document": "annual_general_meeting_notice.pdf",
+ "headings": [
+  {
+   "text": "Notice of Annual General Meeting 2025",
+   "level": 0
+  },
+  {
+   "text": "Agenda and Ordinary Business",
+   "level": 1
+  },
+  {
+   "text": "Proxy Voting Form",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "To receive and consider the audited consolidated financial statements of the Company for the financial year ended 31 December 2024, together with the reports of the Directors and the independent external auditor thereon.",
+   "label": "1."
+  },
+  {
+   "text": "To approve the Directors' Remuneration Report for the financial year ended 31 December 2024, as set out on pages 54 to 71 of the 2024 Annual Report, in accordance with section 439 of the Companies Act 2006.",
+   "label": "2."
+  },
+  {
+   "text": "To declare a final ordinary dividend of 14.5 pence per ordinary share for the year ended 31 December 2024, payable on 12 June 2025 to shareholders on the register at the close of business on 23 May 2025.",
+   "label": "3."
+  },
+  {
+   "text": "To re-elect Margaret E. Holloway as Non-Executive Chair of the Board, who retires by rotation in accordance with Article 84 of the Company's Articles of Association and, being eligible, offers herself for re-election.",
+   "label": "4."
+  },
+  {
+   "text": "To re-elect David K. Osei as Chief Executive Officer and Executive Director of the Company, following the annual Board performance evaluation conducted by the Nomination Committee in February 2025.",
+   "label": "5."
+  },
+  {
+   "text": "To re-appoint Hargreaves, Finch & Partners LLP as independent statutory auditors of the Company to hold office from the conclusion of this meeting until the conclusion of the next Annual General Meeting.",
+   "label": "6."
+  },
+  {
+   "text": "To authorise the Audit and Risk Committee to determine the remuneration of the independent statutory auditors for the financial year ending 31 December 2025 on behalf of the Board of Directors.",
+   "label": "7."
+  },
+  {
+   "text": "To authorise the Directors, pursuant to section 551 of the Companies Act 2006, to allot ordinary shares up to an aggregate nominal amount of GBP 12,500,000, representing approximately one-third of the issued ordinary share capital.",
+   "label": "8."
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Proxy Voting Instructions",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Resolution",
+     "For",
+     "Against",
+     "Abstain"
+    ],
+    [
+     "1. Receive 2024 audited financial statements and reports",
+     "",
+     "",
+     ""
+    ],
+    [
+     "2. Approve Directors' Remuneration Report for 2024",
+     "",
+     "",
+     ""
+    ],
+    [
+     "3. Declare final dividend of 14.5 pence per ordinary share",
+     "",
+     "",
+     ""
+    ],
+    [
+     "4. Re-elect Margaret E. Holloway as Non-Executive Chair",
+     "",
+     "",
+     ""
+    ],
+    [
+     "5. Re-elect David K. Osei as Chief Executive Officer",
+     "",
+     "",
+     ""
+    ],
+    [
+     "6. Re-appoint Hargreaves, Finch & Partners LLP as auditors",
+     "",
+     "",
+     ""
+    ],
+    [
+     "7. Authorise Audit Committee to determine auditor remuneration",
+     "",
+     "",
+     ""
+    ],
+    [
+     "8. Authorise Directors to allot shares under section 551",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  }
+ ]
+}

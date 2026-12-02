@@ -1,0 +1,174 @@
+{
+ "document": "course_registration_form.pdf",
+ "headings": [
+  {
+   "text": "Westbrook Polytechnic Institute Course Registration Form",
+   "level": 0
+  },
+  {
+   "text": "Student Information",
+   "level": 1
+  },
+  {
+   "text": "Course Selection",
+   "level": 1
+  },
+  {
+   "text": "Student Declaration and Waitlist Preference",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Student Name:",
+     "Elena M. Vance",
+     "Student ID:",
+     "WPI-2024-8841"
+    ],
+    [
+     "Academic Program:",
+     "B.S. Computer Engineering",
+     "Class Standing:",
+     "Junior (Year 3)"
+    ],
+    [
+     "Faculty Advisor:",
+     "Dr. Marcus Thorne",
+     "Enrollment Status:",
+     "Full-Time"
+    ],
+    [
+     "Campus Email:",
+     "evance@westbrookpoly.edu",
+     "Phone Number:",
+     "(617) 555-0194"
+    ],
+    [
+     "Registration Term:",
+     "Spring 2026",
+     "Submission Date:",
+     "November 14, 2025"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Course code",
+     "Title",
+     "Credits",
+     "Select"
+    ],
+    [
+     "CE-310",
+     "Digital Signal Processing and Linear Systems",
+     "4",
+     ""
+    ],
+    [
+     "CE-324",
+     "Embedded Microcontroller Architecture",
+     "4",
+     ""
+    ],
+    [
+     "CS-305",
+     "Operating Systems and Concurrency",
+     "3",
+     ""
+    ],
+    [
+     "CS-342",
+     "Database Management and Query Optimization",
+     "3",
+     ""
+    ],
+    [
+     "EE-318",
+     "Analog Circuit Analysis and Laboratory",
+     "4",
+     ""
+    ],
+    [
+     "MA-312",
+     "Probability and Stochastic Processes",
+     "3",
+     ""
+    ],
+    [
+     "HU-220",
+     "Engineering Ethics and Technology Policy",
+     "2",
+     ""
+    ],
+    [
+     "MG-215",
+     "Technical Project Management Fundamentals",
+     "3",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Westbrook Polytechnic Institute Course Registration Form</title>
+  <style>
+@page {
+  size: letter;
+  margin: 0.65in;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.4;
+  color: #1a1a1a;
+  background: #ffffff;
+}
+h1 {
+  font-size: 16pt;
+  color: #1a365d;
+  margin: 0 0 3pt 0;
+}
+.form-sub {
+  font-size: 8.8pt;
+  color: #4a5568;
+  margin: 0 0 12pt 0;
+  padding-bottom: 6pt;
+  border-bottom: 1.5pt solid #1a365d;
+}
+h2 {
+  font-size: 11pt;
+  color: #1a365d;
+  margin: 12pt 0 6pt 0;
+  break-after: avoid;
+}
+p {
+  margin: 0 0 8pt 0;
+}
+table.student-info {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border: none;
+  margin-bottom: 8pt;
+}
+table.student-info td {
+  border: none;
+  padding: 3.5pt 5pt;
+  vertical-align: top;
+}
+table.student-info td.field-label {
+  font-weight: bold;
+  color: #2d3748;
+}
+table.course-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-bottom: 10pt;
+}
+table.course-table th,
+table.course-table td {
+  border: 0.75pt solid #718096;
+  padding: 5pt 6pt;
+  vertical-align: middle;
+}
+table.course-table thead th {
+  background-color: #edf2f7;
+  color: #1a365d;
+  font-weight: bold;
+  text-align: left;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+table.course-table th.center,
+table.course-table td.center {
+  text-align: center;
+}
+table.course-table td.code {
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 8.6pt;
+}
+p.checkbox-line {
+  margin: 0 0 7pt 0;
+}
+p.checkbox-line input[type="checkbox"] {
+  vertical-align: middle;
+  margin-right: 6pt;
+}
+.signature-block {
+  margin-top: 18pt;
+  padding-top: 8pt;
+  border-top: 0.75pt solid #cbd5e0;
+  break-inside: avoid;
+}
+.sig-line {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 10.5pt;
+  margin: 14pt 0 6pt 0;
+}
+  </style>
+</head>
+<body>
+<h1>Westbrook Polytechnic Institute Course Registration Form</h1>
+<p class="form-sub">Office of the Registrar | Form REG-2026-SP | Submit Completed Copy Before November 21, 2025</p>
+<h2>Student Information</h2>
+<table class="student-info">
+  <colgroup>
+    <col style="width: 20%;">
+    <col style="width: 32%;">
+    <col style="width: 20%;">
+    <col style="width: 28%;">
+  </colgroup>
+  <tbody>
+    <tr>
+      <td class="field-label">Student Name:</td>
+      <td>Elena M. Vance</td>
+      <td class="field-label">Student ID:</td>
+      <td>WPI-2024-8841</td>
+    </tr>
+    <tr>
+      <td class="field-label">Academic Program:</td>
+      <td>B.S. Computer Engineering</td>
+      <td class="field-label">Class Standing:</td>
+      <td>Junior (Year 3)</td>
+    </tr>
+    <tr>
+      <td class="field-label">Faculty Advisor:</td>
+      <td>Dr. Marcus Thorne</td>
+      <td class="field-label">Enrollment Status:</td>
+      <td>Full-Time</td>
+    </tr>
+    <tr>
+      <td class="field-label">Campus Email:</td>
+      <td>evance@westbrookpoly.edu</td>
+      <td class="field-label">Phone Number:</td>
+      <td>(617) 555-0194</td>
+    </tr>
+    <tr>
+      <td class="field-label">Registration Term:</td>
+      <td>Spring 2026</td>
+      <td class="field-label">Submission Date:</td>
+      <td>November 14, 2025</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Course Selection</h2>
+<p>Mark the box in the Select column for each course you wish to add to your Spring 2026 schedule. Full-time students must enroll in 12 to 18 credit hours per term. Current selection: 5 courses totaling 16 credits.</p>
+<table class="course-table">
+  <colgroup>
+    <col style="width: 16%;">
+    <col style="width: 58%;">
+    <col style="width: 13%;">
+    <col style="width: 13%;">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Course code</th>
+      <th>Title</th>
+      <th class="center">Credits</th>
+      <th class="center">Select</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="code">CE-310</td>
+      <td>Digital Signal Processing and Linear Systems</td>
+      <td class="center">4</td>
+      <td class="center"><input type="checkbox" checked></td>
+    </tr>
+    <tr>
+      <td class="code">CE-324</td>
+      <td>Embedded Microcontroller Architecture</td>
+      <td class="center">4</td>
+      <td class="center"><input type="checkbox" checked></td>
+    </tr>
+    <tr>
+      <td class="code">CS-305</td>
+      <td>Operating Systems and Concurrency</td>
+      <td class="center">3</td>
+      <td class="center"><input type="checkbox" checked></td>
+    </tr>
+    <tr>
+      <td class="code">CS-342</td>
+      <td>Database Management and Query Optimization</td>
+      <td class="center">3</td>
+      <td class="center"><input type="checkbox"></td>
+    </tr>
+    <tr>
+      <td class="code">EE-318</td>
+      <td>Analog Circuit Analysis and Laboratory</td>
+      <td class="center">4</td>
+      <td class="center"><input type="checkbox"></td>
+    </tr>
+    <tr>
+      <td class="code">MA-312</td>
+      <td>Probability and Stochastic Processes</td>
+      <td class="center">3</td>
+      <td class="center"><input type="checkbox" checked></td>
+    </tr>
+    <tr>
+      <td class="code">HU-220</td>
+      <td>Engineering Ethics and Technology Policy</td>
+      <td class="center">2</td>
+      <td class="center"><input type="checkbox" checked></td>
+    </tr>
+    <tr>
+      <td class="code">MG-215</td>
+      <td>Technical Project Management Fundamentals</td>
+      <td class="center">3</td>
+      <td class="center"><input type="checkbox"></td>
+    </tr>
+  </tbody>
+</table>
+<h2>Student Declaration and Waitlist Preference</h2>
+<p class="checkbox-line"><input type="checkbox" checked> <span>I certify that I have satisfied all course prerequisites and discussed this 16-credit Spring 2026 registration plan with my assigned faculty advisor.</span></p>
+<p class="checkbox-line"><input type="checkbox"> <span>I authorize the Registrar to place me automatically on the department waitlist if any selected laboratory section reaches capacity prior to tuition billing.</span></p>
+<div class="signature-block">
+<p class="sig-line">Student Signature: ________________________ Date: ____________</p>
+<p class="sig-line">Advisor Approval: ________________________ Date: ____________</p>
+</div>
+</body>
+</html>

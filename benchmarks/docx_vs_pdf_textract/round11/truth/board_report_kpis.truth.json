@@ -1,0 +1,160 @@
+{
+ "document": "board_report_kpis.pdf",
+ "headings": [
+  {
+   "text": "Northstar Industrial Systems Ltd. Q3 2025 Board KPI Report",
+   "level": 0
+  },
+  {
+   "text": "Executive Performance Overview",
+   "level": 1
+  },
+  {
+   "text": "Quarterly Key Performance Indicators",
+   "level": 1
+  },
+  {
+   "text": "Variance Drivers and Operational Commentary",
+   "level": 1
+  },
+  {
+   "text": "Board Decisions and Approved Resolutions",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Approve a targeted Q4 capital expenditure release of $2.40M, allocated as $1.50M for Cleveland assembly line automation and $0.90M for automated thermal-cycling test benches.",
+   "label": "a."
+  },
+  {
+   "text": "Direct the Chief Financial Officer to implement a 60-day receivables acceleration program aimed at recovering $0.85M in operating cash flow prior to fiscal year-end.",
+   "label": "b."
+  },
+  {
+   "text": "Authorize dual-source qualification of a secondary North American forging supplier by December 15, 2025 to restore on-time delivery above the 97.5% board benchmark.",
+   "label": "c."
+  },
+  {
+   "text": "Approve a retention and shift-differential adjustment for certified CNC machinists effective November 3, 2025 to bring annual employee retention back above 94.0%.",
+   "label": "d."
+  },
+  {
+   "text": "Schedule an interim Audit and Finance Committee checkpoint on November 21, 2025 to verify enterprise bookings closure and updated 2026 operating budgets.",
+   "label": "e."
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Q3 2025 Consolidated KPI Results Against Approved Board Plan",
+   "header_rows": 2,
+   "cells": [
+    [
+     "KPI",
+     "Results",
+     null,
+     null,
+     "Status"
+    ],
+    [
+     null,
+     "Target",
+     "Actual",
+     "Variance",
+     null
+    ],
+    [
+     "Quarterly Revenue ($M)",
+     "$48.50",
+     "$50.25",
+     "+$1.75",
+     "Exceeds Target"
+    ],
+    [
+     "Gross Margin (%)",
+     "42.0%",
+     "40.6%",
+     "(1.4 pp)",
+     "Watch"
+    ],
+    [
+     "Adjusted EBITDA ($M)",
+     "$11.20",
+     "$11.65",
+     "+$0.45",
+     "On Track"
+    ],
+    [
+     "Operating Cash Flow ($M)",
+     "$9.80",
+     "$8.95",
+     "($0.85)",
+     "Action Required"
+    ],
+    [
+     "Net Revenue Retention (%)",
+     "112.0%",
+     "114.5%",
+     "+2.5 pp",
+     "Exceeds Target"
+    ],
+    [
+     "Enterprise New Bookings ($M)",
+     "$14.00",
+     "$12.60",
+     "($1.40)",
+     "Watch"
+    ],
+    [
+     "On-Time Delivery Rate (%)",
+     "97.5%",
+     "96.3%",
+     "(1.2 pp)",
+     "Watch"
+    ],
+    [
+     "Manufacturing Plant Utilization (%)",
+     "86.0%",
+     "88.2%",
+     "+2.2 pp",
+     "On Track"
+    ],
+    [
+     "Customer Support SLA Compliance (%)",
+     "98.0%",
+     "99.1%",
+     "+1.1 pp",
+     "Exceeds Target"
+    ],
+    [
+     "Employee Retention Rate (%)",
+     "94.0%",
+     "92.8%",
+     "(1.2 pp)",
+     "Watch"
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     3
+    ],
+    [
+     0,
+     4,
+     2,
+     1
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

@@ -1,0 +1,22 @@
+{
+ "chrome_print": {
+  "board_report_kpis": 5.61,
+  "clinic_price_list": 0.46,
+  "course_registration_form": 0.52,
+  "quarterly_tax_summary": 0.46,
+  "tenant_newsletter": 0.44
+ },
+ "textract": {
+  "annual_general_meeting_notice": 7.18,
+  "board_report_kpis": 5.31,
+  "clinic_price_list": 7.65,
+  "course_registration_form": 3.1,
+  "equipment_rental_agreement": 5.11,
+  "inventory_count_sheet": 2.78,
+  "quarterly_tax_summary": 5.58,
+  "safety_data_sheet_excerpt": 6.18,
+  "sales_commission_report": 8.44,
+  "tenant_newsletter": 7.47
+ },
+ "textract_pages": 19
+}

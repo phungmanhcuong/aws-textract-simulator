@@ -1,0 +1,174 @@
+{
+ "document": "equipment_rental_agreement.pdf",
+ "headings": [
+  {
+   "text": "Commercial Equipment Rental Agreement",
+   "level": 0
+  },
+  {
+   "text": "1. Contracting Parties",
+   "level": 1
+  },
+  {
+   "text": "2. Rental Schedule and Charges",
+   "level": 1
+  },
+  {
+   "text": "3. General Terms and Conditions",
+   "level": 1
+  },
+  {
+   "text": "4. Execution and Signatures",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Delivery and Inspection: Equipment shall be delivered to the designated job site in good operating condition. The Renter shall inspect each unit upon receipt and report any defects in writing within 24 hours; otherwise, the equipment is deemed accepted as serviceable.",
+   "label": "(a)"
+  },
+  {
+   "text": "Authorized Operation: Only trained and properly licensed personnel employed by the Renter may operate the equipment. Subleasing, lending, or relocating any unit to an unlisted job site without prior written consent from the Owner is strictly prohibited.",
+   "label": "(b)"
+  },
+  {
+   "text": "Maintenance and Fuel: The Renter is responsible for daily fluid checks, greasing, tire pressure inspection, and supplying clean ultra-low-sulfur diesel fuel. Major mechanical repairs caused by normal wear and tear remain the responsibility of the Owner.",
+   "label": "(c)"
+  },
+  {
+   "text": "Liability and Insurance: The Renter assumes full risk of loss, theft, or physical damage from delivery until documented return. The Renter shall maintain commercial general liability coverage of at least $2,000,000 per occurrence and name the Owner as loss payee.",
+   "label": "(d)"
+  },
+  {
+   "text": "Overtime Usage: Daily rental rates are based on a single shift of up to 8 operating hours per day or 40 hours per week. Equipment hour-meter readings exceeding these allowances will be billed at 15% of the daily rate per additional operating hour.",
+   "label": "(e)"
+  },
+  {
+   "text": "Return Condition: Upon expiration of the rental period, the Renter shall return all equipment clean, free of concrete or asphalt buildup, and with full fuel tanks. Cleaning fees of $150.00 per unit and refueling at $6.50 per gallon apply to non-compliant returns.",
+   "label": "(f)"
+  },
+  {
+   "text": "Early Termination and Default: Either party may terminate this Agreement upon 48 hours written notice, subject to a minimum charge of three rental days per unit. Failure to remit payment when due entitles the Owner to repossess the equipment without liability for project delays.",
+   "label": "(g)"
+  },
+  {
+   "text": "Governing Law: This Agreement shall be governed by and construed in accordance with the laws of the State of Ohio, without regard to conflict-of-law principles. Any dispute arising hereunder shall be resolved exclusively in the courts of Franklin County, Ohio.",
+   "label": "(h)"
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Owner",
+     "Renter"
+    ],
+    [
+     "Apex Heavy Rentals LLC 1450 Industrial Parkway, Suite 200 Columbus, OH 43228 Contact: Raymond Mercer, Operations Manager Phone: (614) 555-0194",
+     "Midwest Civil Contractors Inc. 890 Scioto River Boulevard Dublin, OH 43017 Contact: Elena Vance, Project Director Phone: (614) 555-0148"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 1: Scheduled Rental Equipment and Fees",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Item",
+     "Serial No.",
+     "Daily rate",
+     "Days",
+     "Total"
+    ],
+    [
+     "Skid Steer Loader (Bobcat S650)",
+     "BS650-22-4819",
+     "$245.00",
+     "10",
+     "$2,450.00"
+    ],
+    [
+     "Mini Excavator 3.5-Ton (Kubota KX040)",
+     "KX040-23-1104",
+     "$310.00",
+     "10",
+     "$3,100.00"
+    ],
+    [
+     "Towable Diesel Generator 45 kVA",
+     "DG45-21-7732",
+     "$165.00",
+     "12",
+     "$1,980.00"
+    ],
+    [
+     "Walk-Behind Plate Compactor (Wacker WP1550)",
+     "WP15-24-0593",
+     "$75.00",
+     "8",
+     "$600.00"
+    ],
+    [
+     "Hydraulic Concrete Breaker Attachment",
+     "HCB-23-3390",
+     "$120.00",
+     "6",
+     "$720.00"
+    ],
+    [
+     "Portable LED Light Tower (4x320W)",
+     "LT32-22-9041",
+     "$95.00",
+     "12",
+     "$1,140.00"
+    ],
+    [
+     "Total due",
+     null,
+     null,
+     null,
+     "$9,990.00"
+    ]
+   ],
+   "merges": [
+    [
+     7,
+     0,
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Owner (Apex Heavy Rentals LLC)",
+     "Renter (Midwest Civil Contractors Inc.)"
+    ],
+    [
+     "Signature: ____________",
+     "Signature: ____________"
+    ],
+    [
+     "Name: Raymond Mercer",
+     "Name: Elena Vance"
+    ],
+    [
+     "Title: Operations Manager",
+     "Title: Project Director"
+    ],
+    [
+     "Date: ____________",
+     "Date: ____________"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

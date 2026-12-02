@@ -1,0 +1,128 @@
+{
+ "document": "safety_data_sheet_excerpt.pdf",
+ "headings": [
+  {
+   "text": "Safety Data Sheet (Excerpt)",
+   "level": 0
+  },
+  {
+   "text": "1. Identification",
+   "level": 1
+  },
+  {
+   "text": "2. Hazard identification",
+   "level": 1
+  },
+  {
+   "text": "2.1 Precautionary statements",
+   "level": 2
+  },
+  {
+   "text": "3. First-aid measures",
+   "level": 1
+  },
+  {
+   "text": "4. Fire-fighting measures",
+   "level": 1
+  },
+  {
+   "text": "5. Handling, storage, and physical properties",
+   "level": 1
+  },
+  {
+   "text": "6. Accidental release measures",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "P210 Keep away from heat, hot surfaces, sparks, open flames, and other ignition sources. No smoking.",
+   "label": null
+  },
+  {
+   "text": "P233 Keep container tightly closed when not in active use.",
+   "label": null
+  },
+  {
+   "text": "P240 Ground and bond container and receiving equipment during bulk transfer operations.",
+   "label": null
+  },
+  {
+   "text": "P261 Avoid breathing mist, vapors, or spray generated during pressurized cleaning.",
+   "label": null
+  },
+  {
+   "text": "P280 Wear nitrile chemical-resistant gloves, protective clothing, and splash-proof eye protection.",
+   "label": null
+  },
+  {
+   "text": "P301+P310 IF SWALLOWED: Immediately call a poison center or physician. Do NOT induce vomiting.",
+   "label": null
+  },
+  {
+   "text": "P303+P361+P353 IF ON SKIN (or hair): Take off immediately all contaminated clothing and rinse skin with water.",
+   "label": null
+  },
+  {
+   "text": "P305+P351+P338 IF IN EYES: Rinse cautiously with water for several minutes; remove contact lenses if present and easy to do.",
+   "label": null
+  },
+  {
+   "text": "P370+P378 In case of fire: Use dry chemical powder, carbon dioxide, or alcohol-resistant foam to extinguish.",
+   "label": null
+  },
+  {
+   "text": "P403+P235 Store in a well-ventilated place and keep cool away from direct sunlight.",
+   "label": null
+  },
+  {
+   "text": "P501 Dispose of contents and empty containers through a licensed hazardous waste contractor.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: GHS Hazard Classification Summary",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Hazard class",
+     "Category",
+     "Statement"
+    ],
+    [
+     "Flammable liquids",
+     "Category 3",
+     "H226: Flammable liquid and vapor."
+    ],
+    [
+     "Aspiration hazard",
+     "Category 1",
+     "H304: May be fatal if swallowed and enters airways."
+    ],
+    [
+     "Skin corrosion/irritation",
+     "Category 2",
+     "H315: Causes skin irritation."
+    ],
+    [
+     "Serious eye damage/irritation",
+     "Category 2A",
+     "H319: Causes serious eye irritation."
+    ],
+    [
+     "Skin sensitization",
+     "Category 1",
+     "H317: May cause an allergic skin reaction."
+    ],
+    [
+     "Specific target organ toxicity (single exposure)",
+     "Category 3",
+     "H336: May cause drowsiness or dizziness."
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}
