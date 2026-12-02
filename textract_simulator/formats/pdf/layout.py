@@ -21,7 +21,8 @@ SNAP = 2.5          # rulings closer than this (pt) are one line
 JOIN = 4.0          # collinear ruling pieces this close join up, and a line ending this close to another touches it
                     # (Word draws some cell borders as pieces with 2.9 pt gaps that start 2.7 pt off the row line)
 PAGE_NO = re.compile(r"^\s*(page\s+)?\d{1,4}(\s*(of|/)\s*\d{1,4})?\s*$|^\s*-\s*\d{1,4}\s*-\s*$", re.I)
-NUM_LABEL = re.compile(r"^(\(?\d{1,3}[.)]|\d{1,3}(\.\d{1,3})+\.?|\(?[a-zA-Z][.)]|\([ivxlcdm]{1,6}\)|[ivxlcdm]{1,6}\.)$")
+NUM_LABEL = re.compile(r"^(\(?\d{1,3}[.)]|\d{1,3}(\.\d{1,3})+\.?|\(?[a-zA-Z][.)]|\([ivxlcdm]{1,6}\)|[ivxlcdm]{1,6}\.|"
+                       r"\([IVXLCDM]{1,6}\)|[IVXLCDM]{1,6}\.)$")
 CAPTION = re.compile(r"^(table|figure|exhibit|chart)\s+\d+", re.I)
 NOTE = re.compile(r"^(sources?|notes?)\s*:", re.I)
 BLANK = re.compile(r"_{3,}")       # a fill-in blank ("____" in a sign-off table is 4 long)
@@ -168,7 +169,7 @@ def _line(seg: _Seg) -> _LineOut:
         up, down = _ink(w.text, f)
         words.append(_WordOut(w.text, w.x0, w.top, w.x1 - w.x0, w.bottom - w.top, ink=(w.base - up, up + down)))
     out = _LineOut(words)
-    out.marks = list(seg.marks)
+    out.marks = [(m[0], m[1], m[2] - m[0], m[3] - m[1]) for m in seg.marks]     # (x, y, w, h), as core expects
     seg.out = out
     return out
 
@@ -601,7 +602,8 @@ class _PdfLayout:
         # by position alone only on a single page or page 1 (real headers on single pages end above 7.5% of the page,
         # titles below it); on later pages a line at the top is a heading or list item that moved there
         if len(self.src) == 1 or p.idx == 0:
-            if band == "head" and s.bottom <= 0.075 * p.height:
+            # a large line up there is the document's title (ReportLab sets a 15 pt title at 6.9% of the page)
+            if band == "head" and s.bottom <= 0.075 * p.height and s.size < 1.15 * self.body_size:
                 return "head"
             if band == "foot" and s.top >= 0.93 * p.height:
                 return "foot"
@@ -719,9 +721,11 @@ class _PdfLayout:
                         c.header = True
         page.tables.append(to)
         texts = " ".join(w.text for w in words)
-        form = bool(BLANK.search(texts))
+        # a signature table: two columns with blanks to fill in; one with three or more labelled columns ("Role |
+        # Approver Name | Signature | Date") is an ordinary table with a header row in real output (2 of 2)
+        form = bool(BLANK.search(texts)) and len(g.xs) - 1 <= 2
         if form:
-            # a signature table has no column header row in real output (2 of 2), even with a bold first row
+            # a two-column signature table has no column header row in real output, even with a bold first row (7 of 9)
             for c in cells:
                 c.bold = c.shaded = False
         return {"grid": g, "out": to, "lines": lines, "form": form, "page": page,

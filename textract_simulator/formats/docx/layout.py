@@ -905,8 +905,8 @@ class _Layout:
                     cw = tm.xs[min(o.c + o.cs, len(tm.xs) - 1)] - tm.xs[o.c]
                     ch = sum(tm.row_h[frag[j][0]] for j in range(fi, min(fi + n, len(frag))))
                     # a signature/form table has a column header row in real output only when Word repeats its first
-                    # row as a header (1 of 1) or that row names the parties (company names, 1 of 1); a bold or
-                    # shaded first row alone is not one (0 of 4)
+                    # row as a header (1 of 1) or that row names the parties (company names, 1 of 1); in a two-column
+                    # one a bold or shaded first row alone is not one (0 of 4)
                     plain = tbl.form and not party_head
                     cell = _CellOut(cx, y, cw, ch, fi, n, tbl.rows[r].header, o,
                                     bold=_all_bold(o) and not plain, shaded=o.cell.shaded and not plain)

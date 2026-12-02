@@ -11,7 +11,8 @@ from typing import Optional
 CHECK_GLYPHS = {"☐": False, "☑": True, "☒": True}
 # bullet glyphs of list labels; Word's PDFs print Symbol-font bullets as private-use U+F0B7 / U+F0A7
 BULLETS = frozenset("•▪●◦‣⁃∙■□‧")
-WEAK_BULLETS = frozenset("·")   # a middle dot is a bullet only where a LINE starts (PyMuPDF's Base-14 "•")
+WEAK_BULLETS = frozenset("·–-")   # a middle dot or a dash is a bullet only where a LINE starts (PyMuPDF's
+#                                        Base-14 "•"; ReportLab second-level "–" items)
 _SUBSET = re.compile(r"^[A-Z]{6}\+")
 _LIGATURES = str.maketrans({"ﬀ": "ff", "ﬁ": "fi", "ﬂ": "fl", "ﬃ": "ffi", "ﬄ": "ffl",
                             "ﬅ": "st", "ﬆ": "st"})
@@ -312,8 +313,9 @@ def _checkbox_outlines(rounded: list) -> list:
         colour = r[4]
         if colour is not None and not _white(colour) and not _grey(colour):
             g[4] = True
-    # real Textract boxes a Chrome checkbox inside its rounded outline: 8.4 pt for a 9.7 pt outline (32 of 32)
-    return [(g[0] + 0.65, g[1] + 0.65, g[2] - 0.65, g[3] - 0.65, g[4]) for g in groups]
+    # real Textract boxes a Chrome checkbox inside its rounded outline, by a varying margin: 8.4 pt for a 9.7 pt outline
+    # (clinic form, 32 of 32), 9.6 pt for a 9.8 pt one (hotel folio, 3 of 3); 0.3 pt in from each side fits both
+    return [(g[0] + 0.3, g[1] + 0.3, g[2] - 0.3, g[3] - 0.3, g[4]) for g in groups]
 
 
 def _grey(colour) -> bool:

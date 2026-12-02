@@ -726,7 +726,8 @@ class _Reader:
             rows.append(_TRow(cells, _flag(_find(trpr, "w:tblHeader")), _num(_val(_find(trpr, "w:gridBefore"))),
                               _num(_val(_find(trpr, "w:gridAfter"))), height))
         cell_paras = [p for row in rows for c in row.cells for p in c.content if isinstance(p, _Para)]
-        form = any(_BLANK.search(p.text()) for p in cell_paras)
+        # a signature table has two columns; with three or more labelled columns it is an ordinary table (2 of 2)
+        form = any(_BLANK.search(p.text()) for p in cell_paras) and len(grid) <= 2
         if form:
             # a signature table: real Textract lays it out as section headers plus one key/value block, not a table
             for p in cell_paras:
