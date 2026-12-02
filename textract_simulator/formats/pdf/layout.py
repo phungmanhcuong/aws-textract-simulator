@@ -27,6 +27,7 @@ CAPTION = re.compile(r"^(table|figure|exhibit|chart)\s+\d+", re.I)
 NOTE = re.compile(r"^(sources?|notes?)\s*:", re.I)
 BLANK = re.compile(r"_{3,}")       # a fill-in blank ("____" in a sign-off table is 4 long)
 LABEL = re.compile(r"^\s*([^:\n]{1,40}?)\s*:")
+LEADER = re.compile(r"[.\u00b7\u2026]{4,}$")   # a dot leader, alone or glued to the word before it
 CONTACT = re.compile(r"\S@\S|\b(tel|phone|fax|e-?mail|www)\b|\(?\+?\d{1,3}\)?[\s.-]?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}"
                      r"|\b\d{1,6}\s+\w.*\b(street|st|avenue|ave|boulevard|blvd|road|rd|parkway|pkwy|drive|dr|lane|way|"
                      r"suite|plaza|square)\b", re.I)
@@ -44,6 +45,7 @@ class _Seg:
     words: list                                     # PdfWord, left to right
     marks: list = field(default_factory=list)       # (x0, top, x1, bottom) of bullets and "____" runs
     bullet: bool = False
+    leader: float = 0.0                             # the LINE follows a dot leader on its row: where the leader ends
     out: Optional[_LineOut] = None
 
     @property
@@ -133,12 +135,33 @@ def _segments(row: list) -> list:
     segs: list = []
     cur: Optional[_Seg] = None
     pending_bullet = None
-    last_end, last_size = None, 0.0
+    last_end, last_size, after_leader = None, 0.0, 0.0
     for w in row:
         if w.text and (all(c in BULLETS for c in w.text) or w.text in WEAK_BULLETS and
                        (last_end is None or w.x0 - last_end > GAP * w.size)):
             pending_bullet = (w.x0, w.top, w.x1, w.bottom)
             last_end = None
+            continue
+        lead = LEADER.search(w.text)
+        if lead:
+            lead_end = w.x1
+            # dot leaders ("Widget A ........ $12.00") are not WORDs in real output; they separate LINEs
+            if lead.start() > 0:
+                head = w.text[:lead.start()]
+                frac = len(head) / len(w.text)
+                w = PdfWord(head, w.x0, w.x0 + (w.x1 - w.x0) * frac, w.top, w.bottom, w.base, w.size, w.font, w.bold,
+                            w.italic)
+            else:
+                last_end, cur, after_leader = None, None, lead_end
+                continue
+            kind, text = reading_kind(w.text)
+            if kind == "w":
+                if cur is None or pending_bullet is not None or last_end is None \
+                        or w.x0 - last_end > GAP * max(w.size, last_size):
+                    cur = _Seg([])
+                    segs.append(cur)
+                cur.words.append(PdfWord(text, w.x0, w.x1, w.top, w.bottom, w.base, w.size, w.font, w.bold, w.italic))
+            last_end, cur, after_leader = None, None, lead_end
             continue
         kind, text = reading_kind(w.text)
         if kind == "sep":
@@ -149,9 +172,10 @@ def _segments(row: list) -> list:
             if cur is not None:
                 cur.marks.append((w.x0, w.top, w.x1, w.bottom))
             continue
-        if (cur is None or pending_bullet is not None or last_end is None
+        if (cur is None or pending_bullet is not None or last_end is None or w.brk
                 or w.x0 - last_end > GAP * max(w.size, last_size)):
             cur = _Seg([])
+            cur.leader, after_leader = after_leader, 0.0
             segs.append(cur)
             if pending_bullet is not None:
                 cur.marks.append(pending_bullet)
@@ -175,6 +199,53 @@ def _line(seg: _Seg) -> _LineOut:
 
 
 # ----------------------------------------------------------------------------------------------- tables
+def _column_breaks(pg: PdfPage):
+    """Text columns: an empty vertical strip (6 pt or wider) that runs through at least 8 rows with text on both sides
+    of it, and that no more than 1 in 10 of those rows prints across, is a column gutter; a gap between two words that
+    crosses it always starts a new LINE (real Textract splits a two-column page at its 12 pt gutter)."""
+    rows = _rows(pg.words)
+    width = int(pg.width) + 1
+    both, inside = [0] * width, [0] * width
+    for row in rows:
+        lo, hi = int(min(w.x0 for w in row)), int(max(w.x1 for w in row))
+        covered = [False] * width
+        for w in row:
+            for x in range(max(0, int(w.x0)), min(width, int(w.x1) + 1)):
+                covered[x] = True
+        for x in range(max(0, lo), min(width, hi + 1)):
+            both[x] += 1
+            inside[x] += covered[x]
+    strips, start = [], None
+    for x in range(width):
+        free = both[x] >= 8 and inside[x] <= 0.1 * both[x]
+        if free and start is None:
+            start = x
+        elif not free and start is not None:
+            if x - start >= 6:
+                strips.append((start, x))
+            start = None
+    if not strips:
+        return
+
+    def prose(ws: list) -> bool:          # continuous text: no gap wider than two letters, a quarter page wide
+        return len(ws) >= 3 and ws[-1].x1 - ws[0].x0 >= 0.25 * pg.width and \
+            all(b.x0 - a.x1 <= 2.0 * a.size for a, b in zip(ws, ws[1:]))
+
+    def text_columns(s0, s1) -> bool:     # rows with running text on both sides of the strip
+        n = 0
+        for row in rows:
+            left = [w for w in row if w.x1 <= (s0 + s1) / 2]
+            right = [w for w in row if w.x0 >= (s0 + s1) / 2]
+            n += prose(left) and prose(right)
+        return n >= 8
+
+    strips = [st for st in strips if text_columns(*st)]
+    for row in rows:
+        for a, b in zip(row, row[1:]):
+            if any(a.x1 < (s0 + s1) / 2 < b.x0 for s0, s1 in strips):
+                b.brk = True
+
+
 def _merge(segs: list, horizontal: bool) -> list:
     out: list = []
     for s in sorted(segs, key=lambda s: s.pos):
@@ -325,7 +396,8 @@ def _gutter_xs(segs: list, starts: list, left: float, right: float) -> list:
         cols[k].append(s)
     xs = [left]
     for k in range(1, len(starts)):
-        a = max((s.x1 for s in cols[k - 1]), default=None)
+        # dot leaders belong to the cell on their left (real Textract ends that cell where the leader ends)
+        a = max([s.x1 for s in cols[k - 1]] + [s.leader for s in cols[k] if s.leader], default=None)
         b = min((s.x0 for s in cols[k]), default=starts[k])
         xs.append((a + b) / 2 if a is not None and a < b else starts[k] - 2.0)
     return xs + [right]
@@ -422,6 +494,9 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
     cand = []
     for row in rows:
         segs = _segments(row)
+        # "Requested by: ........ Jane Doe": a form field; real Textract splits the LINEs but makes no table
+        if any(b.leader and a.text.rstrip().endswith(":") for a, b in zip(segs, segs[1:])):
+            segs = segs[:1]
         cand.append((row, segs))
     grids, i, done = [], 0, 0
     while i < len(cand):
@@ -435,15 +510,29 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
         def col_of(s) -> Optional[int]:
             return next((k for k, (c0, c1) in enumerate(cols) if abs(s.x0 - c0) <= 4.0 or abs(s.x1 - c1) <= 4.0), None)
 
+        def section(s) -> bool:
+            # a bold one-LINE row at the first column ("Fasteners") between rows of the table: a merged section row
+            return s.bold and abs(s.x0 - cols[0][0]) <= 4.0 and len(s.words) <= 6 and not s.bullet
+
+        def fits(r_a, r_b) -> bool:
+            return 0 < min(w.base for w in r_b) - max(w.base for w in r_a) <= 3.2 * max(w.size for w in r_b)
+
+        def matches(ss) -> bool:
+            shared = sum(col_of(s) is not None for s in ss)
+            return len(ss) >= 2 and shared >= 2 and shared >= len(ss) - 1
+
+        spanning: set = set()                       # ids of section-row LINEs (merged across the table)
         j = i + 1
         while j < len(cand):
             r2, s2 = cand[j]
             prev = block[-1][0]
-            pitch = min(w.base for w in r2) - max(w.base for w in prev)
-            if len(s2) < 2 or pitch > 3.2 * max(w.size for w in r2):
-                break
-            shared = sum(col_of(s) is not None for s in s2)
-            if shared < 2 or shared < len(s2) - 1:
+            if len(s2) == 1 and section(s2[0]) and j + 1 < len(cand) and fits(prev, r2) \
+                    and fits(r2, cand[j + 1][0]) and matches(cand[j + 1][1]):
+                spanning.add(id(s2[0]))
+                block.append((r2, s2))
+                j += 1
+                continue
+            if not fits(prev, r2) or not matches(s2):
                 break
             cols += [(s.x0, s.x1) for s in s2 if col_of(s) is None]
             block.append((r2, s2))
@@ -452,13 +541,18 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
             members = collections.defaultdict(list)
             for _, ss in block:
                 for s in ss:
-                    members[col_of(s)].append(s)
+                    if id(s) not in spanning:
+                        members[col_of(s)].append(s)
             # a header row above, aligned differently (left-aligned headers over right-aligned figures): its LINEs
-            # fall into the columns in order, each starting after the previous column's text ends
-            if i > 0 and i - 1 >= done:
-                hrow, hsegs = cand[i - 1]
+            # fall into the columns in order, each starting after the previous column's text ends; a section row may
+            # sit between the header and the first data row
+            up, pre = i - 1, None
+            if up >= done and up >= 1 and len(cand[up][1]) == 1 and section(cand[up][1][0]) and fits(cand[up][0], row):
+                pre, up = cand[up], up - 1
+            if up >= 0 and up >= done:
+                hrow, hsegs = cand[up]
                 spans = sorted((min(s.x0 for s in v), max(s.x1 for s in v), k) for k, v in members.items())
-                gap = min(w.base for w in row) - max(w.base for w in hrow)
+                gap = min(w.base for w in (pre[0] if pre else row)) - max(w.base for w in hrow)
                 if (max(2, len(spans) - 1) <= len(hsegs) <= len(spans) and not any(s.bullet for s in hsegs)
                         and 0 < gap <= 4.5 * max(w.size for w in row)):
                     picked, ok = [], True
@@ -472,11 +566,30 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
                     if ok:
                         for s, k in zip(hsegs, picked):
                             members[spans[k][2]].append(s)
+                        if pre is not None:
+                            spanning.add(id(pre[1][0]))
+                            block.insert(0, pre)
                         block.insert(0, (hrow, hsegs))
             # column starts: the leftmost edge of each column's LINEs (left-aligned ones share it anyway)
             starts = sorted(min(s.x0 for s in v) for v in members.values())
             if any(b - a <= 4.0 for a, b in zip(starts, starts[1:])):
                 starts = _cluster([s.x0 for _, ss in block for s in ss], 4.0)
+            # an empty strip through every row is a column gap even when it is narrower than the gap that splits a
+            # LINE ("600 In Stock": 12 pt between a right-aligned figure and the next column's text)
+            bw = [w for _, ss in block for s in ss if id(s) not in spanning for w in s.words]
+            size = statistics.median(w.size for w in bw)
+            cover: list = []
+            for a, b in sorted((w.x0, w.x1) for w in bw):
+                if cover and a <= cover[-1][1] + 0.5:
+                    cover[-1][1] = max(cover[-1][1], b)
+                else:
+                    cover.append([a, b])
+            segs_blk = [s for _, ss in block for s in ss if id(s) not in spanning]
+            for (_, a1), (b0, _) in zip(cover, cover[1:]):
+                if b0 - a1 >= max(6.0, 0.8 * size) and not any(a1 - 4.0 <= st <= b0 + 4.0 for st in starts) \
+                        and any(s.x0 < a1 and s.x1 > b0 for s in segs_blk):
+                    starts.append(b0)
+            starts.sort()
             # two columns of running text are not a table: some column must hold short cells
             widths = [sorted(s.x1 - s.x0 for s in v) for v in members.values()]
             short = any(v[len(v) // 2] < 0.3 * pg.width for v in widths)
@@ -491,14 +604,20 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
             if len(starts) >= 2 and short:
                 top = min(w.top for r, _ in block for w in r) - 2.0
                 bottom = max(w.bottom for r, _ in block for w in r) + 2.0
-                segs_all = [s for _, ss in block for s in ss]
+                segs_all = [s for _, ss in block for s in ss if id(s) not in spanning]
                 xs = _gutter_xs(segs_all, starts, starts[0] - 2.0, max(s.x1 for s in segs_all) + 2.0)
                 ys = [top]
                 for (r1, _), (r2, _) in zip(block, block[1:]):
                     ys.append((max(w.bottom for w in r1) + min(w.top for w in r2)) / 2)
                 ys.append(bottom)
                 xs, ys = _snap_to_rules(xs, ys, block, pg)
-                regions = [(r, r + 1, c, c + 1) for r in range(len(ys) - 1) for c in range(len(xs) - 1)]
+                nc = len(xs) - 1
+                regions = []
+                for r, (_, ss) in enumerate(block):
+                    if len(ss) == 1 and id(ss[0]) in spanning:
+                        regions.append((r, r + 1, 0, nc))
+                    else:
+                        regions += [(r, r + 1, c, c + 1) for c in range(nc)]
                 g = _Grid(xs, ys, regions, pg.idx)
                 if not any(_overlap(g.box, t.box) for t in taken):
                     grids.append(g)
@@ -611,6 +730,8 @@ class _PdfLayout:
 
     # build ------------------------------------------------------------------------------------
     def run(self) -> list:
+        for p in self.src:
+            _column_breaks(p)
         repeats = self._zone_keys()
         self.letter_tops = self._letterhead()
         prev_grid = None
@@ -618,6 +739,10 @@ class _PdfLayout:
             page = _Page(p.idx, _Sect(p.width, p.height), p.idx + 1, 0, p.idx == 0)
             self.pages.append(page)
             ruled = _grids(p)
+            # a box with only an outer border (and rules between rows) whose text stands in aligned columns is a
+            # borderless table inside a frame: real Textract reads its columns from the text
+            ruled = [g for g in ruled if len(g.xs) > 2 or
+                     not _aligned_grids(_rows([w for w in p.words if _inside(w, g.box)]), p, [])]
             ruled += [g for g in _fill_grids(p) if not any(_overlap(g.box, r.box) for r in ruled)]
             ruled += _band_grids(p, ruled)
             rest = [w for w in p.words if not any(_inside(w, g.box) for g in ruled)]

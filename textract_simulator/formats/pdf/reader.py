@@ -30,6 +30,7 @@ class PdfWord:
     font: str           # font name without the subset prefix, e.g. "Calibri-Bold"
     bold: bool
     italic: bool
+    brk: bool = False   # starts a new LINE: the gap before it crosses a column gutter
 
     @property
     def cy(self) -> float:
