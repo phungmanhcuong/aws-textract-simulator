@@ -1,0 +1,332 @@
+{
+ "document": "inspection_report.docx",
+ "headings": [
+  {
+   "text": "Quarterly Facility Safety Inspection Report",
+   "level": 0
+  },
+  {
+   "text": "Inspection Scope and Summary",
+   "level": 1
+  },
+  {
+   "text": "Inspection Checklist",
+   "level": 1
+  },
+  {
+   "text": "Detailed Inspection Findings",
+   "level": 1
+  },
+  {
+   "text": "Corrective Action Plan",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": "Table 1: Facility Safety Inspection Checklist",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Item",
+     "Pass",
+     "Fail",
+     "N/A"
+    ],
+    [
+     "Emergency exit doors unobstructed and illuminated signage functional",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Portable fire extinguishers mounted, sealed, and within annual inspection date",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Main electrical panels maintain 36-inch front clearance",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Flammable liquids stored in self-closing UL-listed safety cabinets",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Emergency eyewash and shower stations flushed and weekly log current",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Forklift daily pre-shift inspection logs completed for active fleet",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Loading dock wheel chocks and dock locks deployed during trailer loading",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Pallet racking load-capacity placards visible on all storage bays",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Personal protective equipment (high-vis vests, safety footwear) worn in yard",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Spill containment kits stocked and positioned near battery charging bay",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Compressed gas cylinders chained upright with valve caps installed",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Rooftop ammonia refrigeration leak detectors calibrated",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 2: Required Corrective Actions",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Finding",
+     "Action",
+     "Owner",
+     "Due"
+    ],
+    [
+     "Blocked clearance at panel EP-4B",
+     "Relocate staged pallets, paint 36-inch yellow hatch floor zone, and brief shift leads.",
+     "R. Henderson (Warehouse Mgr)",
+     "Sep 25, 2026"
+    ],
+    [
+     "Overdue eyewash log at EW-02",
+     "Assign weekly flush checks to Monday preventive maintenance route with supervisor sign-off.",
+     "L. Kowalski (Facilities Lead)",
+     "Sep 29, 2026"
+    ],
+    [
+     "Missing rack capacity placards (C-14 to C-18)",
+     "Obtain engineering load ratings from rack vendor and bolt aluminum placards to end frames.",
+     "D. Ramirez (Site Engineer)",
+     "Oct 9, 2026"
+    ],
+    [
+     "Unsecured LPG cylinders at south cage",
+     "Transfer cylinders into locked cage, install replacement strap latches, and audit nightly.",
+     "R. Henderson (Warehouse Mgr)",
+     "Sep 24, 2026"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  }
+ ]
+}

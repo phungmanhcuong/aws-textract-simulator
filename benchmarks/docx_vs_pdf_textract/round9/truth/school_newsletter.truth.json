@@ -1,0 +1,134 @@
+{
+ "document": "school_newsletter.pdf",
+ "headings": [
+  {
+   "text": "Autumn Term Highlights & Winter Preview",
+   "level": 0
+  },
+  {
+   "text": "Principal's Message",
+   "level": 1
+  },
+  {
+   "text": "STEM Fair Winners Announced",
+   "level": 1
+  },
+  {
+   "text": "Library Book Drive Results",
+   "level": 1
+  },
+  {
+   "text": "Winter Athletics Registration",
+   "level": 1
+  },
+  {
+   "text": "Upcoming School Events",
+   "level": 1
+  },
+  {
+   "text": "Music Conservatory Concert",
+   "level": 1
+  },
+  {
+   "text": "Cafeteria Menu Updates",
+   "level": 1
+  },
+  {
+   "text": "Parent-Teacher Conferences",
+   "level": 1
+  },
+  {
+   "text": "Important Reminders",
+   "level": 1
+  },
+  {
+   "text": "Debate & Model UN Highlights",
+   "level": 1
+  },
+  {
+   "text": "Campus Volunteer Opportunities",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Label all winter coats, fleece pullovers, and lunch boxes clearly with your student's full name.",
+   "label": null
+  },
+  {
+   "text": "Morning drop-off lanes close promptly at 8:15 AM; late arrivals must sign in at the Main Office.",
+   "label": null
+  },
+  {
+   "text": "Submit absence or early-pickup notices before 9:00 AM through the attendance desk.",
+   "label": null
+  },
+  {
+   "text": "Update emergency contact phone numbers and authorized pickup lists in the Family Portal.",
+   "label": null
+  },
+  {
+   "text": "Return overdue library materials before November 24 to clear accounts ahead of term close.",
+   "label": null
+  },
+  {
+   "text": "Check local weather alerts by 6:15 AM on snow days for delayed-opening announcements.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": "November and December 2025 Campus Schedule",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Event",
+     "Time"
+    ],
+    [
+     "November 11, 2025",
+     "Veterans Day Assembly — Main Auditorium",
+     "9:00 AM – 10:15 AM"
+    ],
+    [
+     "November 14, 2025",
+     "Winter Athletics Registration Closes",
+     "5:00 PM"
+    ],
+    [
+     "November 18, 2025",
+     "Parent-Teacher Conferences (Evening Session)",
+     "4:30 PM – 8:00 PM"
+    ],
+    [
+     "November 20, 2025",
+     "Middle School Robotics Scrimmage",
+     "3:30 PM – 6:00 PM"
+    ],
+    [
+     "November 25, 2025",
+     "Early Dismissal for Thanksgiving Recess",
+     "12:15 PM"
+    ],
+    [
+     "December 4, 2025",
+     "Winter Chamber & Choral Concert",
+     "7:00 PM – 8:45 PM"
+    ],
+    [
+     "December 12, 2025",
+     "First Trimester Report Cards Published",
+     "3:00 PM"
+    ],
+    [
+     "December 19, 2025",
+     "All-School Winter Assembly & Term Close",
+     "10:30 AM – 12:00 PM"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

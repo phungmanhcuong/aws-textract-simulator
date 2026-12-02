@@ -1,0 +1,50 @@
+{
+ "document": "donor_acknowledgement.docx",
+ "headings": [
+  {
+   "text": "Charitable Gift Acknowledgement and Tax Receipt",
+   "level": 0
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Fund",
+     "Amount",
+     "Receipt No."
+    ],
+    [
+     "February 18, 2026",
+     "Youth Literacy & Library Fund",
+     "$1,500.00",
+     "CVCF-2026-0142"
+    ],
+    [
+     "June 9, 2026",
+     "Emergency Housing Assistance Fund",
+     "$750.00",
+     "CVCF-2026-0519"
+    ],
+    [
+     "October 12, 2026",
+     "Annual Community Impact Endowment",
+     "$2,000.00",
+     "CVCF-2026-0884"
+    ],
+    [
+     "Total",
+     "",
+     "$4,250.00",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

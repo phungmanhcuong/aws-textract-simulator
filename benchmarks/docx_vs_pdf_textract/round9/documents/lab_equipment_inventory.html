@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Analytical Laboratory Equipment &amp; Calibration Inventory</title>
+<style>
+@page {
+  size: A4 landscape;
+  margin: 12mm 12mm 14mm 12mm;
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 7.5pt;
+    color: #555555;
+  }
+}
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body {
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.38;
+  color: #1f2937;
+  margin: 0;
+}
+h1 {
+  font-size: 14.5pt;
+  color: #111827;
+  margin: 0 0 4px 0;
+}
+.meta-line {
+  font-size: 8.2pt;
+  color: #4b5563;
+  margin: 0 0 10px 0;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid #334155;
+}
+p.caption {
+  font-size: 8.5pt;
+  font-weight: bold;
+  color: #1e293b;
+  margin: 4px 0 5px 0;
+}
+table.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8pt;
+  line-height: 1.35;
+}
+table.inventory-table thead {
+  display: table-header-group;
+}
+table.inventory-table tr {
+  break-inside: avoid;
+}
+table.inventory-table th,
+table.inventory-table td {
+  border: 1px solid #cbd5e1;
+  padding: 5.5px 6px;
+  text-align: left;
+  vertical-align: middle;
+}
+table.inventory-table th {
+  background-color: #1e293b;
+  color: #ffffff;
+  font-weight: bold;
+  white-space: nowrap;
+}
+table.inventory-table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+table.inventory-table td.nowrap {
+  white-space: nowrap;
+}
+table.inventory-table td.status-cell {
+  text-align: center;
+  white-space: nowrap;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-size: 7.5pt;
+  font-weight: bold;
+}
+.badge-active {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+.badge-due-soon {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+.badge-overdue {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+.badge-maintenance {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+.badge-retired {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+h2 {
+  font-size: 10.5pt;
+  color: #1e293b;
+  margin: 14px 0 4px 0;
+  break-after: avoid;
+}
+.summary-text {
+  font-size: 8.2pt;
+  margin: 0;
+}
+</style>
+</head>
+<body>
+<h1>Analytical Laboratory Equipment &amp; Calibration Inventory</h1>
+<p class="meta-line">Facility: Meridian BioSciences Quality Control Labs | Audit Cycle: Q4 2025 | Controlled Assets: 35 | ISO/IEC 17025 Register</p>
+<p class="caption">Table 1: Master Laboratory Instrumentation Register (35 Assets)</p>
+<table class="inventory-table">
+<thead>
+<tr>
+<th>Asset ID</th>
+<th>Equipment</th>
+<th>Manufacturer</th>
+<th>Model</th>
+<th>Location</th>
+<th>Calibrated</th>
+<th>Next due</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nowrap">LAB-0101</td>
+<td>HPLC Chromatography System</td>
+<td>Agilent Technologies</td>
+<td>1260 Infinity II</td>
+<td class="nowrap">Bldg B — Rm 204</td>
+<td class="nowrap">2025-06-12</td>
+<td class="nowrap">2025-12-12</td>
+<td class="status-cell"><span class="badge badge-due-soon">Due Soon</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0102</td>
+<td>Triple Quadrupole LC-MS/MS</td>
+<td>Waters Corporation</td>
+<td>Xevo TQ-S micro</td>
+<td class="nowrap">Bldg B — Rm 204</td>
+<td class="nowrap">2025-08-18</td>
+<td class="nowrap">2026-02-18</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0103</td>
+<td>Gas Chromatograph Mass Spectrometer</td>
+<td>Shimadzu</td>
+<td>GCMS-QP2020 NX</td>
+<td class="nowrap">Bldg B — Rm 206</td>
+<td class="nowrap">2025-04-03</td>
+<td class="nowrap">2025-10-03</td>
+<td class="status-cell"><span class="badge badge-overdue">Overdue</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0104</td>
+<td>FTIR Infrared Spectrometer</td>
+<td>Thermo Fisher Scientific</td>
+<td>Nicolet iS20</td>
+<td class="nowrap">Bldg B — Rm 208</td>
+<td class="nowrap">2025-09-10</td>
+<td class="nowrap">2026-03-10</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0105</td>
+<td>Analytical Microbalance (0.01 mg)</td>
+<td>Mettler Toledo</td>
+<td>XPR205</td>
+<td class="nowrap">Bldg B — Rm 201</td>
+<td class="nowrap">2025-10-01</td>
+<td class="nowrap">2026-04-01</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0106</td>
+<td>Analytical Balance (0.1 mg)</td>
+<td>Sartorius</td>
+<td>Cubis II MCA224S</td>
+<td class="nowrap">Bldg B — Rm 201</td>
+<td class="nowrap">2025-06-20</td>
+<td class="nowrap">2025-12-20</td>
+<td class="status-cell"><span class="badge badge-due-soon">Due Soon</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0107</td>
+<td>UV-Vis Dual-Beam Spectrophotometer</td>
+<td>PerkinElmer</td>
+<td>Lambda 365+</td>
+<td class="nowrap">Bldg B — Rm 208</td>
+<td class="nowrap">2025-07-14</td>
+<td class="nowrap">2026-01-14</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0108</td>
+<td>ICP-OES Optical Emission Spectrometer</td>
+<td>Agilent Technologies</td>
+<td>5800 VDV</td>
+<td class="nowrap">Bldg B — Rm 210</td>
+<td class="nowrap">2025-05-08</td>
+<td class="nowrap">2025-11-08</td>
+<td class="status-cell"><span class="badge badge-maintenance">Maintenance</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0109</td>
+<td>Karl Fischer Coulometric Titrator</td>
+<td>Metrohm</td>
+<td>917 Coulometer</td>
+<td class="nowrap">Bldg B — Rm 205</td>
+<td class="nowrap">2025-09-22</td>
+<td class="nowrap">2026-03-22</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0110</td>
+<td>Automated Potentiometric Titrator</td>
+<td>Mettler Toledo</td>
+<td>Excellence T7</td>
+<td class="nowrap">Bldg B — Rm 205</td>
+<td class="nowrap">2025-08-05</td>
+<td class="nowrap">2026-02-05</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0111</td>
+<td>Benchtop pH / Conductivity Meter #1</td>
+<td>Thermo Fisher Scientific</td>
+<td>Orion Star A215</td>
+<td class="nowrap">Bldg B — Rm 202</td>
+<td class="nowrap">2025-10-15</td>
+<td class="nowrap">2026-01-15</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0112</td>
+<td>Benchtop pH / Conductivity Meter #2</td>
+<td>Hach</td>
+<td>HQ4300 Multi</td>
+<td class="nowrap">Bldg B — Rm 202</td>
+<td class="nowrap">2025-07-01</td>
+<td class="nowrap">2025-10-01</td>
+<td class="status-cell"><span class="badge badge-overdue">Overdue</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0113</td>
+<td>Refrigerated High-Speed Centrifuge</td>
+<td>Eppendorf</td>
+<td>5910 Ri</td>
+<td class="nowrap">Bldg A — Rm 112</td>
+<td class="nowrap">2025-09-04</td>
+<td class="nowrap">2026-03-04</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0114</td>
+<td>Ultracentrifuge Floor Unit</td>
+<td>Beckman Coulter</td>
+<td>Optima XPN-90</td>
+<td class="nowrap">Bldg A — Rm 114</td>
+<td class="nowrap">2025-06-25</td>
+<td class="nowrap">2025-12-25</td>
+<td class="status-cell"><span class="badge badge-due-soon">Due Soon</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0115</td>
+<td>Steam Sterilizer Autoclave (120 L)</td>
+<td>Tuttnauer</td>
+<td>5075ELV-D</td>
+<td class="nowrap">Bldg A — Rm 118</td>
+<td class="nowrap">2025-08-29</td>
+<td class="nowrap">2026-02-28</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0116</td>
+<td>Ultrapure Water Purification System</td>
+<td>MilliporeSigma</td>
+<td>Milli-Q IQ 7000</td>
+<td class="nowrap">Bldg B — Rm 203</td>
+<td class="nowrap">2025-10-09</td>
+<td class="nowrap">2026-04-09</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0117</td>
+<td>Differential Scanning Calorimeter</td>
+<td>TA Instruments</td>
+<td>Discovery DSC 250</td>
+<td class="nowrap">Bldg C — Rm 302</td>
+<td class="nowrap">2025-07-19</td>
+<td class="nowrap">2026-01-19</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0118</td>
+<td>Thermogravimetric Analyzer</td>
+<td>TA Instruments</td>
+<td>Discovery TGA 550</td>
+<td class="nowrap">Bldg C — Rm 302</td>
+<td class="nowrap">2025-05-30</td>
+<td class="nowrap">2025-11-30</td>
+<td class="status-cell"><span class="badge badge-due-soon">Due Soon</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0119</td>
+<td>Rotary Viscometer &amp; Rheometer</td>
+<td>Anton Paar</td>
+<td>MCR 302e</td>
+<td class="nowrap">Bldg C — Rm 304</td>
+<td class="nowrap">2025-08-11</td>
+<td class="nowrap">2026-02-11</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0120</td>
+<td>Digital Density Meter</td>
+<td>Anton Paar</td>
+<td>DMA 4501</td>
+<td class="nowrap">Bldg C — Rm 304</td>
+<td class="nowrap">2025-09-16</td>
+<td class="nowrap">2026-03-16</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0121</td>
+<td>Benchtop NMR Spectrometer (60 MHz)</td>
+<td>Bruker</td>
+<td>Fourier 80</td>
+<td class="nowrap">Bldg C — Rm 306</td>
+<td class="nowrap">2025-04-28</td>
+<td class="nowrap">2025-10-28</td>
+<td class="status-cell"><span class="badge badge-maintenance">Maintenance</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0122</td>
+<td>Real-Time PCR Thermal Cycler</td>
+<td>Bio-Rad</td>
+<td>CFX Opus 96</td>
+<td class="nowrap">Bldg A — Rm 109</td>
+<td class="nowrap">2025-09-02</td>
+<td class="nowrap">2026-03-02</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0123</td>
+<td>Microplate Absorbance &amp; Fluorescence Reader</td>
+<td>BioTek</td>
+<td>Synergy H1</td>
+<td class="nowrap">Bldg A — Rm 109</td>
+<td class="nowrap">2025-07-24</td>
+<td class="nowrap">2026-01-24</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0124</td>
+<td>CO2 Incubator (170 L Jacketed)</td>
+<td>Memmert</td>
+<td>ICO150med</td>
+<td class="nowrap">Bldg A — Rm 110</td>
+<td class="nowrap">2025-06-15</td>
+<td class="nowrap">2025-12-15</td>
+<td class="status-cell"><span class="badge badge-due-soon">Due Soon</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0125</td>
+<td>Biosafety Cabinet Class II Type A2</td>
+<td>Labconco</td>
+<td>Purifier Logic+ 6ft</td>
+<td class="nowrap">Bldg A — Rm 110</td>
+<td class="nowrap">2025-08-08</td>
+<td class="nowrap">2026-02-08</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0126</td>
+<td>Stability Test Chamber (25 C / 60% RH)</td>
+<td>Binder</td>
+<td>KBF 720</td>
+<td class="nowrap">Bldg C — Rm 310</td>
+<td class="nowrap">2025-09-12</td>
+<td class="nowrap">2026-03-12</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0127</td>
+<td>Stability Test Chamber (40 C / 75% RH)</td>
+<td>Binder</td>
+<td>KBF 720</td>
+<td class="nowrap">Bldg C — Rm 310</td>
+<td class="nowrap">2025-09-12</td>
+<td class="nowrap">2026-03-12</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0128</td>
+<td>Vacuum Drying Oven</td>
+<td>Memmert</td>
+<td>VO49</td>
+<td class="nowrap">Bldg C — Rm 308</td>
+<td class="nowrap">2025-03-14</td>
+<td class="nowrap">2025-09-14</td>
+<td class="status-cell"><span class="badge badge-overdue">Overdue</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0129</td>
+<td>Orbital Incubator Shaker</td>
+<td>Eppendorf</td>
+<td>Innova S44i</td>
+<td class="nowrap">Bldg A — Rm 112</td>
+<td class="nowrap">2025-07-30</td>
+<td class="nowrap">2026-01-30</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0130</td>
+<td>Ion Chromatography System</td>
+<td>Thermo Fisher Scientific</td>
+<td>Dionex Integrion HPIC</td>
+<td class="nowrap">Bldg B — Rm 206</td>
+<td class="nowrap">2025-10-03</td>
+<td class="nowrap">2026-04-03</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0131</td>
+<td>Total Organic Carbon Analyzer</td>
+<td>Shimadzu</td>
+<td>TOC-L CPH</td>
+<td class="nowrap">Bldg B — Rm 203</td>
+<td class="nowrap">2025-08-21</td>
+<td class="nowrap">2026-02-21</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0132</td>
+<td>Dissolution Testing Apparatus (8-Vessel)</td>
+<td>Agilent Technologies</td>
+<td>708-DS</td>
+<td class="nowrap">Bldg C — Rm 305</td>
+<td class="nowrap">2025-06-28</td>
+<td class="nowrap">2025-12-28</td>
+<td class="status-cell"><span class="badge badge-due-soon">Due Soon</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0133</td>
+<td>Osmometer Freezing Point Analyzer</td>
+<td>Advanced Instruments</td>
+<td>OsmoPRO MAX</td>
+<td class="nowrap">Bldg A — Rm 115</td>
+<td class="nowrap">2025-09-25</td>
+<td class="nowrap">2026-03-25</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0134</td>
+<td>Precision Digital Reference Thermometer</td>
+<td>Fluke Calibration</td>
+<td>1524-156</td>
+<td class="nowrap">Bldg B — Rm 201</td>
+<td class="nowrap">2025-10-10</td>
+<td class="nowrap">2026-10-10</td>
+<td class="status-cell"><span class="badge badge-active">Active</span></td>
+</tr>
+<tr>
+<td class="nowrap">LAB-0135</td>
+<td>Legacy Flame Atomic Absorption Unit</td>
+<td>PerkinElmer</td>
+<td>AAnalyst 400</td>
+<td class="nowrap">Bldg C — Storage</td>
+<td class="nowrap">2024-02-11</td>
+<td class="nowrap">2024-08-11</td>
+<td class="status-cell"><span class="badge badge-retired">Retired</span></td>
+</tr>
+</tbody>
+</table>
+<h2>Calibration Compliance Summary</h2>
+<p class="summary-text">Of the 35 tracked instruments, 23 are Active and within calibration tolerance, 6 are Due Soon (scheduled within 60 days), 3 are Overdue and quarantined from GMP sample testing, 2 are undergoing scheduled vendor Maintenance, and 1 is Retired pending decommissioning sign-off.</p>
+</body>
+</html>

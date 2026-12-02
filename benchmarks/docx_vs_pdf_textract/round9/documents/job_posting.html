@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Senior Distributed Systems Engineer — Verve Robotics</title>
+<style>
+@page {
+  size: Letter;
+  margin: 0.65in 0.72in 0.7in 0.72in;
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.5pt;
+    color: #6b7280;
+  }
+}
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9.8pt;
+  line-height: 1.48;
+  color: #1f2937;
+  margin: 0;
+}
+.company-banner {
+  background-color: #0f2942;
+  color: #ffffff;
+  padding: 14px 18px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+.company-banner .brand-name {
+  font-size: 13pt;
+  font-weight: bold;
+  margin: 0 0 2px 0;
+}
+.company-banner .brand-sub {
+  font-size: 9pt;
+  color: #cbd5e1;
+  margin: 0;
+}
+h1 {
+  font-size: 18pt;
+  color: #111827;
+  margin: 0 0 12px 0;
+}
+.details-strip {
+  display: flex;
+  justify-content: space-between;
+  background-color: #f3f6fa;
+  border: 1px solid #d7e0ea;
+  border-radius: 4px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+}
+.detail-item {
+  flex: 1;
+  padding: 0 10px;
+  border-right: 1px solid #cbd5e1;
+}
+.detail-item:first-child {
+  padding-left: 2px;
+}
+.detail-item:last-child {
+  border-right: none;
+  padding-right: 2px;
+}
+.detail-label {
+  font-size: 8pt;
+  font-weight: bold;
+  color: #4b5563;
+  margin: 0 0 2px 0;
+}
+.detail-value {
+  font-size: 9.5pt;
+  font-weight: bold;
+  color: #0f2942;
+  margin: 0;
+}
+h2 {
+  font-size: 12pt;
+  color: #0f2942;
+  margin: 16px 0 6px 0;
+  border-bottom: 1px solid #dbe4ee;
+  padding-bottom: 3px;
+  break-after: avoid;
+}
+p {
+  margin: 0 0 8px 0;
+}
+ul, ol {
+  margin: 4px 0 10px 0;
+  padding-left: 22px;
+}
+li {
+  margin-bottom: 5px;
+}
+table.benefits-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 14px 0;
+  font-size: 9.3pt;
+}
+table.benefits-table thead {
+  display: table-header-group;
+}
+table.benefits-table tr {
+  break-inside: avoid;
+}
+table.benefits-table th,
+table.benefits-table td {
+  border: none;
+  padding: 7px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+table.benefits-table th {
+  background-color: #dce6f2;
+  color: #0f2942;
+  font-weight: bold;
+}
+table.benefits-table tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+table.benefits-table tbody tr:nth-child(even) {
+  background-color: #f4f7fb;
+}
+table.benefits-table td.benefit-name {
+  width: 30%;
+  font-weight: bold;
+  color: #111827;
+}
+.eeo-note {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 8.5pt;
+  color: #4b5563;
+}
+</style>
+</head>
+<body>
+<div class="company-banner">
+<p class="brand-name">Verve Robotics &amp; Automation Inc.</p>
+<p class="brand-sub">Careers — Autonomous Fleet Platform &amp; Core Infrastructure</p>
+</div>
+<h1>Senior Distributed Systems Engineer</h1>
+<div class="details-strip">
+<div class="detail-item">
+<p class="detail-label">Location</p>
+<p class="detail-value">Seattle, WA (Hybrid)</p>
+</div>
+<div class="detail-item">
+<p class="detail-label">Type</p>
+<p class="detail-value">Full-Time</p>
+</div>
+<div class="detail-item">
+<p class="detail-label">Salary</p>
+<p class="detail-value">$175,000 – $210,000 / yr</p>
+</div>
+<div class="detail-item">
+<p class="detail-label">Posted</p>
+<p class="detail-value">October 14, 2025</p>
+</div>
+</div>
+<h2>About the Role</h2>
+<p>Verve Robotics builds warehouse orchestration software that coordinates more than 14,000 autonomous mobile robots across fulfillment centers in North America and Europe. As a Senior Distributed Systems Engineer on our Fleet Control Platform team, you will architect low-latency routing, telemetry ingestion, and state-replication services that operate reliably under strict real-time constraints.</p>
+<p>You will partner closely with embedded robotics engineers, site reliability specialists, and product managers to take high-throughput backend systems from architectural design through multi-region production rollout.</p>
+<h2>Key Responsibilities</h2>
+<ul>
+<li>Design, implement, and maintain fault-tolerant distributed services handling over 120,000 robot telemetry events per second with sub-50 ms p99 latency.</li>
+<li>Lead architecture reviews for state synchronization, consensus protocols, and graceful degradation during intermittent warehouse network partitions.</li>
+<li>Build automated load-testing harnesses and fault-injection suites that simulate peak holiday fulfillment traffic before every major release.</li>
+<li>Collaborate with embedded firmware teams to evolve binary wire protocols and backward-compatible API contracts across heterogeneous robot fleets.</li>
+<li>Improve observability across microservices through structured logging, distributed tracing, and actionable SLO alerting dashboards.</li>
+<li>Mentor mid-level and junior engineers through constructive code reviews, design feedback, and pairing sessions.</li>
+<li>Participate in a balanced primary on-call rotation (one week every eight weeks) with compensated recovery time and blameless postmortems.</li>
+</ul>
+<h2>Requirements</h2>
+<ol>
+<li>Six or more years of professional software engineering experience building production distributed backend systems.</li>
+<li>Strong proficiency in Go, Rust, or Java, with deep familiarity with concurrency primitives, memory profiling, and network I/O.</li>
+<li>Demonstrated experience operating event-streaming platforms such as Apache Kafka, NATS, or Amazon Kinesis at high throughput.</li>
+<li>Hands-on expertise with relational and time-series datastores (PostgreSQL, ClickHouse, or TimescaleDB) including query optimization and partitioning.</li>
+<li>Proven track record diagnosing subtle production incidents involving distributed locks, clock skew, tail latency, or cascading retries.</li>
+<li>Clear written and verbal communication skills, including authoring concise technical design documents for cross-functional stakeholders.</li>
+</ol>
+<h2>Preferred Qualifications</h2>
+<ul>
+<li>Experience with Kubernetes operator development, Envoy proxies, or gRPC streaming architectures.</li>
+<li>Background in robotics, industrial IoT, logistics dispatch, or real-time geospatial routing systems.</li>
+<li>Familiarity with formal verification tools (TLA+) or deterministic simulation testing.</li>
+<li>Prior contributions to open-source networking, storage, or observability projects.</li>
+</ul>
+<h2>Compensation &amp; Benefits</h2>
+<p>In addition to base salary, this role includes annual performance bonus eligibility, equity grants, and a comprehensive benefits package starting on day one:</p>
+<table class="benefits-table">
+<thead>
+<tr>
+<th>Benefit</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="benefit-name">Health, Dental &amp; Vision</td>
+<td>100% employer-paid medical, dental, and vision premiums for employees and 85% coverage for eligible dependents.</td>
+</tr>
+<tr>
+<td class="benefit-name">401(k) Retirement Plan</td>
+<td>Automatic 4% employer match with immediate vesting on all employee and company contributions.</td>
+</tr>
+<tr>
+<td class="benefit-name">Equity &amp; Annual Bonus</td>
+<td>Initial four-year RSU grant plus a target 15% annual performance bonus tied to company and team goals.</td>
+</tr>
+<tr>
+<td class="benefit-name">Paid Time Off</td>
+<td>20 days of accrued vacation, 11 paid company holidays, and 10 paid sick and mental-health days per year.</td>
+</tr>
+<tr>
+<td class="benefit-name">Parental Leave</td>
+<td>16 weeks of fully paid parental leave for all birth, adoptive, and foster parents, plus a phased return schedule.</td>
+</tr>
+<tr>
+<td class="benefit-name">Learning &amp; Conferences</td>
+<td>$3,000 annual stipend for books, technical courses, certifications, and industry conference travel.</td>
+</tr>
+<tr>
+<td class="benefit-name">Home Office Setup</td>
+<td>$1,500 one-time workstation allowance for ergonomic furniture, monitors, and peripherals, plus $100/month internet reimbursement.</td>
+</tr>
+<tr>
+<td class="benefit-name">Commuter &amp; Wellness</td>
+<td>$150/month transit or parking benefit for hybrid Seattle days and $100/month fitness or wellness reimbursement.</td>
+</tr>
+</tbody>
+</table>
+<h2>Hiring Process</h2>
+<ol>
+<li>30-minute introductory call with a technical recruiter to discuss role scope, compensation range, and mutual expectations.</li>
+<li>60-minute practical coding and debugging session focused on concurrent data processing in your preferred language.</li>
+<li>Two 60-minute virtual panel interviews covering distributed systems architecture and a past-project deep dive with senior engineers.</li>
+<li>45-minute conversation with the VP of Platform Engineering covering roadmap priorities and team culture.</li>
+</ol>
+<p class="eeo-note">Verve Robotics &amp; Automation Inc. is an equal opportunity employer. All qualified applicants receive consideration for employment regardless of race, color, religion, sex, sexual orientation, gender identity, national origin, disability, or veteran status. Requisition ID: ENG-2025-412.</p>
+</body>
+</html>

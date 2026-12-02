@@ -1,0 +1,173 @@
+{
+ "document": "conference_schedule.docx",
+ "headings": [
+  {
+   "text": "2026 Pacific Cloud & Data Engineering Summit Schedule",
+   "level": 0
+  },
+  {
+   "text": "Day 1: Wednesday, October 14, 2026",
+   "level": 1
+  },
+  {
+   "text": "Day 2: Thursday, October 15, 2026",
+   "level": 1
+  },
+  {
+   "text": "Venue Notes",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Attendees must wear their conference badge at all times to enter session rooms, workshops, and dining areas.",
+   "label": "1."
+  },
+  {
+   "text": "Complimentary high-speed Wi-Fi is available throughout the venue on network Summit2026-Guest using access code PacificData26.",
+   "label": "2."
+  },
+  {
+   "text": "All rooms are wheelchair accessible; live captioning is provided in the Grand Ballroom and Auditorium B, and assistive listening receivers are available at the West Info Desk.",
+   "label": "3."
+  },
+  {
+   "text": "Vegetarian, vegan, gluten-free, and halal meal options are labeled at every buffet station; pre-registered dietary meals can be picked up at Station 4.",
+   "label": "4."
+  },
+  {
+   "text": "Breakout sessions and keynotes are recorded and will be posted to the attendee portal within five business days, except hands-on labs.",
+   "label": "5."
+  },
+  {
+   "text": "Emergency exits are marked at the rear of every room, and first-aid personnel are stationed beside the Main Concourse security desk from 07:30 to 19:00.",
+   "label": "6."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Time",
+     "Session",
+     "Room"
+    ],
+    [
+     "08:00 - 09:00",
+     "Registration, Badge Pickup, and Morning Coffee",
+     "Main Concourse"
+    ],
+    [
+     "09:00 - 10:00",
+     "Opening Keynote: Resilient Cloud Data Platforms at Global Scale — Dr. Elena Rostova (Grand Ballroom)",
+     null
+    ],
+    [
+     "10:15 - 11:15",
+     "Streaming Ingestion Patterns with Partitioned Logs — David Park",
+     "Room 204A"
+    ],
+    [
+     "11:30 - 12:30",
+     "Zero-Downtime Schema Migrations in Multi-Tenant Stores — Priya Nair",
+     "Room 204B"
+    ],
+    [
+     "12:30 - 13:30",
+     "Networking Lunch and Sponsor Showcase",
+     "Exhibition Hall C"
+    ],
+    [
+     "13:30 - 14:30",
+     "Evaluating Document OCR and Table Extraction Pipelines — Mateo Silva",
+     "Room 301"
+    ],
+    [
+     "14:45 - 15:45",
+     "Cost Governance for Analytical Warehouse Workloads — Rachel Kim",
+     "Room 204A"
+    ],
+    [
+     "16:00 - 17:00",
+     "Panel: Security and Privacy in Enterprise AI Workflows",
+     "Auditorium B"
+    ],
+    [
+     "17:15 - 18:45",
+     "Welcome Reception and Lightning Demos",
+     "Skyline Terrace"
+    ]
+   ],
+   "merges": [
+    [
+     2,
+     1,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Time",
+     "Session",
+     "Room"
+    ],
+    [
+     "08:30 - 09:15",
+     "Breakfast Roundtables by Industry Vertical",
+     "Exhibition Hall C"
+    ],
+    [
+     "09:15 - 10:15",
+     "Deterministic Testing for Distributed Batch Pipelines — Owen Brooks",
+     "Room 204A"
+    ],
+    [
+     "10:30 - 11:30",
+     "Columnar Storage Internals and Compression Tradeoffs — Mei-Ling Zhou",
+     "Room 301"
+    ],
+    [
+     "11:45 - 12:45",
+     "Hands-On Workshop: Observability for Event-Driven Microservices",
+     "Lab 105"
+    ],
+    [
+     "12:45 - 13:45",
+     "Lunch and Community Birds-of-a-Feather Tables",
+     "Exhibition Hall C"
+    ],
+    [
+     "13:45 - 14:45",
+     "Disaster Recovery Drills Without Production Disruption — Samuel Osei",
+     "Room 204B"
+    ],
+    [
+     "15:00 - 16:00",
+     "Case Study: Migrating Legacy ERP Reports to Real-Time Analytics",
+     "Auditorium B"
+    ],
+    [
+     "16:15 - 17:15",
+     "Closing Keynote: Building Maintainable Engineering Organizations — Jordan Patel (Grand Ballroom)",
+     null
+    ]
+   ],
+   "merges": [
+    [
+     8,
+     1,
+     1,
+     2
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

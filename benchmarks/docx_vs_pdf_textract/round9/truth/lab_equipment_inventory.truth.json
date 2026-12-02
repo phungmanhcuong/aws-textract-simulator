@@ -1,0 +1,384 @@
+{
+ "document": "lab_equipment_inventory.pdf",
+ "headings": [
+  {
+   "text": "Analytical Laboratory Equipment & Calibration Inventory",
+   "level": 0
+  },
+  {
+   "text": "Calibration Compliance Summary",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": "Table 1: Master Laboratory Instrumentation Register (35 Assets)",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Asset ID",
+     "Equipment",
+     "Manufacturer",
+     "Model",
+     "Location",
+     "Calibrated",
+     "Next due",
+     "Status"
+    ],
+    [
+     "LAB-0101",
+     "HPLC Chromatography System",
+     "Agilent Technologies",
+     "1260 Infinity II",
+     "Bldg B — Rm 204",
+     "2025-06-12",
+     "2025-12-12",
+     "Due Soon"
+    ],
+    [
+     "LAB-0102",
+     "Triple Quadrupole LC-MS/MS",
+     "Waters Corporation",
+     "Xevo TQ-S micro",
+     "Bldg B — Rm 204",
+     "2025-08-18",
+     "2026-02-18",
+     "Active"
+    ],
+    [
+     "LAB-0103",
+     "Gas Chromatograph Mass Spectrometer",
+     "Shimadzu",
+     "GCMS-QP2020 NX",
+     "Bldg B — Rm 206",
+     "2025-04-03",
+     "2025-10-03",
+     "Overdue"
+    ],
+    [
+     "LAB-0104",
+     "FTIR Infrared Spectrometer",
+     "Thermo Fisher Scientific",
+     "Nicolet iS20",
+     "Bldg B — Rm 208",
+     "2025-09-10",
+     "2026-03-10",
+     "Active"
+    ],
+    [
+     "LAB-0105",
+     "Analytical Microbalance (0.01 mg)",
+     "Mettler Toledo",
+     "XPR205",
+     "Bldg B — Rm 201",
+     "2025-10-01",
+     "2026-04-01",
+     "Active"
+    ],
+    [
+     "LAB-0106",
+     "Analytical Balance (0.1 mg)",
+     "Sartorius",
+     "Cubis II MCA224S",
+     "Bldg B — Rm 201",
+     "2025-06-20",
+     "2025-12-20",
+     "Due Soon"
+    ],
+    [
+     "LAB-0107",
+     "UV-Vis Dual-Beam Spectrophotometer",
+     "PerkinElmer",
+     "Lambda 365+",
+     "Bldg B — Rm 208",
+     "2025-07-14",
+     "2026-01-14",
+     "Active"
+    ],
+    [
+     "LAB-0108",
+     "ICP-OES Optical Emission Spectrometer",
+     "Agilent Technologies",
+     "5800 VDV",
+     "Bldg B — Rm 210",
+     "2025-05-08",
+     "2025-11-08",
+     "Maintenance"
+    ],
+    [
+     "LAB-0109",
+     "Karl Fischer Coulometric Titrator",
+     "Metrohm",
+     "917 Coulometer",
+     "Bldg B — Rm 205",
+     "2025-09-22",
+     "2026-03-22",
+     "Active"
+    ],
+    [
+     "LAB-0110",
+     "Automated Potentiometric Titrator",
+     "Mettler Toledo",
+     "Excellence T7",
+     "Bldg B — Rm 205",
+     "2025-08-05",
+     "2026-02-05",
+     "Active"
+    ],
+    [
+     "LAB-0111",
+     "Benchtop pH / Conductivity Meter #1",
+     "Thermo Fisher Scientific",
+     "Orion Star A215",
+     "Bldg B — Rm 202",
+     "2025-10-15",
+     "2026-01-15",
+     "Active"
+    ],
+    [
+     "LAB-0112",
+     "Benchtop pH / Conductivity Meter #2",
+     "Hach",
+     "HQ4300 Multi",
+     "Bldg B — Rm 202",
+     "2025-07-01",
+     "2025-10-01",
+     "Overdue"
+    ],
+    [
+     "LAB-0113",
+     "Refrigerated High-Speed Centrifuge",
+     "Eppendorf",
+     "5910 Ri",
+     "Bldg A — Rm 112",
+     "2025-09-04",
+     "2026-03-04",
+     "Active"
+    ],
+    [
+     "LAB-0114",
+     "Ultracentrifuge Floor Unit",
+     "Beckman Coulter",
+     "Optima XPN-90",
+     "Bldg A — Rm 114",
+     "2025-06-25",
+     "2025-12-25",
+     "Due Soon"
+    ],
+    [
+     "LAB-0115",
+     "Steam Sterilizer Autoclave (120 L)",
+     "Tuttnauer",
+     "5075ELV-D",
+     "Bldg A — Rm 118",
+     "2025-08-29",
+     "2026-02-28",
+     "Active"
+    ],
+    [
+     "LAB-0116",
+     "Ultrapure Water Purification System",
+     "MilliporeSigma",
+     "Milli-Q IQ 7000",
+     "Bldg B — Rm 203",
+     "2025-10-09",
+     "2026-04-09",
+     "Active"
+    ],
+    [
+     "LAB-0117",
+     "Differential Scanning Calorimeter",
+     "TA Instruments",
+     "Discovery DSC 250",
+     "Bldg C — Rm 302",
+     "2025-07-19",
+     "2026-01-19",
+     "Active"
+    ],
+    [
+     "LAB-0118",
+     "Thermogravimetric Analyzer",
+     "TA Instruments",
+     "Discovery TGA 550",
+     "Bldg C — Rm 302",
+     "2025-05-30",
+     "2025-11-30",
+     "Due Soon"
+    ],
+    [
+     "LAB-0119",
+     "Rotary Viscometer & Rheometer",
+     "Anton Paar",
+     "MCR 302e",
+     "Bldg C — Rm 304",
+     "2025-08-11",
+     "2026-02-11",
+     "Active"
+    ],
+    [
+     "LAB-0120",
+     "Digital Density Meter",
+     "Anton Paar",
+     "DMA 4501",
+     "Bldg C — Rm 304",
+     "2025-09-16",
+     "2026-03-16",
+     "Active"
+    ],
+    [
+     "LAB-0121",
+     "Benchtop NMR Spectrometer (60 MHz)",
+     "Bruker",
+     "Fourier 80",
+     "Bldg C — Rm 306",
+     "2025-04-28",
+     "2025-10-28",
+     "Maintenance"
+    ],
+    [
+     "LAB-0122",
+     "Real-Time PCR Thermal Cycler",
+     "Bio-Rad",
+     "CFX Opus 96",
+     "Bldg A — Rm 109",
+     "2025-09-02",
+     "2026-03-02",
+     "Active"
+    ],
+    [
+     "LAB-0123",
+     "Microplate Absorbance & Fluorescence Reader",
+     "BioTek",
+     "Synergy H1",
+     "Bldg A — Rm 109",
+     "2025-07-24",
+     "2026-01-24",
+     "Active"
+    ],
+    [
+     "LAB-0124",
+     "CO2 Incubator (170 L Jacketed)",
+     "Memmert",
+     "ICO150med",
+     "Bldg A — Rm 110",
+     "2025-06-15",
+     "2025-12-15",
+     "Due Soon"
+    ],
+    [
+     "LAB-0125",
+     "Biosafety Cabinet Class II Type A2",
+     "Labconco",
+     "Purifier Logic+ 6ft",
+     "Bldg A — Rm 110",
+     "2025-08-08",
+     "2026-02-08",
+     "Active"
+    ],
+    [
+     "LAB-0126",
+     "Stability Test Chamber (25 C / 60% RH)",
+     "Binder",
+     "KBF 720",
+     "Bldg C — Rm 310",
+     "2025-09-12",
+     "2026-03-12",
+     "Active"
+    ],
+    [
+     "LAB-0127",
+     "Stability Test Chamber (40 C / 75% RH)",
+     "Binder",
+     "KBF 720",
+     "Bldg C — Rm 310",
+     "2025-09-12",
+     "2026-03-12",
+     "Active"
+    ],
+    [
+     "LAB-0128",
+     "Vacuum Drying Oven",
+     "Memmert",
+     "VO49",
+     "Bldg C — Rm 308",
+     "2025-03-14",
+     "2025-09-14",
+     "Overdue"
+    ],
+    [
+     "LAB-0129",
+     "Orbital Incubator Shaker",
+     "Eppendorf",
+     "Innova S44i",
+     "Bldg A — Rm 112",
+     "2025-07-30",
+     "2026-01-30",
+     "Active"
+    ],
+    [
+     "LAB-0130",
+     "Ion Chromatography System",
+     "Thermo Fisher Scientific",
+     "Dionex Integrion HPIC",
+     "Bldg B — Rm 206",
+     "2025-10-03",
+     "2026-04-03",
+     "Active"
+    ],
+    [
+     "LAB-0131",
+     "Total Organic Carbon Analyzer",
+     "Shimadzu",
+     "TOC-L CPH",
+     "Bldg B — Rm 203",
+     "2025-08-21",
+     "2026-02-21",
+     "Active"
+    ],
+    [
+     "LAB-0132",
+     "Dissolution Testing Apparatus (8-Vessel)",
+     "Agilent Technologies",
+     "708-DS",
+     "Bldg C — Rm 305",
+     "2025-06-28",
+     "2025-12-28",
+     "Due Soon"
+    ],
+    [
+     "LAB-0133",
+     "Osmometer Freezing Point Analyzer",
+     "Advanced Instruments",
+     "OsmoPRO MAX",
+     "Bldg A — Rm 115",
+     "2025-09-25",
+     "2026-03-25",
+     "Active"
+    ],
+    [
+     "LAB-0134",
+     "Precision Digital Reference Thermometer",
+     "Fluke Calibration",
+     "1524-156",
+     "Bldg B — Rm 201",
+     "2025-10-10",
+     "2026-10-10",
+     "Active"
+    ],
+    [
+     "LAB-0135",
+     "Legacy Flame Atomic Absorption Unit",
+     "PerkinElmer",
+     "AAnalyst 400",
+     "Bldg C — Storage",
+     "2024-02-11",
+     "2024-08-11",
+     "Retired"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

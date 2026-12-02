@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bank Reconciliation Statement</title>
+<style>
+@page {
+  size: A4;
+  margin: 16mm 16mm 18mm 16mm;
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.5pt;
+    color: #555555;
+  }
+}
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.4;
+  color: #1f2937;
+  margin: 0;
+}
+h1 {
+  font-size: 17pt;
+  color: #111827;
+  margin: 0 0 4px 0;
+  border-bottom: 2px solid #1e3a5f;
+  padding-bottom: 6px;
+}
+.subtitle {
+  font-size: 9.5pt;
+  color: #4b5563;
+  margin: 0 0 14px 0;
+}
+h2 {
+  font-size: 11.5pt;
+  color: #1e3a5f;
+  margin: 14px 0 6px 0;
+  break-after: avoid;
+}
+table.account-info {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+table.account-info td {
+  border: none;
+  padding: 3.5px 6px 3.5px 0;
+  vertical-align: top;
+}
+table.account-info td.key {
+  width: 28%;
+  font-weight: bold;
+  color: #374151;
+}
+table.recon-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  font-size: 9pt;
+}
+table.recon-table thead {
+  display: table-header-group;
+}
+table.recon-table tr {
+  break-inside: avoid;
+}
+table.recon-table th,
+table.recon-table td {
+  border: 1px solid #cbd5e1;
+  padding: 5.5px 8px;
+  vertical-align: middle;
+}
+table.recon-table th {
+  background-color: #1e3a5f;
+  color: #ffffff;
+  text-align: left;
+  font-weight: bold;
+}
+table.recon-table th.num,
+table.recon-table td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+table.recon-table td.center {
+  text-align: center;
+  white-space: nowrap;
+}
+table.recon-table tr.section-row td {
+  background-color: #e8eef5;
+  font-weight: bold;
+  color: #1e3a5f;
+}
+table.recon-table tr.subtotal-row td {
+  background-color: #f8fafc;
+  font-weight: bold;
+}
+table.recon-table tr.reconciled-row td {
+  background-color: #dbeafe;
+  font-weight: bold;
+  border-top: 2px solid #1e3a5f;
+  border-bottom: 2px solid #1e3a5f;
+}
+.note-box {
+  background-color: #f9fafb;
+  border-left: 3px solid #1e3a5f;
+  padding: 9px 12px;
+  margin: 10px 0 14px 0;
+  font-size: 9pt;
+}
+.approval-strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 1px solid #d1d5db;
+  font-size: 9pt;
+}
+.approval-col {
+  flex: 1;
+}
+.approval-col p {
+  margin: 3px 0;
+}
+</style>
+</head>
+<body>
+<h1>Bank Reconciliation Statement</h1>
+<p class="subtitle">Northbridge Industrial Supply Ltd. — Monthly Cash Control Schedule</p>
+<h2>Account Details</h2>
+<table class="account-info">
+<tbody>
+<tr>
+<td class="key">Company Name</td>
+<td>Northbridge Industrial Supply Ltd.</td>
+</tr>
+<tr>
+<td class="key">Financial Institution</td>
+<td>First Meridian Bank — Downtown Commercial Branch</td>
+</tr>
+<tr>
+<td class="key">Account Title</td>
+<td>Operating Chequing Account (GL 1010-CAD)</td>
+</tr>
+<tr>
+<td class="key">Account Number</td>
+<td>409-88214-07</td>
+</tr>
+<tr>
+<td class="key">Currency</td>
+<td>Canadian Dollars (CAD)</td>
+</tr>
+<tr>
+<td class="key">Statement Period</td>
+<td>October 1, 2025 to October 31, 2025</td>
+</tr>
+<tr>
+<td class="key">Prepared By</td>
+<td>M. Alvarez, CPA — Senior Staff Accountant</td>
+</tr>
+<tr>
+<td class="key">Reconciliation Date</td>
+<td>November 4, 2025</td>
+</tr>
+</tbody>
+</table>
+<h2>Reconciliation Schedule</h2>
+<table class="recon-table">
+<thead>
+<tr>
+<th>Item</th>
+<th>Reference</th>
+<th>Date</th>
+<th class="num">Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Balance per bank statement</td>
+<td class="center">STMT-2025-10</td>
+<td class="center">2025-10-31</td>
+<td class="num">$148,720.45</td>
+</tr>
+<tr class="section-row">
+<td colspan="4">Add: deposits in transit</td>
+</tr>
+<tr>
+<td>Customer EFT — Halcyon Construction Ltd.</td>
+<td class="center">DEP-1041</td>
+<td class="center">2025-10-29</td>
+<td class="num">$8,450.00</td>
+</tr>
+<tr>
+<td>Cheque deposit — Redline Logistics Corp.</td>
+<td class="center">DEP-1042</td>
+<td class="center">2025-10-29</td>
+<td class="num">$4,125.50</td>
+</tr>
+<tr>
+<td>Merchant card batch settlement #418</td>
+<td class="center">DEP-1043</td>
+<td class="center">2025-10-30</td>
+<td class="num">$2,890.75</td>
+</tr>
+<tr>
+<td>Customer EFT — Cascade Millwork Inc.</td>
+<td class="center">DEP-1044</td>
+<td class="center">2025-10-30</td>
+<td class="num">$6,340.00</td>
+</tr>
+<tr>
+<td>Cheque deposit — Boreal Mechanical Services</td>
+<td class="center">DEP-1045</td>
+<td class="center">2025-10-30</td>
+<td class="num">$1,975.20</td>
+</tr>
+<tr>
+<td>Customer wire — Pacific Valve &amp; Fitting</td>
+<td class="center">DEP-1046</td>
+<td class="center">2025-10-30</td>
+<td class="num">$11,200.00</td>
+</tr>
+<tr>
+<td>Merchant card batch settlement #419</td>
+<td class="center">DEP-1047</td>
+<td class="center">2025-10-31</td>
+<td class="num">$3,415.60</td>
+</tr>
+<tr>
+<td>Counter cheque deposit — Elmwood Builders</td>
+<td class="center">DEP-1048</td>
+<td class="center">2025-10-31</td>
+<td class="num">$2,680.00</td>
+</tr>
+<tr>
+<td>Customer EFT — Summit Fabrication Group</td>
+<td class="center">DEP-1049</td>
+<td class="center">2025-10-31</td>
+<td class="num">$5,910.40</td>
+</tr>
+<tr>
+<td>Cheque deposit — Harborview Utilities</td>
+<td class="center">DEP-1050</td>
+<td class="center">2025-10-31</td>
+<td class="num">$1,540.85</td>
+</tr>
+<tr>
+<td>Merchant card batch settlement #420</td>
+<td class="center">DEP-1051</td>
+<td class="center">2025-10-31</td>
+<td class="num">$2,195.30</td>
+</tr>
+<tr>
+<td>Night depository drop — Branch #014</td>
+<td class="center">DEP-1052</td>
+<td class="center">2025-10-31</td>
+<td class="num">$3,780.00</td>
+</tr>
+<tr class="subtotal-row">
+<td>Subtotal — deposits in transit</td>
+<td></td>
+<td></td>
+<td class="num">$54,503.60</td>
+</tr>
+<tr class="section-row">
+<td colspan="4">Less: outstanding cheques</td>
+</tr>
+<tr>
+<td>Apex Fasteners &amp; Hardware</td>
+<td class="center">CHQ-8814</td>
+<td class="center">2025-10-08</td>
+<td class="num">($1,420.00)</td>
+</tr>
+<tr>
+<td>Metro Freight &amp; Cartage Ltd.</td>
+<td class="center">CHQ-8821</td>
+<td class="center">2025-10-14</td>
+<td class="num">($3,185.40)</td>
+</tr>
+<tr>
+<td>Clearwater Packaging Solutions</td>
+<td class="center">CHQ-8829</td>
+<td class="center">2025-10-17</td>
+<td class="num">($2,640.00)</td>
+</tr>
+<tr>
+<td>Granite Steel Distributors</td>
+<td class="center">CHQ-8834</td>
+<td class="center">2025-10-20</td>
+<td class="num">($9,875.50)</td>
+</tr>
+<tr>
+<td>City Power &amp; Water Utility</td>
+<td class="center">CHQ-8837</td>
+<td class="center">2025-10-21</td>
+<td class="num">($1,892.15)</td>
+</tr>
+<tr>
+<td>Vanguard Safety Gear Co.</td>
+<td class="center">CHQ-8840</td>
+<td class="center">2025-10-22</td>
+<td class="num">($1,145.00)</td>
+</tr>
+<tr>
+<td>Precision Tool Grinding Inc.</td>
+<td class="center">CHQ-8842</td>
+<td class="center">2025-10-23</td>
+<td class="num">($2,310.75)</td>
+</tr>
+<tr>
+<td>Northern Office Interiors</td>
+<td class="center">CHQ-8845</td>
+<td class="center">2025-10-24</td>
+<td class="num">($890.25)</td>
+</tr>
+<tr>
+<td>Pacific Lubricants &amp; Oils</td>
+<td class="center">CHQ-8848</td>
+<td class="center">2025-10-25</td>
+<td class="num">($4,260.00)</td>
+</tr>
+<tr>
+<td>Ironclad Equipment Rentals</td>
+<td class="center">CHQ-8850</td>
+<td class="center">2025-10-27</td>
+<td class="num">($5,750.00)</td>
+</tr>
+<tr>
+<td>Westcoast Industrial Gases</td>
+<td class="center">CHQ-8853</td>
+<td class="center">2025-10-28</td>
+<td class="num">($1,635.80)</td>
+</tr>
+<tr>
+<td>Sterling Legal LLP — Monthly Retainer</td>
+<td class="center">CHQ-8855</td>
+<td class="center">2025-10-28</td>
+<td class="num">($3,500.00)</td>
+</tr>
+<tr>
+<td>Beacon Janitorial Services</td>
+<td class="center">CHQ-8857</td>
+<td class="center">2025-10-29</td>
+<td class="num">($1,280.00)</td>
+</tr>
+<tr>
+<td>Kestrel Courier &amp; Express</td>
+<td class="center">CHQ-8859</td>
+<td class="center">2025-10-29</td>
+<td class="num">($742.60)</td>
+</tr>
+<tr>
+<td>Summit Hydraulics &amp; Seals</td>
+<td class="center">CHQ-8861</td>
+<td class="center">2025-10-30</td>
+<td class="num">($4,915.00)</td>
+</tr>
+<tr>
+<td>Allied Calibration Labs</td>
+<td class="center">CHQ-8863</td>
+<td class="center">2025-10-30</td>
+<td class="num">($1,560.00)</td>
+</tr>
+<tr>
+<td>Riverfront Warehouse Leasing</td>
+<td class="center">CHQ-8865</td>
+<td class="center">2025-10-31</td>
+<td class="num">($12,400.00)</td>
+</tr>
+<tr>
+<td>Bayside Fire &amp; Alarm Systems</td>
+<td class="center">CHQ-8867</td>
+<td class="center">2025-10-31</td>
+<td class="num">($985.50)</td>
+</tr>
+<tr class="subtotal-row">
+<td>Subtotal — outstanding cheques</td>
+<td></td>
+<td></td>
+<td class="num">($60,387.95)</td>
+</tr>
+<tr class="reconciled-row">
+<td>Reconciled balance</td>
+<td></td>
+<td class="center">2025-10-31</td>
+<td class="num">$142,836.10</td>
+</tr>
+</tbody>
+</table>
+<p class="note-box"><strong>Note:</strong> The reconciled balance of $142,836.10 agrees exactly with the adjusted General Ledger cash balance (Account 1010-CAD), calculated from the unadjusted book balance of $142,716.85 plus October bank interest income of $184.25 less monthly commercial account fees of $65.00. All twelve deposits in transit cleared between November 1 and November 3, 2025. Outstanding cheques are monitored monthly and any item uncleared after 180 days is investigated for reissue or stop-payment.</p>
+<div class="approval-strip">
+<div class="approval-col">
+<p><strong>Prepared by: </strong>M. Alvarez, CPA</p>
+<p><strong>Date: </strong>November 4, 2025</p>
+</div>
+<div class="approval-col">
+<p><strong>Reviewed &amp; Approved by: </strong>D. Chen, Controller</p>
+<p><strong>Date: </strong>November 5, 2025</p>
+</div>
+</div>
+</body>
+</html>

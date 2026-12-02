@@ -1,0 +1,206 @@
+{
+ "document": "sprint_review.docx",
+ "headings": [
+  {
+   "text": "Sprint 24 Review and Engineering Retrospective",
+   "level": 0
+  },
+  {
+   "text": "Sprint Overview",
+   "level": 1
+  },
+  {
+   "text": "Completed User Stories",
+   "level": 1
+  },
+  {
+   "text": "Sprint 24 Delivery Breakdown",
+   "level": 2
+  },
+  {
+   "text": "Team Velocity Trend",
+   "level": 1
+  },
+  {
+   "text": "Sprint Retrospective",
+   "level": 1
+  },
+  {
+   "text": "What Went Well",
+   "level": 2
+  },
+  {
+   "text": "Areas for Improvement",
+   "level": 2
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Pull request turnaround time dropped below four hours across the team.",
+   "label": null
+  },
+  {
+   "text": "Morning review triage prevented medium-sized PRs from sitting overnight.",
+   "label": null
+  },
+  {
+   "text": "Automated lint and accessibility checks caught formatting issues before human review.",
+   "label": null
+  },
+  {
+   "text": "Zero production incidents occurred following the webhook queue migration.",
+   "label": null
+  },
+  {
+   "text": "Shadow traffic replay validated message ordering across 120,000 test events.",
+   "label": null
+  },
+  {
+   "text": "Incremental percentage rollouts allowed immediate latency verification.",
+   "label": null
+  },
+  {
+   "text": "Staging database seed data diverged from recent billing schema updates.",
+   "label": null
+  },
+  {
+   "text": "Refresh synthetic billing fixtures automatically after each migration merges.",
+   "label": null
+  },
+  {
+   "text": "Assign a rotating weekly owner to verify staging smoke test health.",
+   "label": null
+  },
+  {
+   "text": "Partner API documentation was finalized only on the last afternoon of the sprint.",
+   "label": null
+  },
+  {
+   "text": "Include a draft docs checklist item in story acceptance criteria before QA sign-off.",
+   "label": null
+  },
+  {
+   "text": "Schedule a brief product-engineering doc walkthrough on Day 7 of each sprint.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Sprint 24 Completed Stories",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Story",
+     "Points",
+     "Owner",
+     "Status"
+    ],
+    [
+     "ENG-412: Implement OAuth2 token refresh retry middleware",
+     "5",
+     "A. Kapoor",
+     "Done"
+    ],
+    [
+     "ENG-415: Add CSV export for monthly billing invoices",
+     "3",
+     "J. Morales",
+     "Done"
+    ],
+    [
+     "ENG-418: Migrate webhook delivery queue to dead-letter topics",
+     "8",
+     "K. Lindholm",
+     "Done"
+    ],
+    [
+     "ENG-421: Display invoice tax breakdown on customer portal",
+     "5",
+     "M. Okafor",
+     "Done"
+    ],
+    [
+     "ENG-424: Enforce rate limits on public lookup endpoints",
+     "3",
+     "S. Chen",
+     "Done"
+    ],
+    [
+     "ENG-427: Fix timezone offset bug in scheduled digest emails",
+     "2",
+     "J. Morales",
+     "Done"
+    ],
+    [
+     "ENG-430: Build role-based audit log search filters",
+     "5",
+     "A. Kapoor",
+     "Done"
+    ],
+    [
+     "ENG-433: Upgrade PostgreSQL read replica connection pooler",
+     "8",
+     "K. Lindholm",
+     "Done"
+    ],
+    [
+     "ENG-436: Add automated accessibility checks to CI pipeline",
+     "3",
+     "M. Okafor",
+     "Done"
+    ],
+    [
+     "ENG-439: Trim idle container image layers for faster deploys",
+     "2",
+     "S. Chen",
+     "Done"
+    ],
+    [
+     "ENG-441: Support partial refunds in payment reconciliation job",
+     "5",
+     "A. Kapoor",
+     "Done"
+    ],
+    [
+     "ENG-444: Document webhook signature verification for partners",
+     "3",
+     "M. Okafor",
+     "Done"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 2: Five-Sprint Velocity Comparison",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Sprint",
+     "Sprint 20",
+     "Sprint 21",
+     "Sprint 22",
+     "Sprint 23",
+     "Sprint 24"
+    ],
+    [
+     "Committed",
+     "48",
+     "50",
+     "52",
+     "50",
+     "54"
+    ],
+    [
+     "Completed",
+     "44",
+     "48",
+     "49",
+     "50",
+     "52"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

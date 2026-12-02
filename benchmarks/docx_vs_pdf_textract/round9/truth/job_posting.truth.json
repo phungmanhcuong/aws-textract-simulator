@@ -1,0 +1,165 @@
+{
+ "document": "job_posting.pdf",
+ "headings": [
+  {
+   "text": "Senior Distributed Systems Engineer",
+   "level": 0
+  },
+  {
+   "text": "About the Role",
+   "level": 1
+  },
+  {
+   "text": "Key Responsibilities",
+   "level": 1
+  },
+  {
+   "text": "Requirements",
+   "level": 1
+  },
+  {
+   "text": "Preferred Qualifications",
+   "level": 1
+  },
+  {
+   "text": "Compensation & Benefits",
+   "level": 1
+  },
+  {
+   "text": "Hiring Process",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Design, implement, and maintain fault-tolerant distributed services handling over 120,000 robot telemetry events per second with sub-50 ms p99 latency.",
+   "label": null
+  },
+  {
+   "text": "Lead architecture reviews for state synchronization, consensus protocols, and graceful degradation during intermittent warehouse network partitions.",
+   "label": null
+  },
+  {
+   "text": "Build automated load-testing harnesses and fault-injection suites that simulate peak holiday fulfillment traffic before every major release.",
+   "label": null
+  },
+  {
+   "text": "Collaborate with embedded firmware teams to evolve binary wire protocols and backward-compatible API contracts across heterogeneous robot fleets.",
+   "label": null
+  },
+  {
+   "text": "Improve observability across microservices through structured logging, distributed tracing, and actionable SLO alerting dashboards.",
+   "label": null
+  },
+  {
+   "text": "Mentor mid-level and junior engineers through constructive code reviews, design feedback, and pairing sessions.",
+   "label": null
+  },
+  {
+   "text": "Participate in a balanced primary on-call rotation (one week every eight weeks) with compensated recovery time and blameless postmortems.",
+   "label": null
+  },
+  {
+   "text": "Six or more years of professional software engineering experience building production distributed backend systems.",
+   "label": "1."
+  },
+  {
+   "text": "Strong proficiency in Go, Rust, or Java, with deep familiarity with concurrency primitives, memory profiling, and network I/O.",
+   "label": "2."
+  },
+  {
+   "text": "Demonstrated experience operating event-streaming platforms such as Apache Kafka, NATS, or Amazon Kinesis at high throughput.",
+   "label": "3."
+  },
+  {
+   "text": "Hands-on expertise with relational and time-series datastores (PostgreSQL, ClickHouse, or TimescaleDB) including query optimization and partitioning.",
+   "label": "4."
+  },
+  {
+   "text": "Proven track record diagnosing subtle production incidents involving distributed locks, clock skew, tail latency, or cascading retries.",
+   "label": "5."
+  },
+  {
+   "text": "Clear written and verbal communication skills, including authoring concise technical design documents for cross-functional stakeholders.",
+   "label": "6."
+  },
+  {
+   "text": "Experience with Kubernetes operator development, Envoy proxies, or gRPC streaming architectures.",
+   "label": null
+  },
+  {
+   "text": "Background in robotics, industrial IoT, logistics dispatch, or real-time geospatial routing systems.",
+   "label": null
+  },
+  {
+   "text": "Familiarity with formal verification tools (TLA+) or deterministic simulation testing.",
+   "label": null
+  },
+  {
+   "text": "Prior contributions to open-source networking, storage, or observability projects.",
+   "label": null
+  },
+  {
+   "text": "30-minute introductory call with a technical recruiter to discuss role scope, compensation range, and mutual expectations.",
+   "label": "1."
+  },
+  {
+   "text": "60-minute practical coding and debugging session focused on concurrent data processing in your preferred language.",
+   "label": "2."
+  },
+  {
+   "text": "Two 60-minute virtual panel interviews covering distributed systems architecture and a past-project deep dive with senior engineers.",
+   "label": "3."
+  },
+  {
+   "text": "45-minute conversation with the VP of Platform Engineering covering roadmap priorities and team culture.",
+   "label": "4."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Benefit",
+     "Details"
+    ],
+    [
+     "Health, Dental & Vision",
+     "100% employer-paid medical, dental, and vision premiums for employees and 85% coverage for eligible dependents."
+    ],
+    [
+     "401(k) Retirement Plan",
+     "Automatic 4% employer match with immediate vesting on all employee and company contributions."
+    ],
+    [
+     "Equity & Annual Bonus",
+     "Initial four-year RSU grant plus a target 15% annual performance bonus tied to company and team goals."
+    ],
+    [
+     "Paid Time Off",
+     "20 days of accrued vacation, 11 paid company holidays, and 10 paid sick and mental-health days per year."
+    ],
+    [
+     "Parental Leave",
+     "16 weeks of fully paid parental leave for all birth, adoptive, and foster parents, plus a phased return schedule."
+    ],
+    [
+     "Learning & Conferences",
+     "$3,000 annual stipend for books, technical courses, certifications, and industry conference travel."
+    ],
+    [
+     "Home Office Setup",
+     "$1,500 one-time workstation allowance for ergonomic furniture, monitors, and peripherals, plus $100/month internet reimbursement."
+    ],
+    [
+     "Commuter & Wellness",
+     "$150/month transit or parking benefit for hybrid Seattle days and $100/month fitness or wellness reimbursement."
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

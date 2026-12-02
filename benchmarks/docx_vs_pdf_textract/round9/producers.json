@@ -1,0 +1,12 @@
+{
+ "bank_reconciliation": "chrome",
+ "conference_schedule": "pages",
+ "donor_acknowledgement": "pages",
+ "inspection_report": "pages",
+ "insurance_quote": "pages",
+ "job_posting": "chrome",
+ "lab_equipment_inventory": "chrome",
+ "purchase_order_form": "chrome",
+ "school_newsletter": "chrome",
+ "sprint_review": "pages"
+}

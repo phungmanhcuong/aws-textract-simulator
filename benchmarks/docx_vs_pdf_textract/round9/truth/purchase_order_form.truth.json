@@ -1,0 +1,217 @@
+{
+ "document": "purchase_order_form.pdf",
+ "headings": [
+  {
+   "text": "Purchase Order — PO-2025-04189",
+   "level": 0
+  },
+  {
+   "text": "Buyer",
+   "level": 1
+  },
+  {
+   "text": "Supplier",
+   "level": 1
+  },
+  {
+   "text": "Order Items",
+   "level": 1
+  },
+  {
+   "text": "Delivery Terms",
+   "level": 1
+  },
+  {
+   "text": "Standard Purchase Conditions",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Prices shown on this Purchase Order are firm and reflect Quote Q-2025-11942; any substitution or price adjustment requires written buyer approval prior to shipment.",
+   "label": "1."
+  },
+  {
+   "text": "Title and risk of loss pass to Buyer upon delivery and inspection at Receiving Dock B (FOB Destination, freight prepaid and added as specified above).",
+   "label": "2."
+  },
+  {
+   "text": "Invoices must reference PO-2025-04189, match line-item quantities and unit prices, and be submitted electronically to ap@cascadeprecision.example.",
+   "label": "3."
+  },
+  {
+   "text": "Defective, damaged, or non-conforming goods may be returned at Supplier's expense within 30 calendar days of receipt for replacement or full credit.",
+   "label": "4."
+  },
+  {
+   "text": "Supplier warrants that all hardware and furnishings are new, free from defects in material and workmanship, and covered by standard manufacturer warranties.",
+   "label": "5."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Line",
+     "SKU",
+     "Description",
+     "Qty",
+     "Unit",
+     "Unit price",
+     "Amount"
+    ],
+    [
+     "1",
+     "WS-4402",
+     "27-inch 4K IPS USB-C Docking Monitor",
+     "8",
+     "ea",
+     "$485.00",
+     "$3,880.00"
+    ],
+    [
+     "2",
+     "KB-1190",
+     "Wireless Ergonomic Split Keyboard & Mouse Kit",
+     "12",
+     "set",
+     "$129.00",
+     "$1,548.00"
+    ],
+    [
+     "3",
+     "DK-2088",
+     "Thunderbolt 4 Dual-Display Workstation Dock",
+     "8",
+     "ea",
+     "$245.00",
+     "$1,960.00"
+    ],
+    [
+     "4",
+     "CH-7710",
+     "Mesh Task Chair with Adjustable Lumbar Support",
+     "6",
+     "ea",
+     "$615.00",
+     "$3,690.00"
+    ],
+    [
+     "5",
+     "SD-5030",
+     "Electric Sit-Stand Desk Frame (60 in x 30 in)",
+     "6",
+     "ea",
+     "$540.00",
+     "$3,240.00"
+    ],
+    [
+     "6",
+     "CB-0815",
+     "Cat6A Shielded Patch Cable Bundle (10-Pack, 6 ft)",
+     "15",
+     "pack",
+     "$34.00",
+     "$510.00"
+    ],
+    [
+     "7",
+     "UP-3100",
+     "1500VA Line-Interactive Sine Wave UPS",
+     "4",
+     "ea",
+     "$295.00",
+     "$1,180.00"
+    ],
+    [
+     "8",
+     "HD-9204",
+     "Noise-Canceling USB-C Conference Headset",
+     "14",
+     "ea",
+     "$165.00",
+     "$2,310.00"
+    ],
+    [
+     "9",
+     "LB-6012",
+     "Direct Thermal Shipping Label Rolls (1,000/roll)",
+     "20",
+     "roll",
+     "$18.50",
+     "$370.00"
+    ],
+    [
+     "10",
+     "MT-4510",
+     "Heavy-Duty Dual Articulating Monitor Arm",
+     "8",
+     "ea",
+     "$112.00",
+     "$896.00"
+    ],
+    [
+     "Subtotal",
+     null,
+     null,
+     null,
+     null,
+     null,
+     "$19,584.00"
+    ],
+    [
+     "Freight",
+     null,
+     null,
+     null,
+     null,
+     null,
+     "$485.00"
+    ],
+    [
+     "Total",
+     null,
+     null,
+     null,
+     null,
+     null,
+     "$20,069.00"
+    ]
+   ],
+   "merges": [
+    [
+     11,
+     0,
+     1,
+     6
+    ],
+    [
+     12,
+     0,
+     1,
+     6
+    ],
+    [
+     13,
+     0,
+     1,
+     6
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  }
+ ]
+}

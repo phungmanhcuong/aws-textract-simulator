@@ -1,0 +1,302 @@
+{
+ "document": "bank_reconciliation.pdf",
+ "headings": [
+  {
+   "text": "Bank Reconciliation Statement",
+   "level": 0
+  },
+  {
+   "text": "Account Details",
+   "level": 1
+  },
+  {
+   "text": "Reconciliation Schedule",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Company Name",
+     "Northbridge Industrial Supply Ltd."
+    ],
+    [
+     "Financial Institution",
+     "First Meridian Bank — Downtown Commercial Branch"
+    ],
+    [
+     "Account Title",
+     "Operating Chequing Account (GL 1010-CAD)"
+    ],
+    [
+     "Account Number",
+     "409-88214-07"
+    ],
+    [
+     "Currency",
+     "Canadian Dollars (CAD)"
+    ],
+    [
+     "Statement Period",
+     "October 1, 2025 to October 31, 2025"
+    ],
+    [
+     "Prepared By",
+     "M. Alvarez, CPA — Senior Staff Accountant"
+    ],
+    [
+     "Reconciliation Date",
+     "November 4, 2025"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Item",
+     "Reference",
+     "Date",
+     "Amount"
+    ],
+    [
+     "Balance per bank statement",
+     "STMT-2025-10",
+     "2025-10-31",
+     "$148,720.45"
+    ],
+    [
+     "Add: deposits in transit",
+     null,
+     null,
+     null
+    ],
+    [
+     "Customer EFT — Halcyon Construction Ltd.",
+     "DEP-1041",
+     "2025-10-29",
+     "$8,450.00"
+    ],
+    [
+     "Cheque deposit — Redline Logistics Corp.",
+     "DEP-1042",
+     "2025-10-29",
+     "$4,125.50"
+    ],
+    [
+     "Merchant card batch settlement #418",
+     "DEP-1043",
+     "2025-10-30",
+     "$2,890.75"
+    ],
+    [
+     "Customer EFT — Cascade Millwork Inc.",
+     "DEP-1044",
+     "2025-10-30",
+     "$6,340.00"
+    ],
+    [
+     "Cheque deposit — Boreal Mechanical Services",
+     "DEP-1045",
+     "2025-10-30",
+     "$1,975.20"
+    ],
+    [
+     "Customer wire — Pacific Valve & Fitting",
+     "DEP-1046",
+     "2025-10-30",
+     "$11,200.00"
+    ],
+    [
+     "Merchant card batch settlement #419",
+     "DEP-1047",
+     "2025-10-31",
+     "$3,415.60"
+    ],
+    [
+     "Counter cheque deposit — Elmwood Builders",
+     "DEP-1048",
+     "2025-10-31",
+     "$2,680.00"
+    ],
+    [
+     "Customer EFT — Summit Fabrication Group",
+     "DEP-1049",
+     "2025-10-31",
+     "$5,910.40"
+    ],
+    [
+     "Cheque deposit — Harborview Utilities",
+     "DEP-1050",
+     "2025-10-31",
+     "$1,540.85"
+    ],
+    [
+     "Merchant card batch settlement #420",
+     "DEP-1051",
+     "2025-10-31",
+     "$2,195.30"
+    ],
+    [
+     "Night depository drop — Branch #014",
+     "DEP-1052",
+     "2025-10-31",
+     "$3,780.00"
+    ],
+    [
+     "Subtotal — deposits in transit",
+     "",
+     "",
+     "$54,503.60"
+    ],
+    [
+     "Less: outstanding cheques",
+     null,
+     null,
+     null
+    ],
+    [
+     "Apex Fasteners & Hardware",
+     "CHQ-8814",
+     "2025-10-08",
+     "($1,420.00)"
+    ],
+    [
+     "Metro Freight & Cartage Ltd.",
+     "CHQ-8821",
+     "2025-10-14",
+     "($3,185.40)"
+    ],
+    [
+     "Clearwater Packaging Solutions",
+     "CHQ-8829",
+     "2025-10-17",
+     "($2,640.00)"
+    ],
+    [
+     "Granite Steel Distributors",
+     "CHQ-8834",
+     "2025-10-20",
+     "($9,875.50)"
+    ],
+    [
+     "City Power & Water Utility",
+     "CHQ-8837",
+     "2025-10-21",
+     "($1,892.15)"
+    ],
+    [
+     "Vanguard Safety Gear Co.",
+     "CHQ-8840",
+     "2025-10-22",
+     "($1,145.00)"
+    ],
+    [
+     "Precision Tool Grinding Inc.",
+     "CHQ-8842",
+     "2025-10-23",
+     "($2,310.75)"
+    ],
+    [
+     "Northern Office Interiors",
+     "CHQ-8845",
+     "2025-10-24",
+     "($890.25)"
+    ],
+    [
+     "Pacific Lubricants & Oils",
+     "CHQ-8848",
+     "2025-10-25",
+     "($4,260.00)"
+    ],
+    [
+     "Ironclad Equipment Rentals",
+     "CHQ-8850",
+     "2025-10-27",
+     "($5,750.00)"
+    ],
+    [
+     "Westcoast Industrial Gases",
+     "CHQ-8853",
+     "2025-10-28",
+     "($1,635.80)"
+    ],
+    [
+     "Sterling Legal LLP — Monthly Retainer",
+     "CHQ-8855",
+     "2025-10-28",
+     "($3,500.00)"
+    ],
+    [
+     "Beacon Janitorial Services",
+     "CHQ-8857",
+     "2025-10-29",
+     "($1,280.00)"
+    ],
+    [
+     "Kestrel Courier & Express",
+     "CHQ-8859",
+     "2025-10-29",
+     "($742.60)"
+    ],
+    [
+     "Summit Hydraulics & Seals",
+     "CHQ-8861",
+     "2025-10-30",
+     "($4,915.00)"
+    ],
+    [
+     "Allied Calibration Labs",
+     "CHQ-8863",
+     "2025-10-30",
+     "($1,560.00)"
+    ],
+    [
+     "Riverfront Warehouse Leasing",
+     "CHQ-8865",
+     "2025-10-31",
+     "($12,400.00)"
+    ],
+    [
+     "Bayside Fire & Alarm Systems",
+     "CHQ-8867",
+     "2025-10-31",
+     "($985.50)"
+    ],
+    [
+     "Subtotal — outstanding cheques",
+     "",
+     "",
+     "($60,387.95)"
+    ],
+    [
+     "Reconciled balance",
+     "",
+     "2025-10-31",
+     "$142,836.10"
+    ]
+   ],
+   "merges": [
+    [
+     2,
+     0,
+     1,
+     4
+    ],
+    [
+     16,
+     0,
+     1,
+     4
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

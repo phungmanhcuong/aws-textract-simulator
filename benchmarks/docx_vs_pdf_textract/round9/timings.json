@@ -1,0 +1,29 @@
+{
+ "chrome_print": {
+  "bank_reconciliation": 5.83,
+  "job_posting": 0.5,
+  "lab_equipment_inventory": 0.45,
+  "purchase_order_form": 0.46,
+  "school_newsletter": 0.47
+ },
+ "pages_export": {
+  "conference_schedule": 2.51,
+  "donor_acknowledgement": 2.38,
+  "inspection_report": 2.42,
+  "insurance_quote": 2.37,
+  "sprint_review": 2.39
+ },
+ "textract": {
+  "bank_reconciliation": 5.11,
+  "conference_schedule": 5.23,
+  "donor_acknowledgement": 2.47,
+  "inspection_report": 5.06,
+  "insurance_quote": 4.92,
+  "job_posting": 7.8,
+  "lab_equipment_inventory": 5.98,
+  "purchase_order_form": 5.38,
+  "school_newsletter": 5.99,
+  "sprint_review": 4.88
+ },
+ "textract_pages": 20
+}
