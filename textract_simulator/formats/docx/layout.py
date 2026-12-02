@@ -294,6 +294,7 @@ class _TMeas:
     def height(self):
         return sum(self.row_h)
 _PAGE_NO = re.compile(r"(?i)^\W*(page\s*)?([0-9]+|[ivxlcdm]+)(\s*(of|/)\s*[0-9]+)?\W*$")
+_PARTY = re.compile(r"\b(inc|corp|corporation|llc|l\.l\.c|ltd|limited|plc|gmbh|co|company|lp|llp)\b\.?|\([^)]+\)\s*$", re.I)
 
 
 class _Layout:
@@ -599,10 +600,13 @@ class _Layout:
         if para.label:
             return "LIST_ITEM"
         if para.form_cell:
-            # signature/form tables: bold party names are section headers, the rest one key/value block
+            # signature/form tables: a bold company name ("Meridian Cloud Systems, Inc. (Provider)") is a section
+            # header (2 of 2); role and field labels ("Applicant Signature", "Landlord: ...") are part of the one
+            # key/value block (7 of 7)
             text = para.text().strip()
             fonts = [t.font for t in para.toks if t.k == "c"]
-            if fonts and all(f.bold for f in fonts) and len(text.split()) <= 12 and text[-1:] not in ".:;,":
+            if fonts and all(f.bold for f in fonts) and len(text.split()) <= 12 and text[-1:] not in ".:;," \
+                    and ":" not in text and _PARTY.search(text):
                 return "SECTION_HEADER"
             return "KEY_VALUE"
         if para.group is not None:
@@ -878,6 +882,11 @@ class _Layout:
         cells = []
         collector: list = []
         self.collectors.append(collector)
+        row0 = [o for o in tm.origins if o.r == 0 and any(isinstance(e, _Para) and e.text().strip()
+                                                         for e in o.cell.content)]
+        party_head = tbl.form and bool(row0) and all(
+            _all_bold(o) and _PARTY.search(" ".join(e.text() for e in o.cell.content if isinstance(e, _Para)))
+            for o in row0)
         try:
             for fi, (r, y, _rep) in enumerate(frag):
                 for o in tm.origins:
@@ -895,7 +904,12 @@ class _Layout:
                     cx = x0 + tm.xs[o.c]
                     cw = tm.xs[min(o.c + o.cs, len(tm.xs) - 1)] - tm.xs[o.c]
                     ch = sum(tm.row_h[frag[j][0]] for j in range(fi, min(fi + n, len(frag))))
-                    cell = _CellOut(cx, y, cw, ch, fi, n, tbl.rows[r].header, o, bold=_all_bold(o), shaded=o.cell.shaded)
+                    # a signature/form table has a column header row in real output only when Word repeats its first
+                    # row as a header (1 of 1) or that row names the parties (company names, 1 of 1); a bold or
+                    # shaded first row alone is not one (0 of 4)
+                    plain = tbl.form and not party_head
+                    cell = _CellOut(cx, y, cw, ch, fi, n, tbl.rows[r].header, o,
+                                    bold=_all_bold(o) and not plain, shaded=o.cell.shaded and not plain)
                     cells.append(cell)
                     if content:
                         m = o.cell.mar

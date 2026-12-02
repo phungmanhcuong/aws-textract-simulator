@@ -972,7 +972,7 @@ def _anchor_pos(a):
     return one(a.find(q("wp:positionH")), "column"), one(a.find(q("wp:positionV")), "paragraph")
 
 
-_BLANK = re.compile(r"_{5,}")
+_BLANK = re.compile(r"_{3,}")     # a fill-in blank; signature tables print "____" (4), as in the PDF format
 _FIELD_LABEL = re.compile(r"^\s*([^:\n]{1,40}?)\s*:")
 
 
