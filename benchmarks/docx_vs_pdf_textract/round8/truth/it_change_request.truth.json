@@ -1,0 +1,191 @@
+{
+ "document": "it_change_request.docx",
+ "headings": [
+  {
+   "text": "IT Production Change Request",
+   "level": 0
+  },
+  {
+   "text": "Change Overview",
+   "level": 1
+  },
+  {
+   "text": "Impact Assessment",
+   "level": 1
+  },
+  {
+   "text": "Validation and Go/No-Go Criteria",
+   "level": 1
+  },
+  {
+   "text": "Rollback Plan",
+   "level": 1
+  },
+  {
+   "text": "Change Approvals",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Halt application traffic to the PostgreSQL 16.4 target cluster by switching the PgBouncer virtual endpoint into maintenance mode.",
+   "label": "1."
+  },
+  {
+   "text": "Confirm that the pre-cutover PostgreSQL 15.6 primary instance remains online and has accepted zero write transactions since quiesce.",
+   "label": "2."
+  },
+  {
+   "text": "Repoint the PgBouncer upstream host configuration and internal DNS record billing-db.internal back to the PostgreSQL 15.6 primary.",
+   "label": "3."
+  },
+  {
+   "text": "Flush stale connection pools across all Billing Core API pods and verify healthy database handshakes on the restored primary.",
+   "label": "4."
+  },
+  {
+   "text": "Replay queued webhook notifications and pending invoice jobs captured during the failed cutover from the dead-letter queue.",
+   "label": "5."
+  },
+  {
+   "text": "Execute the automated billing smoke-test suite and notify the Change Advisory Board and on-call incident channel once normal operation is restored.",
+   "label": "6."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Change ID",
+     "CHG-2025-0842"
+    ],
+    [
+     "Change Title",
+     "Upgrade Billing Database Cluster from PostgreSQL 15.6 to 16.4"
+    ],
+    [
+     "Change Category",
+     "Normal - Standard CAB Approval Required"
+    ],
+    [
+     "Priority / Risk Level",
+     "High Priority / Medium Risk"
+    ],
+    [
+     "Requested By",
+     "Priya Nair, Principal Infrastructure Engineer"
+    ],
+    [
+     "Implementation Owner",
+     "Marcus Vance, Senior Database Administrator"
+    ],
+    [
+     "Scheduled Window",
+     "Saturday, November 22, 2025, 01:00 - 03:30 UTC"
+    ],
+    [
+     "Estimated Duration",
+     "150 minutes (including 45-minute validation buffer)"
+    ],
+    [
+     "Target Environment",
+     "Production (us-east-1 primary and us-west-2 standby)"
+    ],
+    [
+     "Linked Ticket",
+     "INFRA-4419 (security patching and query planner upgrade)"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 1: Downstream System Impact and Expected Downtime",
+   "header_rows": 1,
+   "cells": [
+    [
+     "System",
+     "Impact",
+     "Downtime",
+     "Owner"
+    ],
+    [
+     "Billing Core API",
+     "Read-only mode during cutover; new invoice generation paused",
+     "25 minutes",
+     "Hannah Brooks"
+    ],
+    [
+     "Customer Self-Service Portal",
+     "Invoice downloads and payment method updates temporarily unavailable",
+     "25 minutes",
+     "Daniel Okafor"
+    ],
+    [
+     "Subscription Renewal Worker",
+     "Scheduled batch jobs deferred until post-upgrade checks pass",
+     "40 minutes",
+     "Priya Nair"
+    ],
+    [
+     "ERP Financial Sync",
+     "Nightly ledger export queued in message broker without data loss",
+     "0 minutes (queued)",
+     "Rachel Lindholm"
+    ],
+    [
+     "Analytics Warehouse ETL",
+     "Incremental replication paused; automatic catch-up after cutover",
+     "35 minutes",
+     "Kevin Morales"
+    ],
+    [
+     "Public Marketing Website",
+     "No dependency on billing database; service unaffected",
+     "0 minutes",
+     "Sophia Park"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Role",
+     "Approver Name",
+     "Signature",
+     "Date"
+    ],
+    [
+     "Change Owner",
+     "Priya Nair",
+     "________________",
+     "________"
+    ],
+    [
+     "Database Engineering Lead",
+     "Marcus Vance",
+     "________________",
+     "________"
+    ],
+    [
+     "Security and Compliance",
+     "Elena Rostova",
+     "________________",
+     "________"
+    ],
+    [
+     "CAB Chair",
+     "Thomas Gallagher",
+     "________________",
+     "________"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

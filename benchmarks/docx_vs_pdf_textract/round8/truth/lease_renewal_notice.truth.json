@@ -1,0 +1,56 @@
+{
+ "document": "lease_renewal_notice.docx",
+ "headings": [
+  {
+   "text": "Notice of Commercial Lease Renewal Terms — Suite 920",
+   "level": 0
+  },
+  {
+   "text": "Tenant Renewal Acceptance",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Term",
+     "Monthly rent",
+     "Annual rent"
+    ],
+    [
+     "Year 1 (Jan 1, 2026 - Dec 31, 2026)",
+     "$7,200.00",
+     "$86,400.00"
+    ],
+    [
+     "Year 2 (Jan 1, 2027 - Dec 31, 2027)",
+     "$7,416.00",
+     "$88,992.00"
+    ],
+    [
+     "Year 3 (Jan 1, 2028 - Dec 31, 2028)",
+     "$7,638.48",
+     "$91,661.76"
+    ],
+    [
+     "Total over term",
+     null,
+     "$267,053.76"
+    ]
+   ],
+   "merges": [
+    [
+     4,
+     0,
+     1,
+     2
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

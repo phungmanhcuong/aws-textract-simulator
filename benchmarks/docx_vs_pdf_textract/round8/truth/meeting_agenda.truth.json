@@ -1,0 +1,96 @@
+{
+ "document": "meeting_agenda.docx",
+ "headings": [
+  {
+   "text": "Q4 Product Strategy & Launch Readiness Meeting",
+   "level": 0
+  },
+  {
+   "text": "Pre-reading",
+   "level": 1
+  },
+  {
+   "text": "Action items from last meeting",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Platform v5.2 Release Candidate QA Sign-Off Report (v2.1)",
+   "label": null
+  },
+  {
+   "text": "Enterprise Pilot Survey Summary (14 Participating Accounts)",
+   "label": null
+  },
+  {
+   "text": "Draft Launch Press Release and Customer Migration FAQ",
+   "label": null
+  },
+  {
+   "text": "Tier 2 Support On-Call Coverage Schedule for November",
+   "label": null
+  },
+  {
+   "text": "David Kowalski to close remaining P1 API latency tickets before October 14.",
+   "label": "1."
+  },
+  {
+   "text": "Hannah Cho to confirm migration window availability with three anchor accounts.",
+   "label": "2."
+  },
+  {
+   "text": "Samuel Okafor to circulate final sales battlecards for legal compliance review.",
+   "label": "3."
+  },
+  {
+   "text": "Rachel Delgado to publish updated Sev-1 paging thresholds in the support wiki.",
+   "label": "4."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Time",
+     "Item",
+     "Presenter"
+    ],
+    [
+     "10:00 - 10:10",
+     "Welcome, attendance, and review of prior action items",
+     "Priya Nair"
+    ],
+    [
+     "10:10 - 10:30",
+     "Platform v5.2 engineering release readiness and QA defect burn-down",
+     "David Kowalski"
+    ],
+    [
+     "10:30 - 10:50",
+     "Enterprise pilot customer feedback and migration blockers",
+     "Hannah Cho"
+    ],
+    [
+     "10:50 - 11:10",
+     "Go-to-market launch timeline, pricing FAQ, and sales enablement",
+     "Samuel Okafor"
+    ],
+    [
+     "11:10 - 11:25",
+     "Support staffing plan and post-launch escalation runbook",
+     "Rachel Delgado"
+    ],
+    [
+     "11:25 - 11:30",
+     "Decisions recap, owners, and next meeting date",
+     "Priya Nair"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

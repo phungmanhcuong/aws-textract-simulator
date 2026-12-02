@@ -1,0 +1,193 @@
+{
+ "document": "warranty_claim_form.docx",
+ "headings": [
+  {
+   "text": "Commercial Hardware Warranty Claim Form",
+   "level": 0
+  },
+  {
+   "text": "Customer Details",
+   "level": 1
+  },
+  {
+   "text": "Covered Products",
+   "level": 1
+  },
+  {
+   "text": "Defect Symptom Checklist",
+   "level": 1
+  },
+  {
+   "text": "Customer Declaration",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": "Table 1: Products Submitted for Warranty Evaluation",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Product",
+     "Serial No.",
+     "Purchase date",
+     "Retailer"
+    ],
+    [
+     "ProView 32-Inch 4K Studio Monitor (PV-3200U)",
+     "PV32-2409-88412",
+     "March 18, 2024",
+     "Cascade Business Electronics"
+    ],
+    [
+     "ThunderDock Pro 140W USB-C Hub (TD-140)",
+     "TD14-2408-51904",
+     "March 18, 2024",
+     "Cascade Business Electronics"
+    ],
+    [
+     "180W Original External AC Power Supply (PS-180B)",
+     "PS18-2408-77320",
+     "March 18, 2024",
+     "Cascade Business Electronics"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 2: Observed Hardware Defect Symptoms",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Symptom",
+     "Yes",
+     "No"
+    ],
+    [
+     "Display fails to power on after sleep mode without unplugging AC power",
+     "",
+     ""
+    ],
+    [
+     "Intermittent screen flickering or complete video signal dropout",
+     "",
+     ""
+    ],
+    [
+     "USB-C upstream port fails to deliver charging power to host laptop",
+     "",
+     ""
+    ],
+    [
+     "Audible high-pitched buzzing or electrical hum during normal operation",
+     "",
+     ""
+    ],
+    [
+     "Excessive chassis heat or thermal shutdown within 30 minutes of use",
+     "",
+     ""
+    ],
+    [
+     "Visible impact cracks, bent connectors, or liquid exposure",
+     "",
+     ""
+    ],
+    [
+     "On-screen menu buttons or power indicator LED fail to respond",
+     "",
+     ""
+    ],
+    [
+     "Issue persists after factory reset, cable swap, and firmware update",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  }
+ ]
+}

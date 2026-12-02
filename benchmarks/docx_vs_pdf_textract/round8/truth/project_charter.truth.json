@@ -1,0 +1,186 @@
+{
+ "document": "project_charter.docx",
+ "headings": [
+  {
+   "text": "Project Charter: Core ERP Cloud Migration",
+   "level": 0
+  },
+  {
+   "text": "1. Project Overview",
+   "level": 1
+  },
+  {
+   "text": "1.1 Business Justification",
+   "level": 2
+  },
+  {
+   "text": "1.2 Scope Boundaries",
+   "level": 2
+  },
+  {
+   "text": "2. Project Objectives",
+   "level": 1
+  },
+  {
+   "text": "3. Governance and Stakeholders",
+   "level": 1
+  },
+  {
+   "text": "3.1 Steering Committee and Key Roles",
+   "level": 2
+  },
+  {
+   "text": "3.2 Budget and Milestone Summary",
+   "level": 2
+  },
+  {
+   "text": "4. Risk Management",
+   "level": 1
+  },
+  {
+   "text": "5. Charter Authorization",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Migrate all twelve regional legal entities from the legacy on-premises ERP platform to the cloud target architecture with zero unscheduled downtime during month-end financial close.",
+   "label": "1."
+  },
+  {
+   "text": "Reduce monthly corporate financial consolidation cycle time from nine business days to four business days by automating intercompany eliminations and multi-currency ledger reconciliations.",
+   "label": "2."
+  },
+  {
+   "text": "Decommission fourteen legacy database servers and custom middleware connectors within ninety days of production cutover to capture $680,000 in recurring annual infrastructure savings.",
+   "label": "3."
+  },
+  {
+   "text": "Establish automated role-based access controls and continuous SOX audit logging across all general ledger, purchasing, and disbursement workflows prior to external auditor sign-off.",
+   "label": "4."
+  },
+  {
+   "text": "Deliver role-specific instructor training and hands-on sandbox certification to at least 95 percent of the 340 active finance, procurement, and supply chain users before go-live.",
+   "label": "5."
+  },
+  {
+   "text": "Complete historical data migration for five full fiscal years of trial balances and open purchase orders with zero unexplained ledger reconciliation variance.",
+   "label": "6."
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Core Project Stakeholders and Governance Responsibilities",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Name",
+     "Project Role",
+     "Department",
+     "Primary Responsibility"
+    ],
+    [
+     "Catherine Morales",
+     "Executive Sponsor",
+     "Information Technology",
+     "Approves charter, budget releases, and phase gates"
+    ],
+    [
+     "Arthur Pendelton",
+     "Program Manager",
+     "Enterprise PMO",
+     "Owns integrated schedule, RAID log, and vendor delivery"
+    ],
+    [
+     "Nadia Al-Mansoor",
+     "Lead Enterprise Architect",
+     "Cloud Engineering",
+     "Governs integration design, security, and cutover runbook"
+    ],
+    [
+     "Gregory Sato",
+     "Finance Functional Lead",
+     "Corporate Controllership",
+     "Signs off chart of accounts, close scripts, and SOX controls"
+    ],
+    [
+     "Tessa Lindholm",
+     "Change Management Lead",
+     "People & Operations",
+     "Leads stakeholder communications and end-user training"
+    ],
+    [
+     "Malcolm Briggs",
+     "Internal Audit Advisor",
+     "Risk & Compliance",
+     "Reviews pre-cutover access controls and data migration evidence"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 2: Project Risk Register and Mitigation Plan",
+   "header_rows": 1,
+   "cells": [
+    [
+     "ID",
+     "Risk",
+     "Likelihood",
+     "Impact",
+     "Mitigation"
+    ],
+    [
+     "RSK-01",
+     "Legacy vendor master records contain duplicate tax IDs and inactive bank details.",
+     "High",
+     "High",
+     "Run automated profiling scripts in Discovery and enforce finance data stewardship cleanse 60 days pre-cutover."
+    ],
+    [
+     "RSK-02",
+     "Custom warehouse EDI interfaces fail volume stress testing under peak quarter-end loads.",
+     "Medium",
+     "High",
+     "Execute two full-volume performance rehearsals in staging using anonymized Q4 peak transaction logs."
+    ],
+    [
+     "RSK-03",
+     "Regional accounting teams experience competing workload peaks during annual audit.",
+     "High",
+     "Medium",
+     "Schedule UAT waves outside month-end close windows and fund temporary backfill analysts for key controllers."
+    ],
+    [
+     "RSK-04",
+     "Third-party tax engine API schema updates require unanticipated connector rework.",
+     "Medium",
+     "Medium",
+     "Pin supported API minor versions contractually and maintain an automated nightly contract test suite."
+    ],
+    [
+     "RSK-05",
+     "End-user adoption lags in newly acquired European sales subsidiaries.",
+     "Medium",
+     "Low",
+     "Embed bilingual super-users in each regional office and hold daily office hours during the 30-day hypercare window."
+    ],
+    [
+     "RSK-06",
+     "Cloud identity federation certificates expire during the cutover weekend window.",
+     "Low",
+     "High",
+     "Rotate SSO certificates 30 days ahead of production freeze and verify failover authentication in dress rehearsal."
+    ],
+    [
+     "RSK-07",
+     "Minor formatting differences in legacy PDF remittance advices prompt supplier inquiries.",
+     "Low",
+     "Low",
+     "Distribute sample remittance layouts to top 100 suppliers four weeks prior to go-live."
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

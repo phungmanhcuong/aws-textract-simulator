@@ -1,0 +1,177 @@
+{
+ "document": "student_progress_report.docx",
+ "headings": [
+  {
+   "text": "Academic Student Progress Report",
+   "level": 0
+  },
+  {
+   "text": "Academic Performance Summary",
+   "level": 1
+  },
+  {
+   "text": "Teacher Comments",
+   "level": 1
+  },
+  {
+   "text": "English Literature - Ms. Evelyn Cho",
+   "level": 2
+  },
+  {
+   "text": "Algebra II - Mr. Robert Henderson",
+   "level": 2
+  },
+  {
+   "text": "Computer Science - Dr. Amira Patel",
+   "level": 2
+  },
+  {
+   "text": "Spanish III - Ms. Carla Mendez",
+   "level": 2
+  },
+  {
+   "text": "Goals for Next Academic Year",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Maintain an overall academic average above 90.0 while transitioning into Honors Pre-Calculus and AP English Language.",
+   "label": null
+  },
+  {
+   "text": "Practice spoken Spanish for at least 20 minutes three times per week over the summer to build conversational speed.",
+   "label": null
+  },
+  {
+   "text": "Join the school programming team next semester to apply Python algorithm skills in regional competitions.",
+   "label": null
+  },
+  {
+   "text": "Draft outline checkpoints one week ahead of major humanities essays to allow time for peer and teacher feedback.",
+   "label": null
+  },
+  {
+   "text": "Continue maintaining strong daily attendance and weekly assignment planning in Grade 11.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Student Name",
+     "Lucas Benjamin Morales"
+    ],
+    [
+     "Student ID",
+     "STD-2025-07314"
+    ],
+    [
+     "Grade Level",
+     "Grade 10 (Sophomore)"
+    ],
+    [
+     "Academic Year",
+     "2024-2025 (Final Cumulative Report)"
+    ],
+    [
+     "Homeroom Advisor",
+     "Ms. Katherine Albright"
+    ],
+    [
+     "Attendance Record",
+     "176 / 180 days present (97.8%)"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 1: Subject Grades by Term (100-Point Scale)",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Subject",
+     "Term 1",
+     "Term 2",
+     "Term 3",
+     "Average"
+    ],
+    [
+     "English Literature",
+     "87",
+     "90",
+     "93",
+     "90.0"
+    ],
+    [
+     "Algebra II",
+     "84",
+     "86",
+     "91",
+     "87.0"
+    ],
+    [
+     "Chemistry",
+     "88",
+     "91",
+     "91",
+     "90.0"
+    ],
+    [
+     "World History",
+     "92",
+     "94",
+     "93",
+     "93.0"
+    ],
+    [
+     "Spanish III",
+     "81",
+     "84",
+     "87",
+     "84.0"
+    ],
+    [
+     "Computer Science",
+     "95",
+     "96",
+     "97",
+     "96.0"
+    ],
+    [
+     "Studio Art",
+     "89",
+     "88",
+     "90",
+     "89.0"
+    ],
+    [
+     "Physical Education",
+     "94",
+     "95",
+     "96",
+     "95.0"
+    ],
+    [
+     "Economics Foundations",
+     "85",
+     "88",
+     "91",
+     "88.0"
+    ],
+    [
+     "Concert Band",
+     "91",
+     "92",
+     "93",
+     "92.0"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

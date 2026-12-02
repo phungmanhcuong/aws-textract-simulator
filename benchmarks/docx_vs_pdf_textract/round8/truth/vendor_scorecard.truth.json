@@ -1,0 +1,184 @@
+{
+ "document": "vendor_scorecard.docx",
+ "headings": [
+  {
+   "text": "Annual Vendor Performance Scorecard: Meridian Logistics Group",
+   "level": 0
+  },
+  {
+   "text": "Executive Summary",
+   "level": 1
+  },
+  {
+   "text": "Weighted Performance Evaluation",
+   "level": 1
+  },
+  {
+   "text": "Key Strengths",
+   "level": 1
+  },
+  {
+   "text": "Areas for Improvement",
+   "level": 1
+  },
+  {
+   "text": "Q4 Corrective Action Plan and Targets",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Consistent on-time delivery performance across primary freight corridors",
+   "label": null
+  },
+  {
+   "text": "Achieved 98.4% OTIF across 1,420 full-truckload shipments, outperforming the 96.0% SLA baseline.",
+   "label": null
+  },
+  {
+   "text": "Maintained zero missed cross-dock cutoffs at the Dallas and Columbus regional distribution hubs.",
+   "label": null
+  },
+  {
+   "text": "Proactive account governance and rapid disruption escalation",
+   "label": null
+  },
+  {
+   "text": "Average escalation acknowledgment time improved from 4.2 hours in Q2 to 1.8 hours in Q3.",
+   "label": null
+  },
+  {
+   "text": "Dedicated operations lead conducted weekly capacity reviews ahead of the August retail surge.",
+   "label": null
+  },
+  {
+   "text": "Strong cargo protection on temperature-controlled warehouse lanes",
+   "label": null
+  },
+  {
+   "text": "Filed freight claims represented 0.18% of total cargo value, well below the 0.50% contractual threshold.",
+   "label": null
+  },
+  {
+   "text": "Recurring billing discrepancies on detention and accessorial invoices",
+   "label": null
+  },
+  {
+   "text": "11.6% of accessorial invoices required manual credit memos due to missing yard arrival timestamps.",
+   "label": null
+  },
+  {
+   "text": "EDI 210 electronic freight invoice batches experienced two schema validation failures in August.",
+   "label": null
+  },
+  {
+   "text": "Incomplete Scope 3 emissions telemetry from subcontracted drayage partners",
+   "label": null
+  },
+  {
+   "text": "Regional drayage carriers lacked standardized fuel-consumption logs for 28% of coastal moves.",
+   "label": null
+  },
+  {
+   "text": "Quarterly carbon intensity summaries arrived nine business days past the contractual deadline.",
+   "label": null
+  },
+  {
+   "text": "Delayed pass-through of declining fuel surcharge benchmarks",
+   "label": null
+  },
+  {
+   "text": "Weekly DOE diesel index reductions required two billing cycles to appear on lane rate cards.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 2,
+   "cells": [
+    [
+     "Criterion",
+     "Evaluation",
+     null,
+     null
+    ],
+    [
+     null,
+     "Weight",
+     "Score (1-5)",
+     "Weighted"
+    ],
+    [
+     "On-Time In-Full (OTIF) Delivery",
+     "25%",
+     "4.6",
+     "1.15"
+    ],
+    [
+     "Order and Shipment Accuracy",
+     "15%",
+     "4.4",
+     "0.66"
+    ],
+    [
+     "Freight Damage and Claims Rate",
+     "10%",
+     "4.2",
+     "0.42"
+    ],
+    [
+     "Cost Competitiveness and Rate Stability",
+     "15%",
+     "3.8",
+     "0.57"
+    ],
+    [
+     "Invoice Accuracy and EDI Compliance",
+     "10%",
+     "3.4",
+     "0.34"
+    ],
+    [
+     "Capacity Flexibility and Surge Response",
+     "10%",
+     "4.0",
+     "0.40"
+    ],
+    [
+     "Account Management and Escalation SLA",
+     "10%",
+     "4.5",
+     "0.45"
+    ],
+    [
+     "Sustainability and Emissions Reporting",
+     "5%",
+     "3.2",
+     "0.16"
+    ],
+    [
+     "Total Weighted Score",
+     "100%",
+     "",
+     "4.15"
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     3
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

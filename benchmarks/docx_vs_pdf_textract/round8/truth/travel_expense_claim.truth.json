@@ -1,0 +1,269 @@
+{
+ "document": "travel_expense_claim.docx",
+ "headings": [
+  {
+   "text": "Travel Expense Reimbursement Claim",
+   "level": 0
+  },
+  {
+   "text": "Itemized Expenses",
+   "level": 1
+  },
+  {
+   "text": "Policy Acknowledgements",
+   "level": 1
+  },
+  {
+   "text": "Authorizations and Signatures",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Employee Name:",
+     "Elena Rostova",
+     "Employee ID:",
+     "EMP-4821"
+    ],
+    [
+     "Department:",
+     "Enterprise Solutions",
+     "Cost Center:",
+     "CC-310"
+    ],
+    [
+     "Trip Destination:",
+     "Chicago, IL",
+     "Claim Number:",
+     "TEC-2025-0914"
+    ],
+    [
+     "Travel Dates:",
+     "Oct 6 - Oct 9, 2025",
+     "Approving Manager:",
+     "Marcus Vance"
+    ],
+    [
+     "Business Purpose:",
+     "Q4 Enterprise Client Summit",
+     "Submission Date:",
+     "Oct 13, 2025"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Category",
+     "Description",
+     "Currency",
+     "Amount"
+    ],
+    [
+     "2025-10-06",
+     "Transportation",
+     "Round-trip economy airfare (BOS to ORD)",
+     "USD",
+     "468.50"
+    ],
+    [
+     "2025-10-06",
+     "Transportation",
+     "CTA Blue Line rail transit (O'Hare to Loop)",
+     "USD",
+     "5.00"
+    ],
+    [
+     "2025-10-07",
+     "Transportation",
+     "Client site rideshare (Loop to Oak Brook)",
+     "USD",
+     "42.75"
+    ],
+    [
+     "2025-10-08",
+     "Transportation",
+     "Return rideshare (Oak Brook to Loop)",
+     "USD",
+     "39.50"
+    ],
+    [
+     "2025-10-09",
+     "Transportation",
+     "Metered taxi to O'Hare International Airport",
+     "USD",
+     "58.25"
+    ],
+    [
+     "Subtotal - Transportation",
+     null,
+     null,
+     null,
+     "614.00"
+    ],
+    [
+     "2025-10-06",
+     "Lodging",
+     "Palmer House Hilton - Night 1 (room and occupancy tax)",
+     "USD",
+     "264.80"
+    ],
+    [
+     "2025-10-07",
+     "Lodging",
+     "Palmer House Hilton - Night 2 (room and occupancy tax)",
+     "USD",
+     "264.80"
+    ],
+    [
+     "2025-10-08",
+     "Lodging",
+     "Palmer House Hilton - Night 3 (room and occupancy tax)",
+     "USD",
+     "264.80"
+    ],
+    [
+     "Subtotal - Lodging",
+     null,
+     null,
+     null,
+     "794.40"
+    ],
+    [
+     "2025-10-06",
+     "Meals",
+     "Arrival dinner - single traveler meal",
+     "USD",
+     "46.20"
+    ],
+    [
+     "2025-10-07",
+     "Meals",
+     "Working breakfast with Midwest account team",
+     "USD",
+     "34.60"
+    ],
+    [
+     "2025-10-07",
+     "Meals",
+     "Client dinner (3 attendees - Northstar Manufacturing)",
+     "USD",
+     "186.40"
+    ],
+    [
+     "2025-10-08",
+     "Meals",
+     "Summit working lunch - single traveler meal",
+     "USD",
+     "24.90"
+    ],
+    [
+     "2025-10-09",
+     "Meals",
+     "Airport breakfast prior to return departure",
+     "USD",
+     "18.50"
+    ],
+    [
+     "Subtotal - Meals",
+     null,
+     null,
+     null,
+     "310.60"
+    ],
+    [
+     "Total Reimbursement Requested (USD)",
+     null,
+     null,
+     null,
+     "$1,719.00"
+    ]
+   ],
+   "merges": [
+    [
+     6,
+     0,
+     1,
+     4
+    ],
+    [
+     10,
+     0,
+     1,
+     4
+    ],
+    [
+     16,
+     0,
+     1,
+     4
+    ],
+    [
+     17,
+     0,
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Claimant Signature: ________________________",
+     "Date: ________________"
+    ],
+    [
+     "Printed Name: Elena Rostova",
+     "Title: Senior Solutions Architect"
+    ],
+    [
+     "Manager Signature: ________________________",
+     "Date: ________________"
+    ],
+    [
+     "Printed Name: Marcus Vance",
+     "Title: Director of Enterprise Solutions"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "glyph"
+  }
+ ]
+}

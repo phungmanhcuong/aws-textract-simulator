@@ -24,10 +24,19 @@ def export(docx_path: Path, out_dir: Path) -> Path:
     shutil.copy(docx_path, src)
     staged_pdf = STAGE / (docx_path.stem + ".pdf")
     staged_pdf.unlink(missing_ok=True)
+    # AppleScript's `open` fails in Pages 14 ("Connection is invalid"); Launch Services opens the file, then the
+    # document is exported by name once Pages has imported it
+    subprocess.run(["open", "-a", "Pages", str(src)], check=True, timeout=60)
+    name = docx_path.stem
+    for _ in range(60):
+        r = subprocess.run(["osascript", "-e", 'tell application "Pages" to return name of every document'],
+                           capture_output=True, text=True, timeout=30)
+        if name in r.stdout:
+            break
+        time.sleep(1)
     script = f'''
     tell application "Pages"
-        set d to open POSIX file "{src}"
-        delay 1
+        set d to first document whose name starts with "{name}"
         export d to POSIX file "{staged_pdf}" as PDF
         close d saving no
     end tell'''

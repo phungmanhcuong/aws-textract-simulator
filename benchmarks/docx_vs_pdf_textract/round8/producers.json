@@ -1,0 +1,12 @@
+{
+ "catering_order": "pages",
+ "it_change_request": "pages",
+ "lease_renewal_notice": "word",
+ "meeting_agenda": "word",
+ "project_charter": "word",
+ "quarterly_kpi_report": "pages",
+ "student_progress_report": "pages",
+ "travel_expense_claim": "word",
+ "vendor_scorecard": "word",
+ "warranty_claim_form": "pages"
+}

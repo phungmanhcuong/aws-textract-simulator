@@ -1,0 +1,223 @@
+{
+ "document": "quarterly_kpi_report.docx",
+ "headings": [
+  {
+   "text": "FY 2025 Quarterly KPI Performance Report",
+   "level": 0
+  },
+  {
+   "text": "Executive Overview",
+   "level": 1
+  },
+  {
+   "text": "Company-Wide KPI Performance",
+   "level": 1
+  },
+  {
+   "text": "Quarterly Metrics Against Target",
+   "level": 2
+  },
+  {
+   "text": "Key Operational Highlights",
+   "level": 2
+  },
+  {
+   "text": "Regional Financial Performance",
+   "level": 1
+  },
+  {
+   "text": "Revenue and Margin by Region and Business Line",
+   "level": 2
+  },
+  {
+   "text": "FY 2026 Strategic Priorities",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Full-year revenue reached $62.8M ($62,800K), representing +15.2% year-over-year growth with Q4 closing at $17.5M against the $16.5M target.",
+   "label": null
+  },
+  {
+   "text": "Gross margin expanded steadily from 68.4% in Q1 to 71.0% in Q4, driven by cloud infrastructure optimization and lower third-party licensing costs.",
+   "label": null
+  },
+  {
+   "text": "Enterprise sales added 204 new accounts across FY 2025, lifting net revenue retention from 112.0% to 115.8%.",
+   "label": null
+  },
+  {
+   "text": "Customer support modernization cut average ticket resolution time from 6.8 hours to 4.9 hours while lowering quarterly churn to 1.7%.",
+   "label": null
+  },
+  {
+   "text": "North America remained the largest contributor at $32,600K, while Asia-Pacific Core Platform delivered the fastest expansion at +23.0%.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: FY 2025 Quarterly Key Performance Indicators",
+   "header_rows": 1,
+   "cells": [
+    [
+     "KPI",
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "Target"
+    ],
+    [
+     "Quarterly Revenue ($M)",
+     "14.2",
+     "15.1",
+     "16.0",
+     "17.5",
+     "16.5"
+    ],
+    [
+     "Gross Margin (%)",
+     "68.4%",
+     "69.1%",
+     "70.2%",
+     "71.0%",
+     "70.0%"
+    ],
+    [
+     "Operating Margin (%)",
+     "18.5%",
+     "19.2%",
+     "20.8%",
+     "22.1%",
+     "20.0%"
+    ],
+    [
+     "New Enterprise Accounts",
+     "42",
+     "48",
+     "53",
+     "61",
+     "55"
+    ],
+    [
+     "Net Revenue Retention (%)",
+     "112.0%",
+     "113.5%",
+     "114.2%",
+     "115.8%",
+     "114.0%"
+    ],
+    [
+     "Quarterly Churn Rate (%)",
+     "2.4%",
+     "2.1%",
+     "1.9%",
+     "1.7%",
+     "2.0%"
+    ],
+    [
+     "Avg. Ticket Resolution (hrs)",
+     "6.8",
+     "6.1",
+     "5.4",
+     "4.9",
+     "5.5"
+    ],
+    [
+     "Employee Engagement Score",
+     "78",
+     "80",
+     "82",
+     "84",
+     "82"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 2: FY 2025 Regional Revenue, Growth, and Operating Margin",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Region",
+     "Business Line",
+     "FY 2025 Revenue ($K)",
+     "YoY Growth",
+     "Operating Margin"
+    ],
+    [
+     "North America",
+     "Core Platform",
+     "21,400",
+     "+16.3%",
+     "24.0%"
+    ],
+    [
+     null,
+     "Managed Services",
+     "11,200",
+     "+12.0%",
+     "17.0%"
+    ],
+    [
+     "Europe",
+     "Core Platform",
+     "12,800",
+     "+14.3%",
+     "21.0%"
+    ],
+    [
+     null,
+     "Managed Services",
+     "6,400",
+     "+10.3%",
+     "15.5%"
+    ],
+    [
+     "Asia-Pacific",
+     "Core Platform",
+     "7,500",
+     "+23.0%",
+     "20.0%"
+    ],
+    [
+     null,
+     "Managed Services",
+     "3,500",
+     "+16.7%",
+     "14.5%"
+    ],
+    [
+     "Total",
+     "All Business Lines",
+     "62,800",
+     "+15.2%",
+     "20.3%"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     2,
+     1
+    ],
+    [
+     3,
+     0,
+     2,
+     1
+    ],
+    [
+     5,
+     0,
+     2,
+     1
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

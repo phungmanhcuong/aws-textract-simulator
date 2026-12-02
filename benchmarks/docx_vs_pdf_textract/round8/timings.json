@@ -1,0 +1,29 @@
+{
+ "pages_export": {
+  "catering_order": 2.44,
+  "it_change_request": 2.5,
+  "quarterly_kpi_report": 4.75,
+  "student_progress_report": 2.45,
+  "warranty_claim_form": 2.44
+ },
+ "word_export": {
+  "lease_renewal_notice": 8.14,
+  "meeting_agenda": 2.37,
+  "project_charter": 0.92,
+  "travel_expense_claim": 1.09,
+  "vendor_scorecard": 0.91
+ },
+ "textract": {
+  "catering_order": 3.16,
+  "it_change_request": 5.12,
+  "lease_renewal_notice": 4.68,
+  "meeting_agenda": 2.5,
+  "project_charter": 8.03,
+  "quarterly_kpi_report": 4.87,
+  "student_progress_report": 4.82,
+  "travel_expense_claim": 5.02,
+  "vendor_scorecard": 5.55,
+  "warranty_claim_form": 4.93
+ },
+ "textract_pages": 19
+}
