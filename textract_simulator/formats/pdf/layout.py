@@ -27,6 +27,7 @@ CAPTION = re.compile(r"^(table|figure|exhibit|chart)\s+\d+", re.I)
 NOTE = re.compile(r"^(sources?|notes?)\s*:", re.I)
 BLANK = re.compile(r"_{3,}")       # a fill-in blank ("____" in a sign-off table is 4 long)
 LABEL = re.compile(r"^\s*([^:\n]{1,40}?)\s*:")
+PARTY = re.compile(r"\b(inc|corp|corporation|llc|l\.l\.c|ltd|limited|plc|gmbh|co|company|lp|llp)\b\.?|\([^)]+\)\s*$", re.I)
 LEADER = re.compile(r"[.\u00b7\u2026]{4,}$")   # a dot leader, alone or glued to the word before it
 CONTACT = re.compile(r"\S@\S|\b(tel|phone|fax|e-?mail|www)\b|\b(?-i:[A-Z]{2})\s+\d{5}(-\d{4})?\b"
                      r"|\(?\+?\d{1,3}\)?[\s.-]?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}"
@@ -899,8 +900,9 @@ class _PdfLayout:
         # a signature table: two columns with blanks to fill in; one with three or more labelled columns ("Role |
         # Approver Name | Signature | Date") is an ordinary table with a header row in real output (2 of 2)
         form = bool(BLANK.search(texts)) and len(g.xs) - 1 <= 2
-        if form:
-            # a two-column signature table has no column header row in real output, even with a bold first row (7 of 9)
+        if form and not _party_row(cells):
+            # a two-column signature table has no column header row in real output, even with a bold first row (7 of
+            # 9); one whose first row names the parties by company name has one (as in the .docx simulator)
             for c in cells:
                 c.bold = c.shaded = False
         return {"grid": g, "out": to, "lines": lines, "form": form, "page": page,
@@ -933,9 +935,11 @@ class _PdfLayout:
                   max((i for i in range(ncols) if s.x0 >= g.xs[i] - 1.0), default=0) % 2 == 0]
         label_like = sum(s.text.rstrip().endswith(":") or s.bold for s in labels)
         kind = "form" if form else "kv" if labels and label_like >= 0.6 * len(labels) else "data"
+        party = form and _party_row(cells)
         for c in cells:
             texts = [w for w in c.words]
-            c.bold = not form and bool(texts) and all(any(s.bold for s in inside if _inside_word(w, s)) for w in texts)
+            c.bold = (not form or party) and bool(texts) and \
+                all(any(s.bold for s in inside if _inside_word(w, s)) for w in texts)
         return {"grid": g, "out": to, "lines": lines, "form": form, "page": page, "box": g.box, "cells": cells,
                 "ruled": False, "kind": kind}
 
@@ -1080,7 +1084,8 @@ class _PdfLayout:
             if not ls:
                 continue
             text = " ".join(w.text for ln in ls for w in ln.words)
-            bold = c.bold and len(text.split()) <= 12 and text[-1:] not in ".:;,"
+            # party names head a ruled signature table (contract: 2 of 2); in a borderless one they stay in the block
+            bold = c.bold and t["ruled"] and len(text.split()) <= 12 and text[-1:] not in ".:;,"
             recs.append(_Rec("SECTION_HEADER" if bold else "KEY_VALUE", ls))
         return recs
 
@@ -1186,6 +1191,12 @@ class _PdfLayout:
                 band.append(b)
         flush()
         return [(k, it) for _, k, it in out]
+
+
+def _party_row(cells: list) -> bool:
+    """The first row of a signature table names the parties by company name ("Owner (Apex Heavy Rentals LLC)")."""
+    first = [" ".join(w.text for w in c.words) for c in cells if c.row == 0 and c.words]
+    return bool(first) and all(PARTY.search(t) and ":" not in t for t in first)
 
 
 def _cell_key(c: _CellOut) -> str:
