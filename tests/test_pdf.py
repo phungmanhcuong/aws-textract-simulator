@@ -29,10 +29,10 @@ for rd in sorted(BENCH.glob("round*")):
              if (rd / "real" / f"{p.stem}.p1.json").exists()]
 IDS = [f"{p.parent.parent.name}/{n}" for n, p, _ in DOCS]
 
-# measured on these 40 PDFs (35 exported by Word, 5 made by reportlab; real responses for every page): the floors
-# are the measured values rounded down to whole percent
-MIN = {"words": 0.98, "lines": 0.97, "layout": 0.92, "table_shape": 0.84, "table_type": 0.87, "table_title": 0.75,
-       "table_footer": 0.91, "cell_text": 0.94, "cell_entities": 0.95, "selection": 1.0,
+# measured on these 50 PDFs (35 exported by Word, 5 made by reportlab, 5 printed by Chrome, 5 drawn by PyMuPDF; real
+# responses for every page): the floors are the measured values rounded down to whole percent
+MIN = {"words": 0.98, "lines": 0.97, "layout": 0.92, "table_shape": 0.87, "table_type": 0.88, "table_title": 0.74,
+       "table_footer": 0.92, "cell_text": 0.95, "cell_entities": 0.96, "selection": 1.0,
        "word_box_iou75": 0.98, "line_box_iou75": 0.99, "cell_box_iou75": 0.98, "layout_box_iou75": 0.84,
        "checkbox_box_iou75": 0.99}
 

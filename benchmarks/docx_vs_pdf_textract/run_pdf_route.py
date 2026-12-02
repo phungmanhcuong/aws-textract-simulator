@@ -6,7 +6,8 @@
 
 export: each document goes to PDF through the producer named in round<N>/producers.json (default: every .docx through
 Word): Microsoft Word for Mac (tools/word_export.py, tracked changes accepted), Apple Pages (tools/pages_export.py) or
-headless Chrome for .html (tools/chrome_print.py); reportlab and pymupdf documents are written as PDF by their generator.
+headless Chrome for .html (tools/chrome_print.py); reportlab and pymupdf documents are written as PDF by their
+generator.
 textract: real Amazon Textract AnalyzeDocument (FeatureTypes LAYOUT + TABLES) on every PDF in pdf/ (Word's exports and
 documents made straight as PDF), one synchronous call per page through the AWS CLI (tools/run_textract.py); billed per
 page. Wall times go to round<N>/timings.json.

@@ -11,6 +11,7 @@ from typing import Optional
 CHECK_GLYPHS = {"☐": False, "☑": True, "☒": True}
 # bullet glyphs of list labels; Word's PDFs print Symbol-font bullets as private-use U+F0B7 / U+F0A7
 BULLETS = frozenset("•▪●◦‣⁃∙■□‧")
+WEAK_BULLETS = frozenset("·")   # a middle dot is a bullet only where a LINE starts (PyMuPDF's Base-14 "•")
 _SUBSET = re.compile(r"^[A-Z]{6}\+")
 _LIGATURES = str.maketrans({"ﬀ": "ff", "ﬁ": "fi", "ﬂ": "fl", "ﬃ": "ffi", "ﬄ": "ffl",
                             "ﬅ": "st", "ﬆ": "st"})
@@ -164,8 +165,27 @@ def read_page(page, idx: int) -> PdfPage:
             wd = _word(run)
             if wd:
                 pg.words.append(wd)
-    for r in page.rects:
+    rects, diagonals, rounded, dots = list(page.rects), [], [], []
+    # general paths (PyMuPDF and other producers draw boxes as m/l/h paths, Chrome rounds its checkboxes): an
+    # axis-aligned closed four-corner path is a rectangle, other axis-aligned pieces are rulings; a small closed
+    # square-ish path with curves is a checkbox outline; any other small path may be a check mark
+    for c in page.curves:
+        for kind, piece in _path_pieces(c):
+            if kind == "rect":
+                rects.append(piece)
+            elif kind == "seg":
+                (pg.hsegs if piece.horizontal else pg.vsegs).append(piece)
+            elif kind == "round":
+                rounded.append(piece)
+            elif kind == "dot":
+                dots.append(piece)
+            else:
+                diagonals.append(piece)
+    for r in rects:
         w, h = r["x1"] - r["x0"], r["bottom"] - r["top"]
+        if r.get("fill") and 1.5 <= w <= 5.0 and 1.5 <= h <= 5.0 and abs(w - h) < 1.0:
+            dots.append((r["x0"], r["top"], r["x1"], r["bottom"]))      # a square bullet
+            continue
         thin = min(w, h) <= 2.0 and max(w, h) >= 3.0
         if thin:
             if w >= h:
@@ -182,7 +202,9 @@ def read_page(page, idx: int) -> PdfPage:
             pg.vsegs += [Seg(False, r["x0"], r["top"], r["bottom"]), Seg(False, r["x1"], r["top"], r["bottom"])]
         if r.get("fill") and not thin:
             pg.fills.append(Fill(r["x0"], r["top"], r["x1"], r["bottom"], r.get("non_stroking_color")))
-    diagonals = []
+    for x0, top, x1, bottom, checked in _checkbox_outlines(rounded):
+        pg.checkboxes.append(Checkbox(x0, top, x1, bottom, checked))
+    _drawn_bullets(pg, dots)
     for ln in page.lines:
         x0, x1, t, b = ln["x0"], ln["x1"], ln["top"], ln["bottom"]
         if abs(b - t) <= 1.0 and x1 - x0 >= 3.0:
@@ -207,13 +229,109 @@ def read_page(page, idx: int) -> PdfPage:
     # form-field checkboxes (AcroForm widgets): the box is drawn by the widget's appearance, not the page content
     for a in page.annots or []:
         data = a.get("data") or {}
-        ft, ff = _name(data.get("FT")), data.get("Ff") or 0
+        ft, ff = _name(_inherited(data, "FT")), _inherited(data, "Ff") or 0
         if ft == "Btn" and not (int(ff) & (1 << 15)) and not (int(ff) & (1 << 16)):
             state = _name(data.get("AS") or data.get("V"))
             pg.checkboxes.append(Checkbox(a["x0"], a["top"], a["x1"], a["bottom"], bool(state) and state != "Off"))
     pg.images = [(im["x0"], im["top"], im["x1"], im["bottom"]) for im in page.images]
     pg.has_graphics = pg.has_graphics or bool(pg.images or pg.fills or pg.hsegs or pg.vsegs or page.rects)
     return pg
+
+
+def _path_pieces(c: dict) -> list:
+    """A pdfplumber curve split into its subpaths: ("rect", rect-like dict), ("seg", Seg), ("round", (x0, top, x1,
+    bottom, filled-colour or None, stroked)) or ("other", bbox)."""
+    subs, cur, curved = [], [], []
+    for cmd in c.get("path") or []:
+        op = cmd[0]
+        if op == "m":
+            if len(cur) > 1:
+                subs.append((cur, any(curved)))
+            cur, curved = [cmd[-1]], [False]
+        elif op in ("l", "c", "v", "y") and cur:
+            cur.append(cmd[-1])
+            curved.append(op != "l")
+        elif op == "h" and cur and cur[-1] != cur[0]:
+            cur.append(cur[0])
+            curved.append(False)
+    if len(cur) > 1:
+        subs.append((cur, any(curved)))
+    out = []
+    fill_colour = c.get("non_stroking_color") if c.get("fill") else None
+    for pts, is_curved in subs:
+        xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+        x0, x1, top, bottom = min(xs), max(xs), min(ys), max(ys)
+        w, h = x1 - x0, bottom - top
+        closed = abs(pts[0][0] - pts[-1][0]) <= 0.5 and abs(pts[0][1] - pts[-1][1]) <= 0.5
+        axis = not is_curved and all(abs(a[0] - b[0]) <= 0.5 or abs(a[1] - b[1]) <= 0.5 for a, b in zip(pts, pts[1:]))
+        if axis and closed and len({(round(q[0], 1), round(q[1], 1)) for q in pts}) == 4:
+            out.append(("rect", {"x0": x0, "top": top, "x1": x1, "bottom": bottom, "stroke": c.get("stroke"),
+                                 "fill": c.get("fill"), "non_stroking_color": c.get("non_stroking_color")}))
+        elif axis:
+            if c.get("stroke"):
+                for a, b in zip(pts, pts[1:]):
+                    if abs(a[1] - b[1]) <= 0.5 and abs(a[0] - b[0]) >= 3.0:
+                        out.append(("seg", Seg(True, (a[1] + b[1]) / 2, min(a[0], b[0]), max(a[0], b[0]))))
+                    elif abs(a[0] - b[0]) <= 0.5 and abs(a[1] - b[1]) >= 3.0:
+                        out.append(("seg", Seg(False, (a[0] + b[0]) / 2, min(a[1], b[1]), max(a[1], b[1]))))
+        elif closed and 5.0 <= w <= 16.0 and 5.0 <= h <= 16.0 and abs(w - h) < 2.0:
+            out.append(("round", (x0, top, x1, bottom, fill_colour, bool(c.get("stroke")))))
+        elif closed and 1.5 <= w <= 5.0 and 1.5 <= h <= 5.0 and abs(w - h) < 1.0:
+            out.append(("dot", (x0, top, x1, bottom)))
+        elif w <= 16.0 and h <= 16.0:
+            out.append(("other", (x0, top, x1, bottom)))
+    return out
+
+
+def _drawn_bullets(pg: PdfPage, dots: list):
+    """Bullets drawn as small discs, circles or squares (Chrome draws list markers that way): a dot level with a
+    word's middle, just left of it, becomes a "•" word of that word's line."""
+    for x0, top, x1, bottom in dots:
+        cy = (top + bottom) / 2
+        right = [w for w in pg.words if w.top <= cy <= w.bottom and 0 <= w.x0 - x1 <= 3.0 * w.size
+                 and abs(cy - (w.base - 0.3 * w.size)) <= 0.3 * w.size]
+        if not right:
+            continue
+        w = min(right, key=lambda w: w.x0)
+        if any(o.x1 <= w.x0 and o.x1 > x0 - 2 and o.top <= cy <= o.bottom and o is not w for o in pg.words):
+            continue                                  # something is printed between: not a list marker
+        pg.words.append(PdfWord("\u2022", x0, x1, w.top, w.bottom, w.base, w.size, w.font, False, False))
+
+
+def _checkbox_outlines(rounded: list) -> list:
+    """Rounded checkbox squares (Chrome draws a native checkbox as two or three nested rounded squares: an outline
+    and a white or coloured face): nested ones are one checkbox, checked when a face is filled with a colour that is
+    not white or grey (Chrome's checked box is blue with a white tick)."""
+    groups: list = []
+    for r in sorted(rounded, key=lambda r: -(r[2] - r[0])):
+        cx, cy = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2
+        g = next((g for g in groups if g[0] <= cx <= g[2] and g[1] <= cy <= g[3]), None)
+        if g is None:
+            groups.append([r[0], r[1], r[2], r[3], False])
+            g = groups[-1]
+        colour = r[4]
+        if colour is not None and not _white(colour) and not _grey(colour):
+            g[4] = True
+    # real Textract boxes a Chrome checkbox inside its rounded outline: 8.4 pt for a 9.7 pt outline (32 of 32)
+    return [(g[0] + 0.65, g[1] + 0.65, g[2] - 0.65, g[3] - 0.65, g[4]) for g in groups]
+
+
+def _grey(colour) -> bool:
+    v = tuple(colour) if isinstance(colour, (list, tuple)) else (colour,)
+    return len(v) == 1 or (len(v) == 3 and max(v) - min(v) <= 0.03)
+
+
+def _inherited(data: dict, key: str):
+    """A form-field entry, from the widget or from its parent fields (a widget that is a kid of its field carries no
+    /FT of its own; PyMuPDF writes checkboxes that way)."""
+    from pdfminer.pdftypes import resolve1
+    seen = 0
+    while isinstance(data, dict) and seen < 8:
+        if key in data:
+            return resolve1(data[key])
+        data = resolve1(data.get("Parent"))
+        seen += 1
+    return None
 
 
 def _name(v) -> str:

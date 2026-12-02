@@ -7,13 +7,14 @@ from __future__ import annotations
 
 import collections
 import re
+import statistics
 from dataclasses import dataclass, field
 from typing import Optional
 
 from ...core.fonts import _checkbox, _Font, _ink
 from ...core.model import TableInfo, _CellOut, _LineOut, _Page, _Rec, _SelOut, _TableOut, _WordOut
 from ...core.ocr import reading_kind
-from .reader import BULLETS, PdfPage, PdfWord
+from .reader import BULLETS, WEAK_BULLETS, PdfPage, PdfWord
 
 GAP = 1.8           # a gap wider than this many font sizes starts a new LINE (as in the .docx layout)
 SNAP = 2.5          # rulings closer than this (pt) are one line
@@ -25,6 +26,9 @@ CAPTION = re.compile(r"^(table|figure|exhibit|chart)\s+\d+", re.I)
 NOTE = re.compile(r"^(sources?|notes?)\s*:", re.I)
 BLANK = re.compile(r"_{3,}")       # a fill-in blank ("____" in a sign-off table is 4 long)
 LABEL = re.compile(r"^\s*([^:\n]{1,40}?)\s*:")
+CONTACT = re.compile(r"\S@\S|\b(tel|phone|fax|e-?mail|www)\b|\(?\+?\d{1,3}\)?[\s.-]?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}"
+                     r"|\b\d{1,6}\s+\w.*\b(street|st|avenue|ave|boulevard|blvd|road|rd|parkway|pkwy|drive|dr|lane|way|"
+                     r"suite|plaza|square)\b", re.I)
 
 
 @dataclass
@@ -130,7 +134,8 @@ def _segments(row: list) -> list:
     pending_bullet = None
     last_end, last_size = None, 0.0
     for w in row:
-        if w.text and all(c in BULLETS for c in w.text):
+        if w.text and (all(c in BULLETS for c in w.text) or w.text in WEAK_BULLETS and
+                       (last_end is None or w.x0 - last_end > GAP * w.size)):
             pending_bullet = (w.x0, w.top, w.x1, w.bottom)
             last_end = None
             continue
@@ -254,6 +259,162 @@ def _grids(pg: PdfPage) -> list:
     return grids
 
 
+def _fill_grids(pg: PdfPage) -> list:
+    """Tables drawn as cell backgrounds without rulings (Chrome paints every cell's background, white ones too):
+    filled boxes that tile a rectangle edge to edge, at least 2 x 2 grid units; a box over several units is a merged
+    cell."""
+    cand = [f for f in pg.fills if 3.0 <= f.x1 - f.x0 <= 0.95 * pg.width and 3.0 <= f.bottom - f.top <= 0.5 * pg.height]
+    n = len(cand)
+    parent = list(range(n))
+
+    def find(u):
+        while parent[u] != u:
+            parent[u] = parent[parent[u]]
+            u = parent[u]
+        return u
+
+    def touching(a, b) -> bool:
+        side = (abs(a.x1 - b.x0) <= 1.0 or abs(b.x1 - a.x0) <= 1.0) and \
+            min(a.bottom, b.bottom) - max(a.top, b.top) >= 0.6 * min(a.bottom - a.top, b.bottom - b.top)
+        stack = (abs(a.bottom - b.top) <= 1.0 or abs(b.bottom - a.top) <= 1.0) and \
+            min(a.x1, b.x1) - max(a.x0, b.x0) >= 0.6 * min(a.x1 - a.x0, b.x1 - b.x0)
+        return side or stack
+
+    order = sorted(range(n), key=lambda i: (cand[i].top, cand[i].x0))
+    for k, i in enumerate(order):
+        for j in order[k + 1:]:
+            if cand[j].top > cand[i].bottom + 1.0:
+                break
+            if touching(cand[i], cand[j]):
+                parent[find(j)] = find(i)
+    comps = collections.defaultdict(list)
+    for i in range(n):
+        comps[find(i)].append(cand[i])
+    grids = []
+    for fs in comps.values():
+        if len(fs) < 4:
+            continue
+        xs = _cluster([v for f in fs for v in (f.x0, f.x1)], 1.5)
+        ys = _cluster([v for f in fs for v in (f.top, f.bottom)], 1.5)
+        nr, nc = len(ys) - 1, len(xs) - 1
+        if nr < 2 or nc < 2:
+            continue
+        idx = lambda vals, v: min(range(len(vals)), key=lambda i: abs(vals[i] - v))
+        owner = {}
+        for f in sorted(fs, key=lambda f: (f.x1 - f.x0) * (f.bottom - f.top)):
+            r0, r1, c0, c1 = idx(ys, f.top), idx(ys, f.bottom), idx(xs, f.x0), idx(xs, f.x1)
+            for r in range(r0, r1):
+                for c in range(c0, c1):
+                    owner.setdefault((r, c), (r0, r1, c0, c1))
+        if len(owner) < 0.95 * nr * nc:
+            continue                                  # not a tiling: shaded bands or boxes, not a table
+        regions = sorted(set(owner.values()))
+        if len(regions) < 4:
+            continue
+        grids.append(_Grid(xs, ys, regions, pg.idx))
+    return grids
+
+
+def _gutter_xs(segs: list, starts: list, left: float, right: float) -> list:
+    """Column boundaries of a borderless table in the middle of the gap between two columns' text (as real Textract
+    draws the cells), or just left of a column's start where the columns' text overlaps."""
+    cols: list = [[] for _ in starts]
+    for s in segs:
+        k = max((i for i in range(len(starts)) if s.x0 >= starts[i] - 4.0), default=0)
+        cols[k].append(s)
+    xs = [left]
+    for k in range(1, len(starts)):
+        a = max((s.x1 for s in cols[k - 1]), default=None)
+        b = min((s.x0 for s in cols[k]), default=starts[k])
+        xs.append((a + b) / 2 if a is not None and a < b else starts[k] - 2.0)
+    return xs + [right]
+
+
+def _snap_to_rules(xs: list, ys: list, block: list, pg: PdfPage) -> tuple:
+    """Horizontal rules of a borderless table (rows separated by lines, a rule under the header, rules above and below
+    the table): row boundaries move onto the rule in their gap, and the table's sides onto the rules' ends."""
+    left, right = xs[0], xs[-1]
+    width = right - left
+    rules = [h for h in pg.hsegs if min(h.b, right) - max(h.a, left) >= 0.6 * width]
+    if not rules:
+        return xs, ys
+    tops = [min(w.top for w in r) for r, _ in block]
+    bottoms = [max(w.bottom for w in r) for r, _ in block]
+    out = list(ys)
+    lo = [tops[0] - 14.0] + bottoms[:-1]           # each boundary's gap: above the first row, between rows, below
+    hi = [tops[0]] + tops[1:]
+    for k in range(len(ys)):
+        a, b = (lo[k], hi[k]) if k < len(ys) - 1 else (bottoms[-1], bottoms[-1] + 14.0)
+        near = [h for h in rules if a - 0.5 <= h.pos <= b + 0.5]
+        if near:
+            out[k] = min(near, key=lambda h: abs(h.pos - ys[k])).pos
+    used = [h for h in rules if any(abs(h.pos - y) <= 0.01 for y in out)]
+    if used:
+        xs = [min(h.a for h in used)] + list(xs[1:-1]) + [max(h.b for h in used)]
+    return xs, out
+
+
+def _band_grids(pg: PdfPage, taken: list) -> list:
+    """Tables marked only by shaded row bands (zebra rows, a shaded header, no rulings): full-width filled bands with
+    the same left and right edges, one under another; each band is a row and so is each text row between two bands.
+    Columns start where the first row's LINEs start (the header row)."""
+    bands = [f for f in pg.fills if f.x1 - f.x0 >= 0.4 * pg.width and 6.0 <= f.bottom - f.top <= 80.0]
+    groups = collections.defaultdict(list)
+    for f in bands:
+        groups[(round(f.x0), round(f.x1))].append(f)
+    grids = []
+    for fs in groups.values():
+        fs.sort(key=lambda f: f.top)
+        runs, cur = [], [fs[0]]
+        for f in fs[1:]:
+            gap = f.top - cur[-1].bottom
+            if -1.0 <= gap <= 1.6 * max(b.bottom - b.top for b in cur[-2:]) + 2.0:
+                cur.append(f)
+            else:
+                runs.append(cur)
+                cur = [f]
+        runs.append(cur)
+        for run in runs:
+            if len(run) < 3:
+                continue
+            ys = [run[0].top]
+            for a, b in zip(run, run[1:]):
+                ys.append(a.bottom)
+                if b.top - a.bottom > 3.0:
+                    ys.append(b.top)
+            ys.append(run[-1].bottom)
+            x0, x1 = run[0].x0, run[0].x1
+            # an unshaded last row under the last band (an odd number of zebra rows): text right below it, within a
+            # row height, in two or more of the band's text columns
+            pitch = statistics.median(b - a for a, b in zip(ys, ys[1:]))
+            below = [w for w in pg.words if x0 <= (w.x0 + w.x1) / 2 <= x1 and
+                     run[-1].bottom <= w.top and w.bottom <= run[-1].bottom + 1.3 * pitch]
+            if below and min(w.top for w in below) - run[-1].bottom <= 0.6 * pitch and \
+                    len(_segments(sorted(below, key=lambda w: w.x0))) >= 2:
+                ys.append(max(w.bottom for w in below) + (min(w.top for w in below) - run[-1].bottom))
+            ys = _cluster(ys, 1.0)
+            inside = [w for w in pg.words if x0 <= (w.x0 + w.x1) / 2 <= x1 and ys[0] <= w.cy <= ys[-1]]
+            head = [w for w in inside if w.cy < ys[1]]
+            if not head:
+                continue
+            hsegs = [sg for row in _rows(head) for sg in _segments(row)]
+            starts = sorted(sg.x0 for sg in hsegs)
+            if len(starts) < 2:
+                continue
+            # a band run is a table only when every text row has text in two or more columns somewhere
+            body = [sg for row in _rows(inside) for sg in _segments(row)]
+            xs = _gutter_xs(body, starts, x0, x1)
+            g = _Grid(xs, ys, [(r, r + 1, c, c + 1) for r in range(len(ys) - 1) for c in range(len(xs) - 1)], pg.idx)
+            if any(_overlap(g.box, t.box) for t in taken):
+                continue
+            filled = sum(1 for r in range(len(ys) - 1)
+                         if len({next((c for c in range(len(xs) - 1) if w.x0 < xs[c + 1]), 0)
+                                 for w in inside if ys[r] <= w.cy < ys[r + 1]}) >= 2)
+            if filled >= 0.6 * (len(ys) - 1):
+                grids.append(g)
+    return grids
+
+
 def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
     """Borderless tables: two or more consecutive rows of two or more LINEs that share columns: a LINE belongs to a
     column when its left edge or its right edge (right-aligned figures) lines up with the column's."""
@@ -261,7 +422,7 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
     for row in rows:
         segs = _segments(row)
         cand.append((row, segs))
-    grids, i = [], 0
+    grids, i, done = [], 0, 0
     while i < len(cand):
         row, segs = cand[i]
         if len(segs) < 2 or any(s.bullet for s in segs):
@@ -291,6 +452,26 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
             for _, ss in block:
                 for s in ss:
                     members[col_of(s)].append(s)
+            # a header row above, aligned differently (left-aligned headers over right-aligned figures): its LINEs
+            # fall into the columns in order, each starting after the previous column's text ends
+            if i > 0 and i - 1 >= done:
+                hrow, hsegs = cand[i - 1]
+                spans = sorted((min(s.x0 for s in v), max(s.x1 for s in v), k) for k, v in members.items())
+                gap = min(w.base for w in row) - max(w.base for w in hrow)
+                if (max(2, len(spans) - 1) <= len(hsegs) <= len(spans) and not any(s.bullet for s in hsegs)
+                        and 0 < gap <= 4.5 * max(w.size for w in row)):
+                    picked, ok = [], True
+                    for s in hsegs:
+                        k = next((n for n, (a, b, _) in enumerate(spans)
+                                  if s.x0 <= b and (n == 0 or s.x0 >= spans[n - 1][1] - 1.0)), None)
+                        if k is None or (picked and k <= picked[-1]):
+                            ok = False
+                            break
+                        picked.append(k)
+                    if ok:
+                        for s, k in zip(hsegs, picked):
+                            members[spans[k][2]].append(s)
+                        block.insert(0, (hrow, hsegs))
             # column starts: the leftmost edge of each column's LINEs (left-aligned ones share it anyway)
             starts = sorted(min(s.x0 for s in v) for v in members.values())
             if any(b - a <= 4.0 for a, b in zip(starts, starts[1:])):
@@ -298,19 +479,29 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
             # two columns of running text are not a table: some column must hold short cells
             widths = [sorted(s.x1 - s.x0 for s in v) for v in members.values()]
             short = any(v[len(v) // 2] < 0.3 * pg.width for v in widths)
+            # two side-by-side text blocks (shipper | consignee, two addresses) are text columns: two columns of wide
+            # LINEs, the second starting at the middle of the page
+            first_segs, rest_segs = block[0][1], [s for _, ss in block[1:] for s in ss]
+            if len(starts) == 2 and all(v[len(v) // 2] >= 0.2 * pg.width for v in widths) and \
+                    abs(starts[1] - pg.width / 2) <= 0.06 * pg.width and \
+                    not any(s.marks or BLANK.search(s.text) for _, ss in block for s in ss) and \
+                    all(s.bold for s in first_segs) and not any(s.bold for s in rest_segs):
+                short = False
             if len(starts) >= 2 and short:
                 top = min(w.top for r, _ in block for w in r) - 2.0
                 bottom = max(w.bottom for r, _ in block for w in r) + 2.0
-                xs = [starts[0] - 2.0] + [(starts[k] - 2.0) for k in range(1, len(starts))] + \
-                     [max(s.x1 for _, ss in block for s in ss) + 2.0]
+                segs_all = [s for _, ss in block for s in ss]
+                xs = _gutter_xs(segs_all, starts, starts[0] - 2.0, max(s.x1 for s in segs_all) + 2.0)
                 ys = [top]
                 for (r1, _), (r2, _) in zip(block, block[1:]):
                     ys.append((max(w.bottom for w in r1) + min(w.top for w in r2)) / 2)
                 ys.append(bottom)
+                xs, ys = _snap_to_rules(xs, ys, block, pg)
                 regions = [(r, r + 1, c, c + 1) for r in range(len(ys) - 1) for c in range(len(xs) - 1)]
                 g = _Grid(xs, ys, regions, pg.idx)
                 if not any(_overlap(g.box, t.box) for t in taken):
                     grids.append(g)
+                    done = j
         i = j if len(block) >= 2 else i + 1
     return grids
 
@@ -365,8 +556,33 @@ class _PdfLayout:
         edge = s.top if band == "head" else p.height - s.bottom
         return band, round(edge / 4), re.sub(r"\d+", "#", s.text.lower())
 
+    def _letterhead(self) -> set:
+        """Tops of the rows of a letterhead on page 1: the rows at the top of the page (above 15% of its height) down
+        to the last one with contact details (an address, phone, e-mail), when the page goes on below them; real
+        Textract makes them LAYOUT_HEADER (5 of 6 letterheads)."""
+        if not self.src:
+            return set()
+        p = self.src[0]
+        rows = _rows(p.words)
+        top = [r for r in rows if max(w.bottom for w in r) <= 0.15 * p.height]
+        last = max((k for k, r in enumerate(top) if CONTACT.search(" ".join(w.text for w in r))), default=None)
+        if last is None or last + 1 >= len(rows) or last > 5:
+            return set()
+        # the document's title comes after a letterhead and is at least as large as its largest line; a title above
+        # a contact line (a form's issuer under its title) is not a letterhead
+        big = max(w.size for r in top[:last + 1] for w in r)
+        if not any(max(w.size for w in r) >= big - 0.5 for r in rows[last + 1:]):
+            return set()
+        return {round(min(w.top for w in r), 1) for r in top[:last + 1]}
+
     def _row_zone(self, segs: list, p: PdfPage, repeats: collections.Counter) -> str:
-        """A visual row is header or footer only when all its LINEs are."""
+        """A visual row is header or footer only when all its LINEs are; a row of three or more LINEs is a table row
+        unless every LINE of it repeats on other pages."""
+        if p.idx == 0 and segs and round(min(s.top for s in segs), 1) in self.letter_tops:
+            return "head"
+        if len(segs) >= 3 and not (len(self.src) > 1 and all(repeats[self._key(s, p)] >= 2 for s in segs
+                                                               if self._key(s, p))):
+            return "body"
         zones = {self._zone(s, p, repeats) for s in segs}
         return "body" if ("body" in zones or not zones) else zones.pop()
 
@@ -394,11 +610,14 @@ class _PdfLayout:
     # build ------------------------------------------------------------------------------------
     def run(self) -> list:
         repeats = self._zone_keys()
+        self.letter_tops = self._letterhead()
         prev_grid = None
         for p in self.src:
             page = _Page(p.idx, _Sect(p.width, p.height), p.idx + 1, 0, p.idx == 0)
             self.pages.append(page)
             ruled = _grids(p)
+            ruled += [g for g in _fill_grids(p) if not any(_overlap(g.box, r.box) for r in ruled)]
+            ruled += _band_grids(p, ruled)
             rest = [w for w in p.words if not any(_inside(w, g.box) for g in ruled)]
             body_rows = [row for row in _rows(rest) if self._row_zone(_segments(row), p, repeats) == "body"]
             free = _aligned_grids(body_rows, p, ruled)
@@ -415,7 +634,8 @@ class _PdfLayout:
                 if any(g is f for f in free):
                     tables.append(self._free_table(g, p, page, segs_by_zone["body"]))
                 else:
-                    tables.append(self._table(g, p, page, prev_grid))
+                    # only the page's first table can continue a table from the page before
+                    tables.append(self._table(g, p, page, prev_grid if not any(t["ruled"] for t in tables) else None))
             prev_grid = next((t for t in reversed(tables) if t["ruled"]), None)
             # a borderless label/value grid is running text for LAYOUT; a borderless data table or signature grid
             # gets its own layout blocks, like a ruled one
@@ -634,8 +854,13 @@ class _PdfLayout:
         # a display-size title may wrap: two or three lines in one size (real output: one LAYOUT_TITLE)
         wrapped = (2 <= len(para) <= 3 and len(words) <= 20 and first.size >= 1.3 * self.body_size
                    and all(abs(s.size - first.size) <= 0.6 for s in para))
+        # a "Label: value" line is text even when all of it is bold (real output 4 of 4), but a numbered label starts
+        # a heading ("Section 2: Employment Classification", 3 of 3)
+        m = LABEL.match(text)
+        label_value = not big and bool(m) and bool(text.split(":", 1)[1].strip()) and \
+            not re.search(r"\b(\d+(\.\d+)*|[IVXLC]+|[A-Z])$", m.group(1))
         if (len(para) == 1 and 0 < len(words) <= 12 or wrapped) and text[-1:] not in ".:;," and (bold or big) \
-                and not CAPTION.match(text) and not _form_line(first):
+                and not CAPTION.match(text) and not _form_line(first) and not label_value:
             # a numbered heading ("1. Executive Summary") is a section header, not a list item (4 of 4)
             if p.idx == 0 and not self.title_used and not self._body_seen:
                 self.title_used = True
@@ -773,7 +998,7 @@ def _numbered(s: _Seg) -> bool:
     if len(s.words) < 2:
         return False
     a, b = s.words[0], s.words[1]
-    return bool(NUM_LABEL.match(a.text)) and b.x0 - a.x1 >= 3.0
+    return bool(NUM_LABEL.match(a.text)) and b.x0 - a.x1 >= 1.5     # a tab (Word) or a space (Chrome)
 
 
 def _text_start(s: _Seg) -> float:

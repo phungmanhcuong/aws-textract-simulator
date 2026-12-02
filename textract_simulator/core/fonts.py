@@ -129,11 +129,15 @@ def _ink(text: str, font: _Font) -> tuple:
 # values. Word prints a plain ☐/☒ character of a text font in Segoe UI Symbol and a content-control checkbox in MS
 # Gothic. Other checkbox fonts (Wingdings symbols, legacy form fields) take the Segoe UI Symbol values: not measured.
 _CHECKBOX = {"segoe": (0.861, 0.07, 0.72, 0.70, 0.70, 1.082, 0.247),
-             "gothic": (1.0, 0.12, 0.74, 0.71, 0.70, 1.038, 0.258)}
+             "gothic": (1.0, 0.12, 0.74, 0.71, 0.70, 1.038, 0.258),
+             # Apple Symbols (Chrome's fallback for U+2610/U+2612 on macOS): boxes of real Textract, 18 of 18
+             "apple": (0.83, 0.126, 0.55, 0.525, 0.515, 1.082, 0.247)}
 _TEXT_ASCENT = 0.95
 _CHECKBOX_FONTS = ("gothic", "mincho", "meiryo", "simsun", "malgun", "ms song")
 
 
 def _checkbox(font: Optional[_Font]) -> tuple:
     f = font.family.lower() if font is not None else ""
+    if "applesymbols" in f.replace(" ", ""):
+        return _CHECKBOX["apple"]
     return _CHECKBOX["gothic" if any(k in f for k in _CHECKBOX_FONTS) else "segoe"]
