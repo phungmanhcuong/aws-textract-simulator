@@ -139,9 +139,37 @@ def _white(colour) -> bool:
     return (len(v) in (1, 3) and all(x >= 0.98 for x in v)) or (len(v) == 4 and all(x <= 0.02 for x in v))
 
 
-def read_page(page, idx: int) -> PdfPage:
-    """One pdfplumber page -> PdfPage."""
+def _ligatures(page, pdfium_page):
+    """Ligature glyphs that pdfminer decodes wrongly ("operaHonal": Calibri's "ti" in Apple Pages' PDFs, which carry
+    no Unicode for them): PDFium reads the same glyph as its letters; where PDFium finds letters inside one pdfminer
+    character's box that differ from it, they replace it."""
+    tp = pdfium_page.get_textpage()
+    buckets: dict = {}
+    for i in range(tp.count_chars()):
+        ch = tp.get_text_range(i, 1)
+        if not ch or ch.isspace():
+            continue
+        left, bottom, right, top = tp.get_charbox(i)
+        cx, cy = (left + right) / 2, (bottom + top) / 2
+        buckets.setdefault(int(cy // 4), []).append((cx, cy, ch))
+    for c in page.chars:
+        x0, x1, y0, y1 = c["x0"], c["x1"], c["y0"], c["y1"]
+        hits = [h for k in range(int(y0 // 4) - 1, int(y1 // 4) + 2) for h in buckets.get(k, [])
+                if x0 - 0.3 <= h[0] <= x1 + 0.3 and y0 - 1 <= h[1] <= y1 + 1]
+        text = "".join(h[2] for h in sorted(hits)).translate(_LIGATURES)
+        if len(c["text"]) != 1 or not text.isalpha() or c["text"] in CHECK_GLYPHS or c["text"] in BULLETS:
+            continue
+        # a ligature read as its letters, or a single letter where pdfminer has another character (Pages' alternate
+        # "f" glyph in Cambria decodes as "." or "U": "Con.irmation", "chaUing")
+        if len(text) >= 2 or text != c["text"]:
+            c["text"] = text
+
+
+def read_page(page, idx: int, pdfium_page=None) -> PdfPage:
+    """One pdfplumber page -> PdfPage (pdfium_page: the same page opened with pypdfium2, to repair ligatures)."""
     pg = PdfPage(idx, float(page.width), float(page.height))
+    if pdfium_page is not None:
+        _ligatures(page, pdfium_page)
     for c in page.chars:
         c["text"] = _UNMAPPED.get(c["text"], c["text"])
     words = page.extract_words(keep_blank_chars=False, use_text_flow=False, return_chars=True,

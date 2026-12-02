@@ -29,13 +29,13 @@ for rd in sorted(BENCH.glob("round*")):
              if (rd / "real" / f"{p.stem}.p1.json").exists()]
 IDS = [f"{p.parent.parent.name}/{n}" for n, p, _ in DOCS]
 
-# measured on these 80 PDFs (35 exported by Word, 15 made by reportlab, 15 printed by Chrome, 15 drawn by PyMuPDF; real
-# responses for every page): the floors are the measured values rounded down to whole percent. Where real Textract
+# measured on these 90 PDFs (40 exported by Word, 5 by Apple Pages, 15 made by reportlab, 15 printed by Chrome, 15 drawn
+# by PyMuPDF; real responses for every page): the floors are the measured values rounded down to whole percent. Where real Textract
 # reads a page differently from the document (round 6: a KPI box grid, a delivery note; round 7: a menu without
 # tables, KPI cards as one key/value block), the simulator follows the document, which lowers table_shape, cell_text
 # and layout agreement.
 MIN = {"words": 0.98, "lines": 0.97, "layout": 0.91, "table_shape": 0.85, "table_type": 0.91, "table_title": 0.76,
-       "table_footer": 0.90, "cell_text": 0.94, "cell_entities": 0.95, "selection": 1.0,
+       "table_footer": 0.91, "cell_text": 0.94, "cell_entities": 0.95, "selection": 1.0,
        "word_box_iou75": 0.98, "line_box_iou75": 0.99, "cell_box_iou75": 0.98, "layout_box_iou75": 0.95,
        "checkbox_box_iou75": 0.99}
 

@@ -83,8 +83,13 @@ def simulate(data: bytes, feats: set, response: str, confidence: float,
     pdfplumber = _pdfplumber()
     ocr: dict = {}
     pictures: dict = {}
+    import pypdfium2      # installed with pdfplumber (its renderer)
     with pdfplumber.open(io.BytesIO(data)) as pdf:
-        src = [read_page(p, i) for i, p in enumerate(pdf.pages)]
+        fium = pypdfium2.PdfDocument(data)
+        try:
+            src = [read_page(p, i, fium[i]) for i, p in enumerate(pdf.pages)]
+        finally:
+            fium.close()
         scans = [pg.idx for pg in src if not pg.words and not pg.checkboxes and pg.has_graphics]
         if scans and ocr_images is None:
             raise UnsupportedFormatError(

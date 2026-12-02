@@ -492,12 +492,20 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
     """Borderless tables: two or more consecutive rows of two or more LINEs that share columns: a LINE belongs to a
     column when its left edge or its right edge (right-aligned figures) lines up with the column's."""
     cand = []
+    last_segs = None
     for row in rows:
         segs = _segments(row)
         # "Requested by: ........ Jane Doe": a form field; real Textract splits the LINEs but makes no table
         if any(b.leader and a.text.rstrip().endswith(":") for a, b in zip(segs, segs[1:])):
             segs = segs[:1]
-        cand.append((row, segs))
+        # cells centred vertically: one table row prints as visual lines closer together than any two lines of text
+        # (under 0.9 font sizes) in different columns; they are one row of the table
+        if cand and last_segs and min(w.base for w in row) - max(w.base for w in cand[-1][0]) < 0.9 * min(
+                w.size for w in row) and not any(min(a.x1, b.x1) > max(a.x0, b.x0) for a in segs for b in last_segs):
+            cand[-1] = (cand[-1][0] + row, sorted(cand[-1][1] + segs, key=lambda s: (s.x0, s.top)))
+        else:
+            cand.append((row, segs))
+        last_segs = segs
     grids, i, done = [], 0, 0
     while i < len(cand):
         row, segs = cand[i]
