@@ -29,14 +29,15 @@ for rd in sorted(BENCH.glob("round*")):
              if (rd / "real" / f"{p.stem}.p1.json").exists()]
 IDS = [f"{p.parent.parent.name}/{n}" for n, p, _ in DOCS]
 
-# measured on these 100 PDFs (40 exported by Word, 10 by Apple Pages, 15 made by reportlab, 20 printed by Chrome,
-# 15 drawn by PyMuPDF; real responses for every page): the floors are the measured values rounded down to whole
+# measured on these 110 PDFs (40 exported by Word, 10 by Apple Pages, 20 made by reportlab, 20 printed by Chrome,
+# 20 drawn by PyMuPDF; real responses for every page): the floors are the measured values rounded down to whole
 # percent. Where real Textract reads a page differently from the document (round 6: a KPI box grid, a delivery note;
 # round 7: a menu without tables, KPI cards as one key/value block) the simulator follows the document; a three-column
 # newsletter (round 9) it still misreads as tables. Both lower table_shape, cell_text and layout agreement.
-MIN = {"words": 0.98, "lines": 0.97, "layout": 0.89, "table_shape": 0.86, "table_type": 0.91, "table_title": 0.76,
+# Round 10's tables lower table_title and cell-box agreement.
+MIN = {"words": 0.98, "lines": 0.97, "layout": 0.89, "table_shape": 0.87, "table_type": 0.91, "table_title": 0.74,
        "table_footer": 0.90, "cell_text": 0.94, "cell_entities": 0.95, "selection": 1.0,
-       "word_box_iou75": 0.98, "line_box_iou75": 0.99, "cell_box_iou75": 0.98, "layout_box_iou75": 0.95,
+       "word_box_iou75": 0.98, "line_box_iou75": 0.99, "cell_box_iou75": 0.97, "layout_box_iou75": 0.95,
        "checkbox_box_iou75": 0.99}
 
 

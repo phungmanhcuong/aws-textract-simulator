@@ -650,6 +650,11 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
                     ys.append((max(w.bottom for w in r1) + min(w.top for w in r2)) / 2)
                 ys.append(bottom)
                 xs, ys = _snap_to_rules(xs, ys, block, pg)
+                # a column no word falls in is a gap the strip test opened, not a column (real tables: none empty)
+                centres = [(w.x0 + w.x1) / 2 for _, ss in block for s in ss for w in s.words]
+                keep = [k for k in range(len(xs) - 1) if any(xs[k] <= c < xs[k + 1] for c in centres)]
+                if len(keep) < len(xs) - 1:
+                    xs = [xs[0]] + [xs[k] for k in keep[1:]] + [xs[-1]]
                 nc = len(xs) - 1
                 regions = []
                 for r, (_, ss) in enumerate(block):

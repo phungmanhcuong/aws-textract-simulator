@@ -264,6 +264,14 @@ def read_page(page, idx: int, pdfium_page=None) -> PdfPage:
         if ft == "Btn" and not (int(ff) & (1 << 15)) and not (int(ff) & (1 << 16)):
             state = _name(data.get("AS") or data.get("V"))
             pg.checkboxes.append(Checkbox(a["x0"], a["top"], a["x1"], a["bottom"], bool(state) and state != "Off"))
+    # one checkbox drawn twice (a widget over a drawn square, ReportLab's acroForm): keep one, the widget's state wins
+    # (widgets are read last)
+    kept: list = []
+    for cb in reversed(pg.checkboxes):
+        if not any(min(cb.x1, k.x1) - max(cb.x0, k.x0) > 0.5 * (cb.x1 - cb.x0) and
+                   min(cb.bottom, k.bottom) - max(cb.top, k.top) > 0.5 * (cb.bottom - cb.top) for k in kept):
+            kept.append(cb)
+    pg.checkboxes = list(reversed(kept))
     pg.images = [(im["x0"], im["top"], im["x1"], im["bottom"]) for im in page.images]
     pg.has_graphics = pg.has_graphics or bool(pg.images or pg.fills or pg.hsegs or pg.vsegs or page.rects)
     return pg
