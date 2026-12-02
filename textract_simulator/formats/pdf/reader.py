@@ -87,6 +87,7 @@ class PdfPage:
     images: list = field(default_factory=list)      # (x0, top, x1, bottom)
     checkboxes: list = field(default_factory=list)
     has_graphics: bool = False
+    gutters: list = field(default_factory=list)     # (x0, x1) strips between text columns (set by the layout)
 
 
 def _font_name(name: str) -> str:

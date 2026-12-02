@@ -28,7 +28,8 @@ NOTE = re.compile(r"^(sources?|notes?)\s*:", re.I)
 BLANK = re.compile(r"_{3,}")       # a fill-in blank ("____" in a sign-off table is 4 long)
 LABEL = re.compile(r"^\s*([^:\n]{1,40}?)\s*:")
 LEADER = re.compile(r"[.\u00b7\u2026]{4,}$")   # a dot leader, alone or glued to the word before it
-CONTACT = re.compile(r"\S@\S|\b(tel|phone|fax|e-?mail|www)\b|\(?\+?\d{1,3}\)?[\s.-]?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}"
+CONTACT = re.compile(r"\S@\S|\b(tel|phone|fax|e-?mail|www)\b|\b(?-i:[A-Z]{2})\s+\d{5}(-\d{4})?\b"
+                     r"|\(?\+?\d{1,3}\)?[\s.-]?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}"
                      r"|\b\d{1,6}\s+\w.*\b(street|st|avenue|ave|boulevard|blvd|road|rd|parkway|pkwy|drive|dr|lane|way|"
                      r"suite|plaza|square)\b", re.I)
 
@@ -227,19 +228,27 @@ def _column_breaks(pg: PdfPage):
     if not strips:
         return
 
-    def prose(ws: list) -> bool:          # continuous text: no gap wider than two letters, a quarter page wide
-        return len(ws) >= 3 and ws[-1].x1 - ws[0].x0 >= 0.25 * pg.width and \
-            all(b.x0 - a.x1 <= 2.0 * a.size for a, b in zip(ws, ws[1:]))
+    def run(ws: list) -> list:            # the words next to the strip with no gap wider than two letters
+        out = ws[:1]
+        for a, b in zip(ws, ws[1:]):
+            if max(b.x0 - a.x1, a.x0 - b.x1) > 2.0 * a.size:     # the space between them, either order
+                break
+            out.append(b)
+        return out
+
+    def prose(ws: list) -> bool:          # running text: 3+ words, 15% of the page wide
+        return len(ws) >= 3 and max(w.x1 for w in ws) - min(w.x0 for w in ws) >= 0.15 * pg.width
 
     def text_columns(s0, s1) -> bool:     # rows with running text on both sides of the strip
         n = 0
         for row in rows:
-            left = [w for w in row if w.x1 <= (s0 + s1) / 2]
-            right = [w for w in row if w.x0 >= (s0 + s1) / 2]
-            n += prose(left) and prose(right)
+            left = sorted((w for w in row if w.x1 <= (s0 + s1) / 2), key=lambda w: -w.x1)
+            right = sorted((w for w in row if w.x0 >= (s0 + s1) / 2), key=lambda w: w.x0)
+            n += prose(run(left)) and prose(run(right))
         return n >= 8
 
     strips = [st for st in strips if text_columns(*st)]
+    pg.gutters = strips
     for row in rows:
         for a, b in zip(row, row[1:]):
             if any(a.x1 < (s0 + s1) / 2 < b.x0 for s0, s1 in strips):
@@ -610,11 +619,19 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
             # two columns of running text are not a table: some column must hold short cells
             widths = [sorted(s.x1 - s.x0 for s in v) for v in members.values()]
             short = any(v[len(v) // 2] < 0.3 * pg.width for v in widths)
+            # columns of running text (a newsletter in three columns) are not a table: every column's LINEs hold a
+            # median of five words or more (and there are no blanks to fill in)
+            words_per = [sorted(len(s.words) for s in v) for v in members.values()]
+            if len(block) >= 4 and all(v[len(v) // 2] >= 5 for v in words_per) and \
+                    not any(s.marks or BLANK.search(s.text) for _, ss in block for s in ss):
+                short = False
+            gut = getattr(pg, "gutters", [])
+            if gut and all(any(g0 - 8.0 <= st <= g1 + 8.0 for g0, g1 in gut) for st in starts[1:]):
+                short = False                     # its columns are the page's text columns
             # two side-by-side text blocks (shipper | consignee, two addresses) are text columns: two columns of wide
             # LINEs, the second starting at the middle of the page
             first_segs, rest_segs = block[0][1], [s for _, ss in block[1:] for s in ss]
-            if len(starts) == 2 and all(v[len(v) // 2] >= 0.12 * pg.width for v in widths) and \
-                    abs(starts[1] - pg.width / 2) <= 0.12 * pg.width and \
+            if len(first_segs) == 2 and abs(first_segs[1].x0 - pg.width / 2) <= 0.12 * pg.width and \
                     not any(s.marks or BLANK.search(s.text) for _, ss in block for s in ss) and \
                     all(s.bold for s in first_segs) and not any(s.bold for s in rest_segs):
                 short = False
@@ -1071,6 +1088,9 @@ class _PdfLayout:
             if not getattr(recs[i], "form", False) and not blank_text:
                 i += 1
                 continue
+            # real output groups stacked label lines in Word's PDFs even with space between them, but keeps them apart
+            # in Pages and PyMuPDF PDFs; grouping tight lines only raised layout agreement on 100 PDFs (90.2 vs 89.9%)
+            # but lowered it on every Word set (fixtures 94.3 -> 93.5%), so Word's behaviour is kept
             j = i
             while j < len(recs) and recs[j].kind == "TEXT" and (getattr(recs[j], "form", False)
                                                                or getattr(recs[j], "blank", False)):
