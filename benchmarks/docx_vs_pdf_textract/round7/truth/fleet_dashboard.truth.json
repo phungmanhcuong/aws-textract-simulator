@@ -1,0 +1,129 @@
+{
+ "document": "fleet_dashboard.pdf",
+ "headings": [
+  {
+   "text": "Northstar Logistics - Q1 2026 Fleet Operations Dashboard",
+   "level": 0
+  },
+  {
+   "text": "Active Vehicle Utilization and Preventive Maintenance Schedule",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Vehicle",
+     "Driver",
+     "Odometer km",
+     "Fuel L/100km",
+     "Next service"
+    ],
+    [
+     "VH-101 Ford Transit 350",
+     "Marcus Bell",
+     "42,600",
+     "8.4",
+     "2026-04-06"
+    ],
+    [
+     "VH-102 Mercedes Sprinter 2500",
+     "Hannah Ortiz",
+     "58,200",
+     "9.2",
+     "2026-04-11"
+    ],
+    [
+     "VH-103 RAM ProMaster 2500",
+     "Devon Brooks",
+     "31,800",
+     "7.8",
+     "2026-05-04"
+    ],
+    [
+     "VH-104 Isuzu NPR-HD Box",
+     "Priya Subramanian",
+     "67,400",
+     "10.6",
+     "2026-04-09"
+    ],
+    [
+     "VH-105 Ford Transit 350",
+     "Trevor Kowalski",
+     "49,500",
+     "8.9",
+     "2026-05-15"
+    ],
+    [
+     "VH-106 Hino 268 Regional",
+     "Angela Morales",
+     "73,200",
+     "11.4",
+     "2026-04-03"
+    ],
+    [
+     "VH-107 Chevrolet Express 3500",
+     "Samuel Boateng",
+     "38,400",
+     "8.1",
+     "2026-05-22"
+    ],
+    [
+     "VH-108 Mercedes Sprinter 3500",
+     "Rachel Lin",
+     "54,600",
+     "9.5",
+     "2026-04-19"
+    ],
+    [
+     "VH-109 Isuzu NRR Refrigerated",
+     "Carlos Mendoza",
+     "61,800",
+     "10.2",
+     "2026-05-08"
+    ],
+    [
+     "VH-110 Ford E-Transit Cargo",
+     "Natalie Foster",
+     "45,000",
+     "8.6",
+     "2026-06-02"
+    ],
+    [
+     "VH-111 Freightliner M2 106",
+     "Gregory Hayes",
+     "82,500",
+     "12.1",
+     "2026-04-01"
+    ],
+    [
+     "VH-112 RAM ProMaster 3500",
+     "Keiko Takahashi",
+     "51,400",
+     "9.2",
+     "2026-05-19"
+    ],
+    [
+     "Fleet average",
+     null,
+     "54,700",
+     "9.5",
+     ""
+    ]
+   ],
+   "merges": [
+    [
+     13,
+     0,
+     1,
+     2
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

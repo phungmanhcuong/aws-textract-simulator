@@ -1,0 +1,22 @@
+{
+ "chrome_print": {
+  "compliance_checklist": 5.82,
+  "employee_handbook_excerpt": 0.47,
+  "fleet_dashboard": 0.45,
+  "order_confirmation": 0.51,
+  "research_poster_summary": 0.45
+ },
+ "textract": {
+  "compliance_checklist": 5.52,
+  "employee_handbook_excerpt": 8.33,
+  "fleet_dashboard": 2.61,
+  "incident_log": 4.88,
+  "menu_card": 3.76,
+  "order_confirmation": 2.63,
+  "research_poster_summary": 8.21,
+  "shipping_label_sheet": 2.53,
+  "training_certificate_register": 5.13,
+  "utility_statement": 5.15
+ },
+ "textract_pages": 18
+}

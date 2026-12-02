@@ -1,0 +1,111 @@
+{
+ "document": "order_confirmation.pdf",
+ "headings": [
+  {
+   "text": "Order Confirmation #OC-2026-04819",
+   "level": 0
+  },
+  {
+   "text": "Bill to",
+   "level": 2
+  },
+  {
+   "text": "Ship to",
+   "level": 2
+  },
+  {
+   "text": "Fulfillment and Delivery Notes",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Line",
+     "Description",
+     "Qty",
+     "Unit Price",
+     "Line Total"
+    ],
+    [
+     "1",
+     "Heavy-Duty Steel Pallet Racking Beam (96 in) SKU: AIS-PR96-ORG",
+     "8",
+     "$64.50",
+     "$516.00"
+    ],
+    [
+     "2",
+     "Galvanized Upright Frame (144 in x 42 in) SKU: AIS-UF144-GV",
+     "4",
+     "$185.00",
+     "$740.00"
+    ],
+    [
+     "3",
+     "Wire Decking Panel (42 in x 46 in) SKU: AIS-WD4246-ZN",
+     "16",
+     "$28.25",
+     "$452.00"
+    ],
+    [
+     "4",
+     "Industrial Torque Wrench Set (1/2 in Drive) SKU: AIS-TW500-CR",
+     "2",
+     "$149.00",
+     "$298.00"
+    ],
+    [
+     "5",
+     "Anti-Fatigue Workshop Floor Mat (3 ft x 5 ft) SKU: AIS-FM35-BLK",
+     "6",
+     "$54.00",
+     "$324.00"
+    ],
+    [
+     "6",
+     "LED High-Bay Warehouse Luminaire (150W) SKU: AIS-LED150-5K",
+     "5",
+     "$112.00",
+     "$560.00"
+    ],
+    [
+     "7",
+     "Safety Bollard Anchor Bolt Kit (Pack of 12) SKU: AIS-AB12-SS",
+     "4",
+     "$27.50",
+     "$110.00"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Subtotal",
+     "$3,000.00"
+    ],
+    [
+     "Shipping",
+     "$185.00"
+    ],
+    [
+     "Tax",
+     "$240.00"
+    ],
+    [
+     "Total",
+     "$3,425.00"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

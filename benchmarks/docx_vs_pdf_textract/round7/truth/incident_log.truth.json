@@ -1,0 +1,463 @@
+{
+ "document": "incident_log.pdf",
+ "headings": [
+  {
+   "text": "Workplace Safety & Operations Incident Log",
+   "level": 0
+  },
+  {
+   "text": "Recorded Incidents",
+   "level": 1
+  },
+  {
+   "text": "Follow-Up Actions",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Replace hydraulic locking pawl on Loading Dock B leveler (INC-041) and complete load-test certification with maintenance supervisor.",
+   "label": "1)"
+  },
+  {
+   "text": "Install thread-locked mounting hardware on CNC Bay 4 safety interlock (INC-045) and audit all remaining machining enclosure latches.",
+   "label": "2)"
+  },
+  {
+   "text": "Complete structural engineering inspection of Warehouse Aisle 7 rack upright (INC-048) before lifting barricade tape.",
+   "label": "3)"
+  },
+  {
+   "text": "Recalibrate main air compressor pressure switch and replace relief valve cartridge (INC-051) during weekend shutdown.",
+   "label": "4)"
+  },
+  {
+   "text": "Swap worn forklift charger cable assembly in Battery Room (INC-047) and issue facility reminder prohibiting personal space heaters (INC-050).",
+   "label": "5)"
+  },
+  {
+   "text": "Schedule preventive filter bank replacement for Paint Booth 1 (INC-053) and realign West Yard Gate photo-eye sensor (INC-054).",
+   "label": "6)"
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 2,
+   "cells": [
+    [
+     "ID",
+     "Date",
+     "Location",
+     "Description",
+     "Severity",
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     "Low",
+     "Med",
+     "High"
+    ],
+    [
+     "INC-041",
+     "2024-10-02",
+     "Loading Dock B",
+     "Hydraulic dock leveler failed to lock flush with trailer bed during pallet unloading; operator halted transfer and isolated control switch.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "INC-042",
+     "2024-10-04",
+     "Assembly Line 2",
+     "Overhead LED luminaire flickered intermittently above inspection bench, reducing task illumination below standard floor guidelines.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "INC-043",
+     "2024-10-07",
+     "Chemical Store",
+     "Five-gallon coolant drum developed pinhole seam leak inside secondary containment tray; spill kit deployed within four minutes.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "INC-044",
+     "2024-10-09",
+     "North Corridor",
+     "Roof condensation dripped onto polished concrete walkway near stairwell door, creating localized slip hazard prior to shift change.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "INC-045",
+     "2024-10-11",
+     "CNC Bay 4",
+     "Safety interlock latch on sliding enclosure door loosened from vibration and triggered fault alarm before spindle ramp-up.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "INC-046",
+     "2024-10-14",
+     "Packaging Zone",
+     "Carton taper guide rail drifted out of alignment, jamming three consecutive shipping boxes and bending one aluminum roller.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "INC-047",
+     "2024-10-16",
+     "Battery Room",
+     "Forklift charger cable insulation showed surface abrasion near strain relief boot during scheduled pre-shift visual inspection.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "INC-048",
+     "2024-10-18",
+     "Warehouse Aisle 7",
+     "Pallet rack upright protector sustained impact dent from reach truck rear wheel; bay was cleared and barricaded for structural check.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "INC-049",
+     "2024-10-21",
+     "Quality Lab",
+     "Compressed air regulator gauge needle stuck at 40 psi after line purge, preventing accurate pressure verification on test rig.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "INC-050",
+     "2024-10-23",
+     "Shipping Office",
+     "Portable space heater was found plugged into multi-outlet power strip beneath desk in violation of facility electrical policy.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "INC-051",
+     "2024-10-25",
+     "Compressor Shed",
+     "Discharge pressure relief valve vented briefly during peak shift load; maintenance verified pressure switch calibration drift.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "INC-052",
+     "2024-10-27",
+     "Break Room East",
+     "Under-sink supply braided hose seeped onto cabinet base, dampening paper supplies stored beneath the kitchen basin.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "INC-053",
+     "2024-10-29",
+     "Paint Booth 1",
+     "Exhaust differential pressure manometer indicated clogged intake pre-filter bank during afternoon primer batch run.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "INC-054",
+     "2024-10-30",
+     "Yard Gate West",
+     "Motorized perimeter gate photo-eye sensor misaligned after heavy rainfall, causing gate leaf to reverse mid-cycle.",
+     "",
+     "",
+     ""
+    ],
+    [
+     "INC-055",
+     "2024-10-31",
+     "Welding Cell 3",
+     "Fume extraction arm swivel joint lost tension and drifted away from weld zone; job paused until spring strut was tightened.",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     0,
+     2,
+     2,
+     1
+    ],
+    [
+     0,
+     3,
+     2,
+     1
+    ],
+    [
+     0,
+     4,
+     1,
+     3
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  }
+ ]
+}

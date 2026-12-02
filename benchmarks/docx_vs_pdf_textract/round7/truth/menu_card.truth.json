@@ -1,0 +1,106 @@
+{
+ "document": "menu_card.pdf",
+ "headings": [
+  {
+   "text": "THE ALDERWOOD BISTRO",
+   "level": 0
+  },
+  {
+   "text": "Starters",
+   "level": 1
+  },
+  {
+   "text": "Mains",
+   "level": 1
+  },
+  {
+   "text": "Desserts",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Roasted Parsnip & Apple Veloute Crisp sage leaves, toasted hazelnuts, and brown butter drizzle",
+     "$12"
+    ],
+    [
+     "Dungeness Crab Cakes Fennel slaw, Meyer lemon aioli, and pickled shallots",
+     "$19"
+    ],
+    [
+     "Wood-Fired Maitake Mushrooms Whipped ricotta, thyme oil, and grilled sourdough toast",
+     "$15"
+    ],
+    [
+     "Heirloom Beet & Chicory Salad Aged goat cheese, blood orange segments, and walnut vinaigrette",
+     "$14"
+    ],
+    [
+     "Steamed Penn Cove Mussels Dry cider broth, smoked bacon, leeks, and charred baguette",
+     "$18"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Cedar-Plank Wild King Salmon Charred broccolini, fingerling potatoes, and dill creme fraiche",
+     "$34"
+    ],
+    [
+     "Dry-Aged Ribeye Steak Roasted bone marrow butter, crispy shallots, and thyme jus",
+     "$46"
+    ],
+    [
+     "Pan-Roasted Half Heritage Chicken Creamy polenta, glazed heirloom carrots, and pan gravy",
+     "$28"
+    ],
+    [
+     "Braised Lamb Shank White bean cassoulet, rosemary gremolata, and roasted garlic",
+     "$36"
+    ],
+    [
+     "Butternut Squash Agnolotti Sage brown butter, toasted pumpkin seeds, and aged Parmigiano",
+     "$25"
+    ],
+    [
+     "Seared Pacific Halibut Saffron fennel broth, Manila clams, and Yukon gold puree",
+     "$38"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Warm Dark Chocolate Tart Salted caramel glaze, espresso chantilly, and cacao nibs",
+     "$12"
+    ],
+    [
+     "Honeycrisp Apple Galette Flaky butter pastry and house-churned vanilla bean ice cream",
+     "$11"
+    ],
+    [
+     "Toasted Hazelnut Panna Cotta Poached Comice pear, spiced cider reduction, and crisp tuile",
+     "$11"
+    ],
+    [
+     "Artisanal Pacific Northwest Cheese Plate Three regional cheeses, quince paste, honeycomb, and walnut crackers",
+     "$16"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

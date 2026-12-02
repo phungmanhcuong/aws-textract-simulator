@@ -1,0 +1,60 @@
+{
+ "document": "shipping_label_sheet.pdf",
+ "headings": [
+  {
+   "text": "Outbound Shipping Labels & Dispatch Manifest",
+   "level": 0
+  },
+  {
+   "text": "Dispatch Manifest",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Label",
+     "Carrier",
+     "Tracking No.",
+     "Weight kg"
+    ],
+    [
+     "SHP-01",
+     "UPS Ground",
+     "1Z999AA10123456784",
+     "4.25"
+    ],
+    [
+     "SHP-02",
+     "FedEx 2Day",
+     "748902145632",
+     "1.80"
+    ],
+    [
+     "SHP-03",
+     "DHL Express",
+     "8421950316",
+     "6.50"
+    ],
+    [
+     "SHP-04",
+     "USPS Priority",
+     "9405511899223104829105",
+     "2.45"
+    ],
+    [
+     "Total",
+     "",
+     "",
+     "15.00"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

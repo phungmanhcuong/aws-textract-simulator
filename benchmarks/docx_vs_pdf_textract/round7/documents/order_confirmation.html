@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order Confirmation #OC-2026-04819</title>
+<style>
+@page {
+  size: A4;
+  margin: 15mm 18mm;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9.5pt;
+  color: #1f2937;
+  margin: 0;
+  line-height: 1.4;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.letterhead {
+  border-bottom: 2px solid #0f2942;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+.seller-name {
+  font-size: 14pt;
+  font-weight: bold;
+  color: #0f2942;
+}
+.seller-details {
+  font-size: 9pt;
+  color: #4b5563;
+  margin-top: 2px;
+}
+h1 {
+  font-size: 16pt;
+  color: #111827;
+  margin: 0 0 8px 0;
+}
+.order-meta {
+  display: flex;
+  justify-content: space-between;
+  background-color: #f3f4f6;
+  border: 1px solid #d1d5db;
+  padding: 8px 12px;
+  margin-bottom: 16px;
+  font-size: 9pt;
+}
+.meta-label {
+  font-weight: bold;
+  color: #374151;
+}
+.address-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+.address-box {
+  flex: 1;
+  border: 1px solid #d1d5db;
+  padding: 10px 12px;
+  background-color: #fafafa;
+}
+.address-box h3 {
+  font-size: 10.5pt;
+  color: #0f2942;
+  margin: 0 0 6px 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.address-line {
+  margin: 2px 0;
+  font-size: 9pt;
+}
+table.order-lines {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+  font-size: 9pt;
+}
+table.order-lines th,
+table.order-lines td {
+  border: 1px solid #9ca3af;
+  padding: 7px 8px;
+  vertical-align: top;
+  text-align: left;
+}
+table.order-lines thead {
+  display: table-header-group;
+  break-inside: avoid;
+}
+table.order-lines tr {
+  break-inside: avoid;
+}
+table.order-lines thead th {
+  background-color: #0f2942;
+  color: #ffffff;
+}
+.prod-name {
+  font-weight: bold;
+  color: #111827;
+}
+.sku-line {
+  font-size: 8pt;
+  color: #6b7280;
+  margin-top: 2px;
+}
+.num {
+  text-align: right;
+  white-space: nowrap;
+}
+.totals-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+table.totals-table {
+  width: 260px;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+}
+table.totals-table td {
+  border: none;
+  padding: 4px 6px;
+}
+table.totals-table tr.total-row td {
+  font-weight: bold;
+  font-size: 10.5pt;
+  color: #0f2942;
+  padding-top: 7px;
+}
+h2 {
+  font-size: 11pt;
+  color: #0f2942;
+  margin: 14px 0 6px 0;
+}
+.notes {
+  font-size: 8.8pt;
+  color: #374151;
+  margin: 0 0 6px 0;
+}
+</style>
+</head>
+<body>
+<div class="letterhead">
+  <div class="seller-name">Alderbrook Industrial Supply Co.</div>
+  <div class="seller-details">742 Harborview Parkway, Suite 400, Portland, OR 97209</div>
+  <div class="seller-details">Phone: +1 (503) 555-0194 | Email: orders@alderbrooksupply.example</div>
+</div>
+<h1>Order Confirmation #OC-2026-04819</h1>
+<div class="order-meta">
+  <div><span class="meta-label">Order Date:</span> March 18, 2026</div>
+  <div><span class="meta-label">Customer PO:</span> PO-88342</div>
+  <div><span class="meta-label">Payment Terms:</span> Net 30</div>
+  <div><span class="meta-label">Carrier:</span> Cascade Freight LTL</div>
+</div>
+<div class="address-row">
+  <div class="address-box">
+<h3>Bill to</h3>
+    <div class="address-line">Cascadia Precision Manufacturing Inc.</div>
+    <div class="address-line">Attn: Accounts Payable</div>
+    <div class="address-line">1905 Evergreen Boulevard, Floor 3</div>
+    <div class="address-line">Tacoma, WA 98421</div>
+    <div class="address-line">Phone: +1 (253) 555-0148</div>
+  </div>
+  <div class="address-box">
+<h3>Ship to</h3>
+    <div class="address-line">Cascadia Precision Manufacturing - South Dock</div>
+    <div class="address-line">Attn: Jordan Alvarez (Receiving)</div>
+    <div class="address-line">4410 Port Industrial Way, Bay 6</div>
+    <div class="address-line">Tacoma, WA 98421</div>
+    <div class="address-line">Delivery Hours: Mon-Fri, 07:00 to 15:30</div>
+  </div>
+</div>
+<table class="order-lines">
+  <thead>
+    <tr><th class="num">Line</th><th>Description</th><th class="num">Qty</th><th class="num">Unit Price</th><th class="num">Line Total</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="num">1</td><td><div class="prod-name">Heavy-Duty Steel Pallet Racking Beam (96 in)</div> <div class="sku-line">SKU: AIS-PR96-ORG</div></td><td class="num">8</td><td class="num">$64.50</td><td class="num">$516.00</td></tr>
+    <tr><td class="num">2</td><td><div class="prod-name">Galvanized Upright Frame (144 in x 42 in)</div> <div class="sku-line">SKU: AIS-UF144-GV</div></td><td class="num">4</td><td class="num">$185.00</td><td class="num">$740.00</td></tr>
+    <tr><td class="num">3</td><td><div class="prod-name">Wire Decking Panel (42 in x 46 in)</div> <div class="sku-line">SKU: AIS-WD4246-ZN</div></td><td class="num">16</td><td class="num">$28.25</td><td class="num">$452.00</td></tr>
+    <tr><td class="num">4</td><td><div class="prod-name">Industrial Torque Wrench Set (1/2 in Drive)</div> <div class="sku-line">SKU: AIS-TW500-CR</div></td><td class="num">2</td><td class="num">$149.00</td><td class="num">$298.00</td></tr>
+    <tr><td class="num">5</td><td><div class="prod-name">Anti-Fatigue Workshop Floor Mat (3 ft x 5 ft)</div> <div class="sku-line">SKU: AIS-FM35-BLK</div></td><td class="num">6</td><td class="num">$54.00</td><td class="num">$324.00</td></tr>
+    <tr><td class="num">6</td><td><div class="prod-name">LED High-Bay Warehouse Luminaire (150W)</div> <div class="sku-line">SKU: AIS-LED150-5K</div></td><td class="num">5</td><td class="num">$112.00</td><td class="num">$560.00</td></tr>
+    <tr><td class="num">7</td><td><div class="prod-name">Safety Bollard Anchor Bolt Kit (Pack of 12)</div> <div class="sku-line">SKU: AIS-AB12-SS</div></td><td class="num">4</td><td class="num">$27.50</td><td class="num">$110.00</td></tr>
+  </tbody>
+</table>
+<div class="totals-wrap">
+<table class="totals-table">
+  <tbody>
+    <tr><td>Subtotal</td><td class="num">$3,000.00</td></tr>
+    <tr><td>Shipping</td><td class="num">$185.00</td></tr>
+    <tr><td>Tax</td><td class="num">$240.00</td></tr>
+    <tr class="total-row"><td>Total</td><td class="num">$3,425.00</td></tr>
+  </tbody>
+</table>
+</div>
+<h2>Fulfillment and Delivery Notes</h2>
+<p class="notes">Estimated dispatch date is March 23, 2026 from our Portland distribution center. Washington destination sales tax is calculated at 8.0% of the merchandise subtotal; freight charges are exempt. Please inspect all palletized racking components upon delivery and note any transit exceptions on the bill of lading.</p>
+<p class="notes">To modify delivery appointment windows or request material test certificates, contact our commercial order desk and reference Order Confirmation #OC-2026-04819.</p>
+</body>
+</html>

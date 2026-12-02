@@ -1,0 +1,121 @@
+{
+ "document": "research_poster_summary.pdf",
+ "headings": [
+  {
+   "text": "Urban Heat Island Mitigation Through Cool-Roof Retrofits in Mid-Latitude Commercial Districts",
+   "level": 0
+  },
+  {
+   "text": "1. Background and Study Design",
+   "level": 1
+  },
+  {
+   "text": "2. Retrofit Measures Implemented",
+   "level": 1
+  },
+  {
+   "text": "3. Instrumentation and Data Protocol",
+   "level": 1
+  },
+  {
+   "text": "4. Thermal Performance Findings",
+   "level": 1
+  },
+  {
+   "text": "5. Cooling Demand and Grid Impact",
+   "level": 1
+  },
+  {
+   "text": "6. Winter Heating Penalty and Net Annual Balance",
+   "level": 1
+  },
+  {
+   "text": "7. Durability and Soiling Observations",
+   "level": 1
+  },
+  {
+   "text": "8. Municipal Policy Recommendations",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Elastomeric acrylic high-albedo membrane coatings rated at 0.84 initial solar reflectance over low-slope EPDM roofs.",
+   "label": null
+  },
+  {
+   "text": "Thermoplastic polyolefin (TPO) mechanical overlays installed across aging warehouse decks requiring simultaneous waterproofing.",
+   "label": null
+  },
+  {
+   "text": "Reflective gravel ballast substitution around rooftop air-handling units to curb intake air pre-heating during afternoon peaks.",
+   "label": null
+  },
+  {
+   "text": "Scheduled semiannual wash protocols designed to limit particulate soiling losses to less than 0.05 reflectance units.",
+   "label": null
+  },
+  {
+   "text": "Sub-metered HVAC compressor monitoring paired with shaded rooftop weather stations at two-meter elevation.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Rooftop Surface Peak Temperature Reductions and Cooling Energy Savings Across Four Zones (Summer 2025)",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Commercial Zone",
+     "Roof Area (m²)",
+     "Baseline Peak (°C)",
+     "Post-Retrofit Peak (°C)",
+     "Delta T (°C)",
+     "HVAC Savings (%)"
+    ],
+    [
+     "Zone A - Civic Core",
+     "18,400",
+     "54.2",
+     "39.8",
+     "-14.4",
+     "19.2%"
+    ],
+    [
+     "Zone B - Logistics Park",
+     "26,600",
+     "57.6",
+     "41.4",
+     "-16.2",
+     "22.8%"
+    ],
+    [
+     "Zone C - Retail Corridor",
+     "14,200",
+     "52.8",
+     "40.2",
+     "-12.6",
+     "16.4%"
+    ],
+    [
+     "Zone D - Tech Campus",
+     "20,800",
+     "55.4",
+     "40.6",
+     "-14.8",
+     "20.0%"
+    ],
+    [
+     "All Zones (Total / Mean)",
+     "80,000",
+     "55.0",
+     "40.5",
+     "-14.5",
+     "19.6%"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

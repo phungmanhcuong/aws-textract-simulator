@@ -1,0 +1,328 @@
+{
+ "document": "compliance_checklist.pdf",
+ "headings": [
+  {
+   "text": "ISO/IEC 27001 Internal Security Compliance Checklist",
+   "level": 0
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Control",
+     "Description",
+     "Compliant",
+     "Evidence"
+    ],
+    [
+     "Access Control",
+     null,
+     null,
+     null
+    ],
+    [
+     "AC-01",
+     "Multi-factor authentication is enforced for all privileged cloud console and VPN logins.",
+     "",
+     "IdP policy export MFA-2026-Q1"
+    ],
+    [
+     "AC-02",
+     "Quarterly user access recertification is completed and signed off by system owners.",
+     "",
+     "Access review log AR-2026-01"
+    ],
+    [
+     "AC-03",
+     "Terminated employee accounts are revoked automatically within four hours of HR offboarding.",
+     "",
+     "SCIM sync audit sample (12 users)"
+    ],
+    [
+     "AC-04",
+     "Production SSH access relies solely on short-lived certificates rather than static keys.",
+     "",
+     "Legacy bastion host pending migration (SEC-412)"
+    ],
+    [
+     "AC-05",
+     "Role-based access control enforces separation between developers and release approvers.",
+     "",
+     "CI/CD branch protection report"
+    ],
+    [
+     "AC-06",
+     "Shared administrative credentials are vaulted with break-glass alerting enabled.",
+     "",
+     "PAM vault rotation log VR-884"
+    ],
+    [
+     "AC-07",
+     "Idle interactive sessions on administrative portals lock automatically after 15 minutes.",
+     "",
+     "SSO session timeout configuration"
+    ],
+    [
+     "AC-08",
+     "Third-party vendor accounts carry explicit expiration dates not exceeding 90 days.",
+     "",
+     "Two contractor accounts lack auto-expiry (SEC-418)"
+    ],
+    [
+     "Data Protection",
+     null,
+     null,
+     null
+    ],
+    [
+     "DP-01",
+     "All production relational databases and object stores use AES-256 encryption at rest.",
+     "",
+     "Cloud KMS inventory snapshot"
+    ],
+    [
+     "DP-02",
+     "External API endpoints enforce TLS 1.2 or higher with modern forward-secret ciphers.",
+     "",
+     "SSL Labs scan report 2026-03-10"
+    ],
+    [
+     "DP-03",
+     "Encryption keys in hardware security modules rotate automatically every 365 days.",
+     "",
+     "KMS key policy audit KP-2026"
+    ],
+    [
+     "DP-04",
+     "Automated nightly backups are replicated to an isolated secondary geographic region.",
+     "",
+     "Backup replication health log"
+    ],
+    [
+     "DP-05",
+     "Full database restore drills are executed and timed at least once per quarter.",
+     "",
+     "Q1 restore drill delayed to April 2 (OPS-209)"
+    ],
+    [
+     "DP-06",
+     "Personally identifiable information is masked before datasets are copied to staging.",
+     "",
+     "ETL anonymization verification run"
+    ],
+    [
+     "DP-07",
+     "Data retention schedules purge expired customer transaction records automatically.",
+     "",
+     "Lifecycle purge job log LP-0318"
+    ],
+    [
+     "DP-08",
+     "Data loss prevention rules block unapproved bulk exports from BI dashboards.",
+     "",
+     "DLP rule tuning still in monitor mode (SEC-425)"
+    ],
+    [
+     "Logging",
+     null,
+     null,
+     null
+    ],
+    [
+     "LG-01",
+     "Authentication successes, failures, and privilege escalations stream to central SIEM.",
+     "",
+     "SIEM ingestion check SI-2026-03"
+    ],
+    [
+     "LG-02",
+     "Centralized audit logs are stored in write-once immutable buckets for 365 days.",
+     "",
+     "Object lock retention policy check"
+    ],
+    [
+     "LG-03",
+     "All production servers synchronize clocks via authenticated NTP stratum-2 sources.",
+     "",
+     "Chrony fleet drift report (< 8 ms)"
+    ],
+    [
+     "LG-04",
+     "High-severity SIEM correlation alerts page the on-call security engineer within 5 minutes.",
+     "",
+     "PagerDuty test alert PD-9041"
+    ],
+    [
+     "LG-05",
+     "Application logs scrub bearer tokens, passwords, and payment card numbers at source.",
+     "",
+     "Log sanitizer unit test suite pass"
+    ],
+    [
+     "LG-06",
+     "Cloud infrastructure configuration changes generate traceable audit trail events.",
+     "",
+     "CloudTrail multi-region status check"
+    ],
+    [
+     "LG-07",
+     "Database schema modifications and bulk query exports are logged with actor identity.",
+     "",
+     "Analytics warehouse audit plugin pending (DATA-114)"
+    ],
+    [
+     "LG-08",
+     "Security analysts document weekly reviews of anomalous egress and firewall alerts.",
+     "",
+     "SOC review tracker weeks 01-11"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     1,
+     4
+    ],
+    [
+     10,
+     0,
+     1,
+     4
+    ],
+    [
+     19,
+     0,
+     1,
+     4
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  }
+ ]
+}

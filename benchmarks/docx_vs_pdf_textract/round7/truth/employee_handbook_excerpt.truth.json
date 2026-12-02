@@ -1,0 +1,148 @@
+{
+ "document": "employee_handbook_excerpt.pdf",
+ "headings": [
+  {
+   "text": "Meridian Systems Employee Handbook: Leave and Workplace Policies",
+   "level": 0
+  },
+  {
+   "text": "1. Workplace Terms and Definitions",
+   "level": 1
+  },
+  {
+   "text": "2. Paid Company Holidays",
+   "level": 1
+  },
+  {
+   "text": "2.1 Observed Schedule for 2026",
+   "level": 2
+  },
+  {
+   "text": "2.2 Holiday Pay Eligibility and Coverage",
+   "level": 2
+  },
+  {
+   "text": "3. Leave Request and Approval Procedure",
+   "level": 1
+  },
+  {
+   "text": "3.1 Carryover and Year-End Balance Policy",
+   "level": 2
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Verify your current accrued paid time off balance and team blackout calendar in the HR self-service portal before selecting dates.",
+   "label": "i."
+  },
+  {
+   "text": "Confirm coverage for recurring meetings, client deliverables, and on-call duties with at least one designated peer backup.",
+   "label": "ii."
+  },
+  {
+   "text": "Submit a formal leave request at least ten business days in advance for absences lasting three or more consecutive working days.",
+   "label": "iii."
+  },
+  {
+   "text": "Obtain written approval from your direct manager through the HR portal prior to booking non-refundable personal travel.",
+   "label": "iv."
+  },
+  {
+   "text": "Publish an out-of-office calendar block and automated email reply listing your return date and primary escalation contact.",
+   "label": "v."
+  },
+  {
+   "text": "Reconcile actual hours taken on your final timesheet for the pay period within two business days of returning to work.",
+   "label": "vi."
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: 2026 Paid Company Holidays (United States Operations)",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Holiday",
+     "Observed Date",
+     "Day of Week",
+     "Paid Hours"
+    ],
+    [
+     "New Year's Day",
+     "January 1, 2026",
+     "Thursday",
+     "8"
+    ],
+    [
+     "Martin Luther King Jr. Day",
+     "January 19, 2026",
+     "Monday",
+     "8"
+    ],
+    [
+     "Presidents' Day",
+     "February 16, 2026",
+     "Monday",
+     "8"
+    ],
+    [
+     "Memorial Day",
+     "May 25, 2026",
+     "Monday",
+     "8"
+    ],
+    [
+     "Juneteenth National Independence Day",
+     "June 19, 2026",
+     "Friday",
+     "8"
+    ],
+    [
+     "Independence Day (Observed)",
+     "July 3, 2026",
+     "Friday",
+     "8"
+    ],
+    [
+     "Labor Day",
+     "September 7, 2026",
+     "Monday",
+     "8"
+    ],
+    [
+     "Thanksgiving Day",
+     "November 26, 2026",
+     "Thursday",
+     "8"
+    ],
+    [
+     "Day After Thanksgiving",
+     "November 27, 2026",
+     "Friday",
+     "8"
+    ],
+    [
+     "Christmas Day",
+     "December 25, 2026",
+     "Friday",
+     "8"
+    ],
+    [
+     "Total Paid Holiday Hours",
+     null,
+     null,
+     "80"
+    ]
+   ],
+   "merges": [
+    [
+     11,
+     0,
+     1,
+     3
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

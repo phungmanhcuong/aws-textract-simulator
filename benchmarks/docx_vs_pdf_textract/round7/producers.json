@@ -1,0 +1,12 @@
+{
+ "compliance_checklist": "chrome",
+ "employee_handbook_excerpt": "chrome",
+ "fleet_dashboard": "chrome",
+ "incident_log": "pymupdf",
+ "menu_card": "pymupdf",
+ "order_confirmation": "chrome",
+ "research_poster_summary": "chrome",
+ "shipping_label_sheet": "pymupdf",
+ "training_certificate_register": "pymupdf",
+ "utility_statement": "pymupdf"
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ISO/IEC 27001 Internal Security Compliance Checklist</title>
+<style>
+@page {
+  size: A4;
+  margin: 14mm 15mm;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9.2pt;
+  color: #1f2937;
+  margin: 0;
+  line-height: 1.38;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+h1 {
+  font-size: 16pt;
+  color: #0f2942;
+  margin: 0 0 4px 0;
+}
+.audit-meta {
+  font-size: 8.8pt;
+  color: #4b5563;
+  margin: 0 0 12px 0;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid #cbd5e1;
+}
+table.checklist-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.8pt;
+}
+table.checklist-table th,
+table.checklist-table td {
+  border: 1px solid #94a3b8;
+  padding: 6px 7px;
+  vertical-align: middle;
+  text-align: left;
+}
+table.checklist-table thead {
+  display: table-header-group;
+  break-inside: avoid;
+}
+table.checklist-table tr {
+  break-inside: avoid;
+}
+table.checklist-table thead th {
+  background-color: #0f2942;
+  color: #ffffff;
+  font-weight: bold;
+}
+table.checklist-table td.sec-cell {
+  background-color: #dbeafe;
+  color: #1e3a8a;
+  font-weight: bold;
+  font-size: 9.4pt;
+  padding: 6px 8px;
+}
+.col-ctrl {
+  width: 11%;
+  font-weight: bold;
+  white-space: nowrap;
+}
+.col-desc {
+  width: 47%;
+}
+.col-comp {
+  width: 12%;
+  text-align: center;
+}
+.col-evid {
+  width: 30%;
+}
+.signoff {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  font-size: 9pt;
+  break-inside: avoid;
+}
+</style>
+</head>
+<body>
+<h1>ISO/IEC 27001 Internal Security Compliance Checklist</h1>
+<p class="audit-meta">Audit Cycle: Q1 2026 | Scope: Production Cloud Platform | Lead Auditor: Claire Henderson, CISA | Review Date: March 20, 2026</p>
+<table class="checklist-table">
+  <thead>
+    <tr><th class="col-ctrl">Control</th><th class="col-desc">Description</th><th class="col-comp">Compliant</th><th class="col-evid">Evidence</th></tr>
+  </thead>
+  <tbody>
+    <tr><td colspan="4" class="sec-cell">Access Control</td></tr>
+    <tr><td class="col-ctrl">AC-01</td><td class="col-desc">Multi-factor authentication is enforced for all privileged cloud console and VPN logins.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">IdP policy export MFA-2026-Q1</td></tr>
+    <tr><td class="col-ctrl">AC-02</td><td class="col-desc">Quarterly user access recertification is completed and signed off by system owners.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">Access review log AR-2026-01</td></tr>
+    <tr><td class="col-ctrl">AC-03</td><td class="col-desc">Terminated employee accounts are revoked automatically within four hours of HR offboarding.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">SCIM sync audit sample (12 users)</td></tr>
+    <tr><td class="col-ctrl">AC-04</td><td class="col-desc">Production SSH access relies solely on short-lived certificates rather than static keys.</td><td class="col-comp"><input type="checkbox"></td><td class="col-evid">Legacy bastion host pending migration (SEC-412)</td></tr>
+    <tr><td class="col-ctrl">AC-05</td><td class="col-desc">Role-based access control enforces separation between developers and release approvers.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">CI/CD branch protection report</td></tr>
+    <tr><td class="col-ctrl">AC-06</td><td class="col-desc">Shared administrative credentials are vaulted with break-glass alerting enabled.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">PAM vault rotation log VR-884</td></tr>
+    <tr><td class="col-ctrl">AC-07</td><td class="col-desc">Idle interactive sessions on administrative portals lock automatically after 15 minutes.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">SSO session timeout configuration</td></tr>
+    <tr><td class="col-ctrl">AC-08</td><td class="col-desc">Third-party vendor accounts carry explicit expiration dates not exceeding 90 days.</td><td class="col-comp"><input type="checkbox"></td><td class="col-evid">Two contractor accounts lack auto-expiry (SEC-418)</td></tr>
+    <tr><td colspan="4" class="sec-cell">Data Protection</td></tr>
+    <tr><td class="col-ctrl">DP-01</td><td class="col-desc">All production relational databases and object stores use AES-256 encryption at rest.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">Cloud KMS inventory snapshot</td></tr>
+    <tr><td class="col-ctrl">DP-02</td><td class="col-desc">External API endpoints enforce TLS 1.2 or higher with modern forward-secret ciphers.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">SSL Labs scan report 2026-03-10</td></tr>
+    <tr><td class="col-ctrl">DP-03</td><td class="col-desc">Encryption keys in hardware security modules rotate automatically every 365 days.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">KMS key policy audit KP-2026</td></tr>
+    <tr><td class="col-ctrl">DP-04</td><td class="col-desc">Automated nightly backups are replicated to an isolated secondary geographic region.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">Backup replication health log</td></tr>
+    <tr><td class="col-ctrl">DP-05</td><td class="col-desc">Full database restore drills are executed and timed at least once per quarter.</td><td class="col-comp"><input type="checkbox"></td><td class="col-evid">Q1 restore drill delayed to April 2 (OPS-209)</td></tr>
+    <tr><td class="col-ctrl">DP-06</td><td class="col-desc">Personally identifiable information is masked before datasets are copied to staging.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">ETL anonymization verification run</td></tr>
+    <tr><td class="col-ctrl">DP-07</td><td class="col-desc">Data retention schedules purge expired customer transaction records automatically.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">Lifecycle purge job log LP-0318</td></tr>
+    <tr><td class="col-ctrl">DP-08</td><td class="col-desc">Data loss prevention rules block unapproved bulk exports from BI dashboards.</td><td class="col-comp"><input type="checkbox"></td><td class="col-evid">DLP rule tuning still in monitor mode (SEC-425)</td></tr>
+    <tr><td colspan="4" class="sec-cell">Logging</td></tr>
+    <tr><td class="col-ctrl">LG-01</td><td class="col-desc">Authentication successes, failures, and privilege escalations stream to central SIEM.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">SIEM ingestion check SI-2026-03</td></tr>
+    <tr><td class="col-ctrl">LG-02</td><td class="col-desc">Centralized audit logs are stored in write-once immutable buckets for 365 days.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">Object lock retention policy check</td></tr>
+    <tr><td class="col-ctrl">LG-03</td><td class="col-desc">All production servers synchronize clocks via authenticated NTP stratum-2 sources.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">Chrony fleet drift report (&lt; 8 ms)</td></tr>
+    <tr><td class="col-ctrl">LG-04</td><td class="col-desc">High-severity SIEM correlation alerts page the on-call security engineer within 5 minutes.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">PagerDuty test alert PD-9041</td></tr>
+    <tr><td class="col-ctrl">LG-05</td><td class="col-desc">Application logs scrub bearer tokens, passwords, and payment card numbers at source.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">Log sanitizer unit test suite pass</td></tr>
+    <tr><td class="col-ctrl">LG-06</td><td class="col-desc">Cloud infrastructure configuration changes generate traceable audit trail events.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">CloudTrail multi-region status check</td></tr>
+    <tr><td class="col-ctrl">LG-07</td><td class="col-desc">Database schema modifications and bulk query exports are logged with actor identity.</td><td class="col-comp"><input type="checkbox"></td><td class="col-evid">Analytics warehouse audit plugin pending (DATA-114)</td></tr>
+    <tr><td class="col-ctrl">LG-08</td><td class="col-desc">Security analysts document weekly reviews of anomalous egress and firewall alerts.</td><td class="col-comp"><input type="checkbox" checked></td><td class="col-evid">SOC review tracker weeks 01-11</td></tr>
+  </tbody>
+</table>
+<p class="signoff">Audit Summary and Sign-Off: 19 of 24 controls (79.2%) are verified compliant as of March 20, 2026, with 5 open findings tracked for remediation within 30 calendar days. Reviewed and approved by Claire Henderson (Lead Internal Auditor) and David Kowalski (VP of Information Security).</p>
+</body>
+</html>

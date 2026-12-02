@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northstar Logistics - Q1 2026 Fleet Operations Dashboard</title>
+<style>
+@page {
+  size: A4 landscape;
+  margin: 13mm 15mm;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9.5pt;
+  color: #1f2937;
+  margin: 0;
+  line-height: 1.35;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+h1 {
+  font-size: 17pt;
+  margin: 0 0 3px 0;
+  color: #0f2942;
+}
+.subtitle {
+  margin: 0 0 12px 0;
+  font-size: 9pt;
+  color: #4b5563;
+}
+h2 {
+  font-size: 11.5pt;
+  margin: 14px 0 6px 0;
+  color: #0f2942;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.kpi-card {
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #1d4ed8;
+  background-color: #f8fafc;
+  padding: 9px 12px;
+  break-inside: avoid;
+}
+.kpi-label {
+  font-size: 8.5pt;
+  color: #475569;
+  margin-bottom: 3px;
+}
+.kpi-value {
+  font-size: 15pt;
+  font-weight: bold;
+  color: #0f172a;
+}
+table.fleet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9pt;
+}
+table.fleet-table th,
+table.fleet-table td {
+  border: 1px solid #94a3b8;
+  padding: 5px 8px;
+  text-align: left;
+}
+table.fleet-table thead {
+  display: table-header-group;
+  break-inside: avoid;
+}
+table.fleet-table tfoot {
+  display: table-row-group;
+}
+table.fleet-table tr {
+  break-inside: avoid;
+}
+table.fleet-table thead th {
+  background-color: #0f2942;
+  color: #ffffff;
+  font-weight: bold;
+}
+table.fleet-table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+table.fleet-table tfoot td {
+  background-color: #e2e8f0;
+  font-weight: bold;
+}
+.num {
+  text-align: right;
+}
+.foot-note {
+  margin-top: 8px;
+  font-size: 8.5pt;
+  color: #4b5563;
+}
+</style>
+</head>
+<body>
+<h1>Northstar Logistics - Q1 2026 Fleet Operations Dashboard</h1>
+<p class="subtitle">Depot: Pacific Northwest Regional Hub | Reporting Period: January 1, 2026 to March 31, 2026 | Prepared by Fleet Operations</p>
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-label">Active Fleet Units</div><div class="kpi-value">12 vehicles</div></div>
+  <div class="kpi-card"><div class="kpi-label">Combined Fleet Odometer</div><div class="kpi-value">656,400 km</div></div>
+  <div class="kpi-card"><div class="kpi-label">Average Vehicle Odometer</div><div class="kpi-value">54,700 km</div></div>
+  <div class="kpi-card"><div class="kpi-label">Average Fuel Consumption</div><div class="kpi-value">9.5 L/100km</div></div>
+  <div class="kpi-card"><div class="kpi-label">Best Unit Fuel Economy</div><div class="kpi-value">7.8 L/100km</div></div>
+  <div class="kpi-card"><div class="kpi-label">Services Scheduled in April 2026</div><div class="kpi-value">6 vehicles</div></div>
+</div>
+<h2>Active Vehicle Utilization and Preventive Maintenance Schedule</h2>
+<table class="fleet-table">
+  <thead>
+    <tr><th>Vehicle</th><th>Driver</th><th class="num">Odometer km</th><th class="num">Fuel L/100km</th><th>Next service</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>VH-101 Ford Transit 350</td><td>Marcus Bell</td><td class="num">42,600</td><td class="num">8.4</td><td>2026-04-06</td></tr>
+    <tr><td>VH-102 Mercedes Sprinter 2500</td><td>Hannah Ortiz</td><td class="num">58,200</td><td class="num">9.2</td><td>2026-04-11</td></tr>
+    <tr><td>VH-103 RAM ProMaster 2500</td><td>Devon Brooks</td><td class="num">31,800</td><td class="num">7.8</td><td>2026-05-04</td></tr>
+    <tr><td>VH-104 Isuzu NPR-HD Box</td><td>Priya Subramanian</td><td class="num">67,400</td><td class="num">10.6</td><td>2026-04-09</td></tr>
+    <tr><td>VH-105 Ford Transit 350</td><td>Trevor Kowalski</td><td class="num">49,500</td><td class="num">8.9</td><td>2026-05-15</td></tr>
+    <tr><td>VH-106 Hino 268 Regional</td><td>Angela Morales</td><td class="num">73,200</td><td class="num">11.4</td><td>2026-04-03</td></tr>
+    <tr><td>VH-107 Chevrolet Express 3500</td><td>Samuel Boateng</td><td class="num">38,400</td><td class="num">8.1</td><td>2026-05-22</td></tr>
+    <tr><td>VH-108 Mercedes Sprinter 3500</td><td>Rachel Lin</td><td class="num">54,600</td><td class="num">9.5</td><td>2026-04-19</td></tr>
+    <tr><td>VH-109 Isuzu NRR Refrigerated</td><td>Carlos Mendoza</td><td class="num">61,800</td><td class="num">10.2</td><td>2026-05-08</td></tr>
+    <tr><td>VH-110 Ford E-Transit Cargo</td><td>Natalie Foster</td><td class="num">45,000</td><td class="num">8.6</td><td>2026-06-02</td></tr>
+    <tr><td>VH-111 Freightliner M2 106</td><td>Gregory Hayes</td><td class="num">82,500</td><td class="num">12.1</td><td>2026-04-01</td></tr>
+    <tr><td>VH-112 RAM ProMaster 3500</td><td>Keiko Takahashi</td><td class="num">51,400</td><td class="num">9.2</td><td>2026-05-19</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="2">Fleet average</td><td class="num">54,700</td><td class="num">9.5</td><td></td></tr>
+  </tfoot>
+</table>
+<p class="foot-note">Earliest upcoming preventive maintenance appointment: 2026-04-01. Fuel averages are calculated across all twelve active delivery units on verified depot fuel card logs.</p>
+</body>
+</html>

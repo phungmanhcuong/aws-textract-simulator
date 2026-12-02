@@ -1,0 +1,180 @@
+{
+ "document": "utility_statement.pdf",
+ "headings": [
+  {
+   "text": "Monthly Electric & Water Utility Statement",
+   "level": 0
+  },
+  {
+   "text": "Current Period Charges & Metered Usage",
+   "level": 1
+  },
+  {
+   "text": "12-Month Electric Usage History",
+   "level": 1
+  },
+  {
+   "text": "Payment Methods & Billing Notices",
+   "level": 1
+  },
+  {
+   "text": "Account Billing Preferences",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Online Portal: Pay with checking account or commercial card at portal.northridgeutilities.org with zero processing fee for ACH.",
+   "label": null
+  },
+  {
+   "text": "Mail Remittance: Make checks payable to Northridge Municipal Utilities and include account number 4820-9173-04 on the memo line.",
+   "label": null
+  },
+  {
+   "text": "Late Payment Fee: Balances unpaid after November 25, 2024 incur a 1.5% monthly late fee per Municipal Code Section 14.08.",
+   "label": null
+  },
+  {
+   "text": "Meter Access: Keep electric and water meter enclosures unobstructed to ensure accurate monthly reads.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Metered Electric and Water Charges for October 2024",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Service",
+     "Meter ID",
+     "Prev Read",
+     "Curr Read",
+     "Usage",
+     "Rate",
+     "Amount"
+    ],
+    [
+     "Electric - On-Peak",
+     "EL-44902",
+     "48,120",
+     "52,620",
+     "4,500 kWh",
+     "$0.1450",
+     "$652.50"
+    ],
+    [
+     "Electric - Off-Peak",
+     "EL-44902",
+     "71,340",
+     "77,540",
+     "6,200 kWh",
+     "$0.0950",
+     "$589.00"
+    ],
+    [
+     "Electric Demand Charge",
+     "EL-44902",
+     "-",
+     "-",
+     "42 kW",
+     "$8.5000",
+     "$357.00"
+    ],
+    [
+     "Water - Commercial",
+     "WT-88214",
+     "12,410",
+     "12,445",
+     "35 CCF",
+     "$4.2000",
+     "$147.00"
+    ],
+    [
+     "Sewer Service",
+     "WT-88214",
+     "12,410",
+     "12,445",
+     "35 CCF",
+     "$3.1000",
+     "$108.50"
+    ],
+    [
+     "Stormwater Flat Fee",
+     "-",
+     "-",
+     "-",
+     "1 Month",
+     "$28.0000",
+     "$28.00"
+    ],
+    [
+     "Municipal Utility Tax (4%)",
+     "-",
+     "-",
+     "-",
+     "-",
+     "4.00%",
+     "$75.28"
+    ],
+    [
+     "Total Current Charges",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "$1,957.28"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 2: Monthly Electric Consumption (kWh), Nov 2023 - Oct 2024",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Nov",
+     "Dec",
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul",
+     "Aug",
+     "Sep",
+     "Oct"
+    ],
+    [
+     "9,420",
+     "10,180",
+     "10,850",
+     "9,910",
+     "9,340",
+     "8,760",
+     "9,120",
+     "10,450",
+     "11,680",
+     "11,420",
+     "10,290",
+     "10,700"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  }
+ ]
+}
