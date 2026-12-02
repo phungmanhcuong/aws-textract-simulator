@@ -1,0 +1,15 @@
+{
+ "textract": {
+  "annual_letter": 6.89,
+  "audit_findings": 5.31,
+  "clinical_trial_summary": 8.97,
+  "delivery_note": 2.5,
+  "expense_report": 2.37,
+  "policy_renewal": 5.2,
+  "price_list": 4.53,
+  "purchase_requisition": 2.42,
+  "tender_notice": 5.15,
+  "warehouse_report": 5.21
+ },
+ "textract_pages": 19
+}

@@ -1,0 +1,209 @@
+{
+ "document": "price_list.pdf",
+ "headings": [
+  {
+   "text": "2025 Wholesale Hardware Price List",
+   "level": 0
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Product",
+     "Unit Price"
+    ],
+    [
+     "Fasteners",
+     null
+    ],
+    [
+     "Stainless Hex Bolt M8 x 40mm (Box of 100)",
+     "$18.50"
+    ],
+    [
+     "Stainless Hex Bolt M10 x 60mm (Box of 100)",
+     "$26.40"
+    ],
+    [
+     "Zinc-Plated Carriage Bolt 3/8 x 3 in (Box of 50)",
+     "$19.75"
+    ],
+    [
+     "Flanged Lock Nut M8 Grade 8.8 (Box of 200)",
+     "$14.20"
+    ],
+    [
+     "Nylon Insert Lock Nut M10 (Box of 100)",
+     "$12.80"
+    ],
+    [
+     "Flat Fender Washer 3/8 in Galvanized (Box of 250)",
+     "$11.60"
+    ],
+    [
+     "Split Lock Washer M12 Stainless (Box of 100)",
+     "$13.90"
+    ],
+    [
+     "Self-Drilling Sheet Metal Screw #10 x 1 in (Box of 500)",
+     "$22.30"
+    ],
+    [
+     "Socket Head Cap Screw M6 x 25mm Black Oxide (Box of 100)",
+     "$16.45"
+    ],
+    [
+     "Hinges",
+     null
+    ],
+    [
+     "Heavy-Duty Ball Bearing Butt Hinge 4.5 x 4.5 in",
+     "$17.80"
+    ],
+    [
+     "Stainless Continuous Piano Hinge 48 in",
+     "$31.25"
+    ],
+    [
+     "Weld-On Barrel Hinge 5/8 in Steel (Pair)",
+     "$15.60"
+    ],
+    [
+     "Spring-Loaded Self-Closing Door Hinge 4 in",
+     "$21.90"
+    ],
+    [
+     "Concealed European Cup Hinge 110-Degree (Pair)",
+     "$12.40"
+    ],
+    [
+     "Strap Barn Gate Hinge 12 in Black Powder Coat",
+     "$24.50"
+    ],
+    [
+     "Lift-Off Flag Hinge 3.5 in Left-Hand Stainless",
+     "$19.10"
+    ],
+    [
+     "T-Hinge Galvanized 8 in Heavy Gauge (Pair)",
+     "$16.75"
+    ],
+    [
+     "Double-Acting Swinging Cafe Door Hinge 5 in",
+     "$28.60"
+    ],
+    [
+     "Brackets & Supports",
+     null
+    ],
+    [
+     "Corner Reinforcing Angle Bracket 3 x 3 in (Pack of 10)",
+     "$14.90"
+    ],
+    [
+     "Heavy-Duty Shelving L-Bracket 12 x 14 in",
+     "$13.40"
+    ],
+    [
+     "Galvanized Joist Hanger 2 x 8 in (Pack of 25)",
+     "$38.50"
+    ],
+    [
+     "Slotted Strut Channel 90-Degree Gusset Plate",
+     "$9.85"
+    ],
+    [
+     "Stainless Marine Cleat Mounting Backing Plate",
+     "$16.20"
+    ],
+    [
+     "Adjustable Post Base Stand-Off 4 x 4 in",
+     "$22.75"
+    ],
+    [
+     "Folding Workbench Wall Bracket 18 in (Pair)",
+     "$34.90"
+    ],
+    [
+     "Mending Flat Steel Plate 6 x 1.25 in (Pack of 20)",
+     "$17.30"
+    ],
+    [
+     "Z-Clip French Cleat Hanger Rail 36 in Aluminum",
+     "$23.60"
+    ],
+    [
+     "Latches & Locks",
+     null
+    ],
+    [
+     "Stainless Draw Toggle Latch 350 lb Capacity",
+     "$14.35"
+    ],
+    [
+     "Heavy-Duty Padlock Hasp and Staple 4.5 in",
+     "$11.95"
+    ],
+    [
+     "Spring-Loaded Barrel Bolt Slide Latch 6 in",
+     "$15.80"
+    ],
+    [
+     "Compression Panel Latch Key-Locking Chrome",
+     "$29.40"
+    ],
+    [
+     "Magnetic Cabinet Catch 25 lb Pull (Pack of 10)",
+     "$18.25"
+    ],
+    [
+     "Gate Gravity Latch Self-Locking Zinc Steel",
+     "$16.50"
+    ],
+    [
+     "Flush Slam Latch Marine Grade 316 Stainless",
+     "$36.80"
+    ],
+    [
+     "Cam Lock Cylinder 7/8 in Keyed Alike (Pack of 5)",
+     "$24.10"
+    ],
+    [
+     "Quarter-Turn Enclosure Wing Knob Latch",
+     "$13.70"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     1,
+     2
+    ],
+    [
+     11,
+     0,
+     1,
+     2
+    ],
+    [
+     21,
+     0,
+     1,
+     2
+    ],
+    [
+     31,
+     0,
+     1,
+     2
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

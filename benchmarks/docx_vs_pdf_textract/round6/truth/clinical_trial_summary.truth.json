@@ -1,0 +1,436 @@
+{
+ "document": "clinical_trial_summary.pdf",
+ "headings": [
+  {
+   "text": "Phase III Clinical Trial Interim Safety and Demographics Summary",
+   "level": 0
+  },
+  {
+   "text": "1. Study Overview",
+   "level": 1
+  },
+  {
+   "text": "1.1 Protocol Design and Objectives",
+   "level": 2
+  },
+  {
+   "text": "1.2 Enrollment and Randomization",
+   "level": 2
+  },
+  {
+   "text": "2. Baseline Demographics",
+   "level": 1
+  },
+  {
+   "text": "3. Adverse Events Summary",
+   "level": 1
+  },
+  {
+   "text": "3.1 Treatment-Emergent Adverse Events",
+   "level": 2
+  },
+  {
+   "text": "4. Safety Monitoring Conclusions",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": "Table 1: Baseline Participant Demographics (Intent-to-Treat Population)",
+   "header_rows": 2,
+   "cells": [
+    [
+     "Characteristic",
+     "Treatment",
+     null,
+     "Placebo",
+     null
+    ],
+    [
+     null,
+     "n",
+     "%",
+     "n",
+     "%"
+    ],
+    [
+     "Total Randomized",
+     "150",
+     "100.0",
+     "150",
+     "100.0"
+    ],
+    [
+     "Sex: Female",
+     "78",
+     "52.0",
+     "75",
+     "50.0"
+    ],
+    [
+     "Sex: Male",
+     "72",
+     "48.0",
+     "75",
+     "50.0"
+    ],
+    [
+     "Age Group: 18-44 years",
+     "36",
+     "24.0",
+     "39",
+     "26.0"
+    ],
+    [
+     "Age Group: 45-64 years",
+     "75",
+     "50.0",
+     "72",
+     "48.0"
+    ],
+    [
+     "Age Group: 65 years and older",
+     "39",
+     "26.0",
+     "39",
+     "26.0"
+    ],
+    [
+     "Region: North America",
+     "66",
+     "44.0",
+     "63",
+     "42.0"
+    ],
+    [
+     "Region: Europe",
+     "51",
+     "34.0",
+     "54",
+     "36.0"
+    ],
+    [
+     "Region: Asia-Pacific",
+     "33",
+     "22.0",
+     "33",
+     "22.0"
+    ],
+    [
+     "Baseline Severity: Moderate",
+     "96",
+     "64.0",
+     "93",
+     "62.0"
+    ],
+    [
+     "Baseline Severity: Severe",
+     "54",
+     "36.0",
+     "57",
+     "38.0"
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     2
+    ],
+    [
+     0,
+     3,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "caption": "Table 2: Treatment-Emergent Adverse Events Through Week 24",
+   "header_rows": 2,
+   "cells": [
+    [
+     "Adverse Event",
+     "Treatment (N=150)",
+     null,
+     "Placebo (N=150)",
+     null
+    ],
+    [
+     null,
+     "n",
+     "%",
+     "n",
+     "%"
+    ],
+    [
+     "Headache",
+     "27",
+     "18.0",
+     "21",
+     "14.0"
+    ],
+    [
+     "Fatigue",
+     "24",
+     "16.0",
+     "18",
+     "12.0"
+    ],
+    [
+     "Nausea",
+     "21",
+     "14.0",
+     "12",
+     "8.0"
+    ],
+    [
+     "Nasopharyngitis",
+     "18",
+     "12.0",
+     "15",
+     "10.0"
+    ],
+    [
+     "Dizziness",
+     "15",
+     "10.0",
+     "9",
+     "6.0"
+    ],
+    [
+     "Diarrhea",
+     "15",
+     "10.0",
+     "12",
+     "8.0"
+    ],
+    [
+     "Upper respiratory tract infection",
+     "12",
+     "8.0",
+     "15",
+     "10.0"
+    ],
+    [
+     "Arthralgia",
+     "12",
+     "8.0",
+     "9",
+     "6.0"
+    ],
+    [
+     "Back pain",
+     "12",
+     "8.0",
+     "12",
+     "8.0"
+    ],
+    [
+     "Insomnia",
+     "9",
+     "6.0",
+     "6",
+     "4.0"
+    ],
+    [
+     "Cough",
+     "9",
+     "6.0",
+     "9",
+     "6.0"
+    ],
+    [
+     "Injection site erythema",
+     "18",
+     "12.0",
+     "6",
+     "4.0"
+    ],
+    [
+     "Injection site pruritus",
+     "12",
+     "8.0",
+     "3",
+     "2.0"
+    ],
+    [
+     "Abdominal pain",
+     "9",
+     "6.0",
+     "6",
+     "4.0"
+    ],
+    [
+     "Dyspepsia",
+     "9",
+     "6.0",
+     "6",
+     "4.0"
+    ],
+    [
+     "Myalgia",
+     "9",
+     "6.0",
+     "6",
+     "4.0"
+    ],
+    [
+     "Rash",
+     "9",
+     "6.0",
+     "3",
+     "2.0"
+    ],
+    [
+     "Pruritus",
+     "6",
+     "4.0",
+     "3",
+     "2.0"
+    ],
+    [
+     "Dry mouth",
+     "6",
+     "4.0",
+     "6",
+     "4.0"
+    ],
+    [
+     "Constipation",
+     "6",
+     "4.0",
+     "3",
+     "2.0"
+    ],
+    [
+     "Vomiting",
+     "6",
+     "4.0",
+     "3",
+     "2.0"
+    ],
+    [
+     "Decreased appetite",
+     "6",
+     "4.0",
+     "3",
+     "2.0"
+    ],
+    [
+     "Peripheral edema",
+     "6",
+     "4.0",
+     "3",
+     "2.0"
+    ],
+    [
+     "Anxiety",
+     "6",
+     "4.0",
+     "6",
+     "4.0"
+    ],
+    [
+     "Somnolence",
+     "6",
+     "4.0",
+     "3",
+     "2.0"
+    ],
+    [
+     "Hypertension",
+     "6",
+     "4.0",
+     "6",
+     "4.0"
+    ],
+    [
+     "Urinary tract infection",
+     "6",
+     "4.0",
+     "6",
+     "4.0"
+    ],
+    [
+     "Sinusitis",
+     "3",
+     "2.0",
+     "6",
+     "4.0"
+    ],
+    [
+     "Oropharyngeal pain",
+     "3",
+     "2.0",
+     "3",
+     "2.0"
+    ],
+    [
+     "Muscle spasms",
+     "3",
+     "2.0",
+     "3",
+     "2.0"
+    ],
+    [
+     "Palpitations",
+     "3",
+     "2.0",
+     "3",
+     "2.0"
+    ],
+    [
+     "Blurred vision",
+     "3",
+     "2.0",
+     "0",
+     "0.0"
+    ],
+    [
+     "Chills",
+     "3",
+     "2.0",
+     "3",
+     "2.0"
+    ],
+    [
+     "Hyperhidrosis",
+     "3",
+     "2.0",
+     "0",
+     "0.0"
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     2
+    ],
+    [
+     0,
+     3,
+     1,
+     2
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

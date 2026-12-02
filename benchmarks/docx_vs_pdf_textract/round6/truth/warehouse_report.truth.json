@@ -1,0 +1,311 @@
+{
+ "document": "warehouse_report.pdf",
+ "headings": [
+  {
+   "text": "Quarterly Warehouse Operations Report",
+   "level": 0
+  },
+  {
+   "text": "Performance Overview",
+   "level": 1
+  },
+  {
+   "text": "Inventory Status",
+   "level": 1
+  },
+  {
+   "text": "Operational Highlights",
+   "level": 1
+  },
+  {
+   "text": "Q1 2025 Action Plan",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Closed Q4 with 10,666 total units on hand across 30 core warehouse supply SKUs, maintaining a 98.4 percent same-day fulfillment rate.",
+   "label": null
+  },
+  {
+   "text": "Reduced average inbound dock-to-stock cycle time from 5.1 hours to 4.2 hours after introducing dedicated cross-dock staging lanes on Bays 4 and 5.",
+   "label": null
+  },
+  {
+   "text": "Completed 100 percent of scheduled Class A cycle counts with 99.6 percent unit accuracy, eliminating year-end inventory write-offs.",
+   "label": null
+  },
+  {
+   "text": "Operated 92 consecutive calendar days without a lost-time safety incident following mandatory pedestrian aisle audits and forklift speed limiters.",
+   "label": null
+  },
+  {
+   "text": "Consolidated regional parcel pickups with two primary carriers, cutting outbound dock congestion during the 3:00 PM to 5:30 PM cutoff window.",
+   "label": null
+  },
+  {
+   "text": "Release replenishment purchase orders for all 8 SKUs currently at or below reorder point before January 17, 2025.",
+   "label": "a)"
+  },
+  {
+   "text": "Re-slot fast-moving corrugated cartons and thermal shipping labels into forward pick zones A1 through A4 to cut picker travel distance by 15 percent.",
+   "label": "b)"
+  },
+  {
+   "text": "Deploy eight replacement cordless scanner batteries and verify charging cradle amperage across the night-shift staging desk.",
+   "label": "c)"
+  },
+  {
+   "text": "Conduct quarterly preventive maintenance on all six hydraulic dock levelers and replace worn rubber bumper pads on Bay 2.",
+   "label": "d)"
+  },
+  {
+   "text": "Audit cold-storage thermal blanket inventory ahead of February promotional shipments and raise the seasonal reorder threshold from 50 to 65 units.",
+   "label": "e)"
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Total Active SKUs 30",
+     "Total Units on Hand 10,666",
+     "Order Fill Rate 98.4%"
+    ],
+    [
+     "Items at Reorder 8",
+     "Dock-to-Stock Time 4.2 hrs",
+     "Cycle Count Accuracy 99.6%"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 1: Active Warehouse Inventory and Reorder Status",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Item",
+     "SKU",
+     "On hand",
+     "Reorder point",
+     "Status"
+    ],
+    [
+     "Corrugated Shipping Box 18x14x12",
+     "PKG-1042",
+     "1,840",
+     "600",
+     "In Stock"
+    ],
+    [
+     "Corrugated Shipping Box 24x18x18",
+     "PKG-1048",
+     "410",
+     "500",
+     "Reorder"
+    ],
+    [
+     "Heavy-Duty Stretch Wrap 80 Gauge",
+     "PKG-2110",
+     "620",
+     "250",
+     "In Stock"
+    ],
+    [
+     "Reinforced Kraft Packing Tape 3 in",
+     "PKG-2205",
+     "980",
+     "400",
+     "In Stock"
+    ],
+    [
+     "Heat-Treated Wood Pallet 48x40",
+     "PLT-3001",
+     "315",
+     "350",
+     "Reorder"
+    ],
+    [
+     "Plastic Nestable Export Pallet",
+     "PLT-3014",
+     "240",
+     "150",
+     "In Stock"
+    ],
+    [
+     "Polypropylene Strapping Roll 1/2 in",
+     "STR-4102",
+     "185",
+     "120",
+     "In Stock"
+    ],
+    [
+     "Steel Strapping Seals 1/2 in (Box)",
+     "STR-4118",
+     "95",
+     "100",
+     "Reorder"
+    ],
+    [
+     "Anti-Static Bubble Cushioning Roll",
+     "CTN-5020",
+     "430",
+     "200",
+     "In Stock"
+    ],
+    [
+     "Foam Corner Protectors (Pack of 50)",
+     "CTN-5034",
+     "510",
+     "200",
+     "In Stock"
+    ],
+    [
+     "Thermal Direct Shipping Labels 4x6",
+     "LBL-6004",
+     "1,250",
+     "500",
+     "In Stock"
+    ],
+    [
+     "Hazardous Material Placard Set",
+     "LBL-6019",
+     "140",
+     "100",
+     "In Stock"
+    ],
+    [
+     "Nitrile Cut-Resistant Work Gloves (L)",
+     "PPE-7102",
+     "78",
+     "120",
+     "Reorder"
+    ],
+    [
+     "Clear Anti-Fog Safety Glasses",
+     "PPE-7115",
+     "260",
+     "150",
+     "In Stock"
+    ],
+    [
+     "High-Visibility Mesh Safety Vest",
+     "PPE-7128",
+     "190",
+     "100",
+     "In Stock"
+    ],
+    [
+     "Cordless Barcode Scanner Battery",
+     "EQP-8011",
+     "34",
+     "40",
+     "Reorder"
+    ],
+    [
+     "Pallet Jack Polyurethane Load Wheel",
+     "EQP-8024",
+     "46",
+     "30",
+     "In Stock"
+    ],
+    [
+     "Forklift Amber LED Strobe Beacon",
+     "EQP-8039",
+     "28",
+     "20",
+     "In Stock"
+    ],
+    [
+     "Dock Leveler Rubber Bumper Pad",
+     "EQP-8052",
+     "16",
+     "20",
+     "Reorder"
+    ],
+    [
+     "Floor Marking Tape 2 in Yellow",
+     "FAC-9003",
+     "145",
+     "80",
+     "In Stock"
+    ],
+    [
+     "Industrial Spill Absorbent Pads (Bale)",
+     "FAC-9017",
+     "64",
+     "50",
+     "In Stock"
+    ],
+    [
+     "Lithium-Ion Handheld Terminal Cradle",
+     "EQP-8065",
+     "22",
+     "15",
+     "In Stock"
+    ],
+    [
+     "Moisture Barrier Foil Liner Bag",
+     "PKG-1190",
+     "390",
+     "250",
+     "In Stock"
+    ],
+    [
+     "Desiccant Silica Gel Packs (Case)",
+     "PKG-1204",
+     "110",
+     "150",
+     "Reorder"
+    ],
+    [
+     "Tamper-Evident Security Seal (Pack)",
+     "SEC-3302",
+     "680",
+     "300",
+     "In Stock"
+    ],
+    [
+     "Steel Wire Decking Panel 42x46",
+     "RCK-4408",
+     "128",
+     "80",
+     "In Stock"
+    ],
+    [
+     "Pallet Rack Safety Locking Pin",
+     "RCK-4415",
+     "860",
+     "400",
+     "In Stock"
+    ],
+    [
+     "Cold-Storage Insulated Thermal Blanket",
+     "CLD-5501",
+     "42",
+     "50",
+     "Reorder"
+    ],
+    [
+     "Digital Bench Scale Calibration Weight",
+     "QA-6604",
+     "18",
+     "12",
+     "In Stock"
+    ],
+    [
+     "Returnable Plastic Tote Bin 24x16",
+     "BIN-7709",
+     "540",
+     "300",
+     "In Stock"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

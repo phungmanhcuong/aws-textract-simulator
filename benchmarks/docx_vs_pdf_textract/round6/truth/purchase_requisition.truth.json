@@ -1,0 +1,107 @@
+{
+ "document": "purchase_requisition.pdf",
+ "headings": [
+  {
+   "text": "Purchase Requisition",
+   "level": 0
+  },
+  {
+   "text": "Approval Checklist",
+   "level": 1
+  },
+  {
+   "text": "Business Justification",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": "Requested Line Items",
+   "header_rows": 1,
+   "cells": [
+    [
+     "No.",
+     "Item",
+     "Qty",
+     "Unit cost",
+     "Total"
+    ],
+    [
+     "1",
+     "Digital Torque Wrench 1/2-inch Drive",
+     "4",
+     "$185.00",
+     "$740.00"
+    ],
+    [
+     "2",
+     "Heavy-Duty Steel Tool Cabinet (7-Drawer)",
+     "2",
+     "$640.00",
+     "$1,280.00"
+    ],
+    [
+     "3",
+     "Infrared Thermal Imaging Thermometer",
+     "3",
+     "$215.50",
+     "$646.50"
+    ],
+    [
+     "4",
+     "LED High-Bay Work Light Fixture (150W)",
+     "12",
+     "$78.25",
+     "$939.00"
+    ],
+    [
+     "5",
+     "ANSI Class 2 High-Visibility Safety Vests (10-Pack)",
+     "5",
+     "$64.00",
+     "$320.00"
+    ],
+    [
+     "6",
+     "Industrial Spill Containment Kit (65-Gallon)",
+     "2",
+     "$312.00",
+     "$624.00"
+    ],
+    [
+     "Grand total",
+     null,
+     null,
+     null,
+     "$4,549.50"
+    ]
+   ],
+   "merges": [
+    [
+     7,
+     0,
+     1,
+     4
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  }
+ ]
+}

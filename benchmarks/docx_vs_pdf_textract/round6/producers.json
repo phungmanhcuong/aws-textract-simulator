@@ -1,0 +1,12 @@
+{
+ "annual_letter": "pymupdf",
+ "audit_findings": "pymupdf",
+ "clinical_trial_summary": "reportlab",
+ "delivery_note": "reportlab",
+ "expense_report": "reportlab",
+ "policy_renewal": "reportlab",
+ "price_list": "pymupdf",
+ "purchase_requisition": "pymupdf",
+ "tender_notice": "reportlab",
+ "warehouse_report": "pymupdf"
+}

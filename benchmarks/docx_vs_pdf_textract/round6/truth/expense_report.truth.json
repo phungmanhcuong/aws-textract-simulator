@@ -1,0 +1,158 @@
+{
+ "document": "expense_report.pdf",
+ "headings": [
+  {
+   "text": "Travel and Business Expense Report",
+   "level": 0
+  },
+  {
+   "text": "Employee Details",
+   "level": 1
+  },
+  {
+   "text": "Itemized Expenses",
+   "level": 1
+  },
+  {
+   "text": "Documentation and Certification",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Category",
+     "Description",
+     "Amount"
+    ],
+    [
+     "2025-10-06",
+     "Travel",
+     "Round-trip airfare SFO to ORD (Economy)",
+     "$418.50"
+    ],
+    [
+     "2025-10-06",
+     "Travel",
+     "Airport shuttle to downtown Chicago",
+     "$34.00"
+    ],
+    [
+     "2025-10-08",
+     "Travel",
+     "Commuter rail pass to client facility",
+     "$18.75"
+    ],
+    [
+     "2025-10-09",
+     "Travel",
+     "Taxi from hotel to ORD terminal",
+     "$52.25"
+    ],
+    [
+     "Subtotal - Travel",
+     null,
+     null,
+     "$523.50"
+    ],
+    [
+     "2025-10-06",
+     "Lodging",
+     "Riverfront Business Hotel (3 nights standard room)",
+     "$687.00"
+    ],
+    [
+     "2025-10-09",
+     "Lodging",
+     "Municipal occupancy taxes and lodging fees",
+     "$112.40"
+    ],
+    [
+     "Subtotal - Lodging",
+     null,
+     null,
+     "$799.40"
+    ],
+    [
+     "2025-10-06",
+     "Meals",
+     "Arrival dinner (solo travel meal)",
+     "$38.60"
+    ],
+    [
+     "2025-10-07",
+     "Meals",
+     "Client working lunch with Northstar Engineering (3 guests)",
+     "$126.80"
+    ],
+    [
+     "2025-10-08",
+     "Meals",
+     "Breakfast prior to technical workshop",
+     "$19.45"
+    ],
+    [
+     "2025-10-08",
+     "Meals",
+     "Project review dinner with implementation team",
+     "$64.15"
+    ],
+    [
+     "Subtotal - Meals",
+     null,
+     null,
+     "$249.00"
+    ],
+    [
+     "Total reimbursable",
+     null,
+     null,
+     "$1,571.90"
+    ]
+   ],
+   "merges": [
+    [
+     5,
+     0,
+     1,
+     3
+    ],
+    [
+     8,
+     0,
+     1,
+     3
+    ],
+    [
+     13,
+     0,
+     1,
+     3
+    ],
+    [
+     14,
+     0,
+     1,
+     3
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  }
+ ]
+}

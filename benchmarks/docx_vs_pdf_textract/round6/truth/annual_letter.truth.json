@@ -1,0 +1,44 @@
+{
+ "document": "annual_letter.pdf",
+ "headings": [
+  {
+   "text": "2024 Annual Shareholder Letter",
+   "level": 0
+  },
+  {
+   "text": "Financial Performance",
+   "level": 1
+  },
+  {
+   "text": "Operational Discipline",
+   "level": 1
+  },
+  {
+   "text": "Supply Chain and Manufacturing",
+   "level": 1
+  },
+  {
+   "text": "Engineering and Product Innovation",
+   "level": 1
+  },
+  {
+   "text": "Capital Allocation",
+   "level": 1
+  },
+  {
+   "text": "People and Sustainability",
+   "level": 1
+  },
+  {
+   "text": "Governance and Risk Oversight",
+   "level": 1
+  },
+  {
+   "text": "Outlook for 2025",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [],
+ "checkboxes": []
+}

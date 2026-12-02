@@ -1,0 +1,99 @@
+{
+ "document": "audit_findings.pdf",
+ "headings": [
+  {
+   "text": "Annual IT General Controls Audit Report",
+   "level": 0
+  },
+  {
+   "text": "1 Scope",
+   "level": 1
+  },
+  {
+   "text": "1.1 Objectives",
+   "level": 2
+  },
+  {
+   "text": "1.2 Approach",
+   "level": 2
+  },
+  {
+   "text": "2 Findings",
+   "level": 1
+  },
+  {
+   "text": "3 Remediation Steps",
+   "level": 1
+  },
+  {
+   "text": "3.1 Verification Protocol",
+   "level": 2
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Obtain system-generated configuration exports or automated ticket logs demonstrating that the remediated control operated effectively for at least 30 consecutive days.",
+   "label": "1.1"
+  },
+  {
+   "text": "Re-perform sample testing across at least 15 percent of in-scope production accounts or change records using independent read-only extraction queries.",
+   "label": "1.2"
+  },
+  {
+   "text": "Secure written sign-off from both the assigned control owner and the Vice President of Information Security before changing the issue status to Closed.",
+   "label": "1.3"
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Summary of FY2024 IT General Control Findings",
+   "header_rows": 1,
+   "cells": [
+    [
+     "ID",
+     "Finding",
+     "Severity",
+     "Owner"
+    ],
+    [
+     "F-01",
+     "Privileged administrator accounts for 14 departed contractors remained active in the ERP directory between 9 and 41 days past termination due to manual offboarding handoffs.",
+     "High",
+     "IAM Operations"
+    ],
+    [
+     "F-02",
+     "Emergency production database patches applied on three weekend maintenance windows lacked post-implementation approval tickets from the Change Advisory Board within the 48-hour policy window.",
+     "High",
+     "Database Admin"
+    ],
+    [
+     "F-03",
+     "Quarterly user access recertifications for the billing subsystem were completed 23 days late in Q3, and manager sign-off records for two regional offices could not be retrieved.",
+     "Medium",
+     "Platform Security"
+    ],
+    [
+     "F-04",
+     "Shared service accounts supporting nightly batch ETL jobs did not rotate credentials on the required 90-day schedule, with four accounts exceeding 180 days without password renewal.",
+     "Medium",
+     "Data Engineering"
+    ],
+    [
+     "F-05",
+     "Firewall rule change logs for the secondary disaster recovery gateway were retained locally for only 30 days instead of forwarding to the central SIEM archive for 365-day retention.",
+     "Medium",
+     "Network Ops"
+    ],
+    [
+     "F-06",
+     "Standard workstation build checklists omitted the updated disk encryption verification step from the October OS baseline.",
+     "Low",
+     "IT Infrastructure"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

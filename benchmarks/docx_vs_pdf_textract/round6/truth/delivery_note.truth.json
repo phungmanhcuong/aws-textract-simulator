@@ -1,0 +1,126 @@
+{
+ "document": "delivery_note.pdf",
+ "headings": [
+  {
+   "text": "Delivery Note",
+   "level": 0
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Delivery Note No.:",
+     "DN-2025-08419",
+     "Delivery Date:",
+     "2025-11-14"
+    ],
+    [
+     "Purchase Order:",
+     "PO-77412",
+     "Dispatch Date:",
+     "2025-11-12"
+    ],
+    [
+     "Customer:",
+     "Harborline Manufacturing Ltd.",
+     "Carrier:",
+     "EuroFreight Express"
+    ],
+    [
+     "Delivery Address:",
+     "Unit 14, Docklands Park, Bristol BS1 6AA",
+     "Tracking Ref.:",
+     "EFE-9021844-UK"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Item",
+     "Ordered",
+     "Delivered",
+     "Back-order"
+    ],
+    [
+     "Stainless Steel Hex Bolt M10x40 (Box of 100)",
+     "40",
+     "40",
+     "0"
+    ],
+    [
+     "Nylon Insert Lock Nut M10 (Box of 100)",
+     "40",
+     "40",
+     "0"
+    ],
+    [
+     "Heavy-Duty Flange Washer M10 (Pack of 200)",
+     "25",
+     "25",
+     "0"
+    ],
+    [
+     "CNC Machined Aluminum Mounting Bracket",
+     "60",
+     "48",
+     "12"
+    ],
+    [
+     "EPDM Weatherproof Gasket Strip (10m Roll)",
+     "15",
+     "15",
+     "0"
+    ],
+    [
+     "24V DC Brushless Cooling Fan 120mm",
+     "30",
+     "24",
+     "6"
+    ],
+    [
+     "DIN Rail Terminal Block 16mm2 (Pack of 20)",
+     "12",
+     "12",
+     "0"
+    ],
+    [
+     "IP67 Polycarbonate Control Enclosure 300x200mm",
+     "18",
+     "18",
+     "0"
+    ],
+    [
+     "Total Units",
+     "240",
+     "222",
+     "18"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Received by: ____________",
+     "Date: ________"
+    ],
+    [
+     "Print Name: ____________",
+     "Condition on Arrival: ________"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

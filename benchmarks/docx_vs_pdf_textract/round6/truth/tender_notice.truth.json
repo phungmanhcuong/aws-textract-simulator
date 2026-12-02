@@ -1,0 +1,107 @@
+{
+ "document": "tender_notice.pdf",
+ "headings": [
+  {
+   "text": "Invitation to Tender: Municipal Smart Lighting Upgrade",
+   "level": 0
+  },
+  {
+   "text": "1. Procurement Overview",
+   "level": 1
+  },
+  {
+   "text": "1.1 Scope of Work",
+   "level": 2
+  },
+  {
+   "text": "1.2 Contract Value and Funding",
+   "level": 2
+  },
+  {
+   "text": "2. Key Procurement Dates",
+   "level": 1
+  },
+  {
+   "text": "3. Mandatory Submission Requirements",
+   "level": 1
+  },
+  {
+   "text": "4. Technical Specifications and Network Controls",
+   "level": 1
+  },
+  {
+   "text": "4.1 Luminaire Optical and Electrical Standards",
+   "level": 2
+  },
+  {
+   "text": "4.2 Adaptive Dimming and Telemetry",
+   "level": 2
+  },
+  {
+   "text": "5. Evaluation Criteria and Commercial Terms",
+   "level": 1
+  },
+  {
+   "text": "5.1 Proposal Scoring Methodology",
+   "level": 2
+  },
+  {
+   "text": "5.2 Warranty and Service Level Commitments",
+   "level": 2
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Completed Technical Compliance Matrix detailing luminaire efficacy, surge protection, and central management protocol certifications for every proposed fixture model.",
+   "label": "(1)"
+  },
+  {
+   "text": "Itemized Pricing Schedule separating hardware supply, pole retrofitting labor, commissioning software licenses, and five-year preventive maintenance rates.",
+   "label": "(2)"
+  },
+  {
+   "text": "Audited financial statements for the last three fiscal years together with proof of commercial liability coverage of at least $5,000,000 per occurrence.",
+   "label": "(3)"
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Milestone",
+     "Date",
+     "Location"
+    ],
+    [
+     "Tender Notice Publication",
+     "2025-09-08",
+     "Municipal Procurement Portal"
+    ],
+    [
+     "Mandatory Site Walkthrough",
+     "2025-09-18",
+     "Civic Operations Depot, Gate B"
+    ],
+    [
+     "Written Clarification Deadline",
+     "2025-09-26",
+     "procurement@westbrook-city.example"
+    ],
+    [
+     "Final Bid Submission Deadline",
+     "2025-10-14",
+     "City Hall Tender Box, Room 204"
+    ],
+    [
+     "Expected Contract Award Notice",
+     "2025-11-03",
+     "Municipal Procurement Portal"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}
