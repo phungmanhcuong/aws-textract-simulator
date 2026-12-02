@@ -67,7 +67,7 @@ with such pages raises `UnsupportedFormatError`.
 | Format | Status | Validation |
 |---|---|---|
 | `.docx` (Word 2007+) | supported | 10 documents / 27 pages against real Textract output of Word's PDF export ([findings](docs/real-textract-findings.md)) |
-| `.pdf` | supported (`[pdf]` extra) | 40 PDFs / 85 pages (35 exported by Word, 5 made by ReportLab) against real Textract output of the same PDFs, including one batch scored before anyone looked at it ([results](#pdf-simulator-vs-real-textract-on-the-same-pdf)) |
+| `.pdf` | supported (`[pdf]` extra) | 145 PDFs / 278 pages from Word, Pages, Chrome, ReportLab and PyMuPDF against real Textract output of the same PDFs, including a held-out round scored once with frozen code ([results](#pdf-simulator-vs-real-textract-on-the-same-pdf)) |
 | `.png` `.jpg` `.tiff` | refused | images: call Textract |
 | others | not yet | see [adding a format](docs/adding-a-format.md); a format is listed only after the same real-output validation |
 
@@ -133,56 +133,74 @@ Microsoft Word converts, then real Textract runs LAYOUT + TABLES.
 - **Where they tie:** what the text says.
 - **Cost:** the simulator is free, takes about 0.03 s per document, and needs no Word and no AWS account. The PDF route
   costs about 1 s of Word export per document plus about 2.9 s and $0.015 per page.
-- **Fixes and open issues:** the round-1 problems were fixed before round 2. Open: two from round 2 (in the results
-  file) and two from round 3. First, signature tables: the simulator gives their first row a column header and their
-  party names SECTION_HEADER blocks. Real Textract did neither in either document; in one it returned no table there
-  at all. Second, page breaks that differ from Word's in 2 documents, which moves the words after them.
+- **Fixes and open issues:** the round-1 problems were fixed before round 2. Signature tables (a column header row
+  and party-name headings that real Textract does not give) were fixed afterwards: header rows right on 4 more
+  documents and heading precision up on 3, none worse. Open: page breaks that differ from Word's in 2 documents, and
+  a list level Word does not print (round 2).
+- **Later rounds:** rounds 8, 9 and the held-out round 12 also scored the .docx simulator, against PDFs exported by
+  Word and by Apple Pages. On the held-out round (10 PDFs) every structure measure is equal (100%) and real Textract is
+  clearly better on word positions (4.62 vs 0.32 pt), largest on Pages' PDFs, whose layout the simulator does not
+  model (it lays the .docx out the way Word does).
 
 ## PDF: simulator vs. real Textract on the same PDF
 
 For a PDF, the simulator reads the text layer instead of running OCR, so the words are the ones in the file. The
-structure (tables, headings, lists, checkboxes, page headers and footers) is inferred from the page layout with rules
-found on Word's PDFs.
+structure (tables, headings, lists, checkboxes, page headers and footers) is inferred from the page layout. The rules
+were developed over 12 benchmark rounds of documents from five PDF producers: Microsoft Word, Apple Pages, Chrome
+(HTML printed to PDF), ReportLab and PyMuPDF.
 
-Agreement with real Textract on the same PDFs (40 PDFs, 85 pages: 35 exported by Word, 5 made by ReportLab;
-`tests/test_pdf.py`):
+### Held-out round: documents the simulator had not seen
+
+Round 12 is the answer to "is it better than real Textract". The code was frozen and pushed (c9e2860) before its 25
+documents were generated, they were scored once, and nothing was changed after. PDF simulator / real Textract on the
+same PDFs, against the documents' ground truth:
+
+| Measure | 25 PDFs | Word (5) | Pages (5) | Chrome (5) | ReportLab (5) | PyMuPDF (5) |
+|---|---|---|---|---|---|---|
+| Table cell texts, F1 | 95.0 / 97.7% | 100 / 100% | 100 / 100% | 91.8 / 92.0% | 100 / 97.5% | 83.1 / 98.8% |
+| Tables with the right rows and columns | 92 / 94% | 100 / 100% | 100 / 100% | 80 / 80% | 100 / 90% | 80 / 100% |
+| Merged cells found | 100 / 94.4% | 100 / 100% | 100 / 100% | 100 / 75% | 100 / 100% | 100 / 100% |
+| Header rows, checkbox states, tables found | 100 / 100% | 100 / 100% | 100 / 100% | 100 / 100% | 100 / 100% | 100 / 100% |
+| Headings found / heading blocks that are headings | 99.1 / 99.6%, 96.8 / 97.5% | 100 / 100% | 100 / 100% | 95.6 / 97.8%, 100 / 100% | 100 / 100%, 84.0 / 87.5% | 100 / 100% |
+| List items found | 97.8 / 100% | 95.8 / 100% | 95.8 / 100% | 100 / 100% | 100 / 100% | 100 / 100% |
+
+- **Verdict:** no structure measure is clearly different (bootstrap 95% intervals over documents), overall or for any
+  producer. The simulator is clearly better on printed words (100 vs 99.8%), but that is close to circular: the
+  ground truth is the PDF's own text layer, which the simulator reads.
+- **Where it lost:** a PyMuPDF table with only horizontal rules running over two pages (cells 15%), and a two-column
+  newsletter (cells 61%); multi-column pages under a full-width title are an open item (rounds 9, 10, 12).
+- **Agreement with real Textract on these 25 PDFs** (how alike the two outputs are, not which is right): words 98.3%,
+  lines 97.3%, layout 87.7%, cell texts 84.1%, table titles 52.8%, table footers 75.0%, all lower than on the PDFs the
+  rules were developed on.
+
+### Rounds 4-11: improving on new documents
+
+Each round brought 10 new documents from two producers, scored once before anyone looked at them; the causes of what
+lost were then fixed and every earlier round re-checked (no per-document measure got worse). On first runs, real
+Textract was clearly better on 7 measures in round 4 (Chrome and PyMuPDF, then new to the rules) and on none in rounds
+5 to 11. Pooled, the 80 first-run documents of rounds 4-11 still favour real Textract on cells (91.7 vs 95.7%),
+merged cells, header rows, checkboxes (80.4 vs 100%), heading precision and lists (84.3 vs 99.6%), mostly from the
+early rounds; the held-out round above is what the final code does. Per round in
+[RESULTS.md](benchmarks/docx_vs_pdf_textract/RESULTS.md).
+
+### Agreement with real Textract on the same PDFs
+
+145 PDFs, 278 pages (45 exported by Word, 15 by Pages, 30 made by ReportLab, 30 printed by Chrome, 25 drawn by
+PyMuPDF; `tests/test_pdf.py`):
 
 | Measure | Agreement |
 |---|---|
-| WORD texts in order / LINE texts identical | 98.7% / 97.6% |
-| Layout class of each real LAYOUT block | 93.0% |
-| Tables: shape / type / title / footer | 84.7% / 87.8% / 75.5% / 91.8% |
-| Table cells: text / entity types | 95.0% / 95.9% |
+| WORD texts in order / LINE texts identical | 98.7% / 97.2% |
+| Layout class of each real LAYOUT block | 89.4% |
+| Tables: shape / type / title / footer | 87.0% / 93.3% / 72.2% / 88.0% |
+| Table cells: text / entity types | 93.8% / 94.2% |
 | Checkboxes (status) | 100% |
-| Boxes with IoU ≥ 0.75 against the real box: WORD / LINE / CELL / layout / checkbox | 98.7% / 99.6% / 98.7% / 84.6% / 99.3% |
+| Boxes with IoU ≥ 0.75 against the real box: WORD / LINE / CELL / layout / checkbox | 98.6% / 99.6% / 98.0% / 95.4% / 99.2% |
 
-Against ground truth, round 3 of the benchmark: 10 PDFs that nobody had looked at, scored once (PDF simulator / real
-Textract on the same PDF):
+Where real Textract reads a page differently from the document (a KPI card grid as one key/value block, a menu without
+its tables), the simulator follows the document, which lowers agreement but not correctness.
 
-| Measure | 5 PDFs exported by Word | 5 PDFs made by ReportLab |
-|---|---|---|
-| Table cell texts, F1 | 100% / 97.1% | 98.9% / 99.7% |
-| Tables found / with the right rows and columns | 100% / 83.3%, 100% / 83.3% | 100% / 100%, 70% / 90% |
-| Tables with the right header rows | 100% / 83.3% | 100% / 100% |
-| Checkbox states right | 100% / 100% | 0% / 100% |
-| Headings found / heading blocks that are headings | 100% / 100%, 100% / 100% | 97.5% / 100%, 86.7% / 100% |
-| List items found | 100% / 87.5% | 50% / 100% |
-
-- **Verdict over all 10 documents:** no measure clearly better on either side (bootstrap 95% intervals).
-- **On Word's PDFs:** these are the kind of PDF the rules were built on. The simulator matched or beat Textract on
-  every structure measure.
-- **On ReportLab's PDFs:** it lost on checkboxes, lists and headings, for five causes, all fixed after the run:
-  - ReportLab fills its checkbox squares white, and the reader took only empty squares; the squares then split a table
-    into extra rows and columns.
-  - ReportLab writes "•" as a code that the standard encoding leaves undefined.
-  - Right-aligned figures broke up a borderless table.
-  - A two-line title was not recognised as a title.
-  - A bold "Label:" before a plain value was taken for a heading.
-- **With the fixes:** round 3 scores 100% on checkboxes, lists and table shapes, and 98.3% on heading precision. Those
-  documents are no longer unseen, so only a new round can confirm the fixes.
-- **Word measures not shown:** they are close to circular for this simulator, because the truth is the PDF's own text
-  layer, which it reads.
-- **Cost:** about 0.1 s per page, with no AWS call except for pages without a text layer. Real Textract took about
+- **Cost:** about 0.1-0.3 s per page, with no AWS call except for pages without a text layer. Real Textract took about
   2.5 s and $0.015 per page.
 
 ## How it works
@@ -199,10 +217,14 @@ Textract on the same PDF):
 
 For a PDF, steps 1 and 2 are replaced:
 
-1. **Read** the PDF with pdfplumber: characters with font, size and baseline; ruling lines, rectangles and fills;
-   images; checkbox glyphs, drawn squares and AcroForm checkboxes.
+1. **Read** the PDF with pdfplumber: characters with font, size and baseline (glyphs pdfminer cannot decode in
+   embedded fonts, such as Apple Pages' ligatures, are read again with PDFium); ruling lines, rectangles, fills and
+   general paths; images; checkbox glyphs, drawn and rounded squares, and AcroForm checkboxes.
 2. **Infer the structure:**
-   - tables from ruling lines (border pieces joined) and from column-aligned rows;
+   - tables from ruling lines (border pieces joined), from cell backgrounds that tile a grid, from zebra row bands,
+     and from column-aligned rows (header rows aligned differently, section rows, wrapped and vertically centred
+     cells, dot leaders);
+   - text columns from gutters, so LINEs never run across them;
    - running headers, footers and page numbers from repetition and position;
    - paragraphs, headings, lists, key/value groups and figures.
 
@@ -233,7 +255,9 @@ docs/                      real-Textract findings, adding a format
   ~91, layout ~85-98).
 - FORMS, QUERIES and SIGNATURES are not simulated.
 - Not handled: text wrapping around floating objects, floating tables, right-to-left and vertical text, `.doc`.
-- PDF: tested on PDFs from Word for Mac (Quartz) and ReportLab only.
+- PDF: tested on PDFs from Word for Mac and Apple Pages (Quartz), Chrome (Skia), ReportLab and PyMuPDF.
+  - Multi-column pages under a full-width title are read as tables or with lines across the columns (open).
+  - A table with only horizontal rules that runs over two pages can lose its columns (held-out round, one document).
   - Characters that a PDF gives no Unicode mapping for come out as `(cid:N)` (ReportLab's bullet is mapped).
   - An OCR'd PDF is read as its invisible text layer.
   - Rotated and vertical text are not handled.

@@ -29,14 +29,13 @@ for rd in sorted(BENCH.glob("round*")):
              if (rd / "real" / f"{p.stem}.p1.json").exists()]
 IDS = [f"{p.parent.parent.name}/{n}" for n, p, _ in DOCS]
 
-# measured on these 120 PDFs (40 exported by Word, 10 by Apple Pages, 25 made by reportlab, 25 printed by Chrome,
-# 20 drawn by PyMuPDF; real responses for every page): the floors are the measured values rounded down to whole
-# percent. Where real Textract reads a page differently from the document (round 6: a KPI box grid, a delivery note;
-# round 7: a menu without tables, KPI cards as one key/value block) the simulator follows the document; a three-column
-# newsletter (round 9) it still misreads as tables. Both lower table_shape, cell_text and layout agreement.
-# Round 10's tables lower table_title and cell-box agreement.
-MIN = {"words": 0.98, "lines": 0.97, "layout": 0.89, "table_shape": 0.87, "table_type": 0.92, "table_title": 0.75,
-       "table_footer": 0.89, "cell_text": 0.95, "cell_entities": 0.95, "selection": 1.0,
+# measured on these 145 PDFs (fixtures and benchmark rounds 1-12: Word, Apple Pages, reportlab, Chrome, PyMuPDF; real
+# responses for every page): the floors are the measured values rounded down to whole percent. Where real Textract
+# reads a page differently from the document (round 6: a KPI box grid, a delivery note; round 7: a menu without
+# tables, KPI cards as one key/value block) the simulator follows the document; multi-column pages under a full-width
+# title (rounds 9, 10, 12) it still misreads. Round 12 is the held-out round, measured with the code frozen before it.
+MIN = {"words": 0.98, "lines": 0.97, "layout": 0.89, "table_shape": 0.86, "table_type": 0.93, "table_title": 0.72,
+       "table_footer": 0.88, "cell_text": 0.93, "cell_entities": 0.94, "selection": 1.0,
        "word_box_iou75": 0.98, "line_box_iou75": 0.99, "cell_box_iou75": 0.97, "layout_box_iou75": 0.95,
        "checkbox_box_iou75": 0.99}
 
