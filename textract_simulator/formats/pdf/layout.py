@@ -27,7 +27,8 @@ CAPTION = re.compile(r"^(table|figure|exhibit|chart)\s+\d+", re.I)
 NOTE = re.compile(r"^(sources?|notes?)\s*:", re.I)
 BLANK = re.compile(r"_{3,}")       # a fill-in blank ("____" in a sign-off table is 4 long)
 LABEL = re.compile(r"^\s*([^:\n]{1,40}?)\s*:")
-PARTY = re.compile(r"\b(inc|corp|corporation|llc|l\.l\.c|ltd|limited|plc|gmbh|co|company|lp|llp)\b\.?|\([^)]+\)\s*$", re.I)
+PARTY = re.compile(r"\b(inc|corp|corporation|llc|l\.l\.c|ltd|limited|plc|gmbh|co|company|lp|llp)\b\.?"
+                   r"|\([^)]+\)\s*$", re.I)
 LEADER = re.compile(r"[.\u00b7\u2026]{4,}$")   # a dot leader, alone or glued to the word before it
 CONTACT = re.compile(r"\S@\S|\b(tel|phone|fax|e-?mail|www)\b|\b(?-i:[A-Z]{2})\s+\d{5}(-\d{4})?\b"
                      r"|\(?\+?\d{1,3}\)?[\s.-]?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}"
