@@ -521,8 +521,9 @@ def first_runs(res: dict, keys: list) -> list:
     """Every round's first run in one table, and the PDF simulator's first runs pooled over rounds 4 onward (each
     document scored once, before it was seen; the code changed between rounds)."""
     lines = ["## First runs, round by round", "",
-             "Each round scored once, before its documents were seen, with the code named; counts of measures by verdict "
-             "(PDF simulator vs. PDF route; .docx simulator vs. PDF route where the round has .docx files).", "",
+             "Each round scored once, before its documents were seen, with the code named; counts of measures by "
+             "verdict (PDF simulator vs. PDF route; .docx simulator vs. PDF route where the round has .docx files).",
+             "",
              "| Round | Code | Producers | PDF sim: better / route better / no clear difference | .docx sim: better / "
              "route better / no clear difference |", "|---|---|---|---|---|"]
     pooled = {}

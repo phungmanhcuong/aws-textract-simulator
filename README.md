@@ -139,8 +139,8 @@ Microsoft Word converts, then real Textract runs LAYOUT + TABLES.
   a list level Word does not print (round 2).
 - **Later rounds:** rounds 8, 9 and the held-out round 12 also scored the .docx simulator, against PDFs exported by
   Word and by Apple Pages. On the held-out round (10 PDFs) every structure measure is equal (100%) and real Textract is
-  clearly better on word positions (4.62 vs 0.32 pt), largest on Pages' PDFs, whose layout the simulator does not
-  model (it lays the .docx out the way Word does).
+  clearly better on word positions (4.62 vs 0.32 pt): 1.38 vs 0.31 pt on Word's PDFs, 7.86 vs 0.32 pt on Pages'
+  PDFs, whose layout the simulator does not model (it lays the .docx out the way Word does).
 
 ## PDF: simulator vs. real Textract on the same PDF
 
