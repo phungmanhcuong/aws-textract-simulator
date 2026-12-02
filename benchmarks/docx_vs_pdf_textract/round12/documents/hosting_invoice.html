@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cloud Hosting Invoice</title>
+<style>
+@page {
+  size: A4;
+  margin: 16mm 16mm;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.4;
+  color: #1c2430;
+  margin: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.provider {
+  border-bottom: 2px solid #1d4e89;
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+}
+.provider p {
+  margin: 2px 0;
+}
+.provider .provider-name {
+  font-size: 13pt;
+  font-weight: bold;
+  color: #1d4e89;
+}
+h1 {
+  font-size: 17pt;
+  margin: 6px 0 12px 0;
+  color: #102a43;
+}
+h2 {
+  font-size: 11.5pt;
+  margin: 16px 0 6px 0;
+  color: #1d4e89;
+  border-bottom: 1px solid #d9e2ec;
+  padding-bottom: 3px;
+}
+p {
+  margin: 5px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 12px 0;
+  font-size: 9pt;
+}
+table.meta-table td {
+  border: none;
+  padding: 3px 6px 3px 0;
+  vertical-align: top;
+}
+table.meta-table td.meta-label {
+  font-weight: bold;
+  color: #334e68;
+}
+table.bordered th,
+table.bordered td {
+  border: 1px solid #9fb3c8;
+  padding: 6px 7px;
+  vertical-align: top;
+}
+table.bordered thead th {
+  background-color: #e6eff8;
+  color: #102a43;
+  text-align: left;
+  font-weight: bold;
+}
+table.bordered tr.due-row td {
+  background-color: #f0f5fa;
+  font-weight: bold;
+}
+.align-right {
+  text-align: right;
+}
+.align-center {
+  text-align: center;
+}
+.payment-box {
+  background-color: #f7f9fc;
+  border: 1px solid #bcccdc;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+</style>
+</head>
+<body>
+<div class="provider">
+<p class="provider-name">Northstar Cloud Infrastructure Ltd.</p>
+<p>440 Market Street, Suite 1200, San Francisco, CA 94111, USA</p>
+<p>Phone: +1 (415) 555-0194 | Billing Desk: billing@northstarcloud.example</p>
+</div>
+<h1>Cloud Hosting Invoice</h1>
+<table class="meta-table">
+<colgroup><col style="width: 28%;"><col style="width: 72%;"></colgroup>
+<tbody>
+<tr><td class="meta-label">Invoice number</td><td>INV-2026-01482</td></tr>
+<tr><td class="meta-label">Issue date</td><td>February 1, 2026</td></tr>
+<tr><td class="meta-label">Payment due date</td><td>March 3, 2026</td></tr>
+<tr><td class="meta-label">Billing period</td><td>January 1, 2026 to January 31, 2026</td></tr>
+<tr><td class="meta-label">Customer account</td><td>AC-88412 - Meridian Logistics Corp.</td></tr>
+<tr><td class="meta-label">Customer address</td><td>780 Westlake Avenue North, Seattle, WA 98109</td></tr>
+<tr><td class="meta-label">Purchase order</td><td>PO-2026-00914</td></tr>
+</tbody>
+</table>
+<h2>Monthly Usage Charges</h2>
+<table class="bordered">
+<colgroup><col style="width: 39%;"><col style="width: 20%;"><col style="width: 14%;"><col style="width: 13%;"><col style="width: 14%;"></colgroup>
+<thead>
+<tr><th>Service</th><th>Period</th><th class="align-right">Quantity</th><th class="align-right">Unit price</th><th class="align-right">Amount</th></tr>
+</thead>
+<tbody>
+<tr><td>Dedicated Compute Cluster (c6i.4xlarge)</td><td>Jan 1 - Jan 31, 2026</td><td class="align-right">744 hrs</td><td class="align-right">$2.50</td><td class="align-right">$1,860.00</td></tr>
+<tr><td>Managed PostgreSQL Primary (db.r6g.2xlarge)</td><td>Jan 1 - Jan 31, 2026</td><td class="align-right">744 hrs</td><td class="align-right">$1.50</td><td class="align-right">$1,116.00</td></tr>
+<tr><td>Load Balancer and TLS Termination</td><td>Jan 1 - Jan 31, 2026</td><td class="align-right">744 hrs</td><td class="align-right">$0.25</td><td class="align-right">$186.00</td></tr>
+<tr><td>NVMe Block Storage (Provisioned IOPS)</td><td>Jan 1 - Jan 31, 2026</td><td class="align-right">4,200 GB</td><td class="align-right">$0.14</td><td class="align-right">$588.00</td></tr>
+<tr><td>Object Storage Archive (Multi-AZ)</td><td>Jan 1 - Jan 31, 2026</td><td class="align-right">20,000 GB</td><td class="align-right">$0.02</td><td class="align-right">$400.00</td></tr>
+<tr><td>Outbound Data Transfer (CDN and Internet)</td><td>Jan 1 - Jan 31, 2026</td><td class="align-right">5,000 GB</td><td class="align-right">$0.08</td><td class="align-right">$400.00</td></tr>
+<tr><td>Managed DDoS Protection and WAF</td><td>Jan 1 - Jan 31, 2026</td><td class="align-right">1 month</td><td class="align-right">$250.00</td><td class="align-right">$250.00</td></tr>
+</tbody>
+</table>
+<h2>Invoice Totals</h2>
+<table class="bordered">
+<colgroup><col style="width: 32%;"><col style="width: 38%;"><col style="width: 14%;"><col style="width: 16%;"></colgroup>
+<thead>
+<tr><th>Summary item</th><th>Calculation basis</th><th class="align-right">Rate</th><th class="align-right">Amount</th></tr>
+</thead>
+<tbody>
+<tr><td>Metered usage subtotal</td><td>7 billable hosting services</td><td class="align-right">Standard</td><td class="align-right">$4,800.00</td></tr>
+<tr><td>Enterprise support plan</td><td>24/7 response SLA</td><td class="align-right">Monthly</td><td class="align-right">$400.00</td></tr>
+<tr><td>Committed-use discount</td><td>Applied to $5,200.00</td><td class="align-right">-5.0%</td><td class="align-right">-$260.00</td></tr>
+<tr><td>State and local sales tax</td><td>Taxable subtotal $4,940.00</td><td class="align-right">8.5%</td><td class="align-right">$419.90</td></tr>
+<tr><td colspan="3" class="align-right"><b>Amount due</b></td><td class="align-right"><b>$5,359.90</b></td></tr>
+</tbody>
+</table>
+<h2>Payment Instructions</h2>
+<div class="payment-box">
+<p>Please remit $5,359.90 in US dollars on or before March 3, 2026 by ACH transfer or domestic wire. Reference invoice number INV-2026-01482 on all payments.</p>
+<p><b>Bank name:</b> Pacific Commercial Bank, 100 California Street, San Francisco, CA 94111</p>
+<p><b>ABA routing:</b> 121000358 | Account number: 4092817460 | SWIFT: PCBMUS6S</p>
+<p><b>Beneficiary:</b> Northstar Cloud Infrastructure Ltd.</p>
+<p>Unpaid balances more than 30 days past due accrue a monthly service charge of 1.5%. For billing inquiries or credit adjustments, contact billing@northstarcloud.example within 15 business days of the invoice date.</p>
+</div>
+</body>
+</html>

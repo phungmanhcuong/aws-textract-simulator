@@ -1,0 +1,140 @@
+{
+ "document": "freight_quote.pdf",
+ "headings": [
+  {
+   "text": "Domestic LTL Freight Rate Quote",
+   "level": 0
+  },
+  {
+   "text": "Shipment Details",
+   "level": 1
+  },
+  {
+   "text": "Rate Schedule",
+   "level": 1
+  },
+  {
+   "text": "Terms and Conditions",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Quoted rates apply strictly to standard palletized freight tendered with a single bill of lading per lane.",
+   "label": null
+  },
+  {
+   "text": "Fuel surcharge percentages are indexed weekly to the U.S. Department of Energy West Coast diesel average.",
+   "label": null
+  },
+  {
+   "text": "Standard carrier cargo liability is limited to $5.00 per pound unless excess valuation coverage is requested in writing prior to pickup.",
+   "label": null
+  },
+  {
+   "text": "Detention beyond 45 minutes at pickup or delivery is billed at $85.00 per hour in 15-minute increments.",
+   "label": null
+  },
+  {
+   "text": "Payment terms are Net 30 days from invoice date for approved commercial accounts.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Quote Number:",
+     "MFQ-2026-0418",
+     "Issue Date:",
+     "March 12, 2026"
+    ],
+    [
+     "Customer:",
+     "Northstar Industrial Supply",
+     "Valid Until:",
+     "April 11, 2026"
+    ],
+    [
+     "Origin Terminal:",
+     "Long Beach, CA 90802",
+     "Service Level:",
+     "Standard LTL"
+    ],
+    [
+     "Commodity:",
+     "Machined Steel Fittings",
+     "Freight Class:",
+     "Class 70 (Palletized)"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Lane",
+     "Weight band",
+     "Rate",
+     "Fuel surcharge",
+     "Total"
+    ],
+    [
+     "Los Angeles, CA to Phoenix, AZ",
+     "1,000 - 1,999 lbs",
+     "$480.00",
+     "$86.40",
+     "$566.40"
+    ],
+    [
+     "Los Angeles, CA to Denver, CO",
+     "2,000 - 4,999 lbs",
+     "$920.00",
+     "$165.60",
+     "$1,085.60"
+    ],
+    [
+     "Los Angeles, CA to Dallas, TX",
+     "2,000 - 4,999 lbs",
+     "$1,150.00",
+     "$207.00",
+     "$1,357.00"
+    ],
+    [
+     "Los Angeles, CA to Seattle, WA",
+     "1,000 - 1,999 lbs",
+     "$760.00",
+     "$136.80",
+     "$896.80"
+    ],
+    [
+     "Los Angeles, CA to Chicago, IL",
+     "5,000 - 9,999 lbs",
+     "$1,640.00",
+     "$295.20",
+     "$1,935.20"
+    ],
+    [
+     "Total quote",
+     null,
+     null,
+     null,
+     "$5,841.00"
+    ]
+   ],
+   "merges": [
+    [
+     6,
+     0,
+     1,
+     4
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

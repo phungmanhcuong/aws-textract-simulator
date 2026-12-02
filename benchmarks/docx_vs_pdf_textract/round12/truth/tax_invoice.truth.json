@@ -1,0 +1,99 @@
+{
+ "document": "tax_invoice.pdf",
+ "headings": [
+  {
+   "text": "TAX INVOICE",
+   "level": 0
+  },
+  {
+   "text": "Bill To",
+   "level": 1
+  },
+  {
+   "text": "Payment Terms",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "No.",
+     "Description",
+     "Qty",
+     "Unit price",
+     "GST",
+     "Total"
+    ],
+    [
+     "1",
+     "Galvanised steel anchor bolts M16 x 200mm (box of 50)",
+     "12",
+     "$85.00",
+     "$102.00",
+     "$1,122.00"
+    ],
+    [
+     "2",
+     "Heavy-duty safety barrier mesh 1.2m x 50m roll",
+     "8",
+     "$145.00",
+     "$116.00",
+     "$1,276.00"
+    ],
+    [
+     "3",
+     "Stainless steel hose clamps 50-70mm (pack of 25)",
+     "15",
+     "$42.00",
+     "$63.00",
+     "$693.00"
+    ],
+    [
+     "4",
+     "High-visibility reflective traffic cones 700mm",
+     "40",
+     "$24.50",
+     "$98.00",
+     "$1,078.00"
+    ],
+    [
+     "5",
+     "Industrial concrete sealant 20L drum",
+     "6",
+     "$210.00",
+     "$126.00",
+     "$1,386.00"
+    ],
+    [
+     "6",
+     "On-site freight and pallet delivery to Port Melbourne",
+     "1",
+     "$180.00",
+     "$18.00",
+     "$198.00"
+    ],
+    [
+     "Grand total",
+     null,
+     null,
+     null,
+     null,
+     "$5,753.00"
+    ]
+   ],
+   "merges": [
+    [
+     7,
+     0,
+     1,
+     5
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

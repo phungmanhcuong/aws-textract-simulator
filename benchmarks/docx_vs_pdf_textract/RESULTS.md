@@ -63,6 +63,45 @@ T = what the document says (content), P = where and on which page it is printed 
 | sales_commission_report | 3 | 100.0% / 100.0% | - / - | 100.0% / 100.0% | 100.0% / 100.0% | - / - | 100.0% / 100.0% | 100.0% / 100.0% | 0.41 / 0.48 |
 | tenant_newsletter | 2 | - / - | - / - | 100.0% / 100.0% | 69.2% / 100.0% | 100.0% / 100.0% | 100.0% / 100.0% | 100.0% / 100.0% | 0.54 / 0.29 |
 
+## First runs, round by round
+
+Each round scored once, before its documents were seen, with the code named; counts of measures by verdict (PDF simulator vs. PDF route; .docx simulator vs. PDF route where the round has .docx files).
+
+| Round | Code | Producers | PDF sim: better / route better / no clear difference | .docx sim: better / route better / no clear difference |
+|---|---|---|---|---|
+| round1 | 21a5b63 | word | - | 2 / 1 / 11 |
+| round2 | 0e12a0e | word | - | 0 / 1 / 13 |
+| round3 | 7fdf692 | reportlab, word | 0 / 0 / 14 | 0 / 1 / 13 |
+| round4 | 5335b60 | chrome, pymupdf | 0 / 7 / 7 | - |
+| round5 | 41335d0 | chrome, reportlab | 2 / 0 / 12 | - |
+| round6 | be86118 | pymupdf, reportlab | 0 / 0 / 13 | - |
+| round7 | c2035a3 | chrome, pymupdf | 2 / 0 / 12 | - |
+| round8 | 9c12f04 | pages, word | 0 / 0 / 14 | 0 / 2 / 12 |
+| round9 | c55bd58 | chrome, pages | 2 / 0 / 12 | 0 / 1 / 13 |
+| round10 | 965063d | pymupdf, reportlab | 2 / 0 / 12 | - |
+| round11 | 3c957cd | chrome, reportlab | 0 / 0 / 14 | - |
+
+### PDF simulator, first runs of rounds 4 onward pooled (80 documents)
+
+Progress, not a claim: each document was new when scored, but the code was improved between rounds.
+
+| Measure | PDF simulator | PDF route | PDF simulator minus PDF route [95% interval] | Documents | Verdict |
+|---|---|---|---|---|---|
+| T1 printed words, F1 | 99.8% | 99.8% | -0.0 [-0.4, +0.2] | 80 | no clear difference |
+| T2 printed words with a digit, F1 | 99.5% | 99.7% | -0.2 [-0.9, +0.2] | 80 | no clear difference |
+| T3 table cell texts in order, F1 | 91.7% | 95.7% | -4.0 [-7.7, -0.9] | 77 | PDF route better |
+| T3 tables found | 95.8% | 96.5% | -0.7 [-3.3, +1.8] | 76 | no clear difference |
+| T3 tables with the right rows and columns | 86.0% | 92.8% | -6.8 [-15.4, +1.1] | 76 | no clear difference |
+| T4 merged cells found | 88.6% | 100.0% | -11.4 [-22.9, -2.9] | 35 | PDF route better |
+| T5 tables with the right header rows | 89.3% | 96.5% | -7.2 [-13.4, -2.0] | 76 | PDF route better |
+| T6 checkbox states right | 80.4% | 100.0% | -19.6 [-40.4, -1.4] | 14 | PDF route better |
+| T7 headings found | 96.5% | 97.1% | -0.6 [-4.1, +2.6] | 80 | no clear difference |
+| T7 heading blocks that are headings | 92.0% | 97.5% | -5.6 [-10.0, -1.7] | 80 | PDF route better |
+| T8 list items found | 84.3% | 99.6% | -15.3 [-25.8, -6.2] | 43 | PDF route better |
+| P1 page count right | 100.0% | 100.0% | +0.0 [+0.0, +0.0] | 80 | no clear difference |
+| P2 printed words on the right page, F1 | 99.8% | 99.8% | -0.0 [-0.4, +0.2] | 80 | no clear difference |
+| P3 word centre to the printed word, median pt | 0.44 | 0.44 | -0.00 pt [-0.05 pt, +0.04 pt] (closer) | 80 | no clear difference |
+
 ### round11 with the current code (these documents are no longer unseen: fixes were found on them)
 
 | Measure | .docx simulator | PDF route | .docx simulator minus PDF route [95% interval] | Documents | Verdict |
@@ -408,17 +447,17 @@ The 10 documents in `tests/fixtures/docx` and their Word PDFs shaped the simulat
 
 AnalyzeDocument with Tables is listed at $0.015 per page for the first million pages, and Layout is free when used with Tables (AWS pricing page, US West (Oregon) example). The simulators need no network and no AWS account, and the PDF simulator no Word. Times on the same laptop; Textract through the AWS CLI, one call per page, one after another.
 
-- round1: .docx simulator 0.29 s for 10 documents, PDF simulator 2.47 s for 10 PDFs; PDF route: Word export 13 s, Textract 46 s for 16 pages, about $0.24.
-- round2: .docx simulator 0.30 s for 10 documents, PDF simulator 2.19 s for 10 PDFs; PDF route: Word export 11 s, Textract 53 s for 21 pages, about $0.32.
-- round3: .docx simulator 0.14 s for 5 documents, PDF simulator 1.55 s for 10 PDFs; PDF route: Word export 9 s, Textract 52 s for 21 pages, about $0.32.
-- round4: .docx simulator 0.00 s for 0 documents, PDF simulator 1.58 s for 10 PDFs; PDF route: Word export 0 s, Textract 48 s for 19 pages, about $0.28.
-- round5: .docx simulator 0.00 s for 0 documents, PDF simulator 1.53 s for 10 PDFs; PDF route: Word export 0 s, Textract 53 s for 21 pages, about $0.32.
-- round6: .docx simulator 0.00 s for 0 documents, PDF simulator 1.36 s for 10 PDFs; PDF route: Word export 0 s, Textract 49 s for 19 pages, about $0.28.
-- round7: .docx simulator 0.00 s for 0 documents, PDF simulator 1.63 s for 10 PDFs; PDF route: Word export 0 s, Textract 49 s for 18 pages, about $0.27.
-- round8: .docx simulator 0.25 s for 10 documents, PDF simulator 1.52 s for 10 PDFs; PDF route: Word export 13 s, Textract 49 s for 19 pages, about $0.28.
-- round9: .docx simulator 0.11 s for 5 documents, PDF simulator 1.95 s for 10 PDFs; PDF route: Word export 0 s, Textract 53 s for 20 pages, about $0.30.
-- round10: .docx simulator 0.00 s for 0 documents, PDF simulator 1.02 s for 10 PDFs; PDF route: Word export 0 s, Textract 42 s for 17 pages, about $0.26.
-- round11: .docx simulator 0.00 s for 0 documents, PDF simulator 1.79 s for 10 PDFs; PDF route: Word export 0 s, Textract 59 s for 19 pages, about $0.28.
+- round1: .docx simulator 0.31 s for 10 documents, PDF simulator 2.69 s for 10 PDFs; PDF route: Word export 13 s, Textract 46 s for 16 pages, about $0.24.
+- round2: .docx simulator 0.33 s for 10 documents, PDF simulator 2.39 s for 10 PDFs; PDF route: Word export 11 s, Textract 53 s for 21 pages, about $0.32.
+- round3: .docx simulator 0.16 s for 5 documents, PDF simulator 1.75 s for 10 PDFs; PDF route: Word export 9 s, Textract 52 s for 21 pages, about $0.32.
+- round4: .docx simulator 0.00 s for 0 documents, PDF simulator 1.73 s for 10 PDFs; PDF route: Word export 0 s, Textract 48 s for 19 pages, about $0.28.
+- round5: .docx simulator 0.00 s for 0 documents, PDF simulator 1.68 s for 10 PDFs; PDF route: Word export 0 s, Textract 53 s for 21 pages, about $0.32.
+- round6: .docx simulator 0.00 s for 0 documents, PDF simulator 1.53 s for 10 PDFs; PDF route: Word export 0 s, Textract 49 s for 19 pages, about $0.28.
+- round7: .docx simulator 0.00 s for 0 documents, PDF simulator 1.82 s for 10 PDFs; PDF route: Word export 0 s, Textract 49 s for 18 pages, about $0.27.
+- round8: .docx simulator 0.27 s for 10 documents, PDF simulator 1.70 s for 10 PDFs; PDF route: Word export 13 s, Textract 49 s for 19 pages, about $0.28.
+- round9: .docx simulator 0.15 s for 5 documents, PDF simulator 2.14 s for 10 PDFs; PDF route: Word export 0 s, Textract 53 s for 20 pages, about $0.30.
+- round10: .docx simulator 0.00 s for 0 documents, PDF simulator 1.11 s for 10 PDFs; PDF route: Word export 0 s, Textract 42 s for 17 pages, about $0.26.
+- round11: .docx simulator 0.00 s for 0 documents, PDF simulator 1.98 s for 10 PDFs; PDF route: Word export 0 s, Textract 59 s for 19 pages, about $0.28.
 
 ## What the rounds found
 

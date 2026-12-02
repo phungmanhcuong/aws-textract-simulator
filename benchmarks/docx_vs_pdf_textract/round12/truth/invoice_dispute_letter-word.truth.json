@@ -1,0 +1,63 @@
+{
+ "document": "invoice_dispute_letter-word.docx",
+ "headings": [
+  {
+   "text": "Formal Notice of Invoice Billing Dispute - Account #AC-44819",
+   "level": 0
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Invoice No.",
+     "Date",
+     "Amount",
+     "Reason"
+    ],
+    [
+     "INV-2025-8814",
+     "2025-08-12",
+     "$4,250.00",
+     "Duplicate line item for regional freight surcharge"
+    ],
+    [
+     "INV-2025-8902",
+     "2025-08-29",
+     "$3,180.50",
+     "Billed at standard list rate instead of Tier 2 contract schedule"
+    ],
+    [
+     "INV-2025-9041",
+     "2025-09-10",
+     "$5,640.00",
+     "12 returned pallets under RMA-4092 omitted from credit"
+    ],
+    [
+     "INV-2025-9117",
+     "2025-09-24",
+     "$1,749.50",
+     "Expedited delivery fee charged on ground shipment order"
+    ],
+    [
+     "Total disputed",
+     null,
+     "$14,820.00",
+     ""
+    ]
+   ],
+   "merges": [
+    [
+     5,
+     0,
+     1,
+     2
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

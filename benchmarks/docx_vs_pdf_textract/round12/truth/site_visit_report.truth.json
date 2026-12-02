@@ -1,0 +1,103 @@
+{
+ "document": "site_visit_report.pdf",
+ "headings": [
+  {
+   "text": "Site Visit Inspection Report",
+   "level": 0
+  },
+  {
+   "text": "Executive Summary",
+   "level": 1
+  },
+  {
+   "text": "Inspection Scope and Methodology",
+   "level": 1
+  },
+  {
+   "text": "Summary of Site Conditions",
+   "level": 1
+  },
+  {
+   "text": "Inspection Observations",
+   "level": 1
+  },
+  {
+   "text": "Next Steps",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Issue a priority work order to reset the Bay B-03 bollards and shim the Door 4 trench grate flush with surrounding concrete by 10 March 2025.",
+   "label": null
+  },
+  {
+   "text": "Replace missing guardrail locknuts at Staircase 2 and verify all adjacent mezzanine railing bolts before lifting staging restrictions.",
+   "label": null
+  },
+  {
+   "text": "Schedule an electrical technician to swap the Aisle 6 LED driver and replace the backup battery pack in the south shipping exit sign.",
+   "label": null
+  },
+  {
+   "text": "Complete polyurethane joint sealing along the west loading apron during the next 24-hour dry weather window.",
+   "label": null
+  },
+  {
+   "text": "Submit dated completion photographs referencing IMG-014 through IMG-035 to the structural engineer for sign-off prior to handover.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Site Inspection Observations",
+   "header_rows": 1,
+   "cells": [
+    [
+     "No.",
+     "Observation",
+     "Severity",
+     "Photo ref"
+    ],
+    [
+     "1",
+     "Hairline shrinkage cracks up to 2 mm wide along the west loading apron expansion joint; seal with flexible polyurethane elastomer before winter rain.",
+     "Medium",
+     "IMG-014"
+    ],
+    [
+     "2",
+     "Protective yellow steel bollards at Bay B-03 show impact deformation near base bolts and require re-anchoring to maintain forklift clearance.",
+     "High",
+     "IMG-019"
+    ],
+    [
+     "3",
+     "Stormwater trench grate outside Door 4 is seated 15 mm below grade, creating a trip hazard for pallet jack operators during shift changes.",
+     "High",
+     "IMG-023"
+    ],
+    [
+     "4",
+     "Mezzanine guardrail mid-rail near Staircase 2 is missing two locknuts on the east stanchion; tighten and replace with grade-8 fasteners.",
+     "Medium",
+     "IMG-028"
+    ],
+    [
+     "5",
+     "Overhead LED high-bay fixture over Aisle 6 flickers intermittently during warm-up and reduces floor illuminance below warehouse safety thresholds.",
+     "Low",
+     "IMG-031"
+    ],
+    [
+     "6",
+     "Emergency exit signage above the south shipping door has a dim battery backup indicator and failed the 30-second manual push-button test.",
+     "Medium",
+     "IMG-035"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

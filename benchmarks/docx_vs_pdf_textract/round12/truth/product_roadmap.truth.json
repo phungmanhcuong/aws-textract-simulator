@@ -1,0 +1,121 @@
+{
+ "document": "product_roadmap.pdf",
+ "headings": [
+  {
+   "text": "2026 Enterprise Platform Product Roadmap",
+   "level": 0
+  },
+  {
+   "text": "Planning Assumptions",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Core product engineering capacity stays at 42 full-time engineers through Q1 and expands to 46 engineers following four approved Q2 hires.",
+   "label": null
+  },
+  {
+   "text": "Annual cloud infrastructure spend remains within the approved $1,450,000 FY 2026 budget, assuming a 15% reserved-instance savings rate.",
+   "label": null
+  },
+  {
+   "text": "EU Frankfurt data residency in Q3 depends on completing third-party legal sign-off on updated data processing addenda by May 15, 2026.",
+   "label": null
+  },
+  {
+   "text": "All database schema migrations will execute with zero scheduled customer downtime during standard weekday release windows.",
+   "label": null
+  },
+  {
+   "text": "Mobile Companion App capabilities launch exclusively to Pro and Enterprise plans during 2026; Starter tier access will be evaluated for FY 2027.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 2,
+   "cells": [
+    [
+     "Initiative",
+     "2026",
+     null,
+     null,
+     null
+    ],
+    [
+     null,
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4"
+    ],
+    [
+     "Identity and SSO Modernization",
+     "SAML 2.0 federation beta for top 25 enterprise tenants",
+     "SCIM 2.0 automated user provisioning general availability",
+     "FIDO2 hardware passkey MFA enforcement",
+     "External SOC 2 Type II surveillance audit completion"
+    ],
+    [
+     "Real-Time Event Ingestion",
+     "Kafka partition autoscaling across US-East clusters",
+     "Schema registry v2 with backward-compatibility checks",
+     "Sub-second streaming joins for telemetry pipelines",
+     "Active-active multi-region failover drill"
+    ],
+    [
+     "Self-Serve Reporting Studio",
+     "Visual metric builder with shared team templates",
+     "Scheduled PDF and CSV report delivery",
+     "Custom fiscal calendar and currency conversion rules",
+     "White-label embedded customer analytics portal"
+    ],
+    [
+     "Billing and Usage Metering",
+     "Real-time active seat counter and usage ledger",
+     "Automated 80% and 100% quota overage notifications",
+     "Signed webhook events for ERP invoice reconciliation",
+     "Multi-currency settlement for EUR and GBP accounts"
+    ],
+    [
+     "Data Governance and Privacy",
+     "Policy-based column masking for sensitive fields",
+     "Automated PII classification on newly ingested tables",
+     "EU Frankfurt data residency deployment",
+     "Customer-managed KMS encryption key support"
+    ],
+    [
+     "Developer API and SDKs",
+     "Published OpenAPI 3.1 contract and sandbox keys",
+     "Official Python and TypeScript v3 client libraries",
+     "Self-service webhook replay and dead-letter console",
+     "Per-endpoint latency and rate-limit analytics view"
+    ],
+    [
+     "Mobile Companion App",
+     "iOS incident alert inbox private beta",
+     "Android push notifications and deep links",
+     "Offline executive KPI snapshot caching",
+     "Biometric approval workflow for access requests"
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     4
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

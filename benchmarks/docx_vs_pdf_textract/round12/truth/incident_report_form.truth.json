@@ -1,0 +1,131 @@
+{
+ "document": "incident_report_form.pdf",
+ "headings": [
+  {
+   "text": "Workplace Safety Incident Report Form",
+   "level": 0
+  },
+  {
+   "text": "Reporter and Incident Details",
+   "level": 1
+  },
+  {
+   "text": "Incident Classification",
+   "level": 1
+  },
+  {
+   "text": "Incident Summary and Immediate Actions",
+   "level": 1
+  },
+  {
+   "text": "Witness Information",
+   "level": 1
+  },
+  {
+   "text": "Supervisor Verification",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Type",
+     "Selected"
+    ],
+    [
+     "Near Miss / Hazard Observation",
+     ""
+    ],
+    [
+     "Minor First-Aid Injury",
+     ""
+    ],
+    [
+     "Equipment or Property Damage",
+     ""
+    ],
+    [
+     "Chemical Spill or Environmental Release",
+     ""
+    ],
+    [
+     "Forklift or Powered Vehicle Incident",
+     ""
+    ],
+    [
+     "Security or Unauthorized Access",
+     ""
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Name",
+     "Contact",
+     "Statement taken"
+    ],
+    [
+     "David Chen",
+     "(503) 555-0172 / d.chen@cascade-logistics.example",
+     "Yes"
+    ],
+    [
+     "Priya Nair",
+     "(503) 555-0189 / p.nair@cascade-logistics.example",
+     "Yes"
+    ],
+    [
+     "Marcus Bell",
+     "(503) 555-0134 / m.bell@cascade-logistics.example",
+     "No"
+    ],
+    [
+     "Elena Kowalski",
+     "(503) 555-0161 / e.kowalski@cascade-logistics.example",
+     "Yes"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  }
+ ]
+}

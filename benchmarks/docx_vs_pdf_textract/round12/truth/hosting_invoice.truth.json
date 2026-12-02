@@ -1,0 +1,173 @@
+{
+ "document": "hosting_invoice.pdf",
+ "headings": [
+  {
+   "text": "Cloud Hosting Invoice",
+   "level": 0
+  },
+  {
+   "text": "Monthly Usage Charges",
+   "level": 1
+  },
+  {
+   "text": "Invoice Totals",
+   "level": 1
+  },
+  {
+   "text": "Payment Instructions",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Invoice number",
+     "INV-2026-01482"
+    ],
+    [
+     "Issue date",
+     "February 1, 2026"
+    ],
+    [
+     "Payment due date",
+     "March 3, 2026"
+    ],
+    [
+     "Billing period",
+     "January 1, 2026 to January 31, 2026"
+    ],
+    [
+     "Customer account",
+     "AC-88412 - Meridian Logistics Corp."
+    ],
+    [
+     "Customer address",
+     "780 Westlake Avenue North, Seattle, WA 98109"
+    ],
+    [
+     "Purchase order",
+     "PO-2026-00914"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Service",
+     "Period",
+     "Quantity",
+     "Unit price",
+     "Amount"
+    ],
+    [
+     "Dedicated Compute Cluster (c6i.4xlarge)",
+     "Jan 1 - Jan 31, 2026",
+     "744 hrs",
+     "$2.50",
+     "$1,860.00"
+    ],
+    [
+     "Managed PostgreSQL Primary (db.r6g.2xlarge)",
+     "Jan 1 - Jan 31, 2026",
+     "744 hrs",
+     "$1.50",
+     "$1,116.00"
+    ],
+    [
+     "Load Balancer and TLS Termination",
+     "Jan 1 - Jan 31, 2026",
+     "744 hrs",
+     "$0.25",
+     "$186.00"
+    ],
+    [
+     "NVMe Block Storage (Provisioned IOPS)",
+     "Jan 1 - Jan 31, 2026",
+     "4,200 GB",
+     "$0.14",
+     "$588.00"
+    ],
+    [
+     "Object Storage Archive (Multi-AZ)",
+     "Jan 1 - Jan 31, 2026",
+     "20,000 GB",
+     "$0.02",
+     "$400.00"
+    ],
+    [
+     "Outbound Data Transfer (CDN and Internet)",
+     "Jan 1 - Jan 31, 2026",
+     "5,000 GB",
+     "$0.08",
+     "$400.00"
+    ],
+    [
+     "Managed DDoS Protection and WAF",
+     "Jan 1 - Jan 31, 2026",
+     "1 month",
+     "$250.00",
+     "$250.00"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Summary item",
+     "Calculation basis",
+     "Rate",
+     "Amount"
+    ],
+    [
+     "Metered usage subtotal",
+     "7 billable hosting services",
+     "Standard",
+     "$4,800.00"
+    ],
+    [
+     "Enterprise support plan",
+     "24/7 response SLA",
+     "Monthly",
+     "$400.00"
+    ],
+    [
+     "Committed-use discount",
+     "Applied to $5,200.00",
+     "-5.0%",
+     "-$260.00"
+    ],
+    [
+     "State and local sales tax",
+     "Taxable subtotal $4,940.00",
+     "8.5%",
+     "$419.90"
+    ],
+    [
+     "Amount due",
+     null,
+     null,
+     "$5,359.90"
+    ]
+   ],
+   "merges": [
+    [
+     5,
+     0,
+     1,
+     3
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

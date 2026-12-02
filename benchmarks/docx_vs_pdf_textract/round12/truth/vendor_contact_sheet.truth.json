@@ -1,0 +1,99 @@
+{
+ "document": "vendor_contact_sheet.pdf",
+ "headings": [
+  {
+   "text": "Approved Vendor Contact Sheet",
+   "level": 0
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Vendor",
+     "Contact",
+     "Phone",
+     "Email",
+     "Category"
+    ],
+    [
+     "Summit Logistics Group",
+     "Rachel Lin",
+     "(206) 555-0112",
+     "r.lin@summitlog.example",
+     "Logistics"
+    ],
+    [
+     "Apex Packaging Corp",
+     "Rajiv Patel",
+     "(503) 555-0145",
+     "r.patel@apexpack.example",
+     "Packaging"
+    ],
+    [
+     "Crestline IT Hardware",
+     "Thomas Grant",
+     "(415) 555-0183",
+     "t.grant@crestlineit.example",
+     "IT Hardware"
+    ],
+    [
+     "Harbor Office Supply",
+     "Sofia Reyes",
+     "(206) 555-0129",
+     "s.reyes@harboroff.example",
+     "Office Supply"
+    ],
+    [
+     "Northwind Facilities",
+     "Owen Brooks",
+     "(425) 555-0167",
+     "o.brooks@northwind.example",
+     "Facilities"
+    ],
+    [
+     "Stratos Cloud Systems",
+     "Naomi Sato",
+     "(415) 555-0194",
+     "n.sato@stratoscloud.example",
+     "Cloud Hosting"
+    ],
+    [
+     "Vanguard Site Security",
+     "Derrick Cole",
+     "(503) 555-0158",
+     "d.cole@vanguardsec.example",
+     "Security"
+    ],
+    [
+     "Redwood Print Works",
+     "Claire Bennett",
+     "(206) 555-0176",
+     "c.bennett@redwoodpr.example",
+     "Printing"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  }
+ ]
+}

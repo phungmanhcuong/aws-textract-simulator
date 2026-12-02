@@ -1,0 +1,112 @@
+{
+ "document": "quarterly_newsletter.pdf",
+ "headings": [
+  {
+   "text": "Vanguard Engineering Quarterly - Q1 2026",
+   "level": 0
+  },
+  {
+   "text": "Core Infrastructure Migration Complete",
+   "level": 1
+  },
+  {
+   "text": "Customer Reliability Milestones",
+   "level": 1
+  },
+  {
+   "text": "Security and Compliance Update",
+   "level": 1
+  },
+  {
+   "text": "Developer Productivity Benchmarks",
+   "level": 1
+  },
+  {
+   "text": "Q1 Team Contributions",
+   "level": 1
+  },
+  {
+   "text": "Upcoming Q2 Architecture Reviews",
+   "level": 1
+  },
+  {
+   "text": "Spotlight: Automated Canary Rollbacks",
+   "level": 1
+  },
+  {
+   "text": "Important Q2 Reminders",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Submit Q2 OKR drafts and cross-team dependency requests in the planning portal by April 3, 2026.",
+   "label": null
+  },
+  {
+   "text": "Decommission any remaining sandbox workloads on legacy hypervisor hosts prior to the April 10 shutdown.",
+   "label": null
+  },
+  {
+   "text": "Complete the mandatory annual secure coding refresher course in the learning portal before April 24, 2026.",
+   "label": null
+  },
+  {
+   "text": "Confirm summer on-call rotation handoffs and backup coverage with your engineering manager by May 8, 2026.",
+   "label": null
+  },
+  {
+   "text": "Register lightning-talk proposals for the May 21 Engineering Summit before the call closes on May 1, 2026.",
+   "label": null
+  },
+  {
+   "text": "Archive unused staging databases older than 45 days to keep Q2 storage utilization within budget.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Notable engineering team deliverables in Q1 2026",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Team",
+     "Lead",
+     "Highlight"
+    ],
+    [
+     "Platform Core",
+     "Elena Rostova",
+     "Completed 14-cluster container migration and lowered monthly compute bills by $41,500."
+    ],
+    [
+     "Data Pipeline",
+     "Marcus Vance",
+     "Reduced nightly warehouse batch runtimes from 3.4 hours to 55 minutes using incremental snapshots."
+    ],
+    [
+     "Payments and Billing",
+     "Priya Nair",
+     "Shipped automated VAT validation for 27 EU member states and eliminated manual invoice retries."
+    ],
+    [
+     "Security Operations",
+     "Daniel Osei",
+     "Transitioned 92 repositories to short-lived OIDC tokens and achieved 100% credential rotation."
+    ],
+    [
+     "Developer Experience",
+     "Claire Beaumont",
+     "Cut median CI validation from 19 minutes to 7.5 minutes via distributed build caching."
+    ],
+    [
+     "Site Reliability",
+     "Kenji Sato",
+     "Delivered 99.98% Tier-1 uptime and reduced Severity-2 mean time to recovery to 11 minutes."
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

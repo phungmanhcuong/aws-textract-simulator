@@ -1,0 +1,150 @@
+{
+ "document": "training_plan.pdf",
+ "headings": [
+  {
+   "text": "Enterprise Cloud Operations Training Plan",
+   "level": 0
+  },
+  {
+   "text": "Program Overview and Curriculum",
+   "level": 1
+  },
+  {
+   "text": "Weekly Delivery Schedule",
+   "level": 2
+  },
+  {
+   "text": "Delivery Format and Prerequisites",
+   "level": 2
+  },
+  {
+   "text": "Learning Outcomes and Evaluation",
+   "level": 1
+  },
+  {
+   "text": "Core Learning Outcomes",
+   "level": 2
+  },
+  {
+   "text": "Assessment Framework",
+   "level": 2
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Provision repeatable multi-region cloud environments using infrastructure-as-code templates, modular state management, and automated peer review checks.",
+   "label": "1."
+  },
+  {
+   "text": "Configure centralized log aggregation, distributed tracing, and metric alerts that detect service degradation before customer impact.",
+   "label": "2."
+  },
+  {
+   "text": "Execute structured incident triage workflows, lead post-incident root cause analyses, and publish remediation items with measurable delivery targets.",
+   "label": "3."
+  },
+  {
+   "text": "Design zero-downtime deployment pipelines incorporating blue-green rollouts, automated smoke tests, and deterministic rollback verification steps.",
+   "label": "4."
+  },
+  {
+   "text": "Enforce least-privilege identity policies, secret rotation schedules, and automated compliance scanning across staging and production accounts.",
+   "label": "5."
+  },
+  {
+   "text": "Forecast monthly cloud infrastructure spend, eliminate idle compute capacity, and establish departmental budget anomaly alerts across workloads.",
+   "label": "6."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Week",
+     "Module",
+     "Trainer",
+     "Hours"
+    ],
+    [
+     "Week 1",
+     "Cloud Networking and VPC Architecture",
+     "A. Lindqvist",
+     "6"
+    ],
+    [
+     "Week 2",
+     "Infrastructure as Code with Declarative Modules",
+     "M. Okafor",
+     "8"
+    ],
+    [
+     "Week 3",
+     "Container Orchestration and Workload Scheduling",
+     "S. Takahashi",
+     "8"
+    ],
+    [
+     "Week 4",
+     "Identity Federation and Secrets Management",
+     "R. Fernandez",
+     "6"
+    ],
+    [
+     "Week 5",
+     "Observability Pipelines, Metrics, and Tracing",
+     "S. Takahashi",
+     "8"
+    ],
+    [
+     "Week 6",
+     "Automated CI/CD and Progressive Delivery",
+     "M. Okafor",
+     "6"
+    ],
+    [
+     "Week 7",
+     "Incident Response, Chaos Testing, and Recovery",
+     "A. Lindqvist",
+     "8"
+    ],
+    [
+     "Week 8",
+     "Cost Governance and Capstone Readiness Review",
+     "R. Fernandez",
+     "6"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 2: Graded Assessment Components and Weights",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Assessment",
+     "Weight"
+    ],
+    [
+     "Weekly Hands-On Lab Exercises",
+     "25%"
+    ],
+    [
+     "Mid-Course Architecture Design Review",
+     "20%"
+    ],
+    [
+     "Incident Response Simulation Drill",
+     "25%"
+    ],
+    [
+     "Final Capstone Deployment and Oral Defense",
+     "30%"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

@@ -1,0 +1,241 @@
+{
+ "document": "monthly_budget_report.pdf",
+ "headings": [
+  {
+   "text": "Monthly Departmental Budget Variance Report - March 2026",
+   "level": 0
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Department",
+     "Budget",
+     "Actual",
+     "Variance",
+     "%"
+    ],
+    [
+     "Division: Engineering and Product",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Core Platform Engineering",
+     "$185,000",
+     "$179,450",
+     "$5,550",
+     "3.0%"
+    ],
+    [
+     "Cloud Infrastructure",
+     "$142,000",
+     "$148,390",
+     "-$6,390",
+     "-4.5%"
+    ],
+    [
+     "Data Engineering",
+     "$118,000",
+     "$114,460",
+     "$3,540",
+     "3.0%"
+    ],
+    [
+     "Security Engineering",
+     "$96,000",
+     "$92,160",
+     "$3,840",
+     "4.0%"
+    ],
+    [
+     "Quality Assurance",
+     "$74,000",
+     "$72,520",
+     "$1,480",
+     "2.0%"
+    ],
+    [
+     "Product Management",
+     "$88,000",
+     "$86,240",
+     "$1,760",
+     "2.0%"
+    ],
+    [
+     "Division: Commercial and Revenue",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Enterprise Sales",
+     "$164,000",
+     "$170,560",
+     "-$6,560",
+     "-4.0%"
+    ],
+    [
+     "Mid-Market Sales",
+     "$112,000",
+     "$108,640",
+     "$3,360",
+     "3.0%"
+    ],
+    [
+     "Solutions Architecture",
+     "$82,000",
+     "$79,540",
+     "$2,460",
+     "3.0%"
+    ],
+    [
+     "Customer Success",
+     "$94,000",
+     "$91,180",
+     "$2,820",
+     "3.0%"
+    ],
+    [
+     "Demand Generation",
+     "$105,000",
+     "$111,300",
+     "-$6,300",
+     "-6.0%"
+    ],
+    [
+     "Brand and Communications",
+     "$62,000",
+     "$59,520",
+     "$2,480",
+     "4.0%"
+    ],
+    [
+     "Division: Operations and Supply Chain",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Procurement and Sourcing",
+     "$68,000",
+     "$65,960",
+     "$2,040",
+     "3.0%"
+    ],
+    [
+     "Warehouse Fulfillment",
+     "$126,000",
+     "$131,040",
+     "-$5,040",
+     "-4.0%"
+    ],
+    [
+     "Freight and Distribution",
+     "$134,000",
+     "$128,640",
+     "$5,360",
+     "4.0%"
+    ],
+    [
+     "Field Support Services",
+     "$78,000",
+     "$76,440",
+     "$1,560",
+     "2.0%"
+    ],
+    [
+     "Facilities Management",
+     "$64,000",
+     "$62,080",
+     "$1,920",
+     "3.0%"
+    ],
+    [
+     "Division: Corporate and Administration",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Finance and Accounting",
+     "$92,000",
+     "$89,240",
+     "$2,760",
+     "3.0%"
+    ],
+    [
+     "Legal and Compliance",
+     "$84,000",
+     "$88,200",
+     "-$4,200",
+     "-5.0%"
+    ],
+    [
+     "Human Resources",
+     "$76,000",
+     "$74,480",
+     "$1,520",
+     "2.0%"
+    ],
+    [
+     "Corporate IT Support",
+     "$72,000",
+     "$69,840",
+     "$2,160",
+     "3.0%"
+    ],
+    [
+     "Executive Office",
+     "$66,000",
+     "$64,680",
+     "$1,320",
+     "2.0%"
+    ],
+    [
+     "Total Company",
+     "$2,182,000",
+     "$2,164,560",
+     "$17,440",
+     "0.8%"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     1,
+     5
+    ],
+    [
+     8,
+     0,
+     1,
+     5
+    ],
+    [
+     15,
+     0,
+     1,
+     5
+    ],
+    [
+     21,
+     0,
+     1,
+     5
+    ]
+   ]
+  }
+ ],
+ "checkboxes": []
+}

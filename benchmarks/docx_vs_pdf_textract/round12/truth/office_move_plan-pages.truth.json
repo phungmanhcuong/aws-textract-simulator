@@ -1,0 +1,171 @@
+{
+ "document": "office_move_plan-pages.docx",
+ "headings": [
+  {
+   "text": "Headquarters Office Relocation Plan",
+   "level": 0
+  },
+  {
+   "text": "Relocation Scope and Objectives",
+   "level": 1
+  },
+  {
+   "text": "Relocation Schedule",
+   "level": 1
+  },
+  {
+   "text": "Departmental Preparation Tasks",
+   "level": 1
+  },
+  {
+   "text": "Relocation Contacts",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Information Technology and Telecom",
+   "label": null
+  },
+  {
+   "text": "Verify redundant fiber circuits and wireless access point coverage on Floors 8 and 9.",
+   "label": null
+  },
+  {
+   "text": "Label every docking station, monitor arm, and conference room display with destination seat codes.",
+   "label": null
+  },
+  {
+   "text": "Employee Desk Packing",
+   "label": null
+  },
+  {
+   "text": "Place personal items and loose stationery in the two color-coded crates issued to each workstation.",
+   "label": null
+  },
+  {
+   "text": "Back up local project files to cloud storage before powering down machines on Friday, February 6.",
+   "label": null
+  },
+  {
+   "text": "Facilities and Building Access",
+   "label": null
+  },
+  {
+   "text": "Distribute activated Harbor Tower keycards to all department leads by Wednesday, February 4.",
+   "label": null
+  },
+  {
+   "text": "Reserve freight elevators and loading dock bays for continuous 48-hour weekend mover access.",
+   "label": null
+  },
+  {
+   "text": "Vendor and Mail Redirection",
+   "label": null
+  },
+  {
+   "text": "Submit USPS and courier address change notices effective February 9, 2026.",
+   "label": null
+  },
+  {
+   "text": "Notify building security and catering vendors of updated delivery instructions and badge rosters.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Office Relocation Schedule by Phase",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Phase",
+     "Start",
+     "End",
+     "Lead"
+    ],
+    [
+     "Phase 1: Lease Handover & Space Audit",
+     "2026-01-05",
+     "2026-01-16",
+     "Claire Bennett"
+    ],
+    [
+     "Phase 2: IT & Network Cutover",
+     "2026-01-19",
+     "2026-01-23",
+     "Rajesh Patel (Core Network)"
+    ],
+    [
+     null,
+     "2026-01-24",
+     "2026-01-30",
+     "Keiko Takahashi (Workstations)"
+    ],
+    [
+     "Phase 3: Furniture & Asset Packing",
+     "2026-02-02",
+     "2026-02-06",
+     "Marcus Bell"
+    ],
+    [
+     "Phase 4: Weekend Physical Move",
+     "2026-02-07",
+     "2026-02-08",
+     "Elena Rostova"
+    ],
+    [
+     "Phase 5: Day-One Operations & Punch List",
+     "2026-02-09",
+     "2026-02-13",
+     "Claire Bennett"
+    ]
+   ],
+   "merges": [
+    [
+     2,
+     0,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Name",
+     "Role",
+     "Phone"
+    ],
+    [
+     "Claire Bennett",
+     "Relocation Program Director",
+     "(312) 555-0142"
+    ],
+    [
+     "Rajesh Patel",
+     "Network Infrastructure Lead",
+     "(312) 555-0188"
+    ],
+    [
+     "Keiko Takahashi",
+     "Endpoint & Desk Setup Lead",
+     "(312) 555-0164"
+    ],
+    [
+     "Marcus Bell",
+     "Facilities & Logistics Manager",
+     "(312) 555-0119"
+    ],
+    [
+     "Elena Rostova",
+     "Move Weekend Operations Coordinator",
+     "(312) 555-0195"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

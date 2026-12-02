@@ -1,0 +1,87 @@
+{
+ "document": "policy_acknowledgement.pdf",
+ "headings": [
+  {
+   "text": "Information Security Policy Acknowledgement",
+   "level": 0
+  },
+  {
+   "text": "Policy Summary",
+   "level": 1
+  },
+  {
+   "text": "Key Employee Obligations",
+   "level": 1
+  },
+  {
+   "text": "Employee Acknowledgement",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Use strong, unique passphrases and enable multi-factor authentication on every corporate account and cloud service.",
+   "label": "1."
+  },
+  {
+   "text": "Store business records exclusively on approved company drives and never transfer client data to personal USB devices or personal email accounts.",
+   "label": "2."
+  },
+  {
+   "text": "Lock workstation screens whenever stepping away from a desk and keep physical access badges visible inside restricted areas.",
+   "label": "3."
+  },
+  {
+   "text": "Install operating system and browser security updates within 48 hours of deployment notices issued by the IT Security team.",
+   "label": "4."
+  },
+  {
+   "text": "Report phishing messages, lost laptops, or suspected unauthorized access to security@meridiantech.example within two hours of discovery.",
+   "label": "5."
+  },
+  {
+   "text": "Complete the mandatory annual cybersecurity awareness training module and pass the verification assessment by 30 June each year.",
+   "label": "6."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Employee name",
+     "Employee ID",
+     "Signature",
+     "Date"
+    ],
+    [
+     "Hannah Brooks",
+     "EMP-4019",
+     "",
+     ""
+    ],
+    [
+     "Marcus Chen",
+     "EMP-4082",
+     "",
+     ""
+    ],
+    [
+     "Priya Nair",
+     "EMP-4115",
+     "",
+     ""
+    ],
+    [
+     "Thomas Gallagher",
+     "EMP-4167",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

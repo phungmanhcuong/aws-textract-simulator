@@ -1,0 +1,131 @@
+{
+ "document": "service_level_report-pages.docx",
+ "headings": [
+  {
+   "text": "Q3 2025 Service Level Agreement Report",
+   "level": 0
+  },
+  {
+   "text": "Executive Summary",
+   "level": 1
+  },
+  {
+   "text": "Quarterly SLA Performance",
+   "level": 1
+  },
+  {
+   "text": "Incident Review and Follow-Up",
+   "level": 1
+  },
+  {
+   "text": "Logged Service Incidents",
+   "level": 2
+  },
+  {
+   "text": "Q4 2025 Reliability Initiatives",
+   "level": 2
+  }
+ ],
+ "list_items": [
+  {
+   "text": "July 18, 2025 (Order Fulfillment Service): A connection pool exhaustion bug following release 4.12.2 caused 74 minutes of degraded checkout throughput before rollback.",
+   "label": null
+  },
+  {
+   "text": "August 4, 2025 (Data Warehouse Sync): Upstream schema drift in the billing feed paused nightly ETL jobs for 5 hours and 20 minutes until a hotfix parser was deployed.",
+   "label": null
+  },
+  {
+   "text": "August 19, 2025 (Customer Web Portal): Elevated latency on the East Coast edge node lasted 14 minutes during a CDN routing failover; availability stayed above target.",
+   "label": null
+  },
+  {
+   "text": "September 2, 2025 (Order Fulfillment Service): A locked database migration delayed asynchronous shipment confirmations for 62 minutes during morning peak volume.",
+   "label": null
+  },
+  {
+   "text": "September 14, 2025 (Data Warehouse Sync): Storage quota saturation on the staging cluster interrupted two consecutive intraday sync batches for a combined 3 hours and 40 minutes.",
+   "label": null
+  },
+  {
+   "text": "September 26, 2025 (Enterprise Email Relay): A third-party DKIM rotation delay briefly queued outbound notifications for 9 minutes with zero message loss.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Q3 2025 Production Service Level Results",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Service",
+     "Target",
+     "Achieved",
+     "Status"
+    ],
+    [
+     "Core API Gateway",
+     "99.95%",
+     "99.98%",
+     "Met"
+    ],
+    [
+     "Customer Web Portal",
+     "99.90%",
+     "99.94%",
+     "Met"
+    ],
+    [
+     "Single Sign-On Service",
+     "99.95%",
+     "99.99%",
+     "Met"
+    ],
+    [
+     "Payment Processing Engine",
+     "99.99%",
+     "99.99%",
+     "Met"
+    ],
+    [
+     "Order Fulfillment Service",
+     "99.90%",
+     "99.84%",
+     "Missed"
+    ],
+    [
+     "Automated Reporting Pipeline",
+     "99.50%",
+     "99.72%",
+     "Met"
+    ],
+    [
+     "Enterprise Email Relay",
+     "99.90%",
+     "99.96%",
+     "Met"
+    ],
+    [
+     "Cloud File Storage",
+     "99.95%",
+     "99.97%",
+     "Met"
+    ],
+    [
+     "Data Warehouse Sync",
+     "99.50%",
+     "99.38%",
+     "Missed"
+    ],
+    [
+     "Priority Support First Response",
+     "Up to 15 min",
+     "11 min",
+     "Met"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

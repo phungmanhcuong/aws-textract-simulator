@@ -1,0 +1,159 @@
+{
+ "document": "annual_leave_summary-pages.docx",
+ "headings": [
+  {
+   "text": "FY 2025 Annual Leave Summary",
+   "level": 0
+  },
+  {
+   "text": "Carryover and Accrual Notes",
+   "level": 2
+  },
+  {
+   "text": "Year-End Coverage Guidelines",
+   "level": 2
+  },
+  {
+   "text": "Policy Reminders",
+   "level": 2
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Submit all Q4 paid time off requests in the HR portal at least 15 business days prior to departure.",
+   "label": "1."
+  },
+  {
+   "text": "Limit standard year-end carryover to a maximum of 5.0 unused days unless written VP approval is filed by December 1, 2025.",
+   "label": "2."
+  },
+  {
+   "text": "Coordinate with your direct manager to ensure at least 60% team coverage during the final two weeks of December.",
+   "label": "3."
+  },
+  {
+   "text": "Record half-day absences accurately in 0.5-day increments so monthly payroll accruals remain synchronized.",
+   "label": "4."
+  },
+  {
+   "text": "Verify that approved public holidays are not entered against your personal annual leave balance.",
+   "label": "5."
+  },
+  {
+   "text": "Review your updated statement after each monthly close and report any discrepancy to People Operations within 10 business days.",
+   "label": "6."
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: FY 2025 Employee Annual Leave Balances",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Employee",
+     "Entitlement",
+     "Taken",
+     "Balance"
+    ],
+    [
+     "Aisha Rahman",
+     "22.0 days",
+     "14.0 days",
+     "8.0 days"
+    ],
+    [
+     "Benjamin Carter",
+     "20.0 days",
+     "11.5 days",
+     "8.5 days"
+    ],
+    [
+     "Camila Morales",
+     "25.0 days",
+     "18.0 days",
+     "7.0 days"
+    ],
+    [
+     "Daniel Okafor",
+     "20.0 days",
+     "9.0 days",
+     "11.0 days"
+    ],
+    [
+     "Emily Zhang",
+     "22.0 days",
+     "16.5 days",
+     "5.5 days"
+    ],
+    [
+     "Farid Al-Mansoor",
+     "25.0 days",
+     "19.0 days",
+     "6.0 days"
+    ],
+    [
+     "Grace Kowalski",
+     "20.0 days",
+     "13.0 days",
+     "7.0 days"
+    ],
+    [
+     "Henry Lindholm",
+     "22.0 days",
+     "10.5 days",
+     "11.5 days"
+    ],
+    [
+     "Isabella Rossi",
+     "20.0 days",
+     "15.0 days",
+     "5.0 days"
+    ],
+    [
+     "Jason Brooks",
+     "25.0 days",
+     "21.0 days",
+     "4.0 days"
+    ],
+    [
+     "Kavita Nair",
+     "22.0 days",
+     "12.0 days",
+     "10.0 days"
+    ],
+    [
+     "Liam Gallagher",
+     "20.0 days",
+     "8.5 days",
+     "11.5 days"
+    ],
+    [
+     "Mei-Ling Zhou",
+     "25.0 days",
+     "17.5 days",
+     "7.5 days"
+    ],
+    [
+     "Nathaniel Price",
+     "20.0 days",
+     "14.0 days",
+     "6.0 days"
+    ],
+    [
+     "Olivia Tremblay",
+     "22.0 days",
+     "11.0 days",
+     "11.0 days"
+    ],
+    [
+     "Samuel Adeyemi",
+     "20.0 days",
+     "12.5 days",
+     "7.5 days"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": []
+}

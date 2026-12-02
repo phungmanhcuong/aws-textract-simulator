@@ -1,0 +1,138 @@
+{
+ "document": "event_registration.pdf",
+ "headings": [
+  {
+   "text": "Annual Operations Summit - Attendee Registration",
+   "level": 0
+  },
+  {
+   "text": "Session Selection",
+   "level": 1
+  },
+  {
+   "text": "Dietary Requirements",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Session",
+     "Time",
+     "Room",
+     "Register"
+    ],
+    [
+     "Opening Keynote: Resilient Supply Networks",
+     "09:00 - 10:00",
+     "Grand Hall A",
+     ""
+    ],
+    [
+     "Warehouse Automation and Robotics ROI",
+     "10:15 - 11:15",
+     "Room 204",
+     ""
+    ],
+    [
+     "Cold Chain Compliance Workshop",
+     "10:15 - 11:15",
+     "Room 208",
+     ""
+    ],
+    [
+     "Last-Mile Fleet Electrification Panel",
+     "11:30 - 12:30",
+     "Grand Hall B",
+     ""
+    ],
+    [
+     "Inventory Forecasting with Demand Signals",
+     "13:45 - 14:45",
+     "Room 204",
+     ""
+    ],
+    [
+     "Port Congestion and Multimodal Routing",
+     "13:45 - 14:45",
+     "Room 210",
+     ""
+    ],
+    [
+     "Supplier Risk Audits and ESG Reporting",
+     "15:00 - 16:00",
+     "Room 208",
+     ""
+    ],
+    [
+     "Closing Roundtable: 2026 Industry Outlook",
+     "16:15 - 17:15",
+     "Grand Hall A",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  }
+ ]
+}

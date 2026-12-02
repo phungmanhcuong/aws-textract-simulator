@@ -1,0 +1,169 @@
+{
+ "document": "new_hire_checklist-word.docx",
+ "headings": [
+  {
+   "text": "New Hire Onboarding Checklist",
+   "level": 0
+  },
+  {
+   "text": "Onboarding Task Tracker",
+   "level": 1
+  },
+  {
+   "text": "First-Week Orientation Steps",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Arrive at the Floor 12 reception desk at 9:00 AM on Monday to collect your security badge and welcome packet.",
+   "label": "1."
+  },
+  {
+   "text": "Meet with IT Service Desk in Room 12B at 9:45 AM to activate your laptop, VPN profile, and hardware security key.",
+   "label": "2."
+  },
+  {
+   "text": "Attend the New Hire Orientation session from 10:30 AM to 12:00 PM covering company history, workplace tools, and benefits timelines.",
+   "label": "3."
+  },
+  {
+   "text": "Join your hiring manager and immediate team for a welcome lunch at 12:15 PM to review current quarterly priorities.",
+   "label": "4."
+  },
+  {
+   "text": "Complete the mandatory information security course in the learning portal before Wednesday at 5:00 PM.",
+   "label": "5."
+  },
+  {
+   "text": "Submit your first analytics pull request in the sandbox repository and review results with your onboarding buddy on Friday afternoon.",
+   "label": "6."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Task",
+     "Owner",
+     "Done"
+    ],
+    [
+     "Sign offer letter, confidentiality agreement, and employee handbook",
+     "HR Operations",
+     ""
+    ],
+    [
+     "Submit I-9 verification and direct deposit banking details",
+     "Payroll",
+     ""
+    ],
+    [
+     "Provision corporate email, SSO, and MFA security key",
+     "IT Service Desk",
+     ""
+    ],
+    [
+     "Configure encrypted laptop and dual-monitor desk setup",
+     "IT Service Desk",
+     ""
+    ],
+    [
+     "Issue building access badge and floor keycard",
+     "Workplace Facilities",
+     ""
+    ],
+    [
+     "Grant read access to analytics data warehouse and BI workspace",
+     "Data Platform",
+     ""
+    ],
+    [
+     "Complete mandatory information security and privacy training",
+     "Compliance",
+     ""
+    ],
+    [
+     "Enroll in medical, dental, and 401(k) benefit elections",
+     "Benefits Team",
+     ""
+    ],
+    [
+     "Review 30-60-90 day performance milestones with hiring manager",
+     "David Chen",
+     ""
+    ],
+    [
+     "Shadow weekly commercial metrics review meeting",
+     "Commercial Analytics",
+     ""
+    ],
+    [
+     "Schedule introductory sessions with product and finance leads",
+     "Hannah Brooks",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "glyph"
+  }
+ ]
+}

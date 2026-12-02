@@ -1,0 +1,224 @@
+{
+ "document": "warehouse_safety_audit.pdf",
+ "headings": [
+  {
+   "text": "Warehouse Safety Audit Report",
+   "level": 0
+  },
+  {
+   "text": "1. Executive Overview",
+   "level": 1
+  },
+  {
+   "text": "1.1 Inspection Methodology",
+   "level": 2
+  },
+  {
+   "text": "1.2 Summary of Risk Ratings",
+   "level": 2
+  },
+  {
+   "text": "2. Audit Findings",
+   "level": 1
+  },
+  {
+   "text": "3. Corrective Action Plan",
+   "level": 1
+  },
+  {
+   "text": "4. Verification Checklist",
+   "level": 1
+  },
+  {
+   "text": "4.1 Core Compliance Controls",
+   "level": 2
+  },
+  {
+   "text": "4.2 Auditor Follow-Up Determination",
+   "level": 2
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Isolate Aisle B bays B-12 through B-16 with rigid barricade tape, transfer all 38 pallets to overflow zone D, and contract certified rack technicians to replace the damaged upright by January 25, 2026.",
+   "label": "1."
+  },
+  {
+   "text": "Upgrade pedestrian and powered-industrial-truck separation along Receiving Bay 3 by February 1, 2026:",
+   "label": "2."
+  },
+  {
+   "text": "Strip worn floor tape, paint 10 cm high-visibility yellow walkways, and mount two 60 cm convex mirrors at dock door 3.",
+   "label": "a."
+  },
+  {
+   "text": "Install audible directional backup alarms on all six counterbalance forklifts assigned to inbound receiving.",
+   "label": "b."
+  },
+  {
+   "text": "Service the battery charging room emergency eyewash valve to restore 1.5 GPM continuous tepid flow and replenish the acid spill kit by February 6, 2026.",
+   "label": "3."
+  },
+  {
+   "text": "Replace the worn perimeter door heater gasket on Cold Storage Unit 2 and add twice-daily floor ice inspections to the shift supervisor log by February 10, 2026.",
+   "label": "4."
+  },
+  {
+   "text": "Bolt a 15 cm galvanized steel toe-board across the packing mezzanine chute opening and complete the overdue East Emergency Exit battery discharge test by February 14, 2026.",
+   "label": "5."
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Safety audit findings recorded during the January 18, 2026 walkthrough",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Area",
+     "Finding",
+     "Risk",
+     "Action"
+    ],
+    [
+     "Aisle B Pallet Racking",
+     "Bent upright post and two loose baseplate anchor bolts at bay B-14 caused by forklift strike.",
+     "High",
+     "Unload bays B-12 to B-16 immediately; replace upright frame and install steel column guards."
+    ],
+    [
+     "Receiving Bay 3",
+     "Faded pedestrian crosswalk markings and obstructed sightline near dock door 3 ramp.",
+     "High",
+     "Repaint high-visibility walkways, install convex intersection mirrors, and add forklift alarms."
+    ],
+    [
+     "Battery Charging Station",
+     "Eyewash station valve sluggish and spill neutralization kit missing two absorbent socks.",
+     "Medium",
+     "Flush and service eyewash mixing valve; restock acid spill kit and log weekly checks."
+    ],
+    [
+     "Cold Storage Unit 2",
+     "Ice buildup along threshold floor panel creating slip hazard during pallet jack entry.",
+     "Medium",
+     "Clear ice accumulation, inspect door gasket heater strip, and deploy anti-slip mats."
+    ],
+    [
+     "Packing Mezzanine",
+     "Toe-board gap of 18 cm near conveyor transfer chute permits loose carton straps to fall.",
+     "Medium",
+     "Fabricate and bolt galvanized kick-plate extension flush with mezzanine decking."
+    ],
+    [
+     "East Emergency Exit",
+     "Exit sign backup battery test log missing entries for November and December 2025.",
+     "Low",
+     "Run 90-minute discharge test, update monthly fire-life-safety binder, and assign backup owner."
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 2: On-site safety control verification checklist",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Control ID",
+     "Safety Requirement",
+     "Owner",
+     "Verified"
+    ],
+    [
+     "CHK-01",
+     "All 18 forklifts have signed pre-shift inspection sheets on file for current week.",
+     "R. Patel",
+     ""
+    ],
+    [
+     "CHK-02",
+     "Load capacity plaques clearly posted on every pallet rack aisle end-frame.",
+     "M. Kowalski",
+     ""
+    ],
+    [
+     "CHK-03",
+     "Emergency eyewash station in charging bay tested and logged within past 7 days.",
+     "T. Lin",
+     ""
+    ],
+    [
+     "CHK-04",
+     "All 14 dock locks and wheel chocks inspected and functional during live unloading.",
+     "R. Patel",
+     ""
+    ],
+    [
+     "CHK-05",
+     "Cold storage floor threshold free of frost, condensation, and standing water.",
+     "S. Okafor",
+     ""
+    ],
+    [
+     "CHK-06",
+     "Fire extinguishers unobstructed with current annual inspection tags intact.",
+     "T. Lin",
+     ""
+    ],
+    [
+     "CHK-07",
+     "High-visibility vests worn by all associates and visiting drivers inside dock apron.",
+     "M. Kowalski",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "glyph"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "glyph"
+  }
+ ]
+}

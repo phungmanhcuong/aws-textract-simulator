@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vanguard Engineering Quarterly - Q1 2026</title>
+<style>
+@page {
+  size: A4;
+  margin: 16mm 15mm;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 10pt;
+  line-height: 1.44;
+  color: #1f2429;
+  margin: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.masthead {
+  border-top: 3px solid #1e3a5f;
+  border-bottom: 1.5px solid #1e3a5f;
+  padding: 8px 0;
+  margin-bottom: 14px;
+}
+h1 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 17pt;
+  color: #1e3a5f;
+  margin: 0 0 4px 0;
+}
+.masthead p {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 8.6pt;
+  color: #4a5568;
+  margin: 0;
+}
+.columns {
+  column-count: 2;
+  column-gap: 8mm;
+  column-rule: 1px solid #d0d7de;
+}
+h2 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11pt;
+  color: #1e3a5f;
+  margin: 10px 0 5px 0;
+  break-after: avoid;
+}
+.columns > h2:first-child {
+  margin-top: 0;
+}
+p {
+  margin: 0 0 8px 0;
+  text-align: left;
+}
+.span-all {
+  column-span: all;
+  margin: 14px 0;
+  padding: 10px 0;
+  border-top: 1px solid #b0bec5;
+  border-bottom: 1px solid #b0bec5;
+  break-inside: avoid;
+}
+.span-all h2 {
+  margin-top: 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 8.6pt;
+  margin: 4px 0 2px 0;
+}
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: bold;
+  font-size: 8.8pt;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+th,
+td {
+  border: 1px solid #8a99ad;
+  padding: 6px 7px;
+  vertical-align: top;
+  text-align: left;
+}
+thead th {
+  background-color: #e6eef7;
+  color: #1e3a5f;
+  font-weight: bold;
+}
+ul {
+  margin: 4px 0 0 0;
+  padding-left: 18px;
+}
+ul li {
+  margin: 5px 0;
+}
+</style>
+</head>
+<body>
+<div class="masthead">
+<h1>Vanguard Engineering Quarterly - Q1 2026</h1>
+<p>Volume 9, Issue 1 | March 2026 | Internal Engineering and Operations Digest</p>
+</div>
+<div class="columns">
+<h2>Core Infrastructure Migration Complete</h2>
+<p>During the first quarter of 2026, our platform engineering groups finished migrating all fourteen production clusters from legacy virtual machines to the third-generation container platform. The final cutover for the European settlement cluster completed on February 24 with zero dropped transactions and no customer-visible downtime.</p>
+<p>Early telemetry from the new clusters confirms strong performance and efficiency gains. Median API response times declined from 78 ms to 41 ms, while 95th-percentile latency improved from 184 ms to 62 ms under peak weekday traffic. Automated bin-packing and right-sized node pools lowered monthly compute spend by $41,500, putting the division ahead of its annual cost-efficiency target.</p>
+<p>With the legacy hypervisor fleet scheduled for decommissioning on April 10, teams no longer need to maintain dual deployment manifests. Documentation for the unified Helm chart templates has been published in the internal engineering handbook.</p>
+<h2>Customer Reliability Milestones</h2>
+<p>Service availability reached 99.98% across all Tier-1 customer endpoints in Q1, surpassing our quarterly objective of 99.95%. No Severity-1 incidents occurred during January or February, and mean time to recovery for Severity-2 alerts dropped from 28 minutes in Q4 2025 to 11 minutes.</p>
+<p>A key driver of this improvement was the rollout of standardized runbooks linked directly from on-call alerts. Sixty-four percent of high-priority incidents were resolved by the primary on-call engineer without secondary escalation, reducing nighttime paging volume by nearly one-third.</p>
+<p>During March, Site Reliability partnered with Customer Support to introduce automated status page updates for degraded regional gateways. Enterprise clients reported faster visibility during upstream telecom maintenance windows.</p>
+<h2>Security and Compliance Update</h2>
+<p>Security Operations completed mandatory rotation of 100% of production service tokens and migrated all CI build pipelines to short-lived OIDC credentials. Static secret usage across our 92 active repositories fell by 87% compared with the end of 2025.</p>
+<p>Automated container image scanning now blocks critical vulnerability merges prior to staging promotion. Teams resolved 146 third-party package advisories within the 14-day SLA, preparing the platform for our external penetration test scheduled for late April.</p>
+<h2>Developer Productivity Benchmarks</h2>
+<p>Build cache partitioning and parallel unit-test shards cut median pull-request validation time from 19 minutes to 7.5 minutes across the core monorepo. Weekly production deployments rose from 112 in Q4 2025 to 148 in Q1 2026 while change failure rates held steady below 1.8%.</p>
+<p>Internal developer survey scores climbed by 14 points on local environment reliability, driven by reproducible container workspaces and one-command synthetic test database seeding.</p>
+<div class="span-all">
+<h2>Q1 Team Contributions</h2>
+<table>
+<caption>Table 1: Notable engineering team deliverables in Q1 2026</caption>
+<colgroup><col style="width: 22%;"><col style="width: 20%;"><col style="width: 58%;"></colgroup>
+<thead>
+<tr><th>Team</th><th>Lead</th><th>Highlight</th></tr>
+</thead>
+<tbody>
+<tr><td>Platform Core</td><td>Elena Rostova</td><td>Completed 14-cluster container migration and lowered monthly compute bills by $41,500.</td></tr>
+<tr><td>Data Pipeline</td><td>Marcus Vance</td><td>Reduced nightly warehouse batch runtimes from 3.4 hours to 55 minutes using incremental snapshots.</td></tr>
+<tr><td>Payments and Billing</td><td>Priya Nair</td><td>Shipped automated VAT validation for 27 EU member states and eliminated manual invoice retries.</td></tr>
+<tr><td>Security Operations</td><td>Daniel Osei</td><td>Transitioned 92 repositories to short-lived OIDC tokens and achieved 100% credential rotation.</td></tr>
+<tr><td>Developer Experience</td><td>Claire Beaumont</td><td>Cut median CI validation from 19 minutes to 7.5 minutes via distributed build caching.</td></tr>
+<tr><td>Site Reliability</td><td>Kenji Sato</td><td>Delivered 99.98% Tier-1 uptime and reduced Severity-2 mean time to recovery to 11 minutes.</td></tr>
+</tbody>
+</table>
+</div>
+<h2>Upcoming Q2 Architecture Reviews</h2>
+<p>The Architecture Review Board will evaluate four major proposals during April and May: regional read-replica routing for Asia-Pacific traffic, event-driven billing ledger compaction, unified feature-flag evaluation at the edge, and zero-trust mutual TLS for internal gRPC services.</p>
+<p>Design documents should be circulated at least five business days before each Wednesday review slot so reviewers can assess operational failure modes, rollback paths, and storage cost impacts.</p>
+<h2>Spotlight: Automated Canary Rollbacks</h2>
+<p>Starting in April, every customer-facing microservice will deploy through progressive 5%, 25%, and 100% traffic rings monitored by automated error-budget gates. If HTTP 5xx rates exceed 0.4% or p95 latency rises more than 35% above baseline for three consecutive minutes, the deployment controller halts rollout and restores the prior release automatically.</p>
+<p>During shadow testing in March, the canary controller caught two subtle serialization regressions before they reached 10% of production traffic, saving an estimated four hours of manual triage.</p>
+<h2>Important Q2 Reminders</h2>
+<ul>
+<li>Submit Q2 OKR drafts and cross-team dependency requests in the planning portal by April 3, 2026.</li>
+<li>Decommission any remaining sandbox workloads on legacy hypervisor hosts prior to the April 10 shutdown.</li>
+<li>Complete the mandatory annual secure coding refresher course in the learning portal before April 24, 2026.</li>
+<li>Confirm summer on-call rotation handoffs and backup coverage with your engineering manager by May 8, 2026.</li>
+<li>Register lightning-talk proposals for the May 21 Engineering Summit before the call closes on May 1, 2026.</li>
+<li>Archive unused staging databases older than 45 days to keep Q2 storage utilization within budget.</li>
+</ul>
+</div>
+</body>
+</html>

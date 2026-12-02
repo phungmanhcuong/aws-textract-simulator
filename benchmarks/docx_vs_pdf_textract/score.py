@@ -517,6 +517,40 @@ def _route_sections(shown: dict, claim: str, keys: list) -> list:
     return parts
 
 
+def first_runs(res: dict, keys: list) -> list:
+    """Every round's first run in one table, and the PDF simulator's first runs pooled over rounds 4 onward (each
+    document scored once, before it was seen; the code changed between rounds)."""
+    lines = ["## First runs, round by round", "",
+             "Each round scored once, before its documents were seen, with the code named; counts of measures by verdict "
+             "(PDF simulator vs. PDF route; .docx simulator vs. PDF route where the round has .docx files).", "",
+             "| Round | Code | Producers | PDF sim: better / route better / no clear difference | .docx sim: better / "
+             "route better / no clear difference |", "|---|---|---|---|---|"]
+    pooled = {}
+    for name, r in res["rounds"].items():
+        f = r.get("first_measured")
+        if not f:
+            continue
+        prods = sorted(set(producers(HERE / name).values()))
+
+        def count(v):
+            if not v:
+                return "-"
+            c = [sum(x["verdict"] == w for x in v.values())
+                 for w in ("simulator better", "PDF route better", "no clear difference")]
+            return " / ".join(str(n) for n in c)
+        lines.append(f"| {name} | {f['code']} | {', '.join(prods)} | {count(f.get('verdicts_pdf'))} | "
+                     f"{count(f.get('verdicts'))} |")
+        if int(name[5:]) >= 4 and not (HERE / name / "HOLDOUT.md").exists():
+            pooled.update({f"{name}/{d}": v for d, v in f["documents"].items()})
+    lines.append("")
+    if pooled:
+        vs = verdicts(pooled, keys, "pdf_simulator")
+        lines += [f"### PDF simulator, first runs of rounds 4 onward pooled ({len(pooled)} documents)", "",
+                  "Progress, not a claim: each document was new when scored, but the code was improved between rounds.",
+                  "", verdict_table(vs, "PDF simulator"), ""]
+    return lines
+
+
 def report(res: dict, keys: list) -> str:
     claim = res["claim_round"]
     cur = res["rounds"][claim]
@@ -556,7 +590,8 @@ def report(res: dict, keys: list) -> str:
         "",
         f"## Verdict: {claim}, documents the simulators had not seen (code {first['code'] if first else '?'})",
         "",
-    ] + _route_sections(shown, claim, keys)
+    ] + ([(HERE / claim / "HOLDOUT.md").read_text().strip(), ""] if (HERE / claim / "HOLDOUT.md").exists() else []) \
+        + _route_sections(shown, claim, keys) + first_runs(res, keys)
     if first:
         parts += [f"### {claim} with the current code (these documents are no longer unseen: fixes were found on them)",
                   "", verdict_table(cur["verdicts"], ".docx simulator"), ""]
