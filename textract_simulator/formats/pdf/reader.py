@@ -160,6 +160,10 @@ def _ligatures(page, pdfium_page):
         text = "".join(h[2] for h in sorted(hits)).translate(_LIGATURES)
         if len(c["text"]) != 1 or not text.isalpha() or c["text"] in CHECK_GLYPHS or c["text"] in BULLETS:
             continue
+        # only embedded (subset) fonts: for a standard font PDFium lays text out with a system substitute whose
+        # widths differ by platform (Linux vs macOS), so its letters can fall into the wrong character's box
+        if not _SUBSET.match(c.get("fontname") or ""):
+            continue
         # a ligature read as its letters, or a single letter where pdfminer has another character (Pages' alternate
         # "f" glyph in Cambria decodes as "." or "U": "Con.irmation", "chaUing")
         if len(text) >= 2 or text != c["text"]:
