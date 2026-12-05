@@ -24,7 +24,7 @@ unchanged. It reads the file itself: no OCR, no AWS account, no network.
 
 | | |
 |---|---|
-| 📄 **`.docx`, which Textract does not accept** | Laid out the way Microsoft Word prints it: line breaks, pages, tables, headers, footnotes |
+| 📄 **`.docx` and HTML, which Textract does not accept** | `.docx` laid out the way Microsoft Word prints it: line breaks, pages, tables, headers, footnotes; HTML read for its text and structure |
 | 🔎 **PDF without OCR slips** | Words come from the PDF's text layer; tables, columns, headings and lists from the page layout |
 | 🧱 **The real response shape** | Sync and async shapes, block order, field order, 1,000-block pages, float32 geometry |
 | ✅ **Measured against real Textract** | Real responses for 145 PDFs (278 pages) are in the repository; tests fail if agreement drops |
@@ -90,6 +90,7 @@ textract-simulator contract.docx -o contract.json [--response sync] [--features 
 
 ```mermaid
 flowchart LR
+    H["HTML"] --> HD["build a Word document"] --> DL
     D[".docx"] --> DL["lay out like Word"]
     P["PDF"] --> PL["read text layer<br/>infer structure"]
     P -. "scanned page" .-> O(["your OCR function"])
@@ -134,6 +135,7 @@ Against ground truth that neither side produced ([benchmark](docs/benchmark.md),
 |---|---|---|
 | `.docx` (Word 2007+) | supported | 10 documents / 27 pages against real Textract output of Word's PDF export |
 | `.pdf` | supported (`[pdf]` extra) | 145 PDFs / 278 pages from Word, Pages, Chrome, ReportLab and PyMuPDF against real Textract output of the same PDFs |
+| `.html` | supported: text and structure; positions are approximate | 35 HTML documents against ground truth and real Textract output of Chrome's PDF ([limits](docs/limits.md#html)) |
 | `.png` `.jpg` `.tiff` | refused | images: call Textract |
 | others | not yet | a format is listed only after the same validation: [adding a format](docs/adding-a-format.md) |
 

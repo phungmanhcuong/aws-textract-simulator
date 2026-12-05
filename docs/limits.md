@@ -33,6 +33,32 @@ simulated low value does not point at a block Textract would doubt.
   checkboxes use the Segoe UI Symbol values.
 - Not handled: text wrapping around floating objects, floating tables, right-to-left and vertical text.
 
+## HTML
+
+The HTML simulator turns the page into a Word document in memory and lays that out like `.docx`. On the 35 HTML
+documents of the benchmark, against ground truth (real Textract on the PDF Chrome prints, in brackets):
+
+| Measure | HTML simulator | Real Textract on Chrome's PDF |
+|---|---|---|
+| Printed words, F1 | 99.7% | 99.8% |
+| Table cell texts, F1 | 99.9% | 94.6% |
+| Tables with the right rows and columns | 100% | 88.7% |
+| Header rows, merged cells, checkbox states | 100% | 97.1%, 95.8%, 100% |
+| Headings found / heading blocks that are headings | 100% / 93.0% | 97.6% / 97.9% |
+| List items found | 100% | 99.1% |
+| Page count right | 82.9% (29 of 35) | 100% |
+
+- **Positions are approximate.** The layout is Word's, not a browser's: there is no systematic shift (median offset
+  3 pt left, 8 pt down on first pages), but a word can sit up to about 50 pt from where Chrome prints it, and 6 of 35
+  documents break onto a different number of pages. Boxes are not comparable with real output; text, tables, lists,
+  headings and form fields are.
+- These 35 documents are the ones the simulator was developed on; the numbers are not yet confirmed on unseen ones.
+- Read: the document's own `<style>` rules (tag, class and id selectors, descendants), inline styles, `@page` size,
+  margins and page-number boxes, flex rows and grids of blocks (set as columns), table spans, `<thead>` header rows.
+- Not read: external style sheets, scripts, images, floats, absolute positioning, `column-count`, pseudo-elements and
+  most pseudo-classes, `<select>`, `<textarea>` and text `<input>` values.
+- A short bold paragraph is read as a section heading, as in `.docx`; in HTML such a paragraph is often a label.
+
 ## PDF
 
 Tested on PDFs from Word for Mac and Apple Pages (Quartz), Chrome (Skia), ReportLab and PyMuPDF.

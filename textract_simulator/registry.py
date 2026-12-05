@@ -69,6 +69,7 @@ def detect_format(data: bytes, filename: Optional[str] = None) -> FormatSimulato
 
 def _register_builtin() -> None:
     from .formats import docx as _docx
+    from .formats import html as _html
     from .formats import pdf as _pdf
     register_format(FormatSimulator(
         _docx.NAME, _docx.EXTENSIONS, _docx.simulate, _docx.sniff,
@@ -76,6 +77,9 @@ def _register_builtin() -> None:
     register_format(FormatSimulator(
         _pdf.NAME, _pdf.EXTENSIONS, _pdf.simulate, _pdf.sniff,
         "PDFs with a text layer, compared with real AnalyzeDocument output of the same PDF (needs pdfplumber)"))
+    register_format(FormatSimulator(
+        _html.NAME, _html.EXTENSIONS, _html.simulate, _html.sniff,
+        "HTML documents, compared with real AnalyzeDocument output of the PDF Chrome prints from them"))
 
 
 _register_builtin()

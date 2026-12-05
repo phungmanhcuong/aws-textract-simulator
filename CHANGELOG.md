@@ -9,6 +9,9 @@ All notable changes to this project are documented here. The format follows
 - **`FORMS` feature type**: `KEY_VALUE_SET` blocks (label and value, blanks to fill in, checkboxes with their labels)
   and the checkboxes outside tables, for `.docx` and PDF. The rules come from real Textract FORMS responses for 39
   form pages kept in `benchmarks/forms/seed`. The default feature types stay `LAYOUT` + `TABLES`.
+- **HTML input** (`.html`, `.htm`): the page becomes a Word document in memory and is laid out by the `.docx`
+  simulator. Text and structure against ground truth on 35 HTML documents: cells 99.9%, tables, headings and lists
+  100%; positions are approximate and 6 of 35 documents get another page count ([limits](docs/limits.md#html)).
 - `confidence="realistic"` (CLI `--confidence realistic`): a Confidence per block from the distribution real Textract
   shows for that block type, fitted by `tools/fit_confidence.py` on the real responses in the repository.
 - `tools/forms_report.py`: agreement with the real FORMS responses; form-field measures in the benchmark scorer.

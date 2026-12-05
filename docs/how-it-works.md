@@ -6,6 +6,7 @@ positions, tables, layout regions); the core writes that model as a Textract res
 ```mermaid
 flowchart LR
     D[".docx"] --> DR["read<br/>python-docx + XML"] --> DL["lay out like Word<br/>line breaks, pagination"]
+    H["HTML"] --> HB["build a Word document<br/>python-docx"] --> DR
     P["PDF"] --> PR["read text layer<br/>pdfplumber"] --> PL["infer structure<br/>tables, columns, headings"]
     P -. "page without text layer" .-> O(["your ocr_images function"])
     DL --> M[("page model<br/>core/model.py")]
@@ -23,6 +24,14 @@ flowchart LR
    space after and space before, widow control, keep-with-next, repeated table header rows, footnote space), and the
    page breaks Word saved in the file when present.
 3. **Emit** Textract blocks with the conventions seen in real output.
+
+## HTML
+
+1. **Read** the HTML with the standard library's parser, and its `<style>` rules, inline styles and `@page` rule.
+2. **Build a Word document** in memory (python-docx): headings, paragraphs with their fonts and spacing, lists,
+   tables with spans, header rows, borders, shading and content-sized columns, checkboxes, blanks, page breaks, flex
+   rows and grids as columns, page-number boxes as footers.
+3. **Lay out and emit** with the `.docx` simulator.
 
 ## PDF
 
@@ -61,6 +70,7 @@ textract_simulator/
   core/                    shared: page model, response assembly, reading conventions, font metrics
   formats/docx/            the .docx simulator (reader + Word-like layout)
   formats/pdf/             the PDF simulator (text-layer reader + layout inference)
+  formats/html/            the HTML simulator (HTML and CSS reader, builds a .docx for the .docx simulator)
   evaluation.py            structure checks and agreement with real responses
 tests/fixtures/            documents, PDFs, REAL Textract responses, generators
 benchmarks/                rounds of generated documents with ground truth
