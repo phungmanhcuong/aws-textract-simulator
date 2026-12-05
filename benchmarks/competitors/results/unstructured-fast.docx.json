@@ -9,26 +9,26 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 1.817
+   "seconds": 3.36
   },
   "round1/insurance_claim": {
    "round": "round1",
    "measures": {
-    "cell_f1": 0.9047619047619048,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
     "table_shape": 1.0,
-    "merge_recall": 0.0,
-    "header_rows": 0.3333333333333333,
+    "merge_recall": 1.0,
+    "header_rows": 0.6666666666666666,
     "heading_recall": 1.0,
-    "heading_precision": 0.5454545454545454,
+    "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.038
+   "seconds": 0.047
   },
   "round1/lab_report": {
    "round": "round1",
@@ -38,11 +38,11 @@
     "table_shape": 1.0,
     "merge_recall": null,
     "header_rows": 0.5,
-    "heading_recall": 1.0,
+    "heading_recall": 0.3333333333333333,
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.03
+   "seconds": 0.039
   },
   "round1/medical_intake": {
    "round": "round1",
@@ -51,12 +51,12 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 0.6666666666666666,
+    "header_rows": 0.3333333333333333,
     "heading_recall": 1.0,
-    "heading_precision": 0.42857142857142855,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.047
+   "seconds": 0.056
   },
   "round1/policy_excerpt": {
    "round": "round1",
@@ -65,68 +65,68 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.144
+   "seconds": 0.165
   },
   "round1/product_spec": {
    "round": "round1",
    "measures": {
-    "cell_f1": 0.9719626168224299,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
     "table_shape": 1.0,
-    "merge_recall": 0.0,
+    "merge_recall": 1.0,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 0.041
+  },
+  "round1/project_status": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": 1.0,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 0.082
+  },
+  "round1/purchase_order": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": 1.0,
     "header_rows": 0.5,
     "heading_recall": 1.0,
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.038
-  },
-  "round1/project_status": {
-   "round": "round1",
-   "measures": {
-    "cell_f1": 0.9866666666666667,
-    "tables_found": 1.0,
-    "table_shape": 1.0,
-    "merge_recall": 0.0,
-    "header_rows": 1.0,
-    "heading_recall": 1.0,
-    "heading_precision": 0.875,
-    "list_recall": 1.0
-   },
-   "seconds": 0.043
-  },
-  "round1/purchase_order": {
-   "round": "round1",
-   "measures": {
-    "cell_f1": 0.9294117647058824,
-    "tables_found": 1.0,
-    "table_shape": 1.0,
-    "merge_recall": 0.0,
-    "header_rows": 0.5,
-    "heading_recall": 1.0,
-    "heading_precision": 0.5,
-    "list_recall": 1.0
-   },
-   "seconds": 0.035
+   "seconds": 0.041
   },
   "round1/shipping_manifest": {
    "round": "round1",
    "measures": {
-    "cell_f1": 0.8067010309278351,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
     "table_shape": 1.0,
-    "merge_recall": 0.0,
+    "merge_recall": 1.0,
     "header_rows": 0.5,
     "heading_recall": 1.0,
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.067
+   "seconds": 0.093
   },
   "round1/travel_itinerary": {
    "round": "round1",
@@ -135,54 +135,54 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.36363636363636365,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.092
+   "seconds": 0.097
   },
   "round2/course_transcript": {
    "round": "round2",
    "measures": {
-    "cell_f1": 0.7722772277227723,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
     "table_shape": 1.0,
-    "merge_recall": 0.0,
-    "header_rows": 0.6666666666666666,
+    "merge_recall": 1.0,
+    "header_rows": 0.3333333333333333,
     "heading_recall": 1.0,
-    "heading_precision": 0.6,
+    "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.072
+   "seconds": 0.09
   },
   "round2/employee_timesheet": {
    "round": "round2",
    "measures": {
-    "cell_f1": 0.937007874015748,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
     "table_shape": 1.0,
-    "merge_recall": 0.0,
-    "header_rows": 0.6666666666666666,
-    "heading_recall": 1.0,
-    "heading_precision": 0.6666666666666666,
+    "merge_recall": 1.0,
+    "header_rows": 0.3333333333333333,
+    "heading_recall": 0.75,
+    "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.045
+   "seconds": 0.057
   },
   "round2/event_registration": {
    "round": "round2",
    "measures": {
-    "cell_f1": 0.9803921568627451,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
     "table_shape": 1.0,
-    "merge_recall": 0.0,
-    "header_rows": 1.0,
+    "merge_recall": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.42857142857142855,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.068
+   "seconds": 0.078
   },
   "round2/incident_report": {
    "round": "round2",
@@ -191,12 +191,12 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.75,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.063
+   "seconds": 0.085
   },
   "round2/lease_summary": {
    "round": "round2",
@@ -205,12 +205,12 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.75,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.108
+   "seconds": 0.12
   },
   "round2/maintenance_checklist": {
    "round": "round2",
@@ -221,10 +221,10 @@
     "merge_recall": null,
     "header_rows": 0.5,
     "heading_recall": 1.0,
-    "heading_precision": 0.38461538461538464,
+    "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.043
+   "seconds": 0.059
   },
   "round2/meeting_agenda": {
    "round": "round2",
@@ -233,40 +233,40 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.4444444444444444,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.068
+   "seconds": 0.08
   },
   "round2/product_catalog": {
    "round": "round2",
    "measures": {
-    "cell_f1": 0.90625,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
     "table_shape": 1.0,
-    "merge_recall": 0.0,
-    "header_rows": 1.0,
+    "merge_recall": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.028
+   "seconds": 0.039
   },
   "round2/sales_report": {
    "round": "round2",
    "measures": {
-    "cell_f1": 0.9772727272727273,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
     "table_shape": 1.0,
-    "merge_recall": 0.0,
-    "header_rows": 0.5,
+    "merge_recall": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.058
+   "seconds": 0.083
   },
   "round2/supplier_onboarding": {
    "round": "round2",
@@ -280,7 +280,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.038
+   "seconds": 0.055
   },
   "round3/board_resolution": {
    "round": "round3",
@@ -289,26 +289,26 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.45454545454545453,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.075
+   "seconds": 0.088
   },
   "round3/price_quotation": {
    "round": "round3",
    "measures": {
-    "cell_f1": 0.9166666666666666,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
     "table_shape": 1.0,
-    "merge_recall": 0.0,
+    "merge_recall": 1.0,
     "header_rows": 0.5,
     "heading_recall": 1.0,
-    "heading_precision": 0.8,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.041
+   "seconds": 0.053
   },
   "round3/rental_application": {
    "round": "round3",
@@ -317,12 +317,12 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 0.6666666666666666,
+    "header_rows": 0.3333333333333333,
     "heading_recall": 1.0,
-    "heading_precision": 0.4,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.071
+   "seconds": 0.084
   },
   "round3/safety_audit": {
    "round": "round3",
@@ -331,12 +331,12 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.7142857142857143,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.07
+   "seconds": 0.096
   },
   "round3/vehicle_inspection": {
    "round": "round3",
@@ -345,26 +345,26 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 0.3333333333333333,
+    "header_rows": 0.6666666666666666,
     "heading_recall": 1.0,
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.036
+   "seconds": 0.051
   },
   "round8/catering_order": {
    "round": "round8",
    "measures": {
-    "cell_f1": 0.9714285714285714,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
     "table_shape": 1.0,
-    "merge_recall": 0.0,
-    "header_rows": 1.0,
+    "merge_recall": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.2222222222222222,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.046
+   "seconds": 0.043
   },
   "round8/it_change_request": {
    "round": "round8",
@@ -373,26 +373,26 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 0.6666666666666666,
+    "header_rows": 0.3333333333333333,
     "heading_recall": 1.0,
-    "heading_precision": 0.8571428571428571,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.043
+   "seconds": 0.06
   },
   "round8/lease_renewal_notice": {
    "round": "round8",
    "measures": {
-    "cell_f1": 0.9655172413793104,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
     "table_shape": 1.0,
-    "merge_recall": 0.0,
-    "header_rows": 1.0,
-    "heading_recall": 1.0,
-    "heading_precision": 0.4,
+    "merge_recall": 1.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.5,
+    "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.043
+   "seconds": 0.084
   },
   "round8/meeting_agenda": {
    "round": "round8",
@@ -401,12 +401,12 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
-    "heading_recall": 1.0,
-    "heading_precision": 0.5,
+    "header_rows": 0.0,
+    "heading_recall": 0.3333333333333333,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.032
+   "seconds": 0.038
   },
   "round8/project_charter": {
    "round": "round8",
@@ -415,68 +415,68 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
-    "heading_recall": 1.0,
-    "heading_precision": 1.0,
-    "list_recall": 1.0
-   },
-   "seconds": 0.066
-  },
-  "round8/quarterly_kpi_report": {
-   "round": "round8",
-   "measures": {
-    "cell_f1": 0.9837837837837838,
-    "tables_found": 1.0,
-    "table_shape": 1.0,
-    "merge_recall": 0.0,
-    "header_rows": 1.0,
-    "heading_recall": 1.0,
-    "heading_precision": 0.8,
-    "list_recall": 1.0
-   },
-   "seconds": 0.049
-  },
-  "round8/student_progress_report": {
-   "round": "round8",
-   "measures": {
-    "cell_f1": 0.8507462686567164,
-    "tables_found": 1.0,
-    "table_shape": 1.0,
-    "merge_recall": null,
-    "header_rows": 0.5,
-    "heading_recall": 1.0,
-    "heading_precision": 0.8888888888888888,
-    "list_recall": 1.0
-   },
-   "seconds": 0.038
-  },
-  "round8/travel_expense_claim": {
-   "round": "round8",
-   "measures": {
-    "cell_f1": 0.9464285714285714,
-    "tables_found": 1.0,
-    "table_shape": 1.0,
-    "merge_recall": 0.0,
-    "header_rows": 0.3333333333333333,
-    "heading_recall": 1.0,
-    "heading_precision": 1.0,
-    "list_recall": null
-   },
-   "seconds": 0.045
-  },
-  "round8/vendor_scorecard": {
-   "round": "round8",
-   "measures": {
-    "cell_f1": 0.963855421686747,
-    "tables_found": 1.0,
-    "table_shape": 1.0,
-    "merge_recall": 0.0,
     "header_rows": 0.0,
     "heading_recall": 1.0,
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.076
+   "seconds": 0.099
+  },
+  "round8/quarterly_kpi_report": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": 1.0,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 0.064
+  },
+  "round8/student_progress_report": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 0.057
+  },
+  "round8/travel_expense_claim": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": 1.0,
+    "header_rows": 0.6666666666666666,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 0.055
+  },
+  "round8/vendor_scorecard": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": 1.0,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 0.095
   },
   "round8/warranty_claim_form": {
    "round": "round8",
@@ -485,26 +485,26 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.38461538461538464,
+    "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.041
+   "seconds": 0.048
   },
   "round9/conference_schedule": {
    "round": "round9",
    "measures": {
-    "cell_f1": 0.9821428571428571,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
     "table_shape": 1.0,
-    "merge_recall": 0.0,
-    "header_rows": 1.0,
+    "merge_recall": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.8,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.039
+   "seconds": 0.052
   },
   "round9/donor_acknowledgement": {
    "round": "round9",
@@ -513,12 +513,12 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.25,
+    "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.029
+   "seconds": 0.038
   },
   "round9/inspection_report": {
    "round": "round9",
@@ -527,26 +527,26 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.45454545454545453,
+    "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.05
+   "seconds": 0.062
   },
   "round9/insurance_quote": {
    "round": "round9",
    "measures": {
-    "cell_f1": 0.967741935483871,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
     "table_shape": 1.0,
-    "merge_recall": 0.0,
-    "header_rows": 1.0,
+    "merge_recall": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.3076923076923077,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.052
+   "seconds": 0.063
   },
   "round9/sprint_review": {
    "round": "round9",
@@ -555,12 +555,12 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.8,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.069
+   "seconds": 0.07
   },
   "round12/annual_leave_summary-pages": {
    "round": "round12",
@@ -569,12 +569,12 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.8,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.044
+   "seconds": 0.064
   },
   "round12/annual_leave_summary-word": {
    "round": "round12",
@@ -583,40 +583,40 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.8,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.035
+   "seconds": 0.044
   },
   "round12/invoice_dispute_letter-pages": {
    "round": "round12",
    "measures": {
-    "cell_f1": 0.9777777777777777,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
     "table_shape": 1.0,
-    "merge_recall": 0.0,
-    "header_rows": 1.0,
+    "merge_recall": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.1,
+    "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.035
+   "seconds": 0.055
   },
   "round12/invoice_dispute_letter-word": {
    "round": "round12",
    "measures": {
-    "cell_f1": 0.9777777777777777,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
     "table_shape": 1.0,
-    "merge_recall": 0.0,
-    "header_rows": 1.0,
+    "merge_recall": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.1,
+    "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.025
+   "seconds": 0.02
   },
   "round12/new_hire_checklist-pages": {
    "round": "round12",
@@ -625,12 +625,12 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.3333333333333333,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.043
+   "seconds": 0.051
   },
   "round12/new_hire_checklist-word": {
    "round": "round12",
@@ -639,40 +639,40 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.3333333333333333,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.032
+   "seconds": 0.036
   },
   "round12/office_move_plan-pages": {
    "round": "round12",
    "measures": {
-    "cell_f1": 0.989010989010989,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
     "table_shape": 1.0,
-    "merge_recall": 0.0,
-    "header_rows": 1.0,
+    "merge_recall": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.8333333333333334,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.048
+   "seconds": 0.068
   },
   "round12/office_move_plan-word": {
    "round": "round12",
    "measures": {
-    "cell_f1": 0.989010989010989,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
     "table_shape": 1.0,
-    "merge_recall": 0.0,
-    "header_rows": 1.0,
+    "merge_recall": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.8333333333333334,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.041
+   "seconds": 0.047
   },
   "round12/service_level_report-pages": {
    "round": "round12",
@@ -681,12 +681,12 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.8571428571428571,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.055
+   "seconds": 0.075
   },
   "round12/service_level_report-word": {
    "round": "round12",
@@ -695,12 +695,82 @@
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
-    "header_rows": 1.0,
+    "header_rows": 0.0,
     "heading_recall": 1.0,
-    "heading_precision": 0.8571428571428571,
+    "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.046
+   "seconds": 0.053
+  },
+  "round13/customer_feedback_survey": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 0.038
+  },
+  "round13/equipment_loan_agreement": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 0.054
+  },
+  "round13/expense_reimbursement": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": 1.0,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 0.039
+  },
+  "round13/patient_registration": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 0.3333333333333333,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 0.048
+  },
+  "round13/vendor_onboarding_form": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 0.045
   }
  }
 }

@@ -283,6 +283,11 @@ def _grids(pg: PdfPage) -> list:
     """Tables drawn with rulings: connected horizontal and vertical lines give the grid; a missing edge between two
     grid units merges them into one cell."""
     hs, vs = _merge(pg.hsegs, True), _merge(pg.vsegs, False)
+    # one vertical line down the whole page is the rule between two text columns, not a table's border: it would join
+    # heading rules and a table it passes through into one grid
+    tall = [v for v in vs if v[2] - v[1] >= 0.9 * pg.height]
+    if len(tall) == 1:
+        vs = [v for v in vs if v is not tall[0]]
     touch = lambda h, v: h[1] - JOIN <= v[0] <= h[2] + JOIN and v[1] - JOIN <= h[0] <= v[2] + JOIN
     seen_h, grids = set(), []
     for i in range(len(hs)):
@@ -414,6 +419,22 @@ def _gutter_xs(segs: list, starts: list, left: float, right: float) -> list:
     return xs + [right]
 
 
+def _header_only(xs: list, body_words: list, nrows: int) -> list:
+    """A column that only the header row prints in is the first word of a two-word header ("Reorder point" over
+    right-aligned figures): it belongs to the column right of it."""
+    if nrows < 3:
+        return xs
+    xs = list(xs)
+    centres = [(w.x0 + w.x1) / 2 for w in body_words]
+    k = 0
+    while k < len(xs) - 2:
+        if not any(xs[k] <= c < xs[k + 1] for c in centres):
+            del xs[k + 1]
+        else:
+            k += 1
+    return xs
+
+
 def _snap_to_rules(xs: list, ys: list, block: list, pg: PdfPage) -> tuple:
     """Horizontal rules of a borderless table (rows separated by lines, a rule under the header, rules above and below
     the table): row boundaries move onto the rule in their gap, and the table's sides onto the rules' ends."""
@@ -488,6 +509,7 @@ def _band_grids(pg: PdfPage, taken: list) -> list:
             # a band run is a table only when every text row has text in two or more columns somewhere
             body = [sg for row in _rows(inside) for sg in _segments(row)]
             xs = _gutter_xs(body, starts, x0, x1)
+            xs = _header_only(xs, [w for w in inside if w.cy >= ys[1]], len(ys) - 1)
             g = _Grid(xs, ys, [(r, r + 1, c, c + 1) for r in range(len(ys) - 1) for c in range(len(xs) - 1)], pg.idx)
             if any(_overlap(g.box, t.box) for t in taken):
                 continue
@@ -534,7 +556,16 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
             return s.bold and abs(s.x0 - cols[0][0]) <= 4.0 and len(s.words) <= 6 and not s.bullet
 
         def fits(r_a, r_b) -> bool:
-            return 0 < min(w.base for w in r_b) - max(w.base for w in r_a) <= 3.2 * max(w.size for w in r_b)
+            gap = min(w.base for w in r_b) - max(w.base for w in r_a)
+            size = max(w.size for w in r_b)
+            if 0 < gap <= 3.2 * size:
+                return True
+            # tall rows of a table ruled with horizontal lines only: a rule between the two rows, under all their text
+            if 0 < gap <= 8.0 * size:
+                lo, hi = max(w.bottom for w in r_a), min(w.top for w in r_b)
+                x0, x1 = min(w.x0 for w in r_a + r_b), max(w.x1 for w in r_a + r_b)
+                return any(lo - 1.0 <= h.pos <= hi + 1.0 and h.a <= x0 + 2.0 and h.b >= x1 - 2.0 for h in pg.hsegs)
+            return False
 
         def matches(ss) -> bool:
             shared = sum(col_of(s) is not None for s in ss)
@@ -630,6 +661,20 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
             gut = getattr(pg, "gutters", [])
             if gut and all(any(g0 - 8.0 <= st <= g1 + 8.0 for g0, g1 in gut) for st in starts[1:]):
                 short = False                     # its columns are the page's text columns
+            if gut and short:
+                # running text in the page's text columns, with indented list items and short last lines among it:
+                # at least half of the LINEs reach the right edge of their text column (a table's cells do not)
+                mids = [(g0 + g1) / 2 for g0, g1 in gut]
+                col = lambda s: sum(s.x0 > m for m in mids)
+                segs_gut = [s for _, ss in block for s in ss]
+                ext: dict = {}
+                for s in segs_gut:
+                    lo, hi = ext.get(col(s), (s.x0, s.x1))
+                    ext[col(s)] = (min(lo, s.x0), max(hi, s.x1))
+                reach = sum(s.x1 >= ext[col(s)][1] - 0.15 * (ext[col(s)][1] - ext[col(s)][0]) for s in segs_gut)
+                if len(ext) >= 2 and len(block) >= 4 and reach >= 0.5 * len(segs_gut) and \
+                        not any((s.marks and not s.bullet) or BLANK.search(s.text) for s in segs_gut):
+                    short = False
             # two side-by-side text blocks (shipper | consignee, two addresses) are text columns: two columns of wide
             # LINEs, the second starting at the middle of the page
             first_segs, rest_segs = block[0][1], [s for _, ss in block[1:] for s in ss]
@@ -657,6 +702,8 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
                 keep = [k for k in range(len(xs) - 1) if any(xs[k] <= c < xs[k + 1] for c in centres)]
                 if len(keep) < len(xs) - 1:
                     xs = [xs[0]] + [xs[k] for k in keep[1:]] + [xs[-1]]
+                xs = _header_only(xs, [w for _, ss in block[1:] for s in ss if id(s) not in spanning for w in s.words],
+                                  len(block))
                 nc = len(xs) - 1
                 regions = []
                 for r, (_, ss) in enumerate(block):

@@ -14,7 +14,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.722
+   "seconds": 0.76
   },
   "round1/insurance_claim": {
    "round": "round1",
@@ -28,7 +28,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.14
+   "seconds": 0.146
   },
   "round1/lab_report": {
    "round": "round1",
@@ -42,7 +42,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.117
+   "seconds": 0.122
   },
   "round1/medical_intake": {
    "round": "round1",
@@ -56,7 +56,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.154
+   "seconds": 0.164
   },
   "round1/policy_excerpt": {
    "round": "round1",
@@ -70,7 +70,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.326
+   "seconds": 0.331
   },
   "round1/product_spec": {
    "round": "round1",
@@ -84,7 +84,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.135
+   "seconds": 0.149
   },
   "round1/project_status": {
    "round": "round1",
@@ -98,7 +98,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.24
+   "seconds": 0.256
   },
   "round1/purchase_order": {
    "round": "round1",
@@ -112,7 +112,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.147
+   "seconds": 0.167
   },
   "round1/shipping_manifest": {
    "round": "round1",
@@ -126,7 +126,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.575
+   "seconds": 0.607
   },
   "round1/travel_itinerary": {
    "round": "round1",
@@ -140,7 +140,7 @@
     "heading_precision": 1.0,
     "list_recall": 0.9
    },
-   "seconds": 0.236
+   "seconds": 0.239
   },
   "round2/course_transcript": {
    "round": "round2",
@@ -154,7 +154,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.468
+   "seconds": 0.502
   },
   "round2/employee_timesheet": {
    "round": "round2",
@@ -168,7 +168,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.18
+   "seconds": 0.192
   },
   "round2/event_registration": {
    "round": "round2",
@@ -182,7 +182,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.216
+   "seconds": 0.272
   },
   "round2/incident_report": {
    "round": "round2",
@@ -196,7 +196,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.223
+   "seconds": 0.238
   },
   "round2/lease_summary": {
    "round": "round2",
@@ -210,7 +210,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.299
+   "seconds": 0.327
   },
   "round2/maintenance_checklist": {
    "round": "round2",
@@ -224,7 +224,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.185
+   "seconds": 0.21
   },
   "round2/meeting_agenda": {
    "round": "round2",
@@ -238,7 +238,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.194
+   "seconds": 0.206
   },
   "round2/product_catalog": {
    "round": "round2",
@@ -252,7 +252,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.169
+   "seconds": 0.177
   },
   "round2/sales_report": {
    "round": "round2",
@@ -266,7 +266,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.274
+   "seconds": 0.287
   },
   "round2/supplier_onboarding": {
    "round": "round2",
@@ -280,7 +280,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.233
+   "seconds": 0.259
   },
   "round3/board_resolution": {
    "round": "round3",
@@ -294,7 +294,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.205
+   "seconds": 0.214
   },
   "round3/price_quotation": {
    "round": "round3",
@@ -308,7 +308,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.162
+   "seconds": 0.17
   },
   "round3/quarterly_budget": {
    "round": "round3",
@@ -322,7 +322,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.108
+   "seconds": 0.161
   },
   "round3/rental_application": {
    "round": "round3",
@@ -336,7 +336,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.231
+   "seconds": 0.236
   },
   "round3/research_brief": {
    "round": "round3",
@@ -350,7 +350,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.129
+   "seconds": 0.132
   },
   "round3/safety_audit": {
    "round": "round3",
@@ -364,7 +364,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.385
+   "seconds": 0.4
   },
   "round3/training_attendance": {
    "round": "round3",
@@ -378,7 +378,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.118
+   "seconds": 0.123
   },
   "round3/utility_bill": {
    "round": "round3",
@@ -392,7 +392,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.126
+   "seconds": 0.129
   },
   "round3/vehicle_inspection": {
    "round": "round3",
@@ -406,7 +406,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.199
+   "seconds": 0.211
   },
   "round3/warranty_registration": {
    "round": "round3",
@@ -420,7 +420,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.054
+   "seconds": 0.057
   },
   "round4/bank_statement": {
    "round": "round4",
@@ -434,7 +434,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.161
+   "seconds": 0.166
   },
   "round4/clinic_intake": {
    "round": "round4",
@@ -448,7 +448,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.205
+   "seconds": 0.213
   },
   "round4/employee_timesheet": {
    "round": "round4",
@@ -462,7 +462,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.04
+   "seconds": 0.041
   },
   "round4/event_agenda": {
    "round": "round4",
@@ -476,7 +476,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.162
+   "seconds": 0.169
   },
   "round4/freight_invoice": {
    "round": "round4",
@@ -490,7 +490,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.193
+   "seconds": 0.248
   },
   "round4/packing_list": {
    "round": "round4",
@@ -504,7 +504,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.076
+   "seconds": 0.087
   },
   "round4/policy_handbook": {
    "round": "round4",
@@ -518,7 +518,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.395
+   "seconds": 0.441
   },
   "round4/project_status": {
    "round": "round4",
@@ -532,7 +532,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.19
+   "seconds": 0.198
   },
   "round4/sales_report": {
    "round": "round4",
@@ -546,7 +546,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.213
+   "seconds": 0.221
   },
   "round4/vendor_onboarding": {
    "round": "round4",
@@ -560,7 +560,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.121
+   "seconds": 0.122
   },
   "round5/board_minutes": {
    "round": "round5",
@@ -574,7 +574,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.334
+   "seconds": 0.347
   },
   "round5/course_syllabus": {
    "round": "round5",
@@ -588,7 +588,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.193
+   "seconds": 0.209
   },
   "round5/hotel_folio": {
    "round": "round5",
@@ -602,7 +602,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.11
+   "seconds": 0.137
   },
   "round5/insurance_claim": {
    "round": "round5",
@@ -616,7 +616,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.127
+   "seconds": 0.128
   },
   "round5/it_access_request": {
    "round": "round5",
@@ -630,7 +630,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.181
+   "seconds": 0.186
   },
   "round5/lab_results": {
    "round": "round5",
@@ -644,7 +644,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.075
+   "seconds": 0.078
   },
   "round5/loan_amortization": {
    "round": "round5",
@@ -658,7 +658,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.158
+   "seconds": 0.175
   },
   "round5/maintenance_log": {
    "round": "round5",
@@ -672,7 +672,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.136
+   "seconds": 0.15
   },
   "round5/product_catalog": {
    "round": "round5",
@@ -686,7 +686,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.194
+   "seconds": 0.229
   },
   "round5/survey_results": {
    "round": "round5",
@@ -700,7 +700,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.264
+   "seconds": 0.265
   },
   "round6/annual_letter": {
    "round": "round6",
@@ -714,7 +714,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.309
+   "seconds": 0.335
   },
   "round6/audit_findings": {
    "round": "round6",
@@ -728,7 +728,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.155
+   "seconds": 0.166
   },
   "round6/clinical_trial_summary": {
    "round": "round6",
@@ -742,7 +742,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.162
+   "seconds": 0.177
   },
   "round6/delivery_note": {
    "round": "round6",
@@ -756,7 +756,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.077
+   "seconds": 0.08
   },
   "round6/expense_report": {
    "round": "round6",
@@ -784,7 +784,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.108
+   "seconds": 0.14
   },
   "round6/price_list": {
    "round": "round6",
@@ -798,7 +798,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.18
+   "seconds": 0.188
   },
   "round6/purchase_requisition": {
    "round": "round6",
@@ -812,7 +812,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.094
+   "seconds": 0.11
   },
   "round6/tender_notice": {
    "round": "round6",
@@ -826,21 +826,21 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.145
+   "seconds": 0.161
   },
   "round6/warehouse_report": {
    "round": "round6",
    "measures": {
-    "cell_f1": 0.9726443768996961,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
-    "table_shape": 0.5,
+    "table_shape": 1.0,
     "merge_recall": null,
     "header_rows": 1.0,
     "heading_recall": 1.0,
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.201
+   "seconds": 0.229
   },
   "round7/compliance_checklist": {
    "round": "round7",
@@ -854,7 +854,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.275
+   "seconds": 0.296
   },
   "round7/employee_handbook_excerpt": {
    "round": "round7",
@@ -868,7 +868,7 @@
     "heading_precision": 0.4666666666666667,
     "list_recall": 1.0
    },
-   "seconds": 0.233
+   "seconds": 0.259
   },
   "round7/fleet_dashboard": {
    "round": "round7",
@@ -882,7 +882,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.088
+   "seconds": 0.094
   },
   "round7/incident_log": {
    "round": "round7",
@@ -896,7 +896,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.192
+   "seconds": 0.203
   },
   "round7/menu_card": {
    "round": "round7",
@@ -924,7 +924,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.116
+   "seconds": 0.125
   },
   "round7/research_poster_summary": {
    "round": "round7",
@@ -938,7 +938,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.414
+   "seconds": 0.423
   },
   "round7/shipping_label_sheet": {
    "round": "round7",
@@ -952,7 +952,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.088
+   "seconds": 0.124
   },
   "round7/training_certificate_register": {
    "round": "round7",
@@ -966,7 +966,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.182
+   "seconds": 0.188
   },
   "round7/utility_statement": {
    "round": "round7",
@@ -980,7 +980,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.12
+   "seconds": 0.123
   },
   "round8/catering_order": {
    "round": "round8",
@@ -994,7 +994,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.118
+   "seconds": 0.122
   },
   "round8/it_change_request": {
    "round": "round8",
@@ -1008,7 +1008,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.191
+   "seconds": 0.218
   },
   "round8/lease_renewal_notice": {
    "round": "round8",
@@ -1022,7 +1022,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.131
+   "seconds": 0.136
   },
   "round8/meeting_agenda": {
    "round": "round8",
@@ -1036,7 +1036,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.086
+   "seconds": 0.09
   },
   "round8/project_charter": {
    "round": "round8",
@@ -1050,7 +1050,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.354
+   "seconds": 0.365
   },
   "round8/quarterly_kpi_report": {
    "round": "round8",
@@ -1064,7 +1064,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.157
+   "seconds": 0.191
   },
   "round8/student_progress_report": {
    "round": "round8",
@@ -1078,7 +1078,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.145
+   "seconds": 0.164
   },
   "round8/travel_expense_claim": {
    "round": "round8",
@@ -1092,7 +1092,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.199
+   "seconds": 0.208
   },
   "round8/vendor_scorecard": {
    "round": "round8",
@@ -1106,7 +1106,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.248
+   "seconds": 0.266
   },
   "round8/warranty_claim_form": {
    "round": "round8",
@@ -1120,7 +1120,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.098
+   "seconds": 0.109
   },
   "round9/bank_reconciliation": {
    "round": "round9",
@@ -1134,7 +1134,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.163
+   "seconds": 0.177
   },
   "round9/conference_schedule": {
    "round": "round9",
@@ -1148,7 +1148,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.155
+   "seconds": 0.163
   },
   "round9/donor_acknowledgement": {
    "round": "round9",
@@ -1162,7 +1162,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.062
+   "seconds": 0.064
   },
   "round9/inspection_report": {
    "round": "round9",
@@ -1176,7 +1176,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.154
+   "seconds": 0.167
   },
   "round9/insurance_quote": {
    "round": "round9",
@@ -1190,7 +1190,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.163
+   "seconds": 0.172
   },
   "round9/job_posting": {
    "round": "round9",
@@ -1204,7 +1204,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.426
+   "seconds": 0.439
   },
   "round9/lab_equipment_inventory": {
    "round": "round9",
@@ -1218,7 +1218,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.377
+   "seconds": 0.434
   },
   "round9/purchase_order_form": {
    "round": "round9",
@@ -1232,21 +1232,21 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.232
+   "seconds": 0.245
   },
   "round9/school_newsletter": {
    "round": "round9",
    "measures": {
-    "cell_f1": 0.4864864864864865,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
     "table_shape": 1.0,
     "merge_recall": null,
     "header_rows": 1.0,
-    "heading_recall": 0.5,
-    "heading_precision": 0.6666666666666666,
-    "list_recall": 0.0
+    "heading_recall": 0.9166666666666666,
+    "heading_precision": 0.7857142857142857,
+    "list_recall": 0.8333333333333334
    },
-   "seconds": 0.341
+   "seconds": 0.382
   },
   "round9/sprint_review": {
    "round": "round9",
@@ -1260,7 +1260,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.16
+   "seconds": 0.164
   },
   "round10/account_statement_letter": {
    "round": "round10",
@@ -1274,7 +1274,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.115
+   "seconds": 0.119
   },
   "round10/exam_timetable": {
    "round": "round10",
@@ -1288,7 +1288,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.12
+   "seconds": 0.122
   },
   "round10/grant_budget": {
    "round": "round10",
@@ -1302,7 +1302,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.187
+   "seconds": 0.192
   },
   "round10/house_rules_notice": {
    "round": "round10",
@@ -1316,7 +1316,7 @@
     "heading_precision": 1.0,
     "list_recall": 0.5
    },
-   "seconds": 0.165
+   "seconds": 0.171
   },
   "round10/maintenance_request": {
    "round": "round10",
@@ -1344,7 +1344,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.133
+   "seconds": 0.138
   },
   "round10/product_datasheet": {
    "round": "round10",
@@ -1358,7 +1358,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.138
+   "seconds": 0.155
   },
   "round10/supplier_comparison": {
    "round": "round10",
@@ -1372,7 +1372,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.11
+   "seconds": 0.115
   },
   "round10/visitor_log": {
    "round": "round10",
@@ -1386,7 +1386,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.153
+   "seconds": 0.161
   },
   "round10/volunteer_signup": {
    "round": "round10",
@@ -1400,7 +1400,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.064
+   "seconds": 0.067
   },
   "round11/annual_general_meeting_notice": {
    "round": "round11",
@@ -1414,7 +1414,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.209
+   "seconds": 0.223
   },
   "round11/board_report_kpis": {
    "round": "round11",
@@ -1428,7 +1428,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.202
+   "seconds": 0.217
   },
   "round11/clinic_price_list": {
    "round": "round11",
@@ -1442,7 +1442,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.231
+   "seconds": 0.247
   },
   "round11/course_registration_form": {
    "round": "round11",
@@ -1456,7 +1456,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.119
+   "seconds": 0.126
   },
   "round11/equipment_rental_agreement": {
    "round": "round11",
@@ -1470,7 +1470,7 @@
     "heading_precision": 0.7142857142857143,
     "list_recall": 1.0
    },
-   "seconds": 0.227
+   "seconds": 0.248
   },
   "round11/inventory_count_sheet": {
    "round": "round11",
@@ -1484,7 +1484,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.083
+   "seconds": 0.089
   },
   "round11/quarterly_tax_summary": {
    "round": "round11",
@@ -1498,7 +1498,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.319
+   "seconds": 0.394
   },
   "round11/safety_data_sheet_excerpt": {
    "round": "round11",
@@ -1512,7 +1512,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.239
+   "seconds": 0.242
   },
   "round11/sales_commission_report": {
    "round": "round11",
@@ -1526,7 +1526,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.088
+   "seconds": 0.091
   },
   "round11/tenant_newsletter": {
    "round": "round11",
@@ -1540,7 +1540,7 @@
     "heading_precision": 0.6923076923076923,
     "list_recall": 1.0
    },
-   "seconds": 0.373
+   "seconds": 0.392
   },
   "round12/annual_leave_summary-pages": {
    "round": "round12",
@@ -1554,7 +1554,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.168
+   "seconds": 0.173
   },
   "round12/annual_leave_summary-word": {
    "round": "round12",
@@ -1568,7 +1568,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.191
+   "seconds": 0.197
   },
   "round12/event_registration": {
    "round": "round12",
@@ -1582,7 +1582,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.054
+   "seconds": 0.057
   },
   "round12/freight_quote": {
    "round": "round12",
@@ -1596,7 +1596,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.083
+   "seconds": 0.085
   },
   "round12/hosting_invoice": {
    "round": "round12",
@@ -1610,7 +1610,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.113
+   "seconds": 0.115
   },
   "round12/incident_report_form": {
    "round": "round12",
@@ -1624,7 +1624,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.074
+   "seconds": 0.076
   },
   "round12/invoice_dispute_letter-pages": {
    "round": "round12",
@@ -1638,7 +1638,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.069
+   "seconds": 0.071
   },
   "round12/invoice_dispute_letter-word": {
    "round": "round12",
@@ -1652,7 +1652,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.092
+   "seconds": 0.094
   },
   "round12/member_renewal_form": {
    "round": "round12",
@@ -1666,7 +1666,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.138
+   "seconds": 0.14
   },
   "round12/monthly_budget_report": {
    "round": "round12",
@@ -1680,7 +1680,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.082
+   "seconds": 0.084
   },
   "round12/new_hire_checklist-pages": {
    "round": "round12",
@@ -1694,7 +1694,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.11
+   "seconds": 0.113
   },
   "round12/new_hire_checklist-word": {
    "round": "round12",
@@ -1708,7 +1708,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.134
+   "seconds": 0.139
   },
   "round12/office_move_plan-pages": {
    "round": "round12",
@@ -1722,7 +1722,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.168
+   "seconds": 0.173
   },
   "round12/office_move_plan-word": {
    "round": "round12",
@@ -1736,7 +1736,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.183
+   "seconds": 0.218
   },
   "round12/policy_acknowledgement": {
    "round": "round12",
@@ -1750,7 +1750,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.085
+   "seconds": 0.097
   },
   "round12/product_roadmap": {
    "round": "round12",
@@ -1764,21 +1764,21 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.166
+   "seconds": 0.173
   },
   "round12/quarterly_newsletter": {
    "round": "round12",
    "measures": {
-    "cell_f1": 0.6122448979591837,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
-    "table_shape": 0.0,
+    "table_shape": 1.0,
     "merge_recall": null,
     "header_rows": 1.0,
-    "heading_recall": 0.7777777777777778,
+    "heading_recall": 0.8888888888888888,
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.377
+   "seconds": 0.372
   },
   "round12/service_level_report-pages": {
    "round": "round12",
@@ -1792,7 +1792,7 @@
     "heading_precision": 1.0,
     "list_recall": 0.8333333333333334
    },
-   "seconds": 0.199
+   "seconds": 0.22
   },
   "round12/service_level_report-word": {
    "round": "round12",
@@ -1806,7 +1806,7 @@
     "heading_precision": 1.0,
     "list_recall": 0.8333333333333334
    },
-   "seconds": 0.208
+   "seconds": 0.219
   },
   "round12/site_visit_report": {
    "round": "round12",
@@ -1820,21 +1820,21 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.164
+   "seconds": 0.166
   },
   "round12/stock_take_variance": {
    "round": "round12",
    "measures": {
-    "cell_f1": 0.15384615384615385,
+    "cell_f1": 1.0,
     "tables_found": 1.0,
-    "table_shape": 0.0,
+    "table_shape": 1.0,
     "merge_recall": null,
     "header_rows": 1.0,
     "heading_recall": 1.0,
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.153
+   "seconds": 0.133
   },
   "round12/tax_invoice": {
    "round": "round12",
@@ -1848,7 +1848,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.067
+   "seconds": 0.065
   },
   "round12/training_plan": {
    "round": "round12",
@@ -1862,7 +1862,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.113
+   "seconds": 0.115
   },
   "round12/vendor_contact_sheet": {
    "round": "round12",
@@ -1890,7 +1890,147 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.291
+   "seconds": 0.303
+  },
+  "round13/customer_feedback_survey": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 0.9333333333333333,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 0.104
+  },
+  "round13/equipment_loan_agreement": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 0.149
+  },
+  "round13/expense_reimbursement": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 0.113
+  },
+  "round13/job_application": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 0.066
+  },
+  "round13/lab_test_requisition": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": 1.0,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 0.039
+  },
+  "round13/loan_application": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 0.9130434782608695,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": 1.0,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 0.079
+  },
+  "round13/patient_registration": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 0.165
+  },
+  "round13/shipping_bill_of_lading": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 0.068
+  },
+  "round13/utility_service_request": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 0.926829268292683,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 0.045
+  },
+  "round13/vendor_onboarding_form": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 0.093
   }
  }
 }
