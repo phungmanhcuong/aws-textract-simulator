@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Purchase Requisition</title>
+<style>
+@page {
+  size: letter;
+  margin: 0.55in 0.6in;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: Verdana, Helvetica, sans-serif;
+  font-size: 9pt;
+  line-height: 1.38;
+  color: #1f2824;
+  margin: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.doc-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  background-color: #e9f2ee;
+  border-bottom: 3px solid #1d4d3b;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.doc-banner h1 {
+  font-size: 15pt;
+  color: #1d4d3b;
+  margin: 0;
+}
+.banner-meta {
+  font-size: 9.5pt;
+  color: #1d4d3b;
+}
+.meta-label {
+  font-weight: bold;
+}
+h2 {
+  font-size: 10.2pt;
+  color: #1d4d3b;
+  background-color: #eef5f2;
+  padding: 4px 8px;
+  margin: 12px 0 7px 0;
+  border-left: 4px solid #1d4d3b;
+}
+.page-break {
+  page-break-before: always;
+  break-before: page;
+}
+.kv-lines {
+  margin: 0 0 8px 4px;
+}
+.kv-line {
+  margin-bottom: 3px;
+}
+.kv-label {
+  font-weight: bold;
+  color: #1d4d3b;
+}
+.table-caption {
+  font-size: 8.5pt;
+  color: #465750;
+  margin: 2px 0 5px 0;
+}
+table.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.5pt;
+  margin-bottom: 8px;
+}
+table.items-table th,
+table.items-table td {
+  border: 1px solid #9db2a9;
+  padding: 4px 6px;
+}
+table.items-table th {
+  background-color: #1d4d3b;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: left;
+}
+table.items-table th.num,
+table.items-table td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+table.items-table td.code {
+  width: 68px;
+  white-space: nowrap;
+}
+table.items-table tr.alt-row td {
+  background-color: #f6faf8;
+}
+table.items-table td.tot-lbl {
+  text-align: right;
+  font-weight: bold;
+  background-color: #eef5f2;
+  color: #1d4d3b;
+}
+table.items-table tr.grand-total td {
+  font-weight: bold;
+  background-color: #dcebe4;
+  color: #133528;
+}
+table.budget-table {
+  width: 68%;
+  border-collapse: collapse;
+  border: none;
+  margin: 6px 0 14px 4px;
+  font-size: 9pt;
+}
+table.budget-table td {
+  border: none;
+  padding: 5px 10px 5px 0;
+}
+table.budget-table td.b-lbl {
+  font-weight: bold;
+  color: #1d4d3b;
+  width: 150px;
+}
+.cb-row-inline {
+  display: flex;
+  gap: 30px;
+  margin: 8px 0 14px 4px;
+}
+.cb-item input[type="checkbox"] {
+  width: 13px;
+  height: 13px;
+  vertical-align: middle;
+  margin: 0 5px 1px 0;
+}
+.blanks-row {
+  display: flex;
+  gap: 28px;
+  margin: 16px 0 6px 4px;
+  align-items: baseline;
+}
+.blank-label {
+  font-weight: bold;
+  color: #1d4d3b;
+}
+.blank-line {
+  display: inline-block;
+  height: 12px;
+  border-bottom: 1px solid #1f2824;
+  vertical-align: baseline;
+}
+.policy-note {
+  margin-top: 18px;
+  font-size: 8.5pt;
+  color: #465750;
+}
+</style>
+</head>
+<body>
+<div class="doc-banner"><h1>Purchase Requisition</h1><div class="banner-meta"><span class="meta-label">Requisition No:</span> <span class="meta-value">PR-2026-0842</span></div></div>
+<h2>Requester Details</h2>
+<div class="kv-lines"><div class="kv-line"><span class="kv-label">Requester Name:</span> <span class="kv-value">Daniel R. Okafor</span></div><div class="kv-line"><span class="kv-label">Department:</span> <span class="kv-value">Platform Infrastructure Engineering</span></div><div class="kv-line"><span class="kv-label">Email:</span> <span class="kv-value">d.okafor@veridian-labs.example</span></div><div class="kv-line"><span class="kv-label">Request Date:</span> <span class="kv-value">November 3, 2025</span></div><div class="kv-line"><span class="kv-label">Needed By:</span> <span class="kv-value">November 21, 2025</span></div><div class="kv-line"><span class="kv-label">Preferred Vendor:</span> <span class="kv-value">Cascadia Office &amp; Hardware Supply LLC</span></div></div>
+<h2>Line Items</h2>
+<p class="table-caption">Table 1: Workstation, Networking, and Office Equipment Order</p>
+<table class="items-table"><thead><tr><th>Item</th><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr></thead><tbody><tr><td class="code">EQ-101</td><td>27-inch 4K IPS Monitor (USB-C)</td><td class="num">6</td><td class="num">$420.00</td><td class="num">$2,520.00</td></tr><tr class="alt-row"><td class="code">EQ-102</td><td>Thunderbolt 4 Docking Station</td><td class="num">6</td><td class="num">$240.00</td><td class="num">$1,440.00</td></tr><tr><td class="code">EQ-103</td><td>Ergonomic Mechanical Keyboard</td><td class="num">8</td><td class="num">$115.00</td><td class="num">$920.00</td></tr><tr class="alt-row"><td class="code">EQ-104</td><td>Wireless Precision Mouse</td><td class="num">8</td><td class="num">$65.00</td><td class="num">$520.00</td></tr><tr><td class="code">EQ-105</td><td>Dual-Monitor Desk Mount Arm</td><td class="num">6</td><td class="num">$95.00</td><td class="num">$570.00</td></tr><tr class="alt-row"><td class="code">NW-201</td><td>24-Port Managed Gigabit Switch</td><td class="num">2</td><td class="num">$380.00</td><td class="num">$760.00</td></tr><tr><td class="code">NW-202</td><td>Cat6A Shielded Patch Cable (3m, 10-pack)</td><td class="num">4</td><td class="num">$55.00</td><td class="num">$220.00</td></tr><tr class="alt-row"><td class="code">NW-203</td><td>SFP+ 10G Fiber Transceiver Module</td><td class="num">4</td><td class="num">$85.00</td><td class="num">$340.00</td></tr><tr><td class="code">PW-301</td><td>1500VA Rack-Mount UPS Battery Backup</td><td class="num">2</td><td class="num">$490.00</td><td class="num">$980.00</td></tr><tr class="alt-row"><td class="code">PW-302</td><td>8-Outlet Surge Protected PDU</td><td class="num">4</td><td class="num">$75.00</td><td class="num">$300.00</td></tr><tr><td class="code">AV-401</td><td>Conference Room 4K Bar Camera</td><td class="num">2</td><td class="num">$640.00</td><td class="num">$1,280.00</td></tr><tr class="alt-row"><td class="code">OF-501</td><td>Mesh Task Chair with Lumbar Support</td><td class="num">5</td><td class="num">$330.00</td><td class="num">$1,650.00</td></tr><tr><td class="tot-lbl" colspan="4">Subtotal</td><td class="num">$11,500.00</td></tr><tr><td class="tot-lbl" colspan="4">Shipping</td><td class="num">$185.00</td></tr><tr><td class="tot-lbl" colspan="4">Tax</td><td class="num">$920.00</td></tr><tr class="grand-total"><td class="tot-lbl" colspan="4">Total</td><td class="num">$12,605.00</td></tr></tbody></table>
+<div class="page-break"></div>
+<h2>Budget Allocation</h2>
+<table class="budget-table"><tbody><tr><td class="b-lbl">Cost Center:</td><td>CC-4410-INFRA</td></tr><tr><td class="b-lbl">GL Account:</td><td>6240-HW-EQUIP</td></tr><tr><td class="b-lbl">Project Code:</td><td>PRJ-2026-DC04</td></tr><tr><td class="b-lbl">Fiscal Year:</td><td>FY2026</td></tr><tr><td class="b-lbl">PO Reference:</td><td><span class="blank-line" style="width: 180px;"></span></td></tr></tbody></table>
+<h2>Approval Status</h2>
+<div class="cb-row-inline"><div class="cb-item"><input type="checkbox" checked> Approved</div><div class="cb-item"><input type="checkbox"> Rejected</div><div class="cb-item"><input type="checkbox"> On hold</div></div>
+<h2>Approver Sign-Off</h2>
+<div class="blanks-row"><div class="blank-field"><span class="blank-label">Approver Name:</span> <span class="blank-line" style="width: 220px;"></span></div><div class="blank-field"><span class="blank-label">Title:</span> <span class="blank-line" style="width: 180px;"></span></div></div>
+<div class="blanks-row"><div class="blank-field"><span class="blank-label">Approver Signature:</span> <span class="blank-line" style="width: 220px;"></span></div><div class="blank-field"><span class="blank-label">Date:</span> <span class="blank-line" style="width: 150px;"></span></div></div>
+<p class="policy-note">Completed requisitions exceeding $10,000 require Finance Director countersignature before a purchase order is issued to the vendor.</p>
+</body>
+</html>

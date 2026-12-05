@@ -1,0 +1,274 @@
+{
+ "document": "vehicle_rental_agreement.pdf",
+ "headings": [
+  {
+   "text": "Summit Mobility Vehicle Rental Agreement",
+   "level": 0
+  },
+  {
+   "text": "Renter Information",
+   "level": 1
+  },
+  {
+   "text": "Vehicle Information",
+   "level": 1
+  },
+  {
+   "text": "Optional Equipment and Coverage",
+   "level": 1
+  },
+  {
+   "text": "Fuel Policy",
+   "level": 1
+  },
+  {
+   "text": "Charges Summary",
+   "level": 1
+  },
+  {
+   "text": "Renter Authorization",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Option",
+     "Daily rate",
+     "Selected"
+    ],
+    [
+     "Collision Damage Waiver",
+     "$22.00",
+     ""
+    ],
+    [
+     "Supplemental Liability Insurance",
+     "$14.50",
+     ""
+    ],
+    [
+     "GPS Navigation Unit",
+     "$11.00",
+     ""
+    ],
+    [
+     "Child Safety Seat",
+     "$9.00",
+     ""
+    ],
+    [
+     "Additional Authorized Driver",
+     "$10.00",
+     ""
+    ],
+    [
+     "Roadside Assistance Plus",
+     "$7.50",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  }
+ ],
+ "fields": [
+  {
+   "key": "Agreement No:",
+   "value": "SMR-2025-88412",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Full Name:",
+   "value": "Daniel K. Okafor",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Driver License:",
+   "value": "CA-D7749201",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Phone Number:",
+   "value": "(415) 555-0193",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Pickup Date:",
+   "value": "02/10/2025 09:00",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Return Date:",
+   "value": "02/14/2025 09:00",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Make and Model:",
+   "value": "2024 Toyota Camry SE",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "License Plate:",
+   "value": "8XKT492",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "VIN (Last 8):",
+   "value": "RU109482",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Odometer Out:",
+   "value": "18,420 mi",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Fuel Level Out:",
+   "value": "Full (8/8)",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Collision Damage Waiver",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Supplemental Liability Insurance",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "GPS Navigation Unit",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Child Safety Seat",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Additional Authorized Driver",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Roadside Assistance Plus",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Return with full tank (no refueling charge)",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Prepay full tank at pickup ($58.00 flat rate)",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Summit refuels at return ($6.25 per gallon)",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Base rental (4 days at $68.00)",
+   "value": "$272.00",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Selected options (4 days at $40.50)",
+   "value": "$162.00",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Taxes and airport fees (10%)",
+   "value": "$43.40",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Total due",
+   "value": "$477.40",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Renter Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

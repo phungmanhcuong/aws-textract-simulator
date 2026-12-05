@@ -1,0 +1,381 @@
+{
+ "document": "medical_history_questionnaire.html",
+ "headings": [
+  {
+   "text": "Harborview Medical Clinic — Patient History Questionnaire",
+   "level": 0
+  },
+  {
+   "text": "Patient Information",
+   "level": 1
+  },
+  {
+   "text": "Medical History",
+   "level": 1
+  },
+  {
+   "text": "Current symptoms",
+   "level": 1
+  },
+  {
+   "text": "Known Allergies",
+   "level": 1
+  },
+  {
+   "text": "Patient Consent",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Question",
+     "Yes",
+     "No"
+    ],
+    [
+     "Have you been diagnosed with high blood pressure or hypertension?",
+     "",
+     ""
+    ],
+    [
+     "Have you ever been diagnosed with diabetes or elevated blood sugar?",
+     "",
+     ""
+    ],
+    [
+     "Do you have a history of asthma, bronchitis, or chronic lung disease?",
+     "",
+     ""
+    ],
+    [
+     "Have you had any surgeries or hospital admissions in the past five years?",
+     "",
+     ""
+    ],
+    [
+     "Are you currently taking any prescription medications on a daily basis?",
+     "",
+     ""
+    ],
+    [
+     "Do you have a family history of heart disease or stroke before age 60?",
+     "",
+     ""
+    ],
+    [
+     "Have you experienced unexplained weight loss or persistent fever recently?",
+     "",
+     ""
+    ],
+    [
+     "Do you currently use tobacco or nicotine products?",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 1: Documented Drug, Food, and Environmental Allergies",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Allergen",
+     "Reaction",
+     "Severity"
+    ],
+    [
+     "Penicillin",
+     "Hives and facial swelling",
+     "Severe"
+    ],
+    [
+     "Sulfonamides",
+     "Widespread skin rash",
+     "Moderate"
+    ],
+    [
+     "Walnuts",
+     "Throat tightness and itching",
+     "Severe"
+    ],
+    [
+     "Dust mites",
+     "Nasal congestion and sneezing",
+     "Mild"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Patient Name:",
+   "value": "Priya N. Subramanian",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Date of Birth:",
+   "value": "March 18, 1984",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Patient ID:",
+   "value": "HMC-773920",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Phone Number:",
+   "value": "(617) 555-0193",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Primary Physician:",
+   "value": "Dr. Samuel T. Lindholm",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Visit Date:",
+   "value": "October 22, 2025",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Insurance Plan:",
+   "value": "Harborview Health Select",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Member ID:",
+   "value": "HV-90841255",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Fatigue",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Shortness of breath",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Persistent cough",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Chest discomfort",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Frequent headaches",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Dizziness or vertigo",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Joint stiffness",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Skin rash or itching",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Sleep disturbance",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "I confirm that the medical history, symptom details, and allergies listed above are accurate and complete to the best of my knowledge.",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "I consent to Harborview Medical Clinic storing this questionnaire in my medical record for clinical evaluation and care coordination.",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Patient Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

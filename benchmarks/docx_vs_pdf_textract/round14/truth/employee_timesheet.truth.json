@@ -1,0 +1,210 @@
+{
+ "document": "employee_timesheet.pdf",
+ "headings": [
+  {
+   "text": "Northstar Engineering Group - Weekly Employee Timesheet",
+   "level": 0
+  },
+  {
+   "text": "Daily Time Log",
+   "level": 1
+  },
+  {
+   "text": "Supervisor Comments",
+   "level": 1
+  },
+  {
+   "text": "Approval Signatures",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Employee Name:",
+     "Hannah L. Novak",
+     "Employee ID:",
+     "NEG-4108"
+    ],
+    [
+     "Department:",
+     "Structural Systems",
+     "Supervisor:",
+     "Martin G. Alvarez"
+    ],
+    [
+     "Pay Period:",
+     "01/13/2025 - 01/19/2025",
+     "Cost Center:",
+     "CC-302-WEST"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 1: Recorded Work Hours by Day and Project",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Day",
+     "Project",
+     "Start",
+     "End",
+     "Hours"
+    ],
+    [
+     "Monday",
+     "PRJ-204 Bridge Retrofit",
+     "08:00",
+     "16:30",
+     "8.5"
+    ],
+    [
+     "Tuesday",
+     "PRJ-204 Bridge Retrofit",
+     "08:00",
+     "17:00",
+     "9.0"
+    ],
+    [
+     "Wednesday",
+     "PRJ-204 Bridge Retrofit",
+     "08:00",
+     "16:30",
+     "8.5"
+    ],
+    [
+     "Thursday",
+     "PRJ-219 Seismic Audit",
+     "08:00",
+     "17:30",
+     "9.5"
+    ],
+    [
+     "Friday",
+     "PRJ-219 Seismic Audit",
+     "08:00",
+     "16:00",
+     "8.0"
+    ],
+    [
+     "Saturday",
+     "PRJ-204 Bridge Retrofit",
+     "09:00",
+     "11:00",
+     "2.0"
+    ],
+    [
+     "Sunday",
+     "None",
+     "-",
+     "-",
+     "0.0"
+    ],
+    [
+     "Total hours",
+     null,
+     null,
+     null,
+     "45.5"
+    ]
+   ],
+   "merges": [
+    [
+     8,
+     0,
+     1,
+     4
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  }
+ ],
+ "fields": [
+  {
+   "key": "Employee Name:",
+   "value": "Hannah L. Novak",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Employee ID:",
+   "value": "NEG-4108",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Department:",
+   "value": "Structural Systems",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Supervisor:",
+   "value": "Martin G. Alvarez",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Pay Period:",
+   "value": "01/13/2025 - 01/19/2025",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Cost Center:",
+   "value": "CC-302-WEST",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Total hours",
+   "value": "45.5",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Yes",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "No",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Employee:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Supervisor:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

@@ -18,23 +18,23 @@
   <text x="140" y="130" font-size="13" text-anchor="end" fill="#1f2328">Lines</text>
   <rect x="150" y="110" width="462.4" height="14" rx="2" fill="#0b6bcb"/>
   <text x="618.4" y="121" font-size="11" fill="#59636e">96.3%</text>
-  <rect x="150" y="127" width="466.4" height="14" rx="2" fill="#1a7f37"/>
-  <text x="622.4" y="138" font-size="11" fill="#59636e">97.2%</text>
+  <rect x="150" y="127" width="466.8" height="14" rx="2" fill="#1a7f37"/>
+  <text x="622.8" y="138" font-size="11" fill="#59636e">97.2%</text>
   <text x="140" y="176" font-size="13" text-anchor="end" fill="#1f2328">Layout class</text>
   <rect x="150" y="156" width="454.7" height="14" rx="2" fill="#0b6bcb"/>
   <text x="610.7" y="167" font-size="11" fill="#59636e">94.7%</text>
-  <rect x="150" y="173" width="429.0" height="14" rx="2" fill="#1a7f37"/>
-  <text x="585.0" y="184" font-size="11" fill="#59636e">89.4%</text>
+  <rect x="150" y="173" width="432.9" height="14" rx="2" fill="#1a7f37"/>
+  <text x="588.9" y="184" font-size="11" fill="#59636e">90.2%</text>
   <text x="140" y="222" font-size="13" text-anchor="end" fill="#1f2328">Table shape</text>
   <rect x="150" y="202" width="373.3" height="14" rx="2" fill="#0b6bcb"/>
   <text x="529.3" y="213" font-size="11" fill="#59636e">77.8%</text>
-  <rect x="150" y="219" width="417.5" height="14" rx="2" fill="#1a7f37"/>
-  <text x="573.5" y="230" font-size="11" fill="#59636e">87.0%</text>
+  <rect x="150" y="219" width="424.2" height="14" rx="2" fill="#1a7f37"/>
+  <text x="580.2" y="230" font-size="11" fill="#59636e">88.4%</text>
   <text x="140" y="268" font-size="13" text-anchor="end" fill="#1f2328">Cell text</text>
   <rect x="150" y="248" width="404.2" height="14" rx="2" fill="#0b6bcb"/>
   <text x="560.2" y="259" font-size="11" fill="#59636e">84.2%</text>
-  <rect x="150" y="265" width="450.4" height="14" rx="2" fill="#1a7f37"/>
-  <text x="606.4" y="276" font-size="11" fill="#59636e">93.8%</text>
+  <rect x="150" y="265" width="460.2" height="14" rx="2" fill="#1a7f37"/>
+  <text x="616.2" y="276" font-size="11" fill="#59636e">95.9%</text>
   <text x="140" y="314" font-size="13" text-anchor="end" fill="#1f2328">Checkboxes</text>
   <rect x="150" y="294" width="480.0" height="14" rx="2" fill="#0b6bcb"/>
   <text x="636.0" y="305" font-size="11" fill="#59636e">100.0%</text>

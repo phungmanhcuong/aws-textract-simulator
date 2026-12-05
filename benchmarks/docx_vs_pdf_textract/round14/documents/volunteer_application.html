@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meadowbrook Public Library — Volunteer Application</title>
+<style>
+@page {
+  size: letter;
+  margin: 0.48in 0.6in;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 9.8pt;
+  line-height: 1.32;
+  color: #241c1e;
+  margin: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+h1 {
+  font-size: 16pt;
+  color: #6b2737;
+  margin: 0 0 8px 0;
+  padding-left: 11px;
+  border-left: 5px solid #6b2737;
+}
+p.intro {
+  margin: 0 0 10px 0;
+  color: #3d3235;
+}
+h2 {
+  font-size: 11pt;
+  color: #6b2737;
+  margin: 11px 0 5px 0;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #d7b9c0;
+}
+.kv-lines {
+  max-width: 520px;
+  margin-bottom: 6px;
+}
+.kv-line {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.kv-label {
+  font-weight: bold;
+  color: #6b2737;
+  flex: 0 0 130px;
+}
+.kv-value {
+  flex: 1 1 auto;
+}
+table.avail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.2pt;
+  margin-bottom: 6px;
+}
+table.avail-table th,
+table.avail-table td {
+  border: 1px solid #c6a5ad;
+  padding: 4px 7px;
+  text-align: left;
+}
+table.avail-table th {
+  background-color: #f6ecef;
+  color: #6b2737;
+  font-weight: bold;
+}
+table.avail-table th.slot-col,
+table.avail-table td.cb-cell {
+  text-align: center;
+  width: 18%;
+}
+table.avail-table td.cb-cell input[type="checkbox"] {
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  vertical-align: middle;
+}
+.cb-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+  row-gap: 4px;
+  margin: 4px 0 6px 0;
+}
+.cb-item input[type="checkbox"] {
+  width: 12px;
+  height: 12px;
+  vertical-align: middle;
+  margin: 0 5px 1px 0;
+}
+table.contact-table {
+  width: 65%;
+  border-collapse: collapse;
+  border: none;
+  margin: 2px 0 6px 0;
+  font-size: 9.5pt;
+}
+table.contact-table td {
+  border: none;
+  padding: 2px 8px 2px 0;
+}
+table.contact-table td.c-lbl {
+  font-weight: bold;
+  color: #6b2737;
+  width: 135px;
+}
+ol.terms-list {
+  margin: 4px 0 12px 0;
+  padding-left: 20px;
+}
+ol.terms-list li {
+  margin-bottom: 3px;
+}
+.blanks-row {
+  display: flex;
+  margin-top: 12px;
+  align-items: baseline;
+}
+.blank-label {
+  font-weight: bold;
+  color: #6b2737;
+}
+.blank-line {
+  display: inline-block;
+  height: 12px;
+  border-bottom: 1px solid #241c1e;
+  vertical-align: baseline;
+}
+</style>
+</head>
+<body>
+<h1>Meadowbrook Public Library — Volunteer Application</h1>
+<p class="intro">Thank you for your interest in supporting community reading and public programs at Meadowbrook Public Library. Please review your contact information, weekly availability, and volunteer terms below before signing.</p>
+<h2>Personal Details</h2>
+<div class="kv-lines"><div class="kv-line"><span class="kv-label">Applicant Name:</span> <span class="kv-value">Gabriel S. Morales</span></div><div class="kv-line"><span class="kv-label">Email Address:</span> <span class="kv-value">g.morales@cedarmail.example</span></div><div class="kv-line"><span class="kv-label">Phone Number:</span> <span class="kv-value">(360) 555-0139</span></div><div class="kv-line"><span class="kv-label">Mailing Address:</span> <span class="kv-value">1480 Meadowbrook Parkway North, Apartment 12C, Cedar Grove District, Bellingham, WA 98225</span></div></div>
+<h2>Weekly Availability</h2>
+<table class="avail-table"><thead><tr><th>Day</th><th class="slot-col">Morning</th><th class="slot-col">Afternoon</th><th class="slot-col">Evening</th></tr></thead><tbody><tr><td>Monday</td><td class="cb-cell"><input type="checkbox"></td><td class="cb-cell"><input type="checkbox" checked></td><td class="cb-cell"><input type="checkbox" checked></td></tr><tr><td>Tuesday</td><td class="cb-cell"><input type="checkbox"></td><td class="cb-cell"><input type="checkbox"></td><td class="cb-cell"><input type="checkbox" checked></td></tr><tr><td>Wednesday</td><td class="cb-cell"><input type="checkbox" checked></td><td class="cb-cell"><input type="checkbox" checked></td><td class="cb-cell"><input type="checkbox"></td></tr><tr><td>Thursday</td><td class="cb-cell"><input type="checkbox"></td><td class="cb-cell"><input type="checkbox" checked></td><td class="cb-cell"><input type="checkbox"></td></tr><tr><td>Friday</td><td class="cb-cell"><input type="checkbox"></td><td class="cb-cell"><input type="checkbox"></td><td class="cb-cell"><input type="checkbox" checked></td></tr><tr><td>Saturday</td><td class="cb-cell"><input type="checkbox" checked></td><td class="cb-cell"><input type="checkbox" checked></td><td class="cb-cell"><input type="checkbox"></td></tr><tr><td>Sunday</td><td class="cb-cell"><input type="checkbox" checked></td><td class="cb-cell"><input type="checkbox"></td><td class="cb-cell"><input type="checkbox"></td></tr></tbody></table>
+<h2>Volunteer Skills</h2>
+<div class="cb-grid-2"><div class="cb-item"><input type="checkbox" checked> Book shelving and cataloging</div><div class="cb-item"><input type="checkbox"> Children&#x27;s storytime reading</div><div class="cb-item"><input type="checkbox" checked> Adult literacy tutoring</div><div class="cb-item"><input type="checkbox" checked> Basic computer assistance</div><div class="cb-item"><input type="checkbox"> Event setup and registration</div><div class="cb-item"><input type="checkbox"> Bilingual visitor support</div><div class="cb-item"><input type="checkbox" checked> Local archive digitization</div><div class="cb-item"><input type="checkbox"> Homebound book delivery</div></div>
+<h2>Emergency Contact</h2>
+<table class="contact-table"><tbody><tr><td class="c-lbl">Contact Name:</td><td>Hannah L. Morales</td></tr><tr><td class="c-lbl">Relationship:</td><td>Sister</td></tr><tr><td class="c-lbl">Phone Number:</td><td>(360) 555-0182</td></tr></tbody></table>
+<h2>Volunteer Terms</h2>
+<ol class="terms-list"><li>Volunteers agree to complete a two-hour library orientation prior to their first shift.</li><li>Schedule changes or absences must be reported to the coordinator at least 24 hours ahead.</li><li>All patron records and borrowing histories remain confidential and may not be disclosed.</li><li>Volunteers represent Meadowbrook Public Library and uphold a welcoming environment.</li></ol>
+<div class="blanks-row"><div class="blank-field"><span class="blank-label">Applicant Signature:</span> <span class="blank-line" style="width: 250px;"></span></div></div>
+</body>
+</html>

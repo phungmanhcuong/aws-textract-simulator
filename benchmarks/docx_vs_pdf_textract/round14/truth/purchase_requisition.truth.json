@@ -1,0 +1,367 @@
+{
+ "document": "purchase_requisition.html",
+ "headings": [
+  {
+   "text": "Purchase Requisition",
+   "level": 0
+  },
+  {
+   "text": "Requester Details",
+   "level": 1
+  },
+  {
+   "text": "Line Items",
+   "level": 1
+  },
+  {
+   "text": "Budget Allocation",
+   "level": 1
+  },
+  {
+   "text": "Approval Status",
+   "level": 1
+  },
+  {
+   "text": "Approver Sign-Off",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": "Table 1: Workstation, Networking, and Office Equipment Order",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Item",
+     "Description",
+     "Qty",
+     "Unit price",
+     "Amount"
+    ],
+    [
+     "EQ-101",
+     "27-inch 4K IPS Monitor (USB-C)",
+     "6",
+     "$420.00",
+     "$2,520.00"
+    ],
+    [
+     "EQ-102",
+     "Thunderbolt 4 Docking Station",
+     "6",
+     "$240.00",
+     "$1,440.00"
+    ],
+    [
+     "EQ-103",
+     "Ergonomic Mechanical Keyboard",
+     "8",
+     "$115.00",
+     "$920.00"
+    ],
+    [
+     "EQ-104",
+     "Wireless Precision Mouse",
+     "8",
+     "$65.00",
+     "$520.00"
+    ],
+    [
+     "EQ-105",
+     "Dual-Monitor Desk Mount Arm",
+     "6",
+     "$95.00",
+     "$570.00"
+    ],
+    [
+     "NW-201",
+     "24-Port Managed Gigabit Switch",
+     "2",
+     "$380.00",
+     "$760.00"
+    ],
+    [
+     "NW-202",
+     "Cat6A Shielded Patch Cable (3m, 10-pack)",
+     "4",
+     "$55.00",
+     "$220.00"
+    ],
+    [
+     "NW-203",
+     "SFP+ 10G Fiber Transceiver Module",
+     "4",
+     "$85.00",
+     "$340.00"
+    ],
+    [
+     "PW-301",
+     "1500VA Rack-Mount UPS Battery Backup",
+     "2",
+     "$490.00",
+     "$980.00"
+    ],
+    [
+     "PW-302",
+     "8-Outlet Surge Protected PDU",
+     "4",
+     "$75.00",
+     "$300.00"
+    ],
+    [
+     "AV-401",
+     "Conference Room 4K Bar Camera",
+     "2",
+     "$640.00",
+     "$1,280.00"
+    ],
+    [
+     "OF-501",
+     "Mesh Task Chair with Lumbar Support",
+     "5",
+     "$330.00",
+     "$1,650.00"
+    ],
+    [
+     "Subtotal",
+     null,
+     null,
+     null,
+     "$11,500.00"
+    ],
+    [
+     "Shipping",
+     null,
+     null,
+     null,
+     "$185.00"
+    ],
+    [
+     "Tax",
+     null,
+     null,
+     null,
+     "$920.00"
+    ],
+    [
+     "Total",
+     null,
+     null,
+     null,
+     "$12,605.00"
+    ]
+   ],
+   "merges": [
+    [
+     13,
+     0,
+     1,
+     4
+    ],
+    [
+     14,
+     0,
+     1,
+     4
+    ],
+    [
+     15,
+     0,
+     1,
+     4
+    ],
+    [
+     16,
+     0,
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Cost Center:",
+     "CC-4410-INFRA"
+    ],
+    [
+     "GL Account:",
+     "6240-HW-EQUIP"
+    ],
+    [
+     "Project Code:",
+     "PRJ-2026-DC04"
+    ],
+    [
+     "Fiscal Year:",
+     "FY2026"
+    ],
+    [
+     "PO Reference:",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Requisition No:",
+   "value": "PR-2026-0842",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Requester Name:",
+   "value": "Daniel R. Okafor",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Department:",
+   "value": "Platform Infrastructure Engineering",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Email:",
+   "value": "d.okafor@veridian-labs.example",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Request Date:",
+   "value": "November 3, 2025",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Needed By:",
+   "value": "November 21, 2025",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Preferred Vendor:",
+   "value": "Cascadia Office & Hardware Supply LLC",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Subtotal",
+   "value": "$11,500.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Shipping",
+   "value": "$185.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Tax",
+   "value": "$920.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Total",
+   "value": "$12,605.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Cost Center:",
+   "value": "CC-4410-INFRA",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "GL Account:",
+   "value": "6240-HW-EQUIP",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Project Code:",
+   "value": "PRJ-2026-DC04",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Fiscal Year:",
+   "value": "FY2026",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "PO Reference:",
+   "value": "",
+   "kind": "blank",
+   "in_table": true
+  },
+  {
+   "key": "Approved",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Rejected",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "On hold",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Approver Name:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Title:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Approver Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

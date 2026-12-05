@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RESIDENTIAL MAINTENANCE REQUEST</title>
+<style>
+@page {
+  size: letter;
+  margin: 0.55in 0.65in;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 9.8pt;
+  line-height: 1.4;
+  color: #22262a;
+  margin: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+h1 {
+  font-size: 15pt;
+  text-align: center;
+  color: #2c353d;
+  margin: 0 0 14px 0;
+  padding: 8px 0;
+  border-top: 2px solid #2c353d;
+  border-bottom: 2px solid #2c353d;
+  letter-spacing: 0.5px;
+}
+h2 {
+  font-size: 11pt;
+  color: #2c353d;
+  margin: 15px 0 7px 0;
+  padding-left: 8px;
+  border-left: 3px solid #2c353d;
+}
+table.prop-table,
+table.issue-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 8px;
+  font-size: 9.3pt;
+}
+table.prop-table td,
+table.issue-table th,
+table.issue-table td {
+  border: 1px solid #7f8992;
+  padding: 6px 8px;
+}
+table.prop-table td.lbl-cell {
+  background-color: #e6e9ec;
+  font-weight: bold;
+  width: 19%;
+  color: #1f262c;
+}
+table.prop-table td.val-cell {
+  width: 31%;
+}
+table.issue-table th {
+  background-color: #dce1e6;
+  text-align: left;
+  font-weight: bold;
+  color: #1f262c;
+}
+table.issue-table th.cb-col,
+table.issue-table td.cb-cell {
+  text-align: center;
+  width: 15%;
+}
+table.issue-table td.cb-cell input[type="checkbox"] {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  vertical-align: middle;
+}
+p.desc-box {
+  margin: 4px 0 12px 0;
+  padding: 9px 11px;
+  border: 1px solid #b5bdc4;
+  background-color: #fafbfc;
+}
+p.cb-sentence {
+  margin: 10px 0 16px 0;
+}
+p.cb-sentence input[type="checkbox"] {
+  width: 13px;
+  height: 13px;
+  vertical-align: middle;
+  margin: 0 6px 2px 0;
+}
+.blanks-row {
+  display: flex;
+  gap: 28px;
+  margin-top: 14px;
+  align-items: baseline;
+}
+.blank-label {
+  font-weight: bold;
+  color: #2c353d;
+}
+.blank-line {
+  display: inline-block;
+  height: 12px;
+  border-bottom: 1px solid #22262a;
+  vertical-align: baseline;
+}
+</style>
+</head>
+<body>
+<h1>RESIDENTIAL MAINTENANCE REQUEST</h1>
+<h2>Property Details</h2>
+<table class="prop-table"><tbody><tr><td class="lbl-cell">Property Name</td><td class="val-cell">Oakridge Terrace Apartments</td><td class="lbl-cell">Unit Number</td><td class="val-cell">4B</td></tr><tr><td class="lbl-cell">Tenant Name</td><td class="val-cell">Marcus D. Holloway</td><td class="lbl-cell">Lease ID</td><td class="val-cell">OT-2025-0418</td></tr><tr><td class="lbl-cell">Email Address</td><td class="val-cell">m.holloway@oakmail.example</td><td class="lbl-cell">Daytime Phone</td><td class="val-cell">(503) 555-0147</td></tr><tr><td class="lbl-cell">Request Date</td><td class="val-cell">October 14, 2025</td><td class="lbl-cell">Preferred Window</td><td class="val-cell">9:00 AM - 12:00 PM</td></tr></tbody></table>
+<h2>Issue Category</h2>
+<table class="issue-table"><thead><tr><th>Category</th><th class="cb-col">Urgent</th><th class="cb-col">Routine</th></tr></thead><tbody><tr><td>Plumbing and Water Leaks</td><td class="cb-cell"><input type="checkbox" checked></td><td class="cb-cell"><input type="checkbox"></td></tr><tr><td>Electrical and Lighting</td><td class="cb-cell"><input type="checkbox"></td><td class="cb-cell"><input type="checkbox" checked></td></tr><tr><td>Heating, Ventilation, and Cooling</td><td class="cb-cell"><input type="checkbox"></td><td class="cb-cell"><input type="checkbox" checked></td></tr><tr><td>Kitchen Appliances and Fixtures</td><td class="cb-cell"><input type="checkbox"></td><td class="cb-cell"><input type="checkbox" checked></td></tr><tr><td>Doors, Locks, and Windows</td><td class="cb-cell"><input type="checkbox" checked></td><td class="cb-cell"><input type="checkbox"></td></tr><tr><td>Flooring, Walls, and Paint</td><td class="cb-cell"><input type="checkbox"></td><td class="cb-cell"><input type="checkbox" checked></td></tr></tbody></table>
+<h2>Description of problem</h2>
+<p class="desc-box">The cold-water shutoff valve under the kitchen sink has developed a steady drip that fills a small catch tray every four hours, and dampness is beginning to stain the cabinet base. In addition, the balcony deadbolt sticks when turned from the inside and requires alignment so the door latches securely.</p>
+<p class="cb-sentence"><input type="checkbox" checked> I authorize property management and licensed maintenance staff to enter the apartment between 9:00 AM and 5:00 PM if I am not home.</p>
+<div class="blanks-row"><div class="blank-field"><span class="blank-label">Tenant signature:</span> <span class="blank-line" style="width: 240px;"></span></div><div class="blank-field"><span class="blank-label">Date:</span> <span class="blank-line" style="width: 140px;"></span></div></div>
+<div class="blanks-row"><div class="blank-field"><span class="blank-label">Phone:</span> <span class="blank-line" style="width: 180px;"></span></div></div>
+</body>
+</html>

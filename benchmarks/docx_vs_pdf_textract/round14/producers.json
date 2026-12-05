@@ -1,0 +1,12 @@
+{
+ "bank_account_opening": "pymupdf",
+ "conference_registration": "chrome",
+ "employee_timesheet": "pymupdf",
+ "event_catering_order": "pymupdf",
+ "insurance_claim_form": "pymupdf",
+ "medical_history_questionnaire": "chrome",
+ "purchase_requisition": "chrome",
+ "tenant_maintenance_request": "chrome",
+ "vehicle_rental_agreement": "pymupdf",
+ "volunteer_application": "chrome"
+}

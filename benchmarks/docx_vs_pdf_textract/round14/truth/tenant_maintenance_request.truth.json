@@ -1,0 +1,238 @@
+{
+ "document": "tenant_maintenance_request.html",
+ "headings": [
+  {
+   "text": "RESIDENTIAL MAINTENANCE REQUEST",
+   "level": 0
+  },
+  {
+   "text": "Property Details",
+   "level": 1
+  },
+  {
+   "text": "Issue Category",
+   "level": 1
+  },
+  {
+   "text": "Description of problem",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Property Name",
+     "Oakridge Terrace Apartments",
+     "Unit Number",
+     "4B"
+    ],
+    [
+     "Tenant Name",
+     "Marcus D. Holloway",
+     "Lease ID",
+     "OT-2025-0418"
+    ],
+    [
+     "Email Address",
+     "m.holloway@oakmail.example",
+     "Daytime Phone",
+     "(503) 555-0147"
+    ],
+    [
+     "Request Date",
+     "October 14, 2025",
+     "Preferred Window",
+     "9:00 AM - 12:00 PM"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Category",
+     "Urgent",
+     "Routine"
+    ],
+    [
+     "Plumbing and Water Leaks",
+     "",
+     ""
+    ],
+    [
+     "Electrical and Lighting",
+     "",
+     ""
+    ],
+    [
+     "Heating, Ventilation, and Cooling",
+     "",
+     ""
+    ],
+    [
+     "Kitchen Appliances and Fixtures",
+     "",
+     ""
+    ],
+    [
+     "Doors, Locks, and Windows",
+     "",
+     ""
+    ],
+    [
+     "Flooring, Walls, and Paint",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Property Name",
+   "value": "Oakridge Terrace Apartments",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Unit Number",
+   "value": "4B",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Tenant Name",
+   "value": "Marcus D. Holloway",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Lease ID",
+   "value": "OT-2025-0418",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Email Address",
+   "value": "m.holloway@oakmail.example",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Daytime Phone",
+   "value": "(503) 555-0147",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Request Date",
+   "value": "October 14, 2025",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Preferred Window",
+   "value": "9:00 AM - 12:00 PM",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "I authorize property management and licensed maintenance staff to enter the apartment between 9:00 AM and 5:00 PM if I am not home.",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Tenant signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Phone:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

@@ -202,6 +202,9 @@ def _line(seg: _Seg) -> _LineOut:
 
 
 # ----------------------------------------------------------------------------------------------- tables
+FIELD_LINE = re.compile(r"^[A-Z0-9][^:]{0,40}:\s+\S")      # "Label: value" in one LINE
+
+
 def _column_breaks(pg: PdfPage):
     """Text columns: an empty vertical strip (6 pt or wider) that runs through at least 8 rows with text on both sides
     of it, and that no more than 1 in 10 of those rows prints across, is a column gutter; a gap between two words that
@@ -681,6 +684,15 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
             if len(first_segs) == 2 and abs(first_segs[1].x0 - pg.width / 2) <= 0.12 * pg.width and \
                     not any(s.marks or BLANK.search(s.text) for _, ss in block for s in ss) and \
                     all(s.bold for s in first_segs) and not any(s.bold for s in rest_segs):
+                short = False
+            # form fields set in columns ("Legal Name: Rachel Thornton" | "Business Name: Thornton Logistics"): every
+            # LINE is a label with its value; and a group of checkbox options in columns: every LINE follows a box.
+            # Real output has no table for either (round 14: 3 of 3)
+            segs_form = [s for _, ss in block for s in ss if id(s) not in spanning]
+            labelled = sum(bool(FIELD_LINE.match(s.text)) for s in segs_form)
+            boxed = sum(any(0 <= s.x0 - cb.x1 <= 2.0 * s.size and cb.top - 2.0 <= (s.top + s.bottom) / 2 <= cb.bottom + 2.0
+                            for cb in pg.checkboxes) for s in segs_form)
+            if max(labelled, boxed) >= 0.8 * len(segs_form):
                 short = False
             # KPI cards: rows of small labels over rows of large figures (one line 1.3 times the size of another)
             # are not a table in real output

@@ -1,0 +1,292 @@
+{
+ "document": "bank_account_opening.pdf",
+ "headings": [
+  {
+   "text": "Meridian Commercial Bank - Business Account Opening Form",
+   "level": 0
+  },
+  {
+   "text": "1. Applicant Details",
+   "level": 1
+  },
+  {
+   "text": "2. Account Type Selection",
+   "level": 1
+  },
+  {
+   "text": "3. Applicant Identification",
+   "level": 1
+  },
+  {
+   "text": "4. Initial Funding Deposits",
+   "level": 1
+  },
+  {
+   "text": "5. Account Terms and Declarations",
+   "level": 1
+  },
+  {
+   "text": "6. Applicant Authorization",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Minimum daily balance of $2,500.00 waives the monthly account maintenance fee.",
+   "label": null
+  },
+  {
+   "text": "Electronic statements are issued on the first business day of each calendar month.",
+   "label": null
+  },
+  {
+   "text": "Wire transfer and ACH limits are governed by the executed Treasury Services Schedule.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Primary ID Type",
+     "Washington Driver License"
+    ],
+    [
+     "Document Number",
+     "WDL-904-882-117"
+    ],
+    [
+     "Issuing Authority",
+     "WA Dept. of Licensing"
+    ],
+    [
+     "Issue Date",
+     "06/14/2021"
+    ],
+    [
+     "Expiration Date",
+     "04/18/2027"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 1: Schedule of Opening Deposit Transfers",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Source",
+     "Reference",
+     "Amount"
+    ],
+    [
+     "Wire Transfer - Pacific Trust",
+     "WT-20250108-441",
+     "$25,000.00"
+    ],
+    [
+     "Certified Cashier Check",
+     "CHK-884120",
+     "$12,500.00"
+    ],
+    [
+     "ACH Transfer - Operating Reserve",
+     "ACH-9920415",
+     "$8,750.00"
+    ],
+    [
+     "Branch Cash Deposit",
+     "DEP-00419",
+     "$1,250.00"
+    ],
+    [
+     "Total",
+     null,
+     "$47,500.00"
+    ]
+   ],
+   "merges": [
+    [
+     5,
+     0,
+     1,
+     2
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": true,
+   "in_table": false
+  }
+ ],
+ "fields": [
+  {
+   "key": "Legal Name:",
+   "value": "Rachel M. Thornton",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Business Name:",
+   "value": "Thornton Logistics LLC",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Date of Birth:",
+   "value": "04/18/1982",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Tax ID (EIN):",
+   "value": "47-3829104",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Street Address:",
+   "value": "1420 Harborview Blvd, Suite 310",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "City, State, ZIP:",
+   "value": "Tacoma, WA 98402",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Primary Phone:",
+   "value": "(253) 555-0148",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Email Address:",
+   "value": "rachel@thorntonlog.com",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Occupation:",
+   "value": "Managing Director",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Annual Revenue:",
+   "value": "$1,850,000",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Business Checking",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Commercial Savings",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Money Market",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Escrow Account",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Primary ID Type",
+   "value": "Washington Driver License",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Document Number",
+   "value": "WDL-904-882-117",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Issuing Authority",
+   "value": "WA Dept. of Licensing",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Issue Date",
+   "value": "06/14/2021",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Expiration Date",
+   "value": "04/18/2027",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Total",
+   "value": "$47,500.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "I certify that all applicant and beneficial ownership details provided in this form are accurate and complete to the best of my knowledge.",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "I acknowledge receipt of the Commercial Deposit Account Agreement and agree to the fee schedule, dispute procedures, and privacy notice.",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Applicant Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

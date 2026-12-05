@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Harborview Medical Clinic — Patient History Questionnaire</title>
+<style>
+@page {
+  size: letter;
+  margin: 0.55in 0.6in;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.4;
+  color: #1f2b2c;
+  margin: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+h1 {
+  font-size: 15pt;
+  background-color: #0d6b6e;
+  color: #ffffff;
+  margin: 0 0 14px 0;
+  padding: 10px 14px;
+}
+h2 {
+  font-size: 11pt;
+  color: #0d6b6e;
+  margin: 14px 0 7px 0;
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid #96c7c8;
+}
+.page-break {
+  page-break-before: always;
+  break-before: page;
+}
+.kv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 24px;
+  row-gap: 6px;
+  margin-bottom: 10px;
+}
+.kv-label {
+  font-weight: bold;
+  color: #0d6b6e;
+}
+.table-caption {
+  font-size: 8.8pt;
+  color: #425a5b;
+  margin: 2px 0 5px 0;
+}
+table.med-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.2pt;
+  margin-bottom: 10px;
+}
+table.med-table th,
+table.med-table td {
+  border: 1px solid #a6cbcc;
+  padding: 6px 8px;
+  text-align: left;
+}
+table.med-table th {
+  background-color: #e6f4f4;
+  color: #0b5659;
+  font-weight: bold;
+}
+table.med-table th.yn-col,
+table.med-table td.cb-cell {
+  text-align: center;
+  width: 58px;
+}
+table.med-table td.cb-cell input[type="checkbox"] {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  vertical-align: middle;
+}
+.cb-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 16px;
+  row-gap: 7px;
+  margin: 8px 0 14px 0;
+}
+.cb-item input[type="checkbox"] {
+  width: 13px;
+  height: 13px;
+  vertical-align: middle;
+  margin: 0 5px 1px 0;
+}
+p.cb-sentence {
+  margin: 8px 0;
+}
+p.cb-sentence input[type="checkbox"] {
+  width: 13px;
+  height: 13px;
+  vertical-align: middle;
+  margin: 0 6px 2px 0;
+}
+.blanks-row {
+  display: flex;
+  gap: 32px;
+  margin-top: 22px;
+  align-items: baseline;
+}
+.blank-label {
+  font-weight: bold;
+  color: #0d6b6e;
+}
+.blank-line {
+  display: inline-block;
+  height: 12px;
+  border-bottom: 1px solid #1f2b2c;
+  vertical-align: baseline;
+}
+</style>
+</head>
+<body>
+<h1>Harborview Medical Clinic — Patient History Questionnaire</h1>
+<h2>Patient Information</h2>
+<div class="kv-grid"><div class="kv-item"><span class="kv-label">Patient Name:</span> <span class="kv-value">Priya N. Subramanian</span></div><div class="kv-item"><span class="kv-label">Date of Birth:</span> <span class="kv-value">March 18, 1984</span></div><div class="kv-item"><span class="kv-label">Patient ID:</span> <span class="kv-value">HMC-773920</span></div><div class="kv-item"><span class="kv-label">Phone Number:</span> <span class="kv-value">(617) 555-0193</span></div><div class="kv-item"><span class="kv-label">Primary Physician:</span> <span class="kv-value">Dr. Samuel T. Lindholm</span></div><div class="kv-item"><span class="kv-label">Visit Date:</span> <span class="kv-value">October 22, 2025</span></div><div class="kv-item"><span class="kv-label">Insurance Plan:</span> <span class="kv-value">Harborview Health Select</span></div><div class="kv-item"><span class="kv-label">Member ID:</span> <span class="kv-value">HV-90841255</span></div></div>
+<h2>Medical History</h2>
+<table class="med-table"><thead><tr><th>Question</th><th class="yn-col">Yes</th><th class="yn-col">No</th></tr></thead><tbody><tr><td>Have you been diagnosed with high blood pressure or hypertension?</td><td class="cb-cell"><input type="checkbox"></td><td class="cb-cell"><input type="checkbox" checked></td></tr><tr><td>Have you ever been diagnosed with diabetes or elevated blood sugar?</td><td class="cb-cell"><input type="checkbox"></td><td class="cb-cell"><input type="checkbox" checked></td></tr><tr><td>Do you have a history of asthma, bronchitis, or chronic lung disease?</td><td class="cb-cell"><input type="checkbox" checked></td><td class="cb-cell"><input type="checkbox"></td></tr><tr><td>Have you had any surgeries or hospital admissions in the past five years?</td><td class="cb-cell"><input type="checkbox" checked></td><td class="cb-cell"><input type="checkbox"></td></tr><tr><td>Are you currently taking any prescription medications on a daily basis?</td><td class="cb-cell"><input type="checkbox" checked></td><td class="cb-cell"><input type="checkbox"></td></tr><tr><td>Do you have a family history of heart disease or stroke before age 60?</td><td class="cb-cell"><input type="checkbox"></td><td class="cb-cell"><input type="checkbox" checked></td></tr><tr><td>Have you experienced unexplained weight loss or persistent fever recently?</td><td class="cb-cell"><input type="checkbox"></td><td class="cb-cell"><input type="checkbox" checked></td></tr><tr><td>Do you currently use tobacco or nicotine products?</td><td class="cb-cell"><input type="checkbox"></td><td class="cb-cell"><input type="checkbox" checked></td></tr></tbody></table>
+<div class="page-break"></div>
+<h2>Current symptoms</h2>
+<div class="cb-grid-3"><div class="cb-item"><input type="checkbox" checked> Fatigue</div><div class="cb-item"><input type="checkbox"> Shortness of breath</div><div class="cb-item"><input type="checkbox" checked> Persistent cough</div><div class="cb-item"><input type="checkbox"> Chest discomfort</div><div class="cb-item"><input type="checkbox" checked> Frequent headaches</div><div class="cb-item"><input type="checkbox"> Dizziness or vertigo</div><div class="cb-item"><input type="checkbox"> Joint stiffness</div><div class="cb-item"><input type="checkbox"> Skin rash or itching</div><div class="cb-item"><input type="checkbox"> Sleep disturbance</div></div>
+<h2>Known Allergies</h2>
+<p class="table-caption">Table 1: Documented Drug, Food, and Environmental Allergies</p>
+<table class="med-table"><thead><tr><th>Allergen</th><th>Reaction</th><th>Severity</th></tr></thead><tbody><tr><td>Penicillin</td><td>Hives and facial swelling</td><td>Severe</td></tr><tr><td>Sulfonamides</td><td>Widespread skin rash</td><td>Moderate</td></tr><tr><td>Walnuts</td><td>Throat tightness and itching</td><td>Severe</td></tr><tr><td>Dust mites</td><td>Nasal congestion and sneezing</td><td>Mild</td></tr></tbody></table>
+<h2>Patient Consent</h2>
+<p class="cb-sentence"><input type="checkbox" checked> I confirm that the medical history, symptom details, and allergies listed above are accurate and complete to the best of my knowledge.</p>
+<p class="cb-sentence"><input type="checkbox" checked> I consent to Harborview Medical Clinic storing this questionnaire in my medical record for clinical evaluation and care coordination.</p>
+<div class="blanks-row"><div class="blank-field"><span class="blank-label">Patient Signature:</span> <span class="blank-line" style="width: 240px;"></span></div><div class="blank-field"><span class="blank-label">Date:</span> <span class="blank-line" style="width: 150px;"></span></div></div>
+</body>
+</html>

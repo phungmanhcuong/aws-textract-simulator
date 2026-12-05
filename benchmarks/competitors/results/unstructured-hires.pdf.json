@@ -2,155 +2,2035 @@
  "tool": "unstructured-hires",
  "kind": "pdf",
  "documents": {
+  "round1/bank_statement": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.49676025917926564,
+    "tables_found": 0.5,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.6666666666666666,
+    "heading_precision": 0.6666666666666666,
+    "list_recall": null
+   },
+   "seconds": 45.401
+  },
+  "round1/insurance_claim": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.5507246376811594,
+    "tables_found": 0.6666666666666666,
+    "table_shape": 0.3333333333333333,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.8333333333333334,
+    "heading_precision": 0.8333333333333334,
+    "list_recall": null
+   },
+   "seconds": 7.163
+  },
+  "round1/lab_report": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.5535714285714286,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 0.6666666666666666,
+    "heading_precision": 0.6666666666666666,
+    "list_recall": 1.0
+   },
+   "seconds": 4.24
+  },
+  "round1/medical_intake": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.6111111111111112,
+    "tables_found": 0.6666666666666666,
+    "table_shape": 0.3333333333333333,
+    "merge_recall": null,
+    "header_rows": 0.3333333333333333,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 6.761
+  },
+  "round1/policy_excerpt": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.8666666666666667,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.7,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 8.1
+  },
+  "round1/product_spec": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.75,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.8333333333333334,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 4.191
+  },
+  "round1/project_status": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.8888888888888888,
+    "tables_found": 1.0,
+    "table_shape": 0.3333333333333333,
+    "merge_recall": 1.0,
+    "header_rows": 0.3333333333333333,
+    "heading_recall": 0.7142857142857143,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 7.78
+  },
+  "round1/purchase_order": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.6870229007633588,
+    "tables_found": 0.25,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.5,
+    "heading_precision": 0.3333333333333333,
+    "list_recall": 1.0
+   },
+   "seconds": 4.718
+  },
+  "round1/shipping_manifest": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.8877146631439894,
+    "tables_found": 0.5,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 13.604
+  },
+  "round1/travel_itinerary": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.7407407407407407,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.625,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 4.663
+  },
+  "round2/course_transcript": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.470873786407767,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.6666666666666666,
+    "heading_recall": 1.0,
+    "heading_precision": 0.6,
+    "list_recall": null
+   },
+   "seconds": 9.574
+  },
+  "round2/employee_timesheet": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.5317919075144508,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.5,
+    "header_rows": 0.6666666666666666,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 5.91
+  },
+  "round2/event_registration": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.5454545454545454,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 7.801
+  },
+  "round2/incident_report": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.7945205479452054,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 8.534
+  },
+  "round2/lease_summary": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.7469879518072289,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.3333333333333333,
+    "heading_recall": 0.8888888888888888,
+    "heading_precision": 0.7272727272727273,
+    "list_recall": 1.0
+   },
+   "seconds": 10.779
+  },
+  "round2/maintenance_checklist": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.5396825396825397,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 7.827
+  },
+  "round2/meeting_agenda": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.975609756097561,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 5.913
+  },
+  "round2/product_catalog": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.7457627118644068,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 1.0,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 7.244
+  },
+  "round2/sales_report": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.3103448275862069,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 1.0,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 9.519
+  },
+  "round2/supplier_onboarding": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.8155339805825242,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.25,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 9.597
+  },
+  "round3/board_resolution": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.36363636363636365,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 0.75
+   },
+   "seconds": 6.597
+  },
+  "round3/price_quotation": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.27956989247311825,
+    "tables_found": 0.5,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.8,
+    "list_recall": 1.0
+   },
+   "seconds": 6.554
+  },
+  "round3/quarterly_budget": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.9310344827586207,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": 1.0,
+    "header_rows": 1.0,
+    "heading_recall": 0.8571428571428571,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 6.572
+  },
+  "round3/rental_application": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.6888888888888889,
+    "tables_found": 0.6666666666666666,
+    "table_shape": 0.6666666666666666,
+    "merge_recall": null,
+    "header_rows": 0.6666666666666666,
+    "heading_recall": 1.0,
+    "heading_precision": 0.75,
+    "list_recall": 1.0
+   },
+   "seconds": 7.109
+  },
+  "round3/research_brief": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.8115942028985508,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 0.875,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 6.701
+  },
+  "round3/safety_audit": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.8535031847133758,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.9,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 14.17
+  },
+  "round3/training_attendance": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.10238907849829351,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 8.786
+  },
+  "round3/utility_bill": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.8878048780487805,
+    "tables_found": 1.0,
+    "table_shape": 0.3333333333333333,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.8333333333333334,
+    "list_recall": null
+   },
+   "seconds": 7.819
+  },
+  "round3/vehicle_inspection": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.5950413223140496,
+    "tables_found": 0.6666666666666666,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.6666666666666666,
+    "heading_recall": 1.0,
+    "heading_precision": 0.8,
+    "list_recall": null
+   },
+   "seconds": 8.724
+  },
+  "round3/warranty_registration": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.9705882352941176,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 3.909
+  },
+  "round4/bank_statement": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.703030303030303,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.75,
+    "list_recall": null
+   },
+   "seconds": 9.373
+  },
+  "round4/clinic_intake": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.8705882352941177,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.8333333333333334,
+    "list_recall": null
+   },
+   "seconds": 7.651
+  },
+  "round4/employee_timesheet": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.32558139534883723,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": 0.0,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 0.8,
+    "list_recall": null
+   },
+   "seconds": 3.393
+  },
+  "round4/event_agenda": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.875,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 7.372
+  },
+  "round4/freight_invoice": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.599250936329588,
+    "tables_found": 0.6666666666666666,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.3333333333333333,
+    "heading_recall": 1.0,
+    "heading_precision": 0.5,
+    "list_recall": null
+   },
+   "seconds": 7.248
+  },
+  "round4/packing_list": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.29411764705882354,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 3.376
+  },
+  "round4/policy_handbook": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.22727272727272727,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 0.3333333333333333
+   },
+   "seconds": 9.723
+  },
+  "round4/project_status": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.9523809523809523,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 6.968
+  },
+  "round4/sales_report": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.7904191616766467,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 7.162
+  },
+  "round4/vendor_onboarding": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.7777777777777778,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.8571428571428571,
+    "list_recall": null
+   },
+   "seconds": 6.899
+  },
+  "round5/board_minutes": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.7272727272727273,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 8.365
+  },
+  "round5/course_syllabus": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.9180327868852459,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 0.7777777777777778,
+    "list_recall": 1.0
+   },
+   "seconds": 8.183
+  },
+  "round5/hotel_folio": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.5989304812834224,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.75,
+    "heading_recall": 1.0,
+    "heading_precision": 0.8,
+    "list_recall": null
+   },
+   "seconds": 6.989
+  },
+  "round5/insurance_claim": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.7551020408163265,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 7.429
+  },
+  "round5/it_access_request": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.4810126582278481,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 7.144
+  },
+  "round5/lab_results": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.7746478873239436,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.75,
+    "list_recall": 1.0
+   },
+   "seconds": 5.587
+  },
+  "round5/loan_amortization": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.944206008583691,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 11.015
+  },
+  "round5/maintenance_log": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.9555555555555556,
+    "tables_found": 1.0,
+    "table_shape": 0.3333333333333333,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 9.791
+  },
+  "round5/product_catalog": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.7946428571428571,
+    "tables_found": 1.0,
+    "table_shape": 0.25,
+    "merge_recall": 0.5384615384615384,
+    "header_rows": 0.75,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 12.601
+  },
+  "round5/survey_results": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.7321428571428571,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.9,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 7.826
+  },
+  "round6/annual_letter": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": null,
+    "tables_found": null,
+    "table_shape": null,
+    "merge_recall": null,
+    "header_rows": null,
+    "heading_recall": 1.0,
+    "heading_precision": 0.9,
+    "list_recall": null
+   },
+   "seconds": 7.986
+  },
+  "round6/audit_findings": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 0.76,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 7.788
+  },
+  "round6/clinical_trial_summary": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 0.8809523809523809,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": 0.5,
+    "header_rows": 0.5,
+    "heading_recall": 0.875,
+    "heading_precision": 0.875,
+    "list_recall": null
+   },
+   "seconds": 11.907
+  },
+  "round6/delivery_note": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 0.72,
+    "tables_found": 0.6666666666666666,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.6666666666666666,
+    "heading_recall": 1.0,
+    "heading_precision": 0.5,
+    "list_recall": null
+   },
+   "seconds": 3.676
+  },
+  "round6/expense_report": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 0.9306930693069307,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 4.004
+  },
+  "round6/policy_renewal": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 0.9767441860465116,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": 0.0,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 6.741
+  },
+  "round6/price_list": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 0.5833333333333334,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.3333333333333333,
+    "list_recall": null
+   },
+   "seconds": 10.775
+  },
+  "round6/purchase_requisition": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 0.2,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.75,
+    "list_recall": null
+   },
+   "seconds": 4.501
+  },
+  "round6/tender_notice": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 0.9166666666666666,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 6.686
+  },
+  "round6/warehouse_report": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 0.9226006191950464,
+    "tables_found": 0.5,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 11.576
+  },
+  "round7/compliance_checklist": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.881578947368421,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 12.619
+  },
+  "round7/employee_handbook_excerpt": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.41379310344827586,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.4666666666666667,
+    "list_recall": 1.0
+   },
+   "seconds": 9.302
+  },
+  "round7/fleet_dashboard": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.8872180451127819,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 4.811
+  },
+  "round7/incident_log": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.921875,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.8,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 8.133
+  },
+  "round7/menu_card": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.2127659574468085,
+    "tables_found": 0.3333333333333333,
+    "table_shape": 0.3333333333333333,
+    "merge_recall": null,
+    "header_rows": 0.3333333333333333,
+    "heading_recall": 1.0,
+    "heading_precision": 0.4444444444444444,
+    "list_recall": null
+   },
+   "seconds": 4.36
+  },
+  "round7/order_confirmation": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.7727272727272727,
+    "tables_found": 0.5,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.8,
+    "list_recall": null
+   },
+   "seconds": 6.843
+  },
+  "round7/research_poster_summary": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.927536231884058,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 12.467
+  },
+  "round7/shipping_label_sheet": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.7586206896551724,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.5,
+    "list_recall": null
+   },
+   "seconds": 4.353
+  },
+  "round7/training_certificate_register": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.8683473389355743,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 9.572
+  },
+  "round7/utility_statement": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.9722222222222222,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 0.625,
+    "list_recall": 1.0
+   },
+   "seconds": 6.291
+  },
+  "round8/catering_order": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": 0.0,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.5,
+    "list_recall": 1.0
+   },
+   "seconds": 3.837
+  },
+  "round8/it_change_request": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.9152542372881356,
+    "tables_found": 1.0,
+    "table_shape": 0.3333333333333333,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 8.269
+  },
+  "round8/lease_renewal_notice": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.8461538461538461,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.6666666666666666,
+    "list_recall": null
+   },
+   "seconds": 5.663
+  },
+  "round8/meeting_agenda": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.5555555555555556,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.6666666666666666,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 3.427
+  },
+  "round8/project_charter": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.6,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 0.8333333333333334
+   },
+   "seconds": 12.34
+  },
+  "round8/quarterly_kpi_report": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.9617486338797814,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": 1.0,
+    "header_rows": 1.0,
+    "heading_recall": 0.75,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 6.94
+  },
+  "round8/student_progress_report": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.9147286821705426,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 0.875,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 6.602
+  },
+  "round8/travel_expense_claim": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.882051282051282,
+    "tables_found": 0.6666666666666666,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.6666666666666666,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 7.741
+  },
+  "round8/vendor_scorecard": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.9620253164556962,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": 0.0,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 7.041
+  },
+  "round8/warranty_claim_form": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.7164179104477612,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 6.224
+  },
+  "round9/bank_reconciliation": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.9484536082474226,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 9.764
+  },
+  "round9/conference_schedule": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.8,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": 1.0,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 7.569
+  },
+  "round9/donor_acknowledgement": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.5,
+    "list_recall": null
+   },
+   "seconds": 3.385
+  },
+  "round9/inspection_report": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.375,
+    "tables_found": 0.5,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 7.966
+  },
+  "round9/insurance_quote": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.9655172413793104,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 5.978
+  },
+  "round9/job_posting": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.9444444444444444,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.875,
+    "list_recall": 1.0
+   },
+   "seconds": 9.924
+  },
+  "round9/lab_equipment_inventory": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.8407871198568873,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.6666666666666666,
+    "list_recall": null
+   },
+   "seconds": 12.986
+  },
+  "round9/purchase_order_form": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.9230769230769231,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.75,
+    "list_recall": 1.0
+   },
+   "seconds": 6.997
+  },
+  "round9/school_newsletter": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.45714285714285713,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.8571428571428571,
+    "list_recall": 0.8333333333333334
+   },
+   "seconds": 8.03
+  },
+  "round9/sprint_review": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.9333333333333333,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 0.75,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 6.769
+  },
+  "round10/account_statement_letter": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.6086956521739131,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.5,
+    "list_recall": null
+   },
+   "seconds": 6.81
+  },
+  "round10/exam_timetable": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.9222222222222223,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.6666666666666666,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 9.367
+  },
+  "round10/grant_budget": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.8412698412698413,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.8333333333333334,
+    "list_recall": 1.0
+   },
+   "seconds": 7.043
+  },
+  "round10/house_rules_notice": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": null,
+    "tables_found": null,
+    "table_shape": null,
+    "merge_recall": null,
+    "header_rows": null,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 3.278
+  },
+  "round10/maintenance_request": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": null,
+    "table_shape": null,
+    "merge_recall": null,
+    "header_rows": null,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 3.059
+  },
+  "round10/payroll_summary": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.4112903225806452,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 1.0,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 7.169
+  },
+  "round10/product_datasheet": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.8351648351648352,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 0.8571428571428571,
+    "list_recall": 1.0
+   },
+   "seconds": 6.829
+  },
+  "round10/supplier_comparison": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.5135135135135135,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 5.779
+  },
+  "round10/visitor_log": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.8016877637130801,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 8.935
+  },
+  "round10/volunteer_signup": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.9662921348314607,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 3.922
+  },
+  "round11/annual_general_meeting_notice": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.6,
+    "list_recall": 1.0
+   },
+   "seconds": 6.829
+  },
+  "round11/board_report_kpis": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.15151515151515152,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 0.2
+   },
+   "seconds": 6.087
+  },
+  "round11/clinic_price_list": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.7307692307692307,
+    "tables_found": 1.0,
+    "table_shape": 0.25,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 9.513
+  },
+  "round11/course_registration_form": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.39344262295081966,
+    "tables_found": 0.5,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 3.906
+  },
+  "round11/equipment_rental_agreement": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.5176470588235295,
+    "tables_found": 0.3333333333333333,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.5,
+    "list_recall": 1.0
+   },
+   "seconds": 7.148
+  },
+  "round11/inventory_count_sheet": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.954248366013072,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.6666666666666666,
+    "list_recall": 1.0
+   },
+   "seconds": 4.373
+  },
+  "round11/quarterly_tax_summary": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.7692307692307693,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 8.703
+  },
+  "round11/safety_data_sheet_excerpt": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.9230769230769231,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 0.875,
+    "heading_precision": 0.7777777777777778,
+    "list_recall": 1.0
+   },
+   "seconds": 7.669
+  },
+  "round11/sales_commission_report": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.9482071713147411,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.5,
+    "list_recall": null
+   },
+   "seconds": 8.788
+  },
+  "round11/tenant_newsletter": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": null,
+    "tables_found": null,
+    "table_shape": null,
+    "merge_recall": null,
+    "header_rows": null,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 7.598
+  },
   "round12/annual_leave_summary-pages": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 3.863
+   "measures": {
+    "cell_f1": 0.9696969696969697,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 6.856
   },
   "round12/annual_leave_summary-word": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.182
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 6.451
   },
   "round12/event_registration": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.085
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.75,
+    "list_recall": null
+   },
+   "seconds": 3.64
   },
   "round12/freight_quote": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.084
+   "measures": {
+    "cell_f1": 0.7555555555555555,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 0.8,
+    "list_recall": 1.0
+   },
+   "seconds": 3.891
   },
   "round12/hosting_invoice": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.146
+   "measures": {
+    "cell_f1": 0.7580645161290323,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.6666666666666666,
+    "heading_recall": 1.0,
+    "heading_precision": 0.8,
+    "list_recall": null
+   },
+   "seconds": 6.64
   },
   "round12/incident_report_form": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.06
+   "measures": {
+    "cell_f1": 0.9019607843137255,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 5.707
   },
   "round12/invoice_dispute_letter-pages": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.055
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 3.361
   },
   "round12/invoice_dispute_letter-word": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.051
+   "measures": {
+    "cell_f1": 0.7058823529411765,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 3.294
   },
   "round12/member_renewal_form": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.105
+   "measures": {
+    "cell_f1": 0.9333333333333333,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 3.858
   },
   "round12/monthly_budget_report": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.133
+   "measures": {
+    "cell_f1": 0.8229665071770335,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.3333333333333333,
+    "list_recall": null
+   },
+   "seconds": 7.27
   },
   "round12/new_hire_checklist-pages": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.09
+   "measures": {
+    "cell_f1": 0.7868852459016393,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.75,
+    "list_recall": 1.0
+   },
+   "seconds": 6.323
   },
   "round12/new_hire_checklist-word": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.07
+   "measures": {
+    "cell_f1": 0.6976744186046512,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.75,
+    "list_recall": 1.0
+   },
+   "seconds": 6.234
   },
   "round12/office_move_plan-pages": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.109
+   "measures": {
+    "cell_f1": 0.9047619047619048,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": 1.0,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 6.84
   },
   "round12/office_move_plan-word": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.088
+   "measures": {
+    "cell_f1": 0.7532467532467533,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 6.839
   },
   "round12/policy_acknowledgement": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.046
+   "measures": {
+    "cell_f1": 0.2857142857142857,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 3.274
   },
   "round12/product_roadmap": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.13
+   "measures": {
+    "cell_f1": 0.7733333333333333,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 4.88
   },
   "round12/quarterly_newsletter": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.253
+   "measures": {
+    "cell_f1": 0.8717948717948718,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 8.168
   },
   "round12/service_level_report-pages": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.107
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 0.8333333333333334,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 6.648
   },
   "round12/service_level_report-word": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.09
+   "measures": {
+    "cell_f1": 0.16666666666666666,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.8333333333333334,
+    "heading_precision": 1.0,
+    "list_recall": 0.8333333333333334
+   },
+   "seconds": 6.458
   },
   "round12/site_visit_report": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.104
+   "measures": {
+    "cell_f1": 0.4864864864864865,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.8571428571428571,
+    "list_recall": 1.0
+   },
+   "seconds": 7.106
   },
   "round12/stock_take_variance": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.143
+   "measures": {
+    "cell_f1": 0.8535031847133758,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 7.253
   },
   "round12/tax_invoice": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.068
+   "measures": {
+    "cell_f1": 0.6666666666666666,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 3.674
   },
   "round12/training_plan": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.091
+   "measures": {
+    "cell_f1": 0.9555555555555556,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 0.875,
+    "list_recall": 1.0
+   },
+   "seconds": 6.36
   },
   "round12/vendor_contact_sheet": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.133
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.5,
+    "list_recall": null
+   },
+   "seconds": 3.314
   },
   "round12/warehouse_safety_audit": {
    "round": "round12",
-   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
-   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
-   "seconds": 0.224
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.8181818181818182,
+    "list_recall": 1.0
+   },
+   "seconds": 9.917
+  },
+  "round13/customer_feedback_survey": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 0.4,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 0.8,
+    "heading_precision": 0.8,
+    "list_recall": null
+   },
+   "seconds": 3.58
+  },
+  "round13/equipment_loan_agreement": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 0.7450980392156863,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 0.8333333333333334,
+    "heading_precision": 0.7142857142857143,
+    "list_recall": 1.0
+   },
+   "seconds": 6.066
+  },
+  "round13/expense_reimbursement": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 0.9545454545454546,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": 0.0,
+    "header_rows": 1.0,
+    "heading_recall": 0.8,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 3.994
+  },
+  "round13/job_application": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 0.8604651162790697,
+    "tables_found": 1.0,
+    "table_shape": 0.3333333333333333,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 6.117
+  },
+  "round13/lab_test_requisition": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 0.64,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 3.467
+  },
+  "round13/loan_application": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 0.8,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 0.75,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 6.05
+  },
+  "round13/patient_registration": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 0.7540983606557377,
+    "tables_found": 1.0,
+    "table_shape": 0.3333333333333333,
+    "merge_recall": null,
+    "header_rows": 0.3333333333333333,
+    "heading_recall": 0.3333333333333333,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 6.961
+  },
+  "round13/shipping_bill_of_lading": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 0.7352941176470589,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 0.7777777777777778,
+    "list_recall": 1.0
+   },
+   "seconds": 3.316
+  },
+  "round13/utility_service_request": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 0.8536585365853658,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 3.795
+  },
+  "round13/vendor_onboarding_form": {
+   "round": "round13",
+   "measures": {
+    "cell_f1": 0.9090909090909091,
+    "tables_found": 1.0,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.6666666666666666,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 3.356
   }
  }
 }

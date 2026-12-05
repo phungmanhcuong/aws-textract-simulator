@@ -1,0 +1,320 @@
+{
+ "document": "conference_registration.html",
+ "headings": [
+  {
+   "text": "Northstar Cloud & Systems Summit 2026 — Registration Form",
+   "level": 0
+  },
+  {
+   "text": "Attendee Details",
+   "level": 1
+  },
+  {
+   "text": "Ticket Type",
+   "level": 1
+  },
+  {
+   "text": "Session Selection",
+   "level": 1
+  },
+  {
+   "text": "Dietary Needs",
+   "level": 1
+  },
+  {
+   "text": "Fee Summary",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": "Table 1: Day 1 Technical Sessions",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Session",
+     "Track",
+     "Time",
+     "Attend"
+    ],
+    [
+     "Distributed Storage Internals",
+     "Infrastructure",
+     "09:00 - 10:00",
+     ""
+    ],
+    [
+     "Zero-Trust Service Mesh Design",
+     "Security",
+     "10:15 - 11:15",
+     ""
+    ],
+    [
+     "High-Cardinality Observability",
+     "Operations",
+     "11:30 - 12:30",
+     ""
+    ],
+    [
+     "Deterministic Simulation Testing",
+     "Reliability",
+     "13:30 - 14:30",
+     ""
+    ],
+    [
+     "Multi-Region Failover Drills",
+     "Infrastructure",
+     "14:45 - 15:45",
+     ""
+    ],
+    [
+     "FinOps for Serverless Workloads",
+     "Architecture",
+     "16:00 - 17:00",
+     ""
+    ],
+    [
+     "Supply Chain Attestation in CI",
+     "Security",
+     "17:15 - 18:00",
+     ""
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Registration",
+     "$850.00"
+    ],
+    [
+     "Workshop add-on",
+     "$225.00"
+    ],
+    [
+     "Discount",
+     "-$100.00"
+    ],
+    [
+     "Total due",
+     "$975.00"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Full Name:",
+   "value": "Elena M. Kovacs",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Job Title:",
+   "value": "Principal Systems Engineer",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Organization:",
+   "value": "Helios Telemetry Corp.",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Work Email:",
+   "value": "e.kovacs@heliostelemetry.example",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Phone:",
+   "value": "(206) 555-0184",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Badge ID:",
+   "value": "NS26-4419",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Full Conference",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Single Day",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Workshop Only",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Student Pass",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "No dietary restrictions",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Vegetarian",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Vegan",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Gluten-free",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Nut allergy",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Registration",
+   "value": "$850.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Workshop add-on",
+   "value": "$225.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Discount",
+   "value": "-$100.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Total due",
+   "value": "$975.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Attendee Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

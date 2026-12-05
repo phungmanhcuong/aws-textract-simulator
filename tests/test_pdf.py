@@ -35,10 +35,13 @@ IDS = [f"{p.parent.parent.name}/{n}" for n, p, _ in DOCS]
 # reads a page differently from the document (round 6: a KPI box grid, a delivery note; round 7: a menu without
 # tables, KPI cards as one key/value block) the simulator follows the document; multi-column pages under a full-width
 # title (rounds 9, 10, 12) it still misreads. Round 12 is the held-out round, measured with the code frozen before it.
-# Re-measured after round 13 joined the set (10 form documents, where table titles agree on 50%): table titles 70.4%
-# (71.8% on the 145 earlier PDFs), table shape 87.8%, cell text 95.5%.
-MIN = {"words": 0.98, "lines": 0.97, "layout": 0.89, "table_shape": 0.87, "table_type": 0.93, "table_title": 0.70,
-       "table_footer": 0.88, "cell_text": 0.95, "cell_entities": 0.94, "selection": 1.0,
+# The floors are measured on a fixed set, the 145 PDFs of the fixtures and rounds 1-12, so that only a code change
+# can move them; later rounds (form documents, new formats) are checked for well-formed output here and scored in the
+# benchmark. Table titles were 72.2% until four table fixes found one more table (71.8%); the same fixes raised table
+# shape from 87.0% to 88.4% and cell text from 93.8% to 95.9%.
+FLOOR_ROUNDS = {f"round{n}" for n in range(1, 13)}
+MIN = {"words": 0.98, "lines": 0.97, "layout": 0.90, "table_shape": 0.88, "table_type": 0.93, "table_title": 0.71,
+       "table_footer": 0.88, "cell_text": 0.95, "cell_entities": 0.95, "selection": 1.0,
        "word_box_iou75": 0.98, "line_box_iou75": 0.99, "cell_box_iou75": 0.97, "layout_box_iou75": 0.95,
        "checkbox_box_iou75": 0.99}
 
@@ -52,16 +55,19 @@ def test_pdf_well_formed_with_real_field_order(doc, mode, field_orders):
 
 @pytest.fixture(scope="module")
 def totals():
-    tot, ok = collections.Counter(), 0
+    tot, ok, n = collections.Counter(), 0, 0
     for name, pdf, real_dir in DOCS:
+        if pdf.parent.parent.parent == BENCH and pdf.parent.parent.name not in FLOOR_ROUNDS:
+            continue
+        n += 1
         counts, _ = agreement(analyze_document(pdf, response="sync"), _pages(real_dir, name))
         ok += counts.pop("pages_ok")
         tot.update(counts)
-    return tot, ok
+    return tot, ok, n
 
 
 def test_pdf_page_count_matches_real(totals):
-    assert totals[1] == len(DOCS)
+    assert totals[1] == totals[2] == 145
 
 
 @pytest.mark.parametrize("metric", sorted(MIN))

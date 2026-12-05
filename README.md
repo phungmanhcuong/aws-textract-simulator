@@ -145,6 +145,7 @@ Against ground truth that neither side produced ([benchmark](docs/benchmark.md),
 | [How it works](docs/how-it-works.md) | Read, lay out, emit; the layout of the code |
 | [Accuracy](docs/accuracy.md) | Agreement with real Textract: text, structure, boxes |
 | [Benchmark](docs/benchmark.md) | Simulator vs real Textract against ground truth, method and results |
+| [Comparison](docs/comparison.md) | 14 other open-source parsers on the same documents, and what was learned from them |
 | [Real Textract findings](docs/real-textract-findings.md) | What real Textract returns, with the count of cases behind each rule |
 | [Limits](docs/limits.md) | What is not simulated or only approximate |
 | [Adding a format](docs/adding-a-format.md) | The simulator function, the registry, validation steps |

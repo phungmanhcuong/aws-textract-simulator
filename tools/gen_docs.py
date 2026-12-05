@@ -42,7 +42,9 @@ def measure() -> dict:
 
     sets = {"docx": [(p.stem, p, FIX / "docx" / "real" / "sync") for p in sorted((FIX / "docx" / "documents").glob("*.docx"))],
             "pdf": [(p.stem, p, FIX / "docx" / "real" / "sync") for p in sorted((FIX / "docx" / "pdf").glob("*.pdf"))]}
-    for rd in sorted(BENCH.glob("round*")):
+    for rd in sorted(BENCH.glob("round*"), key=lambda p: int(p.name[5:])):
+        if int(rd.name[5:]) > 12:       # the fixed set the floors in tests/test_pdf.py are measured on
+            continue
         sets["pdf"] += [(p.stem, p, rd / "real") for p in sorted((rd / "pdf").glob("*.pdf"))
                         if (rd / "real" / f"{p.stem}.p1.json").exists()]
     out = {}
@@ -183,11 +185,14 @@ def comparison_md(d: dict) -> str:
              "- **Verdict:** ▲ the tool is clearly better than the simulator, ▼ the simulator is clearly better (the whole",
              "  bootstrap 95% interval over documents is on one side); no mark means no clear difference.",
              "- **Failures count:** a document a tool fails on scores 0 for that tool.",
+             "- **The simulator's column is the current code**, after the four fixes this comparison led to (listed at the",
+             "  end). Before them it scored 95.0% on cell texts and 92.0% on table shapes for the PDFs of round 12, which",
+             "  was then a round it had not seen. The other tools never saw any of the documents.",
              "- Run it: `python benchmarks/competitors/run.py TOOL` and `python benchmarks/competitors/summary.py --write`.",
              ""]
     for kind, title in (("pdf", "PDF"), ("docx", "`.docx`")):
         tools = d.get(kind) or {}
-        for label, head in ((held, "held-out documents"), (dev, "development documents")):
+        for label, head in ((held, "round 12"), (dev, "rounds 1 to 11")):
             names = [n for n in tools if tools[n]["sets"][label]["documents"]]
             if not names:
                 continue

@@ -1,0 +1,368 @@
+{
+ "document": "volunteer_application.html",
+ "headings": [
+  {
+   "text": "Meadowbrook Public Library — Volunteer Application",
+   "level": 0
+  },
+  {
+   "text": "Personal Details",
+   "level": 1
+  },
+  {
+   "text": "Weekly Availability",
+   "level": 1
+  },
+  {
+   "text": "Volunteer Skills",
+   "level": 1
+  },
+  {
+   "text": "Emergency Contact",
+   "level": 1
+  },
+  {
+   "text": "Volunteer Terms",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Volunteers agree to complete a two-hour library orientation prior to their first shift.",
+   "label": "1."
+  },
+  {
+   "text": "Schedule changes or absences must be reported to the coordinator at least 24 hours ahead.",
+   "label": "2."
+  },
+  {
+   "text": "All patron records and borrowing histories remain confidential and may not be disclosed.",
+   "label": "3."
+  },
+  {
+   "text": "Volunteers represent Meadowbrook Public Library and uphold a welcoming environment.",
+   "label": "4."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Day",
+     "Morning",
+     "Afternoon",
+     "Evening"
+    ],
+    [
+     "Monday",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Tuesday",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Wednesday",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Thursday",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Friday",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Saturday",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Sunday",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Contact Name:",
+     "Hannah L. Morales"
+    ],
+    [
+     "Relationship:",
+     "Sister"
+    ],
+    [
+     "Phone Number:",
+     "(360) 555-0182"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Applicant Name:",
+   "value": "Gabriel S. Morales",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Email Address:",
+   "value": "g.morales@cedarmail.example",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Phone Number:",
+   "value": "(360) 555-0139",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Mailing Address:",
+   "value": "1480 Meadowbrook Parkway North, Apartment 12C, Cedar Grove District, Bellingham, WA 98225",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Book shelving and cataloging",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Children's storytime reading",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Adult literacy tutoring",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Basic computer assistance",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Event setup and registration",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Bilingual visitor support",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Local archive digitization",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Homebound book delivery",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Contact Name:",
+   "value": "Hannah L. Morales",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Relationship:",
+   "value": "Sister",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Phone Number:",
+   "value": "(360) 555-0182",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Applicant Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

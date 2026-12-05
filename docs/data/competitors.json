@@ -1,0 +1,1990 @@
+{
+ "docx": {
+  "docling": {
+   "licence": "MIT",
+   "package": "docling",
+   "sets": {
+    "development (rounds 1-11)": {
+     "documents": 40,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": -0.00485183563150095,
+       "high": -0.0015872210953346872,
+       "low": -0.008929029988867729,
+       "n": 40,
+       "pdf_route": 1.0,
+       "simulator": 0.9951481643684991,
+       "verdict": "PDF route better"
+      },
+      "header_rows": {
+       "difference": 0.22083333333333335,
+       "high": 0.3125,
+       "low": 0.13333333333333336,
+       "n": 40,
+       "pdf_route": 0.7708333333333333,
+       "simulator": 0.9916666666666666,
+       "verdict": "simulator better"
+      },
+      "heading_precision": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 40,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "heading_recall": {
+       "difference": 0.052083333333333336,
+       "high": 0.10833333333333335,
+       "low": 0.00625,
+       "n": 40,
+       "pdf_route": 0.9479166666666666,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "list_recall": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 28,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "merge_recall": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 16,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "table_shape": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 40,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "tables_found": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 40,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      }
+     },
+     "median_seconds": 0.2,
+     "simulator_median_seconds": 0.04
+    },
+    "held-out (round 12)": {
+     "documents": 10,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 10,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "header_rows": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 10,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "heading_precision": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 10,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "heading_recall": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 10,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "list_recall": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 8,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "merge_recall": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 4,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "table_shape": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 10,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "tables_found": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 10,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      }
+     },
+     "median_seconds": 0.19,
+     "simulator_median_seconds": 0.04
+    }
+   }
+  },
+  "docx2python": {
+   "licence": "MIT",
+   "package": "docx2python",
+   "sets": {
+    "development (rounds 1-11)": {
+     "documents": 40,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.013590394362078359,
+       "high": 0.023543752293289526,
+       "low": 0.004157983605523163,
+       "n": 40,
+       "pdf_route": 0.9815577700064206,
+       "simulator": 0.9951481643684991,
+       "verdict": "simulator better"
+      },
+      "header_rows": null,
+      "heading_precision": null,
+      "heading_recall": null,
+      "list_recall": null,
+      "merge_recall": null,
+      "table_shape": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 40,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "tables_found": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 40,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      }
+     },
+     "median_seconds": 0.04,
+     "simulator_median_seconds": 0.04
+    },
+    "held-out (round 12)": {
+     "documents": 10,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.0066422466422466405,
+       "high": 0.012210012210012222,
+       "low": 0.001098901098901095,
+       "n": 10,
+       "pdf_route": 0.9933577533577533,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "header_rows": null,
+      "heading_precision": null,
+      "heading_recall": null,
+      "list_recall": null,
+      "merge_recall": null,
+      "table_shape": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 10,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "tables_found": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 10,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      }
+     },
+     "median_seconds": 0.02,
+     "simulator_median_seconds": 0.04
+    }
+   }
+  },
+  "mammoth": {
+   "licence": "BSD-2-Clause",
+   "package": "mammoth",
+   "sets": {
+    "development (rounds 1-11)": {
+     "documents": 40,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": -0.004089725272687616,
+       "high": -0.00042653685813091034,
+       "low": -0.008378819603505316,
+       "n": 40,
+       "pdf_route": 0.9992378896411866,
+       "simulator": 0.9951481643684991,
+       "verdict": "PDF route better"
+      },
+      "header_rows": {
+       "difference": 0.14166666666666666,
+       "high": 0.23333333333333334,
+       "low": 0.0625,
+       "n": 40,
+       "pdf_route": 0.85,
+       "simulator": 0.9916666666666666,
+       "verdict": "simulator better"
+      },
+      "heading_precision": {
+       "difference": 0.1,
+       "high": 0.2,
+       "low": 0.025,
+       "n": 40,
+       "pdf_route": 0.9,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "heading_recall": {
+       "difference": 0.29530753968253964,
+       "high": 0.38,
+       "low": 0.22221230158730157,
+       "n": 40,
+       "pdf_route": 0.7046924603174604,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "list_recall": {
+       "difference": 0.07057823129251702,
+       "high": 0.16071428571428573,
+       "low": 0.006802721088435374,
+       "n": 28,
+       "pdf_route": 0.929421768707483,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "merge_recall": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 16,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "table_shape": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 40,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "tables_found": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 40,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      }
+     },
+     "median_seconds": 0.14,
+     "simulator_median_seconds": 0.04
+    },
+    "held-out (round 12)": {
+     "documents": 10,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 10,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "header_rows": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 10,
+       "pdf_route": 0.0,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "heading_precision": {
+       "difference": 0.2,
+       "high": 0.5,
+       "low": 0.0,
+       "n": 10,
+       "pdf_route": 0.8,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "heading_recall": {
+       "difference": 0.39,
+       "high": 0.61,
+       "low": 0.22166666666666662,
+       "n": 10,
+       "pdf_route": 0.61,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "list_recall": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 8,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "merge_recall": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 4,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "table_shape": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 10,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "tables_found": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 10,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      }
+     },
+     "median_seconds": 0.14,
+     "simulator_median_seconds": 0.04
+    }
+   }
+  },
+  "unstructured-fast": {
+   "licence": "Apache-2.0",
+   "package": "unstructured",
+   "sets": {
+    "development (rounds 1-11)": {
+     "documents": 40,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": -0.00485183563150095,
+       "high": -0.0015872210953346872,
+       "low": -0.008929029988867729,
+       "n": 40,
+       "pdf_route": 1.0,
+       "simulator": 0.9951481643684991,
+       "verdict": "PDF route better"
+      },
+      "header_rows": null,
+      "heading_precision": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 40,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "heading_recall": {
+       "difference": 0.052083333333333336,
+       "high": 0.10833333333333335,
+       "low": 0.00625,
+       "n": 40,
+       "pdf_route": 0.9479166666666666,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "list_recall": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 28,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "merge_recall": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 16,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "table_shape": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 40,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "tables_found": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 40,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      }
+     },
+     "median_seconds": 0.06,
+     "simulator_median_seconds": 0.04
+    },
+    "held-out (round 12)": {
+     "documents": 10,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 10,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "header_rows": null,
+      "heading_precision": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 10,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "heading_recall": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 10,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "list_recall": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 8,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "merge_recall": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 4,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "table_shape": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 10,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "tables_found": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 10,
+       "pdf_route": 1.0,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      }
+     },
+     "median_seconds": 0.05,
+     "simulator_median_seconds": 0.04
+    }
+   }
+  }
+ },
+ "pdf": {
+  "camelot-lattice": {
+   "licence": "MIT",
+   "package": "camelot-py",
+   "sets": {
+    "development (rounds 1-11)": {
+     "documents": 110,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.2041050263712126,
+       "high": 0.2727441911453188,
+       "low": 0.13839263976371882,
+       "n": 107,
+       "pdf_route": 0.7809469328299716,
+       "simulator": 0.9850519592011843,
+       "verdict": "simulator better"
+      },
+      "header_rows": null,
+      "heading_precision": null,
+      "heading_recall": null,
+      "list_recall": null,
+      "merge_recall": null,
+      "table_shape": {
+       "difference": 0.3026729559748428,
+       "high": 0.37893081761006286,
+       "low": 0.23191823899371067,
+       "n": 106,
+       "pdf_route": 0.6886792452830188,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.2672955974842767,
+       "high": 0.34040880503144655,
+       "low": 0.20047169811320756,
+       "n": 106,
+       "pdf_route": 0.7240566037735849,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      }
+     },
+     "median_seconds": 0.51,
+     "simulator_median_seconds": 0.16
+    },
+    "held-out (round 12)": {
+     "documents": 25,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.16167469575316873,
+       "high": 0.2969848002827854,
+       "low": 0.05390243902439025,
+       "n": 25,
+       "pdf_route": 0.8373496944907337,
+       "simulator": 0.9990243902439024,
+       "verdict": "simulator better"
+      },
+      "header_rows": null,
+      "heading_precision": null,
+      "heading_recall": null,
+      "list_recall": null,
+      "merge_recall": null,
+      "table_shape": {
+       "difference": 0.2333333333333333,
+       "high": 0.37333333333333335,
+       "low": 0.10666666666666667,
+       "n": 25,
+       "pdf_route": 0.7666666666666667,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.21333333333333332,
+       "high": 0.35333333333333333,
+       "low": 0.09333333333333334,
+       "n": 25,
+       "pdf_route": 0.7866666666666667,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      }
+     },
+     "median_seconds": 0.5,
+     "simulator_median_seconds": 0.13
+    }
+   }
+  },
+  "camelot-stream": {
+   "licence": "MIT",
+   "package": "camelot-py",
+   "sets": {
+    "development (rounds 1-11)": {
+     "documents": 110,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.30040126675282147,
+       "high": 0.3442172386198342,
+       "low": 0.2582651201372563,
+       "n": 107,
+       "pdf_route": 0.6846506924483627,
+       "simulator": 0.9850519592011843,
+       "verdict": "simulator better"
+      },
+      "header_rows": null,
+      "heading_precision": null,
+      "heading_recall": null,
+      "list_recall": null,
+      "merge_recall": null,
+      "table_shape": {
+       "difference": 0.9787735849056604,
+       "high": 0.9968553459119497,
+       "low": 0.9544025157232705,
+       "n": 106,
+       "pdf_route": 0.012578616352201257,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.08647798742138364,
+       "high": 0.12421383647798742,
+       "low": 0.05188679245283019,
+       "n": 106,
+       "pdf_route": 0.904874213836478,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      }
+     },
+     "median_seconds": 0.05,
+     "simulator_median_seconds": 0.16
+    },
+    "held-out (round 12)": {
+     "documents": 25,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.35405824174971984,
+       "high": 0.4523446124139022,
+       "low": 0.2586896476212382,
+       "n": 25,
+       "pdf_route": 0.6449661484941827,
+       "simulator": 0.9990243902439024,
+       "verdict": "simulator better"
+      },
+      "header_rows": null,
+      "heading_precision": null,
+      "heading_recall": null,
+      "list_recall": null,
+      "merge_recall": null,
+      "table_shape": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 25,
+       "pdf_route": 0.0,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.06,
+       "high": 0.16,
+       "low": 0.0,
+       "n": 25,
+       "pdf_route": 0.94,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      }
+     },
+     "median_seconds": 0.04,
+     "simulator_median_seconds": 0.13
+    }
+   }
+  },
+  "docling": {
+   "licence": "MIT",
+   "package": "docling",
+   "sets": {
+    "development (rounds 1-11)": {
+     "documents": 110,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.042342674269390375,
+       "high": 0.060989034536078936,
+       "low": 0.026788331699236553,
+       "n": 107,
+       "pdf_route": 0.9427092849317938,
+       "simulator": 0.9850519592011843,
+       "verdict": "simulator better"
+      },
+      "header_rows": {
+       "difference": 0.11713836477987423,
+       "high": 0.16037735849056603,
+       "low": 0.0770440251572327,
+       "n": 106,
+       "pdf_route": 0.8663522012578616,
+       "simulator": 0.9834905660377359,
+       "verdict": "simulator better"
+      },
+      "heading_precision": {
+       "difference": 0.06441058941058941,
+       "high": 0.09200299700299701,
+       "low": 0.03878871128871129,
+       "n": 110,
+       "pdf_route": 0.9233982683982684,
+       "simulator": 0.9878088578088579,
+       "verdict": "simulator better"
+      },
+      "heading_recall": {
+       "difference": -0.000303030303030303,
+       "high": 0.011818181818181818,
+       "low": -0.009696969696969697,
+       "n": 110,
+       "pdf_route": 0.9954545454545455,
+       "simulator": 0.9951515151515151,
+       "verdict": "no clear difference"
+      },
+      "list_recall": {
+       "difference": 0.0,
+       "high": 0.026984126984126982,
+       "low": -0.023809523809523808,
+       "n": 63,
+       "pdf_route": 0.9878306878306878,
+       "simulator": 0.9878306878306878,
+       "verdict": "no clear difference"
+      },
+      "merge_recall": {
+       "difference": 0.3960144927536232,
+       "high": 0.5268115942028986,
+       "low": 0.26557971014492754,
+       "n": 46,
+       "pdf_route": 0.6039855072463768,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "table_shape": {
+       "difference": 0.1509433962264151,
+       "high": 0.20125786163522014,
+       "low": 0.10377358490566038,
+       "n": 106,
+       "pdf_route": 0.8404088050314465,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.11242138364779876,
+       "high": 0.15330188679245282,
+       "low": 0.07625786163522014,
+       "n": 106,
+       "pdf_route": 0.878930817610063,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      }
+     },
+     "median_seconds": 2.35,
+     "simulator_median_seconds": 0.16
+    },
+    "held-out (round 12)": {
+     "documents": 25,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.012057971014492751,
+       "high": 0.0321159420289855,
+       "low": 0.0,
+       "n": 25,
+       "pdf_route": 0.9869664192294096,
+       "simulator": 0.9990243902439024,
+       "verdict": "no clear difference"
+      },
+      "header_rows": {
+       "difference": 0.03333333333333333,
+       "high": 0.08666666666666668,
+       "low": 0.0,
+       "n": 25,
+       "pdf_route": 0.9666666666666667,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "heading_precision": {
+       "difference": 0.012999999999999996,
+       "high": 0.046,
+       "low": -0.023,
+       "n": 25,
+       "pdf_route": 0.955,
+       "simulator": 0.968,
+       "verdict": "no clear difference"
+      },
+      "heading_recall": {
+       "difference": -0.004444444444444446,
+       "high": 0.0,
+       "low": -0.01333333333333334,
+       "n": 25,
+       "pdf_route": 1.0,
+       "simulator": 0.9955555555555555,
+       "verdict": "no clear difference"
+      },
+      "list_recall": {
+       "difference": -0.022222222222222216,
+       "high": 0.0,
+       "low": -0.055555555555555546,
+       "n": 15,
+       "pdf_route": 1.0,
+       "simulator": 0.9777777777777777,
+       "verdict": "no clear difference"
+      },
+      "merge_recall": {
+       "difference": 0.2777777777777778,
+       "high": 0.5555555555555556,
+       "low": 0.0,
+       "n": 9,
+       "pdf_route": 0.7222222222222222,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "table_shape": {
+       "difference": 0.03333333333333333,
+       "high": 0.08666666666666668,
+       "low": 0.0,
+       "n": 25,
+       "pdf_route": 0.9666666666666667,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "tables_found": {
+       "difference": 0.03333333333333333,
+       "high": 0.08666666666666668,
+       "low": 0.0,
+       "n": 25,
+       "pdf_route": 0.9666666666666667,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      }
+     },
+     "median_seconds": 1.98,
+     "simulator_median_seconds": 0.13
+    }
+   }
+  },
+  "marker": {
+   "licence": "GPL-3.0",
+   "package": "marker-pdf",
+   "sets": {
+    "development (rounds 1-11)": {
+     "documents": 110,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.18492292186138437,
+       "high": 0.2279052534974417,
+       "low": 0.14451994426009576,
+       "n": 107,
+       "pdf_route": 0.8001290373397999,
+       "simulator": 0.9850519592011843,
+       "verdict": "simulator better"
+      },
+      "header_rows": {
+       "difference": 0.23977987421383648,
+       "high": 0.30503144654088055,
+       "low": 0.1792452830188679,
+       "n": 106,
+       "pdf_route": 0.7437106918238994,
+       "simulator": 0.9834905660377359,
+       "verdict": "simulator better"
+      },
+      "heading_precision": {
+       "difference": 0.09556138306138305,
+       "high": 0.1378088578088578,
+       "low": 0.05774975024975025,
+       "n": 110,
+       "pdf_route": 0.8922474747474748,
+       "simulator": 0.9878088578088579,
+       "verdict": "simulator better"
+      },
+      "heading_recall": {
+       "difference": 0.08482323232323233,
+       "high": 0.1246969696969697,
+       "low": 0.049166666666666664,
+       "n": 110,
+       "pdf_route": 0.9103282828282828,
+       "simulator": 0.9951515151515151,
+       "verdict": "simulator better"
+      },
+      "list_recall": {
+       "difference": 0.6173143331406636,
+       "high": 0.7281179138321996,
+       "low": 0.5022705378447675,
+       "n": 63,
+       "pdf_route": 0.3705163546900242,
+       "simulator": 0.9878306878306878,
+       "verdict": "simulator better"
+      },
+      "merge_recall": null,
+      "table_shape": {
+       "difference": 0.21776729559748426,
+       "high": 0.2869496855345912,
+       "low": 0.15330188679245282,
+       "n": 106,
+       "pdf_route": 0.7735849056603774,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.08883647798742139,
+       "high": 0.13128930817610063,
+       "low": 0.05110062893081761,
+       "n": 106,
+       "pdf_route": 0.9025157232704403,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      }
+     },
+     "median_seconds": 0.55,
+     "simulator_median_seconds": 0.16
+    },
+    "held-out (round 12)": {
+     "documents": 25,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.138005995493866,
+       "high": 0.2160954474945768,
+       "low": 0.06899682064255566,
+       "n": 25,
+       "pdf_route": 0.8610183947500364,
+       "simulator": 0.9990243902439024,
+       "verdict": "simulator better"
+      },
+      "header_rows": {
+       "difference": 0.07333333333333333,
+       "high": 0.1733333333333333,
+       "low": 0.0,
+       "n": 25,
+       "pdf_route": 0.9266666666666667,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "heading_precision": {
+       "difference": 0.008999999999999998,
+       "high": 0.041999999999999996,
+       "low": -0.027000000000000003,
+       "n": 25,
+       "pdf_route": 0.9590000000000001,
+       "simulator": 0.968,
+       "verdict": "no clear difference"
+      },
+      "heading_recall": {
+       "difference": 0.0,
+       "high": 0.0,
+       "low": 0.0,
+       "n": 25,
+       "pdf_route": 0.9955555555555555,
+       "simulator": 0.9955555555555555,
+       "verdict": "no clear difference"
+      },
+      "list_recall": {
+       "difference": 0.5301587301587302,
+       "high": 0.7666666666666667,
+       "low": 0.29365079365079366,
+       "n": 15,
+       "pdf_route": 0.44761904761904764,
+       "simulator": 0.9777777777777777,
+       "verdict": "simulator better"
+      },
+      "merge_recall": null,
+      "table_shape": {
+       "difference": 0.14,
+       "high": 0.26,
+       "low": 0.04,
+       "n": 25,
+       "pdf_route": 0.86,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.02,
+       "high": 0.06,
+       "low": 0.0,
+       "n": 25,
+       "pdf_route": 0.98,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      }
+     },
+     "median_seconds": 0.39,
+     "simulator_median_seconds": 0.13
+    }
+   }
+  },
+  "opendataloader": {
+   "licence": "Apache-2.0",
+   "package": "opendataloader-pdf",
+   "sets": {
+    "development (rounds 1-11)": {
+     "documents": 110,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.24176975134147755,
+       "high": 0.31637037590514483,
+       "low": 0.17146162269245424,
+       "n": 107,
+       "pdf_route": 0.7432822078597068,
+       "simulator": 0.9850519592011843,
+       "verdict": "simulator better"
+      },
+      "header_rows": null,
+      "heading_precision": {
+       "difference": 0.16058024644149047,
+       "high": 0.20446589295871592,
+       "low": 0.11959206131454934,
+       "n": 110,
+       "pdf_route": 0.8272286113673674,
+       "simulator": 0.9878088578088579,
+       "verdict": "simulator better"
+      },
+      "heading_recall": {
+       "difference": 0.11823593073593074,
+       "high": 0.15734848484848485,
+       "low": 0.0811038961038961,
+       "n": 110,
+       "pdf_route": 0.8769155844155845,
+       "simulator": 0.9951515151515151,
+       "verdict": "simulator better"
+      },
+      "list_recall": {
+       "difference": 0.21056715615539146,
+       "high": 0.3011721860461356,
+       "low": 0.12477324263038549,
+       "n": 63,
+       "pdf_route": 0.7772635316752964,
+       "simulator": 0.9878306878306878,
+       "verdict": "simulator better"
+      },
+      "merge_recall": {
+       "difference": 0.17391304347826086,
+       "high": 0.2826086956521739,
+       "low": 0.06521739130434782,
+       "n": 46,
+       "pdf_route": 0.8260869565217391,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "table_shape": {
+       "difference": 0.33333333333333337,
+       "high": 0.41194968553459116,
+       "low": 0.2578616352201258,
+       "n": 106,
+       "pdf_route": 0.6580188679245284,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.30503144654088055,
+       "high": 0.3812893081761006,
+       "low": 0.23270440251572327,
+       "n": 106,
+       "pdf_route": 0.6863207547169812,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      }
+     },
+     "median_seconds": 0.43,
+     "simulator_median_seconds": 0.16
+    },
+    "held-out (round 12)": {
+     "documents": 25,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.17243099827417713,
+       "high": 0.30792597675337363,
+       "low": 0.060813216060549354,
+       "n": 25,
+       "pdf_route": 0.8265933919697254,
+       "simulator": 0.9990243902439024,
+       "verdict": "simulator better"
+      },
+      "header_rows": null,
+      "heading_precision": {
+       "difference": 0.15233333333333335,
+       "high": 0.24600000000000002,
+       "low": 0.06866666666666667,
+       "n": 25,
+       "pdf_route": 0.8156666666666667,
+       "simulator": 0.968,
+       "verdict": "simulator better"
+      },
+      "heading_recall": {
+       "difference": 0.05222222222222221,
+       "high": 0.12555555555555556,
+       "low": 0.0,
+       "n": 25,
+       "pdf_route": 0.9433333333333332,
+       "simulator": 0.9955555555555555,
+       "verdict": "no clear difference"
+      },
+      "list_recall": {
+       "difference": 0.2634920634920635,
+       "high": 0.4857142857142857,
+       "low": 0.06666666666666667,
+       "n": 15,
+       "pdf_route": 0.7142857142857142,
+       "simulator": 0.9777777777777777,
+       "verdict": "simulator better"
+      },
+      "merge_recall": {
+       "difference": 0.1111111111111111,
+       "high": 0.3333333333333333,
+       "low": 0.0,
+       "n": 9,
+       "pdf_route": 0.8888888888888888,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "table_shape": {
+       "difference": 0.2533333333333333,
+       "high": 0.4066666666666666,
+       "low": 0.11333333333333334,
+       "n": 25,
+       "pdf_route": 0.7466666666666667,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.21333333333333332,
+       "high": 0.35333333333333333,
+       "low": 0.09333333333333334,
+       "n": 25,
+       "pdf_route": 0.7866666666666667,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      }
+     },
+     "median_seconds": 0.4,
+     "simulator_median_seconds": 0.13
+    }
+   }
+  },
+  "pdfplumber": {
+   "licence": "MIT",
+   "package": "pdfplumber",
+   "sets": {
+    "development (rounds 1-11)": {
+     "documents": 110,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.1664390662883206,
+       "high": 0.2283399673822848,
+       "low": 0.10869354851424169,
+       "n": 107,
+       "pdf_route": 0.8186128929128637,
+       "simulator": 0.9850519592011843,
+       "verdict": "simulator better"
+      },
+      "header_rows": null,
+      "heading_precision": null,
+      "heading_recall": null,
+      "list_recall": null,
+      "merge_recall": null,
+      "table_shape": {
+       "difference": 0.46147798742138363,
+       "high": 0.5518867924528302,
+       "low": 0.3757861635220126,
+       "n": 106,
+       "pdf_route": 0.5298742138364779,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.22169811320754718,
+       "high": 0.2885220125786163,
+       "low": 0.15959119496855348,
+       "n": 106,
+       "pdf_route": 0.7696540880503144,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      }
+     },
+     "median_seconds": 0.11,
+     "simulator_median_seconds": 0.16
+    },
+    "held-out (round 12)": {
+     "documents": 25,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.1340788769378377,
+       "high": 0.2560788769378377,
+       "low": 0.03981406857546836,
+       "n": 25,
+       "pdf_route": 0.8649455133060647,
+       "simulator": 0.9990243902439024,
+       "verdict": "simulator better"
+      },
+      "header_rows": null,
+      "heading_precision": null,
+      "heading_recall": null,
+      "list_recall": null,
+      "merge_recall": null,
+      "table_shape": {
+       "difference": 0.39333333333333337,
+       "high": 0.5666666666666667,
+       "low": 0.22666666666666668,
+       "n": 25,
+       "pdf_route": 0.6066666666666667,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.1733333333333333,
+       "high": 0.3,
+       "low": 0.06,
+       "n": 25,
+       "pdf_route": 0.8266666666666667,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      }
+     },
+     "median_seconds": 0.08,
+     "simulator_median_seconds": 0.13
+    }
+   }
+  },
+  "pdfplumber-text": {
+   "licence": "MIT",
+   "package": "pdfplumber",
+   "sets": {
+    "development (rounds 1-11)": {
+     "documents": 110,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.8586924207779436,
+       "high": 0.905042157483579,
+       "low": 0.8081825672240937,
+       "n": 107,
+       "pdf_route": 0.12635953842324074,
+       "simulator": 0.9850519592011843,
+       "verdict": "simulator better"
+      },
+      "header_rows": null,
+      "heading_precision": null,
+      "heading_recall": null,
+      "list_recall": null,
+      "merge_recall": null,
+      "table_shape": {
+       "difference": 0.9913522012578616,
+       "high": 1.0,
+       "low": 0.9803459119496856,
+       "n": 106,
+       "pdf_route": 0.0,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.8089622641509434,
+       "high": 0.8726415094339622,
+       "low": 0.7405660377358491,
+       "n": 106,
+       "pdf_route": 0.18238993710691823,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      }
+     },
+     "median_seconds": 0.17,
+     "simulator_median_seconds": 0.16
+    },
+    "held-out (round 12)": {
+     "documents": 25,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.9036061039184498,
+       "high": 0.9814243902439024,
+       "low": 0.8026403196310011,
+       "n": 25,
+       "pdf_route": 0.09541828632545274,
+       "simulator": 0.9990243902439024,
+       "verdict": "simulator better"
+      },
+      "header_rows": null,
+      "heading_precision": null,
+      "heading_recall": null,
+      "list_recall": null,
+      "merge_recall": null,
+      "table_shape": {
+       "difference": 1.0,
+       "high": 1.0,
+       "low": 1.0,
+       "n": 25,
+       "pdf_route": 0.0,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.8,
+       "high": 0.92,
+       "low": 0.64,
+       "n": 25,
+       "pdf_route": 0.2,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      }
+     },
+     "median_seconds": 0.12,
+     "simulator_median_seconds": 0.13
+    }
+   }
+  },
+  "pymupdf": {
+   "licence": "AGPL-3.0",
+   "package": "pymupdf",
+   "sets": {
+    "development (rounds 1-11)": {
+     "documents": 110,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.04503333592698143,
+       "high": 0.07307545773268088,
+       "low": 0.022069603181967858,
+       "n": 107,
+       "pdf_route": 0.9400186232742028,
+       "simulator": 0.9850519592011843,
+       "verdict": "simulator better"
+      },
+      "header_rows": {
+       "difference": 0.21619496855345913,
+       "high": 0.279874213836478,
+       "low": 0.1580188679245283,
+       "n": 106,
+       "pdf_route": 0.7672955974842767,
+       "simulator": 0.9834905660377359,
+       "verdict": "simulator better"
+      },
+      "heading_precision": null,
+      "heading_recall": null,
+      "list_recall": null,
+      "merge_recall": null,
+      "table_shape": {
+       "difference": 0.3411949685534591,
+       "high": 0.42452830188679247,
+       "low": 0.2610062893081761,
+       "n": 106,
+       "pdf_route": 0.6501572327044025,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.06367924528301887,
+       "high": 0.09984276729559749,
+       "low": 0.0330188679245283,
+       "n": 106,
+       "pdf_route": 0.9276729559748427,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      }
+     },
+     "median_seconds": 0.31,
+     "simulator_median_seconds": 0.16
+    },
+    "held-out (round 12)": {
+     "documents": 25,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.037630983367992914,
+       "high": 0.08665854117603854,
+       "low": 0.0009756097560975618,
+       "n": 25,
+       "pdf_route": 0.9613934068759096,
+       "simulator": 0.9990243902439024,
+       "verdict": "simulator better"
+      },
+      "header_rows": {
+       "difference": 0.07333333333333333,
+       "high": 0.1733333333333333,
+       "low": 0.0,
+       "n": 25,
+       "pdf_route": 0.9266666666666667,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "heading_precision": null,
+      "heading_recall": null,
+      "list_recall": null,
+      "merge_recall": null,
+      "table_shape": {
+       "difference": 0.2733333333333333,
+       "high": 0.44666666666666666,
+       "low": 0.11333333333333334,
+       "n": 25,
+       "pdf_route": 0.7266666666666667,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.013333333333333334,
+       "high": 0.04,
+       "low": 0.0,
+       "n": 25,
+       "pdf_route": 0.9866666666666667,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      }
+     },
+     "median_seconds": 0.22,
+     "simulator_median_seconds": 0.13
+    }
+   }
+  },
+  "pymupdf4llm": {
+   "licence": "AGPL-3.0",
+   "package": "pymupdf4llm",
+   "sets": {
+    "development (rounds 1-11)": {
+     "documents": 110,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.2578389352562472,
+       "high": 0.2869762373607639,
+       "low": 0.23054665577051517,
+       "n": 107,
+       "pdf_route": 0.727213023944937,
+       "simulator": 0.9850519592011843,
+       "verdict": "simulator better"
+      },
+      "header_rows": {
+       "difference": 0.23270440251572327,
+       "high": 0.2979559748427673,
+       "low": 0.1737421383647799,
+       "n": 106,
+       "pdf_route": 0.7507861635220126,
+       "simulator": 0.9834905660377359,
+       "verdict": "simulator better"
+      },
+      "heading_precision": {
+       "difference": 0.06104839604839605,
+       "high": 0.09278499278499278,
+       "low": 0.03254412254412254,
+       "n": 110,
+       "pdf_route": 0.9267604617604617,
+       "simulator": 0.9878088578088579,
+       "verdict": "simulator better"
+      },
+      "heading_recall": {
+       "difference": 0.04746031746031746,
+       "high": 0.08015151515151515,
+       "low": 0.020606060606060607,
+       "n": 110,
+       "pdf_route": 0.9476911976911977,
+       "simulator": 0.9951515151515151,
+       "verdict": "simulator better"
+      },
+      "list_recall": {
+       "difference": 0.07139077853363568,
+       "high": 0.13333333333333333,
+       "low": 0.02214663643235072,
+       "n": 63,
+       "pdf_route": 0.9164399092970522,
+       "simulator": 0.9878306878306878,
+       "verdict": "simulator better"
+      },
+      "merge_recall": null,
+      "table_shape": {
+       "difference": 0.38522012578616355,
+       "high": 0.4677672955974843,
+       "low": 0.30503144654088055,
+       "n": 106,
+       "pdf_route": 0.6061320754716981,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.08411949685534592,
+       "high": 0.12578616352201258,
+       "low": 0.04716981132075472,
+       "n": 106,
+       "pdf_route": 0.9072327044025158,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      }
+     },
+     "median_seconds": 0.39,
+     "simulator_median_seconds": 0.16
+    },
+    "held-out (round 12)": {
+     "documents": 25,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.18004052066869985,
+       "high": 0.21540701076913646,
+       "low": 0.14557160717912765,
+       "n": 25,
+       "pdf_route": 0.8189838695752026,
+       "simulator": 0.9990243902439024,
+       "verdict": "simulator better"
+      },
+      "header_rows": {
+       "difference": 0.07333333333333333,
+       "high": 0.1733333333333333,
+       "low": 0.0,
+       "n": 25,
+       "pdf_route": 0.9266666666666667,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      },
+      "heading_precision": {
+       "difference": 0.044,
+       "high": 0.092,
+       "low": 0.007999999999999998,
+       "n": 25,
+       "pdf_route": 0.924,
+       "simulator": 0.968,
+       "verdict": "simulator better"
+      },
+      "heading_recall": {
+       "difference": 0.035555555555555556,
+       "high": 0.12,
+       "low": -0.01333333333333334,
+       "n": 25,
+       "pdf_route": 0.96,
+       "simulator": 0.9955555555555555,
+       "verdict": "no clear difference"
+      },
+      "list_recall": {
+       "difference": 0.044444444444444446,
+       "high": 0.1888888888888889,
+       "low": -0.04444444444444443,
+       "n": 15,
+       "pdf_route": 0.9333333333333333,
+       "simulator": 0.9777777777777777,
+       "verdict": "no clear difference"
+      },
+      "merge_recall": null,
+      "table_shape": {
+       "difference": 0.13333333333333333,
+       "high": 0.28,
+       "low": 0.013333333333333334,
+       "n": 25,
+       "pdf_route": 0.8666666666666667,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.013333333333333334,
+       "high": 0.04,
+       "low": 0.0,
+       "n": 25,
+       "pdf_route": 0.9866666666666667,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      }
+     },
+     "median_seconds": 0.35,
+     "simulator_median_seconds": 0.13
+    }
+   }
+  },
+  "tabula": {
+   "licence": "MIT",
+   "package": "tabula-py",
+   "sets": {
+    "development (rounds 1-11)": {
+     "documents": 110,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.22507026862398902,
+       "high": 0.2808919912043861,
+       "low": 0.17188032662988162,
+       "n": 107,
+       "pdf_route": 0.7599816905771952,
+       "simulator": 0.9850519592011843,
+       "verdict": "simulator better"
+      },
+      "header_rows": null,
+      "heading_precision": null,
+      "heading_recall": null,
+      "list_recall": null,
+      "merge_recall": null,
+      "table_shape": {
+       "difference": 0.559748427672956,
+       "high": 0.6352201257861635,
+       "low": 0.4819182389937107,
+       "n": 106,
+       "pdf_route": 0.43160377358490565,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.18317610062893083,
+       "high": 0.2429245283018868,
+       "low": 0.1289308176100629,
+       "n": 106,
+       "pdf_route": 0.8081761006289309,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      }
+     },
+     "median_seconds": 1.79,
+     "simulator_median_seconds": 0.16
+    },
+    "held-out (round 12)": {
+     "documents": 25,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.15196904967577,
+       "high": 0.2599072287267775,
+       "low": 0.06498408477776163,
+       "n": 25,
+       "pdf_route": 0.8470553405681325,
+       "simulator": 0.9990243902439024,
+       "verdict": "simulator better"
+      },
+      "header_rows": null,
+      "heading_precision": null,
+      "heading_recall": null,
+      "list_recall": null,
+      "merge_recall": null,
+      "table_shape": {
+       "difference": 0.42,
+       "high": 0.6,
+       "low": 0.24,
+       "n": 25,
+       "pdf_route": 0.58,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.15333333333333335,
+       "high": 0.26666666666666666,
+       "low": 0.06,
+       "n": 25,
+       "pdf_route": 0.8466666666666667,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      }
+     },
+     "median_seconds": 1.76,
+     "simulator_median_seconds": 0.13
+    }
+   }
+  },
+  "unstructured-fast": {
+   "licence": "Apache-2.0",
+   "package": "unstructured",
+   "sets": {
+    "development (rounds 1-11)": {
+     "documents": 110,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": null,
+      "header_rows": null,
+      "heading_precision": {
+       "difference": 0.8602648815289993,
+       "high": 0.8870526995968582,
+       "low": 0.8288709822353137,
+       "n": 110,
+       "pdf_route": 0.12754397627985845,
+       "simulator": 0.9878088578088579,
+       "verdict": "simulator better"
+      },
+      "heading_recall": {
+       "difference": 0.21595959595959596,
+       "high": 0.2796861471861472,
+       "low": 0.15734487734487734,
+       "n": 110,
+       "pdf_route": 0.7791919191919192,
+       "simulator": 0.9951515151515151,
+       "verdict": "simulator better"
+      },
+      "list_recall": {
+       "difference": 0.8012625757373657,
+       "high": 0.8667422524565382,
+       "low": 0.7306676879506011,
+       "n": 63,
+       "pdf_route": 0.18656811209332216,
+       "simulator": 0.9878306878306878,
+       "verdict": "simulator better"
+      },
+      "merge_recall": null,
+      "table_shape": null,
+      "tables_found": null
+     },
+     "median_seconds": 0.2,
+     "simulator_median_seconds": 0.16
+    },
+    "held-out (round 12)": {
+     "documents": 25,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": null,
+      "header_rows": null,
+      "heading_precision": {
+       "difference": 0.8373896048711691,
+       "high": 0.8842252747230509,
+       "low": 0.7676951096237139,
+       "n": 25,
+       "pdf_route": 0.13061039512883088,
+       "simulator": 0.968,
+       "verdict": "simulator better"
+      },
+      "heading_recall": {
+       "difference": 0.027777777777777776,
+       "high": 0.07333333333333333,
+       "low": 0.0,
+       "n": 25,
+       "pdf_route": 0.9677777777777777,
+       "simulator": 0.9955555555555555,
+       "verdict": "no clear difference"
+      },
+      "list_recall": {
+       "difference": 0.6215873015873016,
+       "high": 0.7738095238095238,
+       "low": 0.4666666666666667,
+       "n": 15,
+       "pdf_route": 0.35619047619047617,
+       "simulator": 0.9777777777777777,
+       "verdict": "simulator better"
+      },
+      "merge_recall": null,
+      "table_shape": null,
+      "tables_found": null
+     },
+     "median_seconds": 0.14,
+     "simulator_median_seconds": 0.13
+    }
+   }
+  },
+  "unstructured-hires": {
+   "licence": "Apache-2.0",
+   "package": "unstructured",
+   "sets": {
+    "development (rounds 1-11)": {
+     "documents": 110,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.2699888531647378,
+       "high": 0.3159520432101702,
+       "low": 0.22564864175052632,
+       "n": 107,
+       "pdf_route": 0.7150631060364464,
+       "simulator": 0.9850519592011843,
+       "verdict": "simulator better"
+      },
+      "header_rows": null,
+      "heading_precision": {
+       "difference": 0.11213884600248236,
+       "high": 0.14633798020161656,
+       "low": 0.07962025348388985,
+       "n": 110,
+       "pdf_route": 0.8756700118063754,
+       "simulator": 0.9878088578088579,
+       "verdict": "simulator better"
+      },
+      "heading_recall": {
+       "difference": 0.03452741702741703,
+       "high": 0.05447691197691198,
+       "low": 0.01683982683982684,
+       "n": 110,
+       "pdf_route": 0.9606240981240982,
+       "simulator": 0.9951515151515151,
+       "verdict": "simulator better"
+      },
+      "list_recall": {
+       "difference": 0.020370370370370372,
+       "high": 0.06111111111111112,
+       "low": -0.012698412698412697,
+       "n": 63,
+       "pdf_route": 0.9674603174603175,
+       "simulator": 0.9878306878306878,
+       "verdict": "no clear difference"
+      },
+      "merge_recall": {
+       "difference": 0.7824972129319956,
+       "high": 0.8868450390189521,
+       "low": 0.6688405797101449,
+       "n": 46,
+       "pdf_route": 0.21750278706800447,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "table_shape": {
+       "difference": 0.755503144654088,
+       "high": 0.8168238993710691,
+       "low": 0.690251572327044,
+       "n": 106,
+       "pdf_route": 0.2358490566037736,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.07547169811320754,
+       "high": 0.1139937106918239,
+       "low": 0.04245283018867924,
+       "n": 106,
+       "pdf_route": 0.9158805031446541,
+       "simulator": 0.9913522012578616,
+       "verdict": "simulator better"
+      }
+     },
+     "median_seconds": 7.17,
+     "simulator_median_seconds": 0.16
+    },
+    "held-out (round 12)": {
+     "documents": 25,
+     "errors": [],
+     "failed": 0,
+     "measures": {
+      "cell_f1": {
+       "difference": 0.27703441454018174,
+       "high": 0.4003721612730924,
+       "low": 0.17170719111312466,
+       "n": 25,
+       "pdf_route": 0.7219899757037207,
+       "simulator": 0.9990243902439024,
+       "verdict": "simulator better"
+      },
+      "header_rows": null,
+      "heading_precision": {
+       "difference": 0.07865367965367966,
+       "high": 0.15025974025974026,
+       "low": 0.016974025974025975,
+       "n": 25,
+       "pdf_route": 0.8893463203463203,
+       "simulator": 0.968,
+       "verdict": "simulator better"
+      },
+      "heading_recall": {
+       "difference": 0.008888888888888884,
+       "high": 0.033333333333333326,
+       "low": -0.008888888888888892,
+       "n": 25,
+       "pdf_route": 0.9866666666666667,
+       "simulator": 0.9955555555555555,
+       "verdict": "no clear difference"
+      },
+      "list_recall": {
+       "difference": -0.011111111111111108,
+       "high": 0.0,
+       "low": -0.033333333333333326,
+       "n": 15,
+       "pdf_route": 0.9888888888888889,
+       "simulator": 0.9777777777777777,
+       "verdict": "no clear difference"
+      },
+      "merge_recall": {
+       "difference": 0.8888888888888888,
+       "high": 1.0,
+       "low": 0.6666666666666666,
+       "n": 9,
+       "pdf_route": 0.1111111111111111,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "table_shape": {
+       "difference": 0.64,
+       "high": 0.82,
+       "low": 0.46,
+       "n": 25,
+       "pdf_route": 0.36,
+       "simulator": 1.0,
+       "verdict": "simulator better"
+      },
+      "tables_found": {
+       "difference": 0.08,
+       "high": 0.2,
+       "low": 0.0,
+       "n": 25,
+       "pdf_route": 0.92,
+       "simulator": 1.0,
+       "verdict": "no clear difference"
+      }
+     },
+     "median_seconds": 6.36,
+     "simulator_median_seconds": 0.13
+    }
+   }
+  }
+ }
+}

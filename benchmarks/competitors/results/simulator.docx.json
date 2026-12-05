@@ -42,7 +42,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.022
+   "seconds": 0.021
   },
   "round1/medical_intake": {
    "round": "round1",
@@ -70,7 +70,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.149
+   "seconds": 0.145
   },
   "round1/product_spec": {
    "round": "round1",
@@ -84,7 +84,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.023
+   "seconds": 0.024
   },
   "round1/project_status": {
    "round": "round1",
@@ -98,7 +98,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.038
+   "seconds": 0.037
   },
   "round1/purchase_order": {
    "round": "round1",
@@ -126,7 +126,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.063
+   "seconds": 0.062
   },
   "round1/travel_itinerary": {
    "round": "round1",
@@ -154,7 +154,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.074
+   "seconds": 0.07
   },
   "round2/employee_timesheet": {
    "round": "round2",
@@ -168,7 +168,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.027
+   "seconds": 0.026
   },
   "round2/event_registration": {
    "round": "round2",
@@ -196,7 +196,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.062
+   "seconds": 0.061
   },
   "round2/lease_summary": {
    "round": "round2",
@@ -210,7 +210,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.077
+   "seconds": 0.076
   },
   "round2/maintenance_checklist": {
    "round": "round2",
@@ -238,7 +238,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.06
+   "seconds": 0.061
   },
   "round2/product_catalog": {
    "round": "round2",
@@ -252,7 +252,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.044
+   "seconds": 0.042
   },
   "round2/sales_report": {
    "round": "round2",
@@ -280,7 +280,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.035
+   "seconds": 0.034
   },
   "round3/board_resolution": {
    "round": "round3",
@@ -336,7 +336,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.062
+   "seconds": 0.061
   },
   "round3/vehicle_inspection": {
    "round": "round3",
@@ -350,7 +350,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.046
+   "seconds": 0.043
   },
   "round8/catering_order": {
    "round": "round8",
@@ -364,7 +364,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.025
+   "seconds": 0.024
   },
   "round8/it_change_request": {
    "round": "round8",
@@ -378,7 +378,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.04
+   "seconds": 0.038
   },
   "round8/lease_renewal_notice": {
    "round": "round8",
@@ -392,7 +392,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.018
+   "seconds": 0.017
   },
   "round8/meeting_agenda": {
    "round": "round8",
@@ -406,7 +406,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.021
+   "seconds": 0.02
   },
   "round8/project_charter": {
    "round": "round8",
@@ -420,7 +420,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.062
+   "seconds": 0.061
   },
   "round8/quarterly_kpi_report": {
    "round": "round8",
@@ -434,7 +434,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.037
+   "seconds": 0.036
   },
   "round8/student_progress_report": {
    "round": "round8",
@@ -448,7 +448,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.032
+   "seconds": 0.031
   },
   "round8/travel_expense_claim": {
    "round": "round8",
@@ -462,7 +462,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.044
+   "seconds": 0.041
   },
   "round8/vendor_scorecard": {
    "round": "round8",
@@ -476,7 +476,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.063
+   "seconds": 0.062
   },
   "round8/warranty_claim_form": {
    "round": "round8",
@@ -490,7 +490,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.021
+   "seconds": 0.02
   },
   "round9/conference_schedule": {
    "round": "round9",
@@ -532,7 +532,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.029
+   "seconds": 0.027
   },
   "round9/insurance_quote": {
    "round": "round9",
@@ -546,7 +546,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.028
+   "seconds": 0.027
   },
   "round9/sprint_review": {
    "round": "round9",
@@ -560,7 +560,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.045
+   "seconds": 0.044
   },
   "round12/annual_leave_summary-pages": {
    "round": "round12",
@@ -574,7 +574,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.036
+   "seconds": 0.035
   },
   "round12/annual_leave_summary-word": {
    "round": "round12",
@@ -588,7 +588,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.056
+   "seconds": 0.051
   },
   "round12/invoice_dispute_letter-pages": {
    "round": "round12",
@@ -616,7 +616,7 @@
     "heading_precision": 1.0,
     "list_recall": null
    },
-   "seconds": 0.014
+   "seconds": 0.013
   },
   "round12/new_hire_checklist-pages": {
    "round": "round12",
@@ -644,7 +644,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.028
+   "seconds": 0.027
   },
   "round12/office_move_plan-pages": {
    "round": "round12",
@@ -658,7 +658,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.04
+   "seconds": 0.039
   },
   "round12/office_move_plan-word": {
    "round": "round12",
@@ -672,7 +672,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.04
+   "seconds": 0.039
   },
   "round12/service_level_report-pages": {
    "round": "round12",
@@ -686,7 +686,7 @@
     "heading_precision": 1.0,
     "list_recall": 1.0
    },
-   "seconds": 0.044
+   "seconds": 0.043
   },
   "round12/service_level_report-word": {
    "round": "round12",

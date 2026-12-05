@@ -1,0 +1,298 @@
+{
+ "document": "event_catering_order.pdf",
+ "headings": [
+  {
+   "text": "Briarwood Kitchen Catering - Event Order Form",
+   "level": 0
+  },
+  {
+   "text": "Client and Event Details",
+   "level": 1
+  },
+  {
+   "text": "Menu Selection",
+   "level": 1
+  },
+  {
+   "text": "Service Style",
+   "level": 1
+  },
+  {
+   "text": "Cost Summary",
+   "level": 1
+  },
+  {
+   "text": "Delivery and Dietary Notes",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Dish",
+     "Portion",
+     "Price",
+     "Order"
+    ],
+    [
+     "Starters and Salads",
+     null,
+     null,
+     null
+    ],
+    [
+     "Roasted Beet and Goat Cheese Salad",
+     "150 g",
+     "$9.00",
+     ""
+    ],
+    [
+     "Wild Mushroom Crostini",
+     "3 pcs",
+     "$7.50",
+     ""
+    ],
+    [
+     "Butternut Squash Bisque",
+     "200 ml",
+     "$6.50",
+     ""
+    ],
+    [
+     "Main Entrees and Desserts",
+     null,
+     null,
+     null
+    ],
+    [
+     "Herb-Crusted Atlantic Salmon",
+     "180 g",
+     "$24.00",
+     ""
+    ],
+    [
+     "Braised Short Rib with Polenta",
+     "200 g",
+     "$26.00",
+     ""
+    ],
+    [
+     "Roasted Cauliflower Risotto (Vegan)",
+     "220 g",
+     "$18.00",
+     ""
+    ],
+    [
+     "Lemon Mascarpone Tart",
+     "120 g",
+     "$8.50",
+     ""
+    ],
+    [
+     "Dark Chocolate Mousse",
+     "110 g",
+     "$8.00",
+     ""
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     1,
+     4
+    ],
+    [
+     5,
+     0,
+     1,
+     4
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  }
+ ],
+ "fields": [
+  {
+   "key": "Client Name:",
+   "value": "Priya Subramanian",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Organization:",
+   "value": "Alderbrook Biotech Inc.",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Event Date:",
+   "value": "03/21/2025",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Guest Count:",
+   "value": "60",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Venue Name:",
+   "value": "Cascade Pavilion, Hall B",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Contact Phone:",
+   "value": "(503) 555-0162",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Roasted Beet and Goat Cheese Salad",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Wild Mushroom Crostini",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Butternut Squash Bisque",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Herb-Crusted Atlantic Salmon",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Braised Short Rib with Polenta",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Roasted Cauliflower Risotto (Vegan)",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Lemon Mascarpone Tart",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Dark Chocolate Mousse",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Buffet",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Plated",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Family style",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Menu subtotal (60 guests at $49.00)",
+   "value": "$2,940.00",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Service and setup fee (18%)",
+   "value": "$529.20",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Equipment and linen rental",
+   "value": "$210.80",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Estimated total",
+   "value": "$3,680.00",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Client Approval Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

@@ -1,0 +1,424 @@
+{
+ "document": "insurance_claim_form.pdf",
+ "headings": [
+  {
+   "text": "Beacon Mutual Property Insurance - Property Damage Claim Form",
+   "level": 0
+  },
+  {
+   "text": "Section A: Policyholder Details",
+   "level": 1
+  },
+  {
+   "text": "Section B: Incident Details",
+   "level": 1
+  },
+  {
+   "text": "Section C: Claim Eligibility Questions",
+   "level": 1
+  },
+  {
+   "text": "Section D: Schedule of Claimed Items",
+   "level": 1
+  },
+  {
+   "text": "Section E: Damage Type",
+   "level": 1
+  },
+  {
+   "text": "Section F: Submission Instructions",
+   "level": 1
+  },
+  {
+   "text": "Section G: Claimant Signature",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Attach repair estimates from a licensed contractor along with clear photographs of all damaged property.",
+   "label": "1."
+  },
+  {
+   "text": "Retain damaged items for inspection until an assigned Beacon Mutual adjuster confirms disposal approval.",
+   "label": "2."
+  },
+  {
+   "text": "Submit the signed claim form within 30 calendar days of the reported date of loss.",
+   "label": "3."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Date of Loss",
+     "01/22/2025"
+    ],
+    [
+     "Time of Incident",
+     "06:45 AM"
+    ],
+    [
+     "Cause of Loss",
+     "Burst supply pipe above kitchen ceiling"
+    ],
+    [
+     "Location of Damage",
+     "Kitchen and adjoining dining area"
+    ],
+    [
+     "Police or Fire Report No.",
+     ""
+    ],
+    [
+     "Temporary Repairs Made",
+     "Main water shut off; plumber patched copper riser"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Question",
+     "Yes",
+     "No"
+    ],
+    [
+     "Was the property occupied at the time of the loss?",
+     "Yes",
+     "No"
+    ],
+    [
+     "Was a municipal fire or police department notified?",
+     "Yes",
+     "No"
+    ],
+    [
+     "Is any other insurance policy covering this property?",
+     "Yes",
+     "No"
+    ],
+    [
+     "Have you contracted a licensed mitigation company?",
+     "Yes",
+     "No"
+    ],
+    [
+     "Were photographs of the damaged items captured?",
+     "Yes",
+     "No"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 1: Itemized Damaged Property Valuation",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Item",
+     "Purchase date",
+     "Value"
+    ],
+    [
+     "Solid Oak Dining Table (6-seat)",
+     "09/14/2020",
+     "$1,450.00"
+    ],
+    [
+     "Bosch 800 Series Dishwasher",
+     "03/08/2022",
+     "$1,120.00"
+    ],
+    [
+     "Hand-Woven Wool Area Rug (8x10)",
+     "11/20/2021",
+     "$680.00"
+    ],
+    [
+     "Custom Maple Upper Cabinet Set",
+     "05/12/2019",
+     "$2,350.00"
+    ],
+    [
+     "KitchenAid Stand Mixer (Pro 600)",
+     "12/04/2023",
+     "$425.00"
+    ],
+    [
+     "Total Claimed Value",
+     null,
+     "$6,025.00"
+    ]
+   ],
+   "merges": [
+    [
+     6,
+     0,
+     1,
+     2
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  }
+ ],
+ "fields": [
+  {
+   "key": "Policy Number:",
+   "value": "BMP-7049218",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Policyholder Name:",
+   "value": "Evelyn S. Callahan",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Contact Phone:",
+   "value": "(617) 555-0174",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Email Address:",
+   "value": "e.callahan@callahanstudio.org",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Insured Property Address:",
+   "value": "482 Commonwealth Avenue, Apartment 4B, Back Bay Historic District, Boston, Massachusetts 02215 (Corner Unit, Fourth Floor)",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Claim Reference:",
+   "value": "CLM-2025-03194",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Date of Loss",
+   "value": "01/22/2025",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Time of Incident",
+   "value": "06:45 AM",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Cause of Loss",
+   "value": "Burst supply pipe above kitchen ceiling",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Location of Damage",
+   "value": "Kitchen and adjoining dining area",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Police or Fire Report No.",
+   "value": "",
+   "kind": "blank",
+   "in_table": true
+  },
+  {
+   "key": "Temporary Repairs Made",
+   "value": "Main water shut off; plumber patched copper riser",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Yes",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "No",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Yes",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "No",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Yes",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "No",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Yes",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "No",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Yes",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "No",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Total Claimed Value",
+   "value": "$6,025.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Water / Plumbing Leak",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Fire / Smoke",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Structural / Cabinetry",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Wind / Hail",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Appliance / Electrical",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Theft / Vandalism",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Claimant Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

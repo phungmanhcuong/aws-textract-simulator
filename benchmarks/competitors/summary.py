@@ -38,6 +38,12 @@ def load(kind: str) -> dict:
             for p in sorted((HERE / "results").glob(f"*.{kind}.json"))}
 
 
+def provides(tool: str, kind: str) -> set:
+    if tool == "unstructured-fast" and kind == "pdf":       # its fast PDF strategy returns no tables
+        return {"heading_recall", "heading_precision", "list_recall"}
+    return PROVIDES[tool]
+
+
 def summarise(kind: str) -> dict:
     res = load(kind)
     sim = res.get("simulator", {})
@@ -47,11 +53,11 @@ def summarise(kind: str) -> dict:
             continue
         entry = {"package": TOOLS[tool][2], "licence": TOOLS[tool][3], "sets": {}}
         for label, keep in SETS.items():
-            names = [n for n, r in docs.items() if keep(r["round"]) and n in sim]
+            names = [n for n, r in docs.items() if keep(r["round"]) and n in sim and int(r["round"][5:]) <= 12]
             ok = [n for n in names if "measures" in docs[n]]
             rows = {}
             for k in STRUCTURE:
-                if k not in PROVIDES[tool]:
+                if k not in provides(tool, kind):
                     rows[k] = None
                     continue
                 # a document the tool failed on counts as 0 for the tool

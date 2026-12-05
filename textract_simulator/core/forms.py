@@ -165,11 +165,11 @@ def fields(pg) -> list:
             boxes = [o for o in cells if o.sels and not o.words]
             if not boxes:
                 continue
-            k = cells.index(boxes[0])
-            right = cells[k + 1] if k + 1 < len(cells) else None
-            left = cells[k - 1] if k else None
-            label = right if (right is not None and right.words and not right.sels) else \
-                left if (left is not None and left.words and not left.sels) else None
+            # the label: the row's first text cell (the item a "Selected" column belongs to); real output is not
+            # consistent here (the next cell in one document, the first cell plus the cells between in another, no
+            # field in a third), so the simulator follows the document
+            texts = [o for o in cells if o.words and not o.sels]
+            label = next((o for o in texts if o.x < boxes[0].x), None) or (texts[0] if texts else None)
             if label is not None and free(label.words):
                 take(Field(list(label.words), [], [s for o in boxes for s in o.sels]))
 
@@ -258,7 +258,7 @@ def fields(pg) -> list:
             if not any(ch.isalpha() for ch in text_a) or _MONEY.match(text_a.replace(" ", "")):
                 continue
             two_col = label_table and len(full) == 2
-            total = ncols >= 3 and len(full) <= 3 and b is cells[-1] and \
+            total = ncols >= 3 and len(full) <= 3 and len(full) < ncols and b is cells[-1] and \
                 bool(_MONEY.match("".join(w.text for w in b.words)))
             if two_col or total:
                 take(Field(list(a.words), list(b.words)))

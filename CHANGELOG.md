@@ -10,13 +10,24 @@ All notable changes to this project are documented here. The format follows
   and the checkboxes outside tables, for `.docx` and PDF. The rules come from real Textract FORMS responses for 39
   form pages kept in `benchmarks/forms/seed`. The default feature types stay `LAYOUT` + `TABLES`.
 - `tools/forms_report.py`: agreement with the real FORMS responses; form-field measures in the benchmark scorer.
-- `benchmarks/competitors`: other open-source parsers scored on the benchmark documents with the benchmark's scorer.
+- `benchmarks/competitors` and [docs/comparison.md](docs/comparison.md): 14 other open-source parsers scored on the
+  benchmark documents with the benchmark's scorer.
+- Benchmark rounds 13 and 14: 20 form documents (Word, ReportLab, Chrome, PyMuPDF) with ground-truth fields.
 - Documentation set: [getting started](docs/getting-started.md), [reference](docs/reference.md),
   [how it works](docs/how-it-works.md), [accuracy](docs/accuracy.md), [benchmark](docs/benchmark.md),
   [limits](docs/limits.md); this changelog, `CONTRIBUTING.md` and `SECURITY.md`.
 - `tools/gen_docs.py` writes the accuracy page and its chart from measured numbers (`docs/data/agreement.json`);
   `tests/test_docs.py` fails on a stale generated page, a broken link, or a README example that no longer runs.
 - `examples/quickstart.py`, the example the README shows.
+
+### Fixed
+- PDF: text columns with bulleted lists are no longer read as a borderless table; a page-length rule between two
+  text columns no longer joins heading rules and a table into one grid; a table ruled with horizontal lines only
+  keeps its rows when they are far apart; the first word of a two-word header over right-aligned figures is no
+  longer a column of its own. Each was found where another parser scored higher ([comparison](docs/comparison.md)):
+  12 per-document measures better and none worse on 135 PDFs.
+- PDF: form fields set in two columns ("Label: value" beside "Label: value") and checkbox options set in columns are
+  not tables (as in real output, 4 of 4 documents).
 
 ### Changed
 - README shortened to an overview; the benchmark tables moved to the docs pages.
