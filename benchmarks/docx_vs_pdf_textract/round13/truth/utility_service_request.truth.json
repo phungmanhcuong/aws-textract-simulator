@@ -1,0 +1,243 @@
+{
+ "document": "utility_service_request.pdf",
+ "headings": [
+  {
+   "text": "Municipal Utility Service Request",
+   "level": 0
+  },
+  {
+   "text": "Account Details",
+   "level": 1
+  },
+  {
+   "text": "Service Type",
+   "level": 1
+  },
+  {
+   "text": "Meter Readings",
+   "level": 1
+  },
+  {
+   "text": "Fee Summary",
+   "level": 1
+  },
+  {
+   "text": "Notes",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Account Number:",
+     "U-408291-07"
+    ],
+    [
+     "Account Holder:",
+     "David Okafor"
+    ],
+    [
+     "Service Address:",
+     "742 Birchwood Lane, Apt 4B, Portland, OR 97205"
+    ],
+    [
+     "Billing Email:",
+     "d.okafor@cedarvale.example"
+    ],
+    [
+     "Contact Phone:",
+     "(503) 555-0164"
+    ],
+    [
+     "Effective Date:",
+     "2025-06-01"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Meter",
+     "Previous",
+     "Current",
+     "Usage"
+    ],
+    [
+     "Electric (kWh)",
+     "14,280",
+     "14,915",
+     "635"
+    ],
+    [
+     "Water (gal)",
+     "38,400",
+     "41,150",
+     "2,750"
+    ],
+    [
+     "Irrigation (gal)",
+     "5,120",
+     "5,490",
+     "370"
+    ],
+    [
+     "Gas (therms)",
+     "1,842",
+     "1,896",
+     "54"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Connection fee",
+     "$45.00"
+    ],
+    [
+     "Deposit",
+     "$125.00"
+    ],
+    [
+     "Total due",
+     "$170.00"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  }
+ ],
+ "fields": [
+  {
+   "key": "Account Number:",
+   "value": "U-408291-07",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Account Holder:",
+   "value": "David Okafor",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Service Address:",
+   "value": "742 Birchwood Lane, Apt 4B, Portland, OR 97205",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Billing Email:",
+   "value": "d.okafor@cedarvale.example",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Contact Phone:",
+   "value": "(503) 555-0164",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Effective Date:",
+   "value": "2025-06-01",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Residential Electric",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Commercial Electric",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Municipal Water",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Natural Gas",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Stormwater Drainage",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Curbside Recycling",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Connection fee",
+   "value": "$45.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Deposit",
+   "value": "$125.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Total due",
+   "value": "$170.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Customer Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

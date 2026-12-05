@@ -1,0 +1,287 @@
+{
+ "document": "job_application.pdf",
+ "headings": [
+  {
+   "text": "Employment Application Form",
+   "level": 0
+  },
+  {
+   "text": "Personal Details",
+   "level": 1
+  },
+  {
+   "text": "Eligibility Questions",
+   "level": 1
+  },
+  {
+   "text": "Education History",
+   "level": 1
+  },
+  {
+   "text": "Work Availability",
+   "level": 1
+  },
+  {
+   "text": "Additional information",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Full Legal Name",
+     "Samuel K. Bennett"
+    ],
+    [
+     "Preferred Name",
+     ""
+    ],
+    [
+     "Email Address",
+     "s.bennett@veridianmail.example"
+    ],
+    [
+     "Mobile Phone",
+     "(206) 555-0175"
+    ],
+    [
+     "Street Address",
+     "915 Mercer Street, Unit 304"
+    ],
+    [
+     "City and State",
+     "Seattle, WA"
+    ],
+    [
+     "Postal Code",
+     "98109"
+    ],
+    [
+     "Position Applied For",
+     "Senior Systems Analyst"
+    ],
+    [
+     "Desired Start Date",
+     "2025-07-07"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Question",
+     "Yes",
+     "No"
+    ],
+    [
+     "Are you legally authorized to work in the United States?",
+     "",
+     ""
+    ],
+    [
+     "Will you now or in the future require sponsorship for an employment visa?",
+     "",
+     ""
+    ],
+    [
+     "Have you previously been employed by Meridian Ridge Technologies?",
+     "",
+     ""
+    ],
+    [
+     "Are you willing to undergo a standard pre-employment background check?",
+     "",
+     ""
+    ],
+    [
+     "Can you travel up to 15 percent of the time for regional client meetings?",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 1: Academic Degrees and Professional Credentials",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Institution",
+     "Credential",
+     "Field of Study",
+     "Graduation Year"
+    ],
+    [
+     "University of Washington",
+     "M.S.",
+     "Information Systems",
+     "2018"
+    ],
+    [
+     "Oregon State University",
+     "B.S.",
+     "Computer Science",
+     "2016"
+    ],
+    [
+     "Pacific Cloud Institute",
+     "Certificate",
+     "Enterprise Architecture",
+     "2021"
+    ],
+    [
+     "Cascadia Technical High School",
+     "Diploma",
+     "General Studies",
+     "2012"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  }
+ ],
+ "fields": [
+  {
+   "key": "Full Legal Name",
+   "value": "Samuel K. Bennett",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Preferred Name",
+   "value": "",
+   "kind": "blank",
+   "in_table": true
+  },
+  {
+   "key": "Email Address",
+   "value": "s.bennett@veridianmail.example",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Mobile Phone",
+   "value": "(206) 555-0175",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Street Address",
+   "value": "915 Mercer Street, Unit 304",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "City and State",
+   "value": "Seattle, WA",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Postal Code",
+   "value": "98109",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Position Applied For",
+   "value": "Senior Systems Analyst",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Desired Start Date",
+   "value": "2025-07-07",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Full-time (40 hours per week)",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Part-time (20 to 30 hours per week)",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Hybrid schedule (3 days on-site)",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Weekend or evening rotation",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  }
+ ]
+}

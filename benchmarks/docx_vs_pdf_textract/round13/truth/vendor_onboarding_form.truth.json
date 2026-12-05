@@ -1,0 +1,255 @@
+{
+ "document": "vendor_onboarding_form.docx",
+ "headings": [
+  {
+   "text": "Vendor Onboarding Form",
+   "level": 0
+  },
+  {
+   "text": "Company Details",
+   "level": 1
+  },
+  {
+   "text": "Tax and Compliance Details",
+   "level": 1
+  },
+  {
+   "text": "Business Type",
+   "level": 1
+  },
+  {
+   "text": "Banking Information",
+   "level": 1
+  },
+  {
+   "text": "Vendor Authorization",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Federal EIN",
+     "91-4820371",
+     "DUNS Number",
+     "08-419-7724"
+    ],
+    [
+     "State Tax ID",
+     "WA-604-819-203",
+     "Payment Terms",
+     "Net 30"
+    ],
+    [
+     "Currency",
+     "USD",
+     "Remittance Method",
+     "ACH Electronic"
+    ],
+    [
+     "Annual Revenue Tier",
+     "$10M - $25M",
+     "Employee Count",
+     "84"
+    ],
+    [
+     "W-9 Status",
+     "Verified on File",
+     "Insurance Expiry",
+     "2026-09-30"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 1: Authorized Settlement Bank Accounts",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Bank",
+     "Account type",
+     "Last 4 digits"
+    ],
+    [
+     "Pacific Crest Commercial Bank",
+     "Operating Checking",
+     "4829"
+    ],
+    [
+     "Cascade Regional Trust",
+     "USD Wire Reserve",
+     "7104"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  }
+ ],
+ "fields": [
+  {
+   "key": "Legal Company Name:",
+   "value": "Cascadia Precision Components LLC",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Doing Business As:",
+   "value": "Cascadia Precision",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Street Address:",
+   "value": "1480 Harbor Industrial Parkway, Suite 210",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "City, State, ZIP:",
+   "value": "Tacoma, WA 98421",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Primary Contact Name:",
+   "value": "Hannah Kowalski",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Contact Title:",
+   "value": "Director of Commercial Accounts",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Business Email:",
+   "value": "accounts@cascadiaprecision.example",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Telephone Number:",
+   "value": "(253) 555-0194",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Federal EIN",
+   "value": "91-4820371",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "DUNS Number",
+   "value": "08-419-7724",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "State Tax ID",
+   "value": "WA-604-819-203",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Payment Terms",
+   "value": "Net 30",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Currency",
+   "value": "USD",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Remittance Method",
+   "value": "ACH Electronic",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Annual Revenue Tier",
+   "value": "$10M - $25M",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Employee Count",
+   "value": "84",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "W-9 Status",
+   "value": "Verified on File",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Insurance Expiry",
+   "value": "2026-09-30",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Sole Proprietorship",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "LLC",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Corporation",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Partnership",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Authorized signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

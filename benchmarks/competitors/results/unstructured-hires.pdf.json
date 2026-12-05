@@ -1,0 +1,156 @@
+{
+ "tool": "unstructured-hires",
+ "kind": "pdf",
+ "documents": {
+  "round12/annual_leave_summary-pages": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 3.863
+  },
+  "round12/annual_leave_summary-word": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.182
+  },
+  "round12/event_registration": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.085
+  },
+  "round12/freight_quote": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.084
+  },
+  "round12/hosting_invoice": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.146
+  },
+  "round12/incident_report_form": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.06
+  },
+  "round12/invoice_dispute_letter-pages": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.055
+  },
+  "round12/invoice_dispute_letter-word": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.051
+  },
+  "round12/member_renewal_form": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.105
+  },
+  "round12/monthly_budget_report": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.133
+  },
+  "round12/new_hire_checklist-pages": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.09
+  },
+  "round12/new_hire_checklist-word": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.07
+  },
+  "round12/office_move_plan-pages": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.109
+  },
+  "round12/office_move_plan-word": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.088
+  },
+  "round12/policy_acknowledgement": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.046
+  },
+  "round12/product_roadmap": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.13
+  },
+  "round12/quarterly_newsletter": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.253
+  },
+  "round12/service_level_report-pages": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.107
+  },
+  "round12/service_level_report-word": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.09
+  },
+  "round12/site_visit_report": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.104
+  },
+  "round12/stock_take_variance": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.143
+  },
+  "round12/tax_invoice": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.068
+  },
+  "round12/training_plan": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.091
+  },
+  "round12/vendor_contact_sheet": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.133
+  },
+  "round12/warehouse_safety_audit": {
+   "round": "round12",
+   "error": "TypeError: get_model() got an unexpected keyword argument 'ocr_languages'",
+   "trace": "ove/competitors/.venv/lib/python3.12/site-packages/unstructured/partition/pdf.py\", line 324, in _partition_pdf_or_image_local\n    layout = process_file_with_model(\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/mcphung/works/master-workspace/execution-2/daily/2026-12/2026-12-05/01-textract-sim-improve/competitors/.venv/lib/python3.12/site-packages/unstructured_inference/inference/layout.py\", line 426, in process_file_with_model\n    model = get_model(model_name, **kwargs)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: get_model() got an unexpected keyword argument 'ocr_languages'\n",
+   "seconds": 0.224
+  }
+ }
+}

@@ -1,0 +1,250 @@
+{
+ "document": "equipment_loan_agreement.docx",
+ "headings": [
+  {
+   "text": "Corporate Equipment Loan Agreement",
+   "level": 0
+  },
+  {
+   "text": "Agreement Terms",
+   "level": 1
+  },
+  {
+   "text": "Loan Conditions",
+   "level": 1
+  },
+  {
+   "text": "Borrower Details",
+   "level": 1
+  },
+  {
+   "text": "Loaned Equipment Checklist",
+   "level": 1
+  },
+  {
+   "text": "Execution and Signatures",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "All loaned hardware shall be used exclusively for authorized company projects, client demonstrations, and approved remote engineering tasks.",
+   "label": "1."
+  },
+  {
+   "text": "The borrower shall not install unlicensed software, bypass endpoint encryption policies, or open hardware enclosures without written IT authorization.",
+   "label": "2."
+  },
+  {
+   "text": "Any loss, theft, accidental liquid spill, or physical malfunction must be reported to the IT Service Desk within twenty-four hours of discovery.",
+   "label": "3."
+  },
+  {
+   "text": "Equipment must not be transferred, sub-loaned, or left unattended in unlocked vehicles or unsecured public venues during domestic or international travel.",
+   "label": "4."
+  },
+  {
+   "text": "All assigned items, power adapters, and accessories must be returned to the Asset Control Office on or before the scheduled return date or immediately upon separation.",
+   "label": "5."
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Assigned Hardware Inventory",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Item",
+     "Serial number",
+     "Returned"
+    ],
+    [
+     "ThinkPad P16 Mobile Workstation",
+     "PF4K9281A",
+     "Returned"
+    ],
+    [
+     "USB-C 170W Power Adapter and Cable",
+     "PWR-882014",
+     "Returned"
+    ],
+    [
+     "Fluke 87V Industrial Digital Multimeter",
+     "FLK-5039182",
+     "Returned"
+    ],
+    [
+     "Ruggedized USB-to-RS485 Field Adapter",
+     "RS4-219044",
+     "Returned"
+    ],
+    [
+     "Portable 2TB Encrypted NVMe Drive",
+     "SSD-994120",
+     "Returned"
+    ],
+    [
+     "Pelican 1510 Equipment Transit Case",
+     "PLC-304811",
+     "Returned"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Borrower Signature: __________________",
+     "Issuer Signature: __________________"
+    ],
+    [
+     "Borrower Printed Name: _______________",
+     "Issuer Printed Name: _______________"
+    ],
+    [
+     "Borrower Date: ____________________",
+     "Issuer Date: ____________________"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  }
+ ],
+ "fields": [
+  {
+   "key": "Borrower Full Name:",
+   "value": "Nathaniel Brooks",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Employee Badge ID:",
+   "value": "RES-77402",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Department:",
+   "value": "Field Systems Engineering",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Loan Period:",
+   "value": "November 3, 2025 through February 27, 2026",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Worksite Delivery Address:",
+   "value": "Redstone Engineering Systems Inc., North Campus Building 4, East Receiving Dock B, 2940 Innovation Boulevard, Suite 310, Austin, TX 78758",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Authorized Project Scope:",
+   "value": "On-site telemetry calibration, industrial gateway firmware validation, and offline diagnostics support for the Gulf Coast Substation Upgrade Phase Two rollout",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Returned",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Returned",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Returned",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Returned",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Returned",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Returned",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Borrower Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": true
+  },
+  {
+   "key": "Issuer Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": true
+  },
+  {
+   "key": "Borrower Printed Name:",
+   "value": "",
+   "kind": "blank",
+   "in_table": true
+  },
+  {
+   "key": "Issuer Printed Name:",
+   "value": "",
+   "kind": "blank",
+   "in_table": true
+  },
+  {
+   "key": "Borrower Date:",
+   "value": "",
+   "kind": "blank",
+   "in_table": true
+  },
+  {
+   "key": "Issuer Date:",
+   "value": "",
+   "kind": "blank",
+   "in_table": true
+  }
+ ]
+}

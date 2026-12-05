@@ -1,0 +1,261 @@
+{
+ "document": "expense_reimbursement.docx",
+ "headings": [
+  {
+   "text": "Employee Expense Reimbursement Form",
+   "level": 0
+  },
+  {
+   "text": "Employee Details",
+   "level": 1
+  },
+  {
+   "text": "Itemized Expenses",
+   "level": 1
+  },
+  {
+   "text": "Payment Method",
+   "level": 1
+  },
+  {
+   "text": "Manager Approval",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Employee Name: Daniela Ortiz",
+     "Employee ID: EMP-4821"
+    ],
+    [
+     "Department: Enterprise Solutions",
+     "Cost Center: CC-3104"
+    ],
+    [
+     "Manager: Kenneth Cho",
+     "Trip Purpose: Boston Client Kickoff"
+    ],
+    [
+     "Submission Date: October 13, 2025",
+     "Report Number: EXP-2025-0914"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 1: Expense Line Items",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Description",
+     "Category",
+     "Amount"
+    ],
+    [
+     "2025-10-06",
+     "Round-trip economy airfare (ORD to BOS)",
+     "Airfare",
+     "$412.50"
+    ],
+    [
+     "2025-10-06",
+     "Harborview Business Hotel (3 nights)",
+     "Lodging",
+     "$645.00"
+    ],
+    [
+     "2025-10-06",
+     "Airport shuttle to downtown conference hotel",
+     "Transit",
+     "$38.00"
+    ],
+    [
+     "2025-10-07",
+     "Client implementation lunch (3 attendees)",
+     "Meals",
+     "$114.50"
+    ],
+    [
+     "2025-10-07",
+     "Local commuter rail and taxi fares",
+     "Transit",
+     "$26.00"
+    ],
+    [
+     "2025-10-08",
+     "Technical workshop pass and handbook",
+     "Registration",
+     "$185.00"
+    ],
+    [
+     "2025-10-09",
+     "Long-term airport garage parking (4 days)",
+     "Parking",
+     "$79.00"
+    ],
+    [
+     "Subtotal",
+     null,
+     null,
+     "$1,500.00"
+    ],
+    [
+     "Tax",
+     null,
+     null,
+     "$120.00"
+    ],
+    [
+     "Total",
+     null,
+     null,
+     "$1,620.00"
+    ]
+   ],
+   "merges": [
+    [
+     8,
+     0,
+     1,
+     3
+    ],
+    [
+     9,
+     0,
+     1,
+     3
+    ],
+    [
+     10,
+     0,
+     1,
+     3
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  }
+ ],
+ "fields": [
+  {
+   "key": "Employee Name:",
+   "value": "Daniela Ortiz",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Employee ID:",
+   "value": "EMP-4821",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Department:",
+   "value": "Enterprise Solutions",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Cost Center:",
+   "value": "CC-3104",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Manager:",
+   "value": "Kenneth Cho",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Trip Purpose:",
+   "value": "Boston Client Kickoff",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Submission Date:",
+   "value": "October 13, 2025",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Report Number:",
+   "value": "EXP-2025-0914",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Subtotal",
+   "value": "$1,500.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Tax",
+   "value": "$120.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Total",
+   "value": "$1,620.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Direct Deposit to Payroll Account on File",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Paper Check Mailed to Home Address",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Credit to Corporate Travel Card",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Approving Manager Name:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Manager Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Approval Date:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

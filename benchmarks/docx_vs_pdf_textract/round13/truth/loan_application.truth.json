@@ -1,0 +1,348 @@
+{
+ "document": "loan_application.pdf",
+ "headings": [
+  {
+   "text": "Personal Loan Application",
+   "level": 0
+  },
+  {
+   "text": "Applicant Details",
+   "level": 1
+  },
+  {
+   "text": "Employment Details",
+   "level": 1
+  },
+  {
+   "text": "Loan Purpose",
+   "level": 1
+  },
+  {
+   "text": "Existing Debt Obligations",
+   "level": 1
+  },
+  {
+   "text": "Required Supporting Documents",
+   "level": 1
+  },
+  {
+   "text": "Applicant Declarations",
+   "level": 1
+  },
+  {
+   "text": "Authorization and Signature",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Two most recent consecutive pay stubs showing year-to-date earnings.",
+   "label": "1."
+  },
+  {
+   "text": "Government-issued photo identification such as a driver's license or passport.",
+   "label": "2."
+  },
+  {
+   "text": "Most recent 60 days of primary checking and savings account statements.",
+   "label": "3."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Employer Name",
+     "Midwest Precision Logistics",
+     "Employment Status",
+     "Full-Time"
+    ],
+    [
+     "Job Title",
+     "Operations Manager",
+     "Start Date",
+     "2019-08-12"
+    ],
+    [
+     "Annual Gross Income",
+     "$118,500.00",
+     "Pay Frequency",
+     "Biweekly"
+    ],
+    [
+     "Work Phone",
+     "(312) 555-0142",
+     "Supervisor Name",
+     "Kenneth Alvarez"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 1: Summary of Existing Monthly Debts",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Lender",
+     "Type",
+     "Balance",
+     "Monthly payment"
+    ],
+    [
+     "First Horizon Bank",
+     "Mortgage",
+     "$245,000.00",
+     "$1,620.00"
+    ],
+    [
+     "Summit Auto Finance",
+     "Auto Loan",
+     "$14,850.00",
+     "$385.00"
+    ],
+    [
+     "Crestline Credit Union",
+     "Credit Card",
+     "$4,200.00",
+     "$125.00"
+    ],
+    [
+     "Great Lakes Education",
+     "Student Loan",
+     "$18,400.00",
+     "$210.00"
+    ],
+    [
+     "Harbor Retail Card",
+     "Credit Card",
+     "$1,950.00",
+     "$65.00"
+    ],
+    [
+     "Total monthly obligations",
+     null,
+     null,
+     "$2,405.00"
+    ]
+   ],
+   "merges": [
+    [
+     6,
+     0,
+     1,
+     3
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  }
+ ],
+ "fields": [
+  {
+   "key": "Full Name:",
+   "value": "Rachel M. Donovan",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Date of Birth:",
+   "value": "1987-04-19",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Email Address:",
+   "value": "r.donovan@northstar.example",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Phone Number:",
+   "value": "(312) 555-0194",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Street Address:",
+   "value": "2840 N. Lakewood Ave",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "City, State, ZIP:",
+   "value": "Chicago, IL 60657",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Housing Status:",
+   "value": "Homeowner",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Years at Address:",
+   "value": "6",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Employer Name",
+   "value": "Midwest Precision Logistics",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Employment Status",
+   "value": "Full-Time",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Job Title",
+   "value": "Operations Manager",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Start Date",
+   "value": "2019-08-12",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Annual Gross Income",
+   "value": "$118,500.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Pay Frequency",
+   "value": "Biweekly",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Work Phone",
+   "value": "(312) 555-0142",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Supervisor Name",
+   "value": "Kenneth Alvarez",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Home Repair",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Debt Payoff",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Auto Purchase",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Education",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Medical",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Total monthly obligations",
+   "value": "$2,405.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "I certify that all information provided in this loan application is complete and accurate to the best of my knowledge.",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "I authorize Heartland Valley Credit to verify my employment, income, and credit history with consumer reporting agencies.",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "I acknowledge receipt of the electronic disclosure notice and consent to receive account communications electronically.",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "I elect optional payment protection coverage and understand that separate policy terms and monthly fees apply.",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Applicant Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

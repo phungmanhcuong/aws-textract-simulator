@@ -1,0 +1,22 @@
+{
+ "word_export": {
+  "customer_feedback_survey": 9.62,
+  "equipment_loan_agreement": 5.68,
+  "expense_reimbursement": 2.11,
+  "patient_registration": 1.22,
+  "vendor_onboarding_form": 1.26
+ },
+ "textract": {
+  "customer_feedback_survey": 3.82,
+  "equipment_loan_agreement": 6.92,
+  "expense_reimbursement": 3.77,
+  "job_application": 5.75,
+  "lab_test_requisition": 3.63,
+  "loan_application": 6.18,
+  "patient_registration": 6.67,
+  "shipping_bill_of_lading": 2.97,
+  "utility_service_request": 3.33,
+  "vendor_onboarding_form": 4.17
+ },
+ "textract_pages": 14
+}

@@ -1,0 +1,226 @@
+{
+ "document": "shipping_bill_of_lading.pdf",
+ "headings": [
+  {
+   "text": "Ocean Bill of Lading",
+   "level": 0
+  },
+  {
+   "text": "Shipper",
+   "level": 1
+  },
+  {
+   "text": "Consignee",
+   "level": 1
+  },
+  {
+   "text": "Cargo Particulars",
+   "level": 1
+  },
+  {
+   "text": "Freight Terms",
+   "level": 1
+  },
+  {
+   "text": "Carrier Conditions",
+   "level": 1
+  },
+  {
+   "text": "Carrier Execution",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Goods received in apparent good order and condition unless exceptions are noted on the manifest.",
+   "label": null
+  },
+  {
+   "text": "Claims for shortage or transit damage must be submitted in writing within 14 days of delivery.",
+   "label": null
+  },
+  {
+   "text": "Shipper warrants that declared package counts, gross weights, and cargo descriptions are accurate.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Marks",
+     "Packages",
+     "Description",
+     "Weight kg",
+     "Volume m3"
+    ],
+    [
+     "PTE-01/12",
+     "12",
+     "Kiln-dried Douglas fir planks",
+     "4,200.0",
+     "8.40"
+    ],
+    [
+     "PTE-13/20",
+     "8",
+     "Laminated cedar beams",
+     "3,650.0",
+     "7.20"
+    ],
+    [
+     "PTE-21/35",
+     "15",
+     "Marine-grade birch plywood",
+     "2,880.0",
+     "5.60"
+    ],
+    [
+     "PTE-36/41",
+     "6",
+     "Finished oak stair treads",
+     "1,940.0",
+     "3.85"
+    ],
+    [
+     "PTE-42/51",
+     "10",
+     "Brass architectural hinges",
+     "620.0",
+     "1.15"
+    ],
+    [
+     "PTE-52/55",
+     "4",
+     "Exterior wood sealant",
+     "860.0",
+     "1.30"
+    ],
+    [
+     "Total Pkgs:",
+     "55",
+     "Total Weight (kg):",
+     "14,150.0",
+     "Total m3: 27.50"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  }
+ ],
+ "fields": [
+  {
+   "key": "B/L No:",
+   "value": "PACL-2025-88412",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Company:",
+   "value": "Pacific Timber Exports Ltd.",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Address:",
+   "value": "1420 Harbor Way, Tacoma, WA 98421",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Contact:",
+   "value": "Martin Lindqvist",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Phone:",
+   "value": "+1-253-555-0148",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Company:",
+   "value": "Nordic Joinery Imports GmbH",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Address:",
+   "value": "Am Sandtorkai 48, 20457 Hamburg",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Contact:",
+   "value": "Hanna Lindemann",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Phone:",
+   "value": "+49-40-555-0192",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Total Pkgs:",
+   "value": "55",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Total Weight (kg):",
+   "value": "14,150.0",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Total m3:",
+   "value": "27.50",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Prepaid",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Collect",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Carrier Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Place of Issue:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Date of Issue:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

@@ -17,7 +17,7 @@ import forms_report  # noqa: E402
 
 ALL = ["FORMS", "TABLES", "LAYOUT"]
 # measured on the seed set (the pages the rules were developed on); floors sit just under the measured values
-MIN = {"key_recall": 0.88, "key_precision": 0.91, "value_given_key": 0.93, "pair_recall": 0.82}
+MIN = {"key_recall": 0.89, "key_precision": 0.90, "value_given_key": 0.95, "pair_recall": 0.85}
 
 
 @pytest.fixture(scope="module")

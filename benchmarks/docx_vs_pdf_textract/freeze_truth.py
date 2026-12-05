@@ -124,14 +124,28 @@ def check(rd: Path, name: str) -> list:
                                                        for i in range(r, r + rs) for j in range(c, c + cs)
                                                        if (i, j) != (r, c))):
                 problems.append(f"table {k + 1}: merge {m} does not match null cells")
+    for f in truth.get("fields") or []:
+        need("field label", f["key"])
+        if f["kind"] == "text":
+            need(f"field {f['key']!r} value", f["value"])
+        elif (f["kind"] == "blank") != (f["value"] == "") or \
+                (f["kind"] == "checkbox" and f["value"] not in ("SELECTED", "NOT_SELECTED")):
+            problems.append(f"field {f['key']!r}: kind {f['kind']} with value {f['value']!r}")
+    boxes = [c["checked"] for c in truth.get("checkboxes") or []]
+    states = [f["value"] == "SELECTED" for f in truth.get("fields") or [] if f["kind"] == "checkbox"]
+    if states and len(states) == len(boxes) and states != boxes:
+        problems.append("checkbox fields and checkboxes disagree on the states")
     html = rd / "documents" / f"{name}.html"
     if d is None and html.exists():
         n_tables, inputs = html_facts(html)
         if n_tables != len(truth.get("tables") or []):
             problems.append(f"tables: document {n_tables}, truth {len(truth.get('tables') or [])}")
     if d is not None:
-        want = [(c["checked"], c["in_table"], c["kind"]) for c in truth.get("checkboxes") or []]
         have = docx_checkboxes(path)
+        # a truth file without "kind" (rounds with form fields) is checked on state and place only
+        typed = all("kind" in c for c in truth.get("checkboxes") or [])
+        want = [(c["checked"], c["in_table"]) + ((c["kind"],) if typed else ()) for c in truth.get("checkboxes") or []]
+        have = have if typed else [h[:2] for h in have]
     elif html.exists():
         want = [c["checked"] for c in truth.get("checkboxes") or [] if c.get("kind") == "input"]
         have = inputs

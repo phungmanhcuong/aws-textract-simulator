@@ -1,0 +1,12 @@
+{
+ "customer_feedback_survey": "word",
+ "equipment_loan_agreement": "word",
+ "expense_reimbursement": "word",
+ "job_application": "reportlab",
+ "lab_test_requisition": "reportlab",
+ "loan_application": "reportlab",
+ "patient_registration": "word",
+ "shipping_bill_of_lading": "reportlab",
+ "utility_service_request": "reportlab",
+ "vendor_onboarding_form": "word"
+}

@@ -1,0 +1,400 @@
+{
+ "document": "patient_registration.docx",
+ "headings": [
+  {
+   "text": "New Patient Registration Form",
+   "level": 0
+  },
+  {
+   "text": "Patient Information",
+   "level": 1
+  },
+  {
+   "text": "Medical History Screening",
+   "level": 1
+  },
+  {
+   "text": "Current Medications",
+   "level": 1
+  },
+  {
+   "text": "Patient Consent and Authorization",
+   "level": 1
+  },
+  {
+   "text": "Signature",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Full Legal Name:",
+     "Evelyn Grace Thornton"
+    ],
+    [
+     "Date of Birth:",
+     "April 19, 1984"
+    ],
+    [
+     "Gender:",
+     "Female"
+    ],
+    [
+     "Home Address:",
+     "815 Laurelhurst Drive, Apt 4B, Portland, OR 97214"
+    ],
+    [
+     "Mobile Phone:",
+     "(503) 555-0148"
+    ],
+    [
+     "Email Address:",
+     "evelyn.thornton@mailservice.example"
+    ],
+    [
+     "Emergency Contact:",
+     "Marcus Thornton (Spouse) - (503) 555-0199"
+    ],
+    [
+     "Primary Insurance:",
+     "Pacific Northwest Health Plan"
+    ],
+    [
+     "Policy Number:",
+     "PNW-884210-03"
+    ],
+    [
+     "Primary Care Physician:",
+     "Dr. Priya Nair, MD"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 1: Medical History Questionnaire",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Question",
+     "Yes",
+     "No"
+    ],
+    [
+     "Have you been hospitalized or had surgery within the past 12 months?",
+     "Yes",
+     "No"
+    ],
+    [
+     "Do you have any known allergies to prescription medications or latex?",
+     "Yes",
+     "No"
+    ],
+    [
+     "Are you currently being treated for high blood pressure or heart disease?",
+     "Yes",
+     "No"
+    ],
+    [
+     "Have you experienced frequent migraines or dizziness in the past 6 months?",
+     "Yes",
+     "No"
+    ],
+    [
+     "Do you have a family history of diabetes or thyroid disorders?",
+     "Yes",
+     "No"
+    ],
+    [
+     "Have you received an influenza vaccination during the current season?",
+     "Yes",
+     "No"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 2: Active Prescriptions and Supplements",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Medication",
+     "Dosage",
+     "Frequency",
+     "Prescribing Doctor"
+    ],
+    [
+     "Levothyroxine",
+     "50 mcg",
+     "Once daily in morning",
+     "Dr. Priya Nair"
+    ],
+    [
+     "Sumatriptan",
+     "50 mg",
+     "As needed for migraine",
+     "Dr. Samuel Ortega"
+    ],
+    [
+     "Cetirizine",
+     "10 mg",
+     "Once daily during spring",
+     "Over-the-counter"
+    ],
+    [
+     "Vitamin D3",
+     "2000 IU",
+     "Once daily with food",
+     "Dr. Priya Nair"
+    ],
+    [
+     "Magnesium Glycinate",
+     "200 mg",
+     "Once nightly",
+     "Over-the-counter"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  }
+ ],
+ "fields": [
+  {
+   "key": "Full Legal Name:",
+   "value": "Evelyn Grace Thornton",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Date of Birth:",
+   "value": "April 19, 1984",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Gender:",
+   "value": "Female",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Home Address:",
+   "value": "815 Laurelhurst Drive, Apt 4B, Portland, OR 97214",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Mobile Phone:",
+   "value": "(503) 555-0148",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Email Address:",
+   "value": "evelyn.thornton@mailservice.example",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Emergency Contact:",
+   "value": "Marcus Thornton (Spouse) - (503) 555-0199",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Primary Insurance:",
+   "value": "Pacific Northwest Health Plan",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Policy Number:",
+   "value": "PNW-884210-03",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Primary Care Physician:",
+   "value": "Dr. Priya Nair, MD",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Yes",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "No",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Yes",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "No",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Yes",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "No",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Yes",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "No",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Yes",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "No",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Yes",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "No",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "I consent to medical examination, diagnostic testing, and routine treatment provided by Meridian Family Medical Clinic.",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "I authorize the clinic to submit insurance claims and release necessary clinical records to my listed health plan.",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "I acknowledge receipt of the Notice of Privacy Practices describing how my protected health information is handled.",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "I opt in to receive automated appointment reminders via SMS text messages to my mobile phone number.",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Patient or Legal Guardian Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Date Signed:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

@@ -52,17 +52,24 @@ def _label_end(words: list):
     return None
 
 
-def _wraps_under(line, lines: list, cell_of: dict) -> bool:
-    """The text goes on in a next line that starts at the label's left edge (a paragraph, not a field's value)."""
-    lb = _box(line.words)
-    h = lb[3] - lb[1]
-    for o in lines:
-        if o is line or len(o.words) < 3 or id(o.words[0]) in cell_of:
-            continue
-        ob = _box(o.words)
-        if abs(ob[0] - lb[0]) <= 2 and 0 < ob[1] - lb[1] <= 1.7 * h and _label_end(o.words) is None:
-            return True
-    return False
+def _continued(line, value: list, lines: list, cell_of: dict, used: set) -> list:
+    """Words of the lines a value runs on to. Real output keeps a wrapped value whole ("Worksite Delivery Address:" with
+    a second line, 2 of 2): the next lines start at the label's or the value's left edge, follow at line distance,
+    and are no label themselves."""
+    out, cur = [], line
+    lefts = (_box(line.words)[0], _box(value)[0])
+    full = _box(line.words)[2]
+    while True:
+        cb = _box(cur.words)
+        nxt = [o for o in lines if o is not cur and id(o.words[0]) not in cell_of and id(o.words[0]) not in used
+               and min(abs(_box(o.words)[0] - x) for x in lefts) <= 2
+               and 0 < _box(o.words)[1] - cb[1] <= 1.7 * (cb[3] - cb[1]) and _label_end(o.words) is None]
+        # a wrapped line follows a full one: the line above reaches about as far right as any line of the value
+        if len(nxt) != 1 or cb[2] < full - 0.35 * (full - lefts[0]):
+            return out
+        cur = nxt[0]
+        full = max(full, _box(cur.words)[2])
+        out += cur.words
 
 
 def _blank(key: list, lines: list, cell_of: dict, pg) -> tuple:
@@ -101,60 +108,35 @@ def fields(pg) -> list:
     def free(words) -> bool:
         return not any(id(w) in used for w in words)
 
-    # ---- checkboxes in table cells
+    # ---- checkboxes with the label right of the box (outside tables, or box and label in one cell)
     ncols_of: dict = {}
+    box_cell: dict = {}
     for t in pg.tables:
         rows: dict = {}
         for c in t.cells:
             rows.setdefault(c.row, []).append(c)
+            for s in c.sels:
+                box_cell[id(s)] = c
         ncols_of[id(t)] = max((len(r) for r in rows.values()), default=0)
-        for cells in rows.values():
-            cells.sort(key=lambda c: c.x)
-            for k, c in enumerate(cells):
-                if not c.sels:
-                    continue
-                if c.words:
-                    sels = sorted(c.sels, key=lambda s: (round(s.y), s.x))
-                    if len(sels) == 1:
-                        take(Field(list(c.words), [], sels))
-                        continue
-                    for n, s in enumerate(sels):    # several boxes in a cell: each takes the words up to the next box
-                        sb = (s.x, s.y, s.x + s.w, s.y + s.h)
-                        nxt = [o for o in sels if o is not s and o.x > s.x and _same_row(sb, (o.x, o.y, o.x + o.w, o.y + o.h))]
-                        stop = min((o.x for o in nxt), default=float("inf"))
-                        ws = [w for w in c.words if s.x + s.w - 1 <= w.x < stop and _same_row(sb, (w.x, w.y, w.x + w.w, w.y + w.h))]
-                        if ws and free(ws):
-                            take(Field(ws, [], [s]))
-                    continue
-                # cells that hold only a box are fields in tables of two or three columns (real: 59 of 59 boxes) and
-                # not in wider ones (0 of 42). The label is the text cell next to the box, right before left; two
-                # boxes in a row (Yes | No) are one value
-                if ncols_of[id(t)] > 3:
-                    continue
-                boxes = [o for o in cells if o.sels and not o.words]
-                if c is not boxes[0]:
-                    continue
-                right = cells[k + 1] if k + 1 < len(cells) else None
-                left = cells[k - 1] if k else None
-                label = right if (right is not None and right.words and not right.sels) else \
-                    left if (left is not None and left.words and not left.sels) else None
-                if label is not None and free(label.words):
-                    take(Field(list(label.words), [], [s for o in boxes for s in o.sels]))
-
-    # ---- checkboxes outside tables: the label is the text right of the box, up to the next box
-    free_sels = sorted(getattr(pg, "sels", []), key=lambda s: (round(s.y), s.x))
-    for s in free_sels:
-        sb = (s.x, s.y, s.x + s.w, s.y + s.h)
-        stop = min((o.x for o in free_sels if o is not s and o.x > s.x
-                    and _same_row(sb, (o.x, o.y, o.x + o.w, o.y + o.h))), default=float("inf"))
+    sb_of = lambda s: (s.x, s.y, s.x + s.w, s.y + s.h)
+    every = sorted([s for t in pg.tables for c in t.cells for s in c.sels] + list(getattr(pg, "sels", [])),
+                   key=lambda s: (round(s.y), s.x))
+    labelled: set = set()
+    for s in every:
+        home = box_cell.get(id(s))
+        if home is not None and not home.words:
+            continue                               # a cell that holds only the box: see below
+        sb = sb_of(s)
+        stop = min((o.x for o in every if o is not s and o.x > s.x and _same_row(sb, sb_of(o))), default=float("inf"))
+        pool = [l.words for l in lines] if home is None else [home.words]
         best = None
-        for l in lines:
-            ws = [w for w in l.words if w.x >= s.x + s.w - 1 and w.x < stop and id(w) not in cell_of]
-            if not ws or not _same_row(sb, _box(ws)):
-                continue
-            if ws[0].x - (s.x + s.w) <= 3 * s.w and (best is None or ws[0].x < best[0].x):
+        for words in pool:
+            ws = [w for w in words if s.x + s.w - 1 <= w.x < stop and _same_row(sb, (w.x, w.y, w.x + w.w, w.y + w.h))]
+            if ws and ws[0].x - (s.x + s.w) <= 3 * s.w and (best is None or ws[0].x < best[0].x):
                 best = ws
-        if best and free(best):
+        if not best or not free(best):
+            continue
+        if home is None:
             # the sentence after a box may run on below, starting under its first word
             cur = best
             while True:
@@ -166,7 +148,30 @@ def fields(pg) -> list:
                     break
                 cur = nxt[0]
                 best = best + cur
-            take(Field(best, [], [s]))
+        labelled.add(id(s))
+        take(Field(best, [], [s]))
+
+    # ---- cells that hold only a box
+    for t in pg.tables:
+        rows = {}
+        for c in t.cells:
+            rows.setdefault(c.row, []).append(c)
+        # fields in tables of two or three columns (real: 59 of 59 boxes), not in wider ones (0 of 42). The label is
+        # the text cell next to the box, right before left; two boxes in a row (Yes | No) are one value
+        if ncols_of[id(t)] > 3:
+            continue
+        for cells in rows.values():
+            cells.sort(key=lambda c: c.x)
+            boxes = [o for o in cells if o.sels and not o.words]
+            if not boxes:
+                continue
+            k = cells.index(boxes[0])
+            right = cells[k + 1] if k + 1 < len(cells) else None
+            left = cells[k - 1] if k else None
+            label = right if (right is not None and right.words and not right.sels) else \
+                left if (left is not None and left.words and not left.sels) else None
+            if label is not None and free(label.words):
+                take(Field(list(label.words), [], [s for o in boxes for s in o.sels]))
 
     # ---- "Label:" with the value on the same row
     def neighbour(key_words: list):
@@ -201,10 +206,6 @@ def fields(pg) -> list:
             continue
         key, value = ws[:i + 1], ws[i + 1:]
         home = cell_of.get(id(key[0]))
-        if home is not None and ncols_of[id(pg.tables[home[0]])] >= 3 and getattr(pg.tables[home[0]], "head_rows", None):
-            continue                 # "Keynote: ..." in a cell of a data table is content, not a field
-        if value and home is None and _wraps_under(l, lines, cell_of):
-            continue                 # "Overall assessment: ..." that runs on below the label is a paragraph
         j = _label_end(value)
         if j is not None:            # "City: Bellevue State: WA": the first value ends where the next label starts
             value = value[:max(0, j - (_MAX_KEY_WORDS - 1))] if j >= _MAX_KEY_WORDS else []
@@ -212,6 +213,8 @@ def fields(pg) -> list:
             n = neighbour(key)
             if n is not None and _label_end(n.words) is None:
                 value = list(n.words)
+        if value and home is None:
+            value = value + _continued(l, value, lines, cell_of, used)
         f = Field(key, value)
         if not value:
             f.blank = _blank(key, lines, cell_of, pg)
@@ -239,6 +242,13 @@ def fields(pg) -> list:
         for ri, cells in rows.items():
             cells.sort(key=lambda c: c.x)
             full = [c for c in cells if c.words]
+            if label_table and len(full) == 1 and full[0] is cells[0] and len(cells) == 2 and ri not in heads \
+                    and not cells[1].sels and free(full[0].words) and len(full[0].words) <= _MAX_KEY_WORDS:
+                # a label whose value cell is empty ("Preferred Name" | ""): a field without a value
+                v = cells[1]
+                kb = _box(full[0].words)
+                take(Field(list(full[0].words), blank=(v.x + 3, kb[1], max(v.w - 6, 6.0), kb[3] - kb[1])))
+                continue
             if len(full) < 2 or ri in heads or any(c.header for c in cells) or any(c.sels for c in cells):
                 continue
             a, b = full[-2], full[-1]

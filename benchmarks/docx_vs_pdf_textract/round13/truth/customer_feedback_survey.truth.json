@@ -1,0 +1,402 @@
+{
+ "document": "customer_feedback_survey.docx",
+ "headings": [
+  {
+   "text": "Customer Feedback Survey",
+   "level": 0
+  },
+  {
+   "text": "Respondent Details",
+   "level": 1
+  },
+  {
+   "text": "Service Quality Evaluation",
+   "level": 1
+  },
+  {
+   "text": "How did you hear about us?",
+   "level": 1
+  },
+  {
+   "text": "Additional Comments",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": "Table 1: Service Quality Rating Matrix",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Statement",
+     "Poor",
+     "Fair",
+     "Good",
+     "Excellent"
+    ],
+    [
+     "Onboarding documentation was clear and easy to follow.",
+     "Poor",
+     "Fair",
+     "Good",
+     "Excellent"
+    ],
+    [
+     "Support engineers responded within the promised service window.",
+     "Poor",
+     "Fair",
+     "Good",
+     "Excellent"
+    ],
+    [
+     "Platform uptime and response speed met operational expectations.",
+     "Poor",
+     "Fair",
+     "Good",
+     "Excellent"
+    ],
+    [
+     "Monthly billing invoices were accurate and transparent.",
+     "Poor",
+     "Fair",
+     "Good",
+     "Excellent"
+    ],
+    [
+     "Account manager check-ins provided actionable guidance.",
+     "Poor",
+     "Fair",
+     "Good",
+     "Excellent"
+    ],
+    [
+     "Overall satisfaction with Silverline Cloud Hosting services.",
+     "Poor",
+     "Fair",
+     "Good",
+     "Excellent"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  }
+ ],
+ "fields": [
+  {
+   "key": "Respondent Name:",
+   "value": "David Morales",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Organization:",
+   "value": "Northstar Logistics Inc.",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Account Reference:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Survey Date:",
+   "value": "October 14, 2025",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Poor",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Fair",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Good",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Excellent",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Poor",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Fair",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Good",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Excellent",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Poor",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Fair",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Good",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Excellent",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Poor",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Fair",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Good",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Excellent",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Poor",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Fair",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Good",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Excellent",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Poor",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Fair",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Good",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Excellent",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": true
+  },
+  {
+   "key": "Industry Conference",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Colleague Referral",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Online Search",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Trade Publication",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Sales Representative",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  }
+ ]
+}

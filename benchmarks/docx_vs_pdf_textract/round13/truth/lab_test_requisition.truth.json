@@ -1,0 +1,268 @@
+{
+ "document": "lab_test_requisition.pdf",
+ "headings": [
+  {
+   "text": "Clinical Laboratory Test Requisition",
+   "level": 0
+  },
+  {
+   "text": "Patient Details",
+   "level": 1
+  },
+  {
+   "text": "Requested Test Panel",
+   "level": 1
+  },
+  {
+   "text": "Specimen Type",
+   "level": 1
+  },
+  {
+   "text": "Clinician Authorization",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Test",
+     "Code",
+     "Requested"
+    ],
+    [
+     "Hematology Panel",
+     null,
+     null
+    ],
+    [
+     "Complete Blood Count (CBC)",
+     "85025",
+     ""
+    ],
+    [
+     "Hemoglobin A1c",
+     "83036",
+     ""
+    ],
+    [
+     "Prothrombin Time (PT/INR)",
+     "85610",
+     ""
+    ],
+    [
+     "Chemistry and Lipid Panel",
+     null,
+     null
+    ],
+    [
+     "Comprehensive Metabolic Panel",
+     "80053",
+     ""
+    ],
+    [
+     "Lipid Panel (Fasting)",
+     "80061",
+     ""
+    ],
+    [
+     "Thyroid Stimulating Hormone (TSH)",
+     "84443",
+     ""
+    ],
+    [
+     "Vitamin D, 25-Hydroxy",
+     "82306",
+     ""
+    ],
+    [
+     "Immunology and Urinalysis",
+     null,
+     null
+    ],
+    [
+     "Urinalysis, Complete",
+     "81001",
+     ""
+    ],
+    [
+     "C-Reactive Protein (CRP)",
+     "86140",
+     ""
+    ],
+    [
+     "Hepatitis B Surface Antigen",
+     "87340",
+     ""
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     1,
+     3
+    ],
+    [
+     5,
+     0,
+     1,
+     3
+    ],
+    [
+     10,
+     0,
+     1,
+     3
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  }
+ ],
+ "fields": [
+  {
+   "key": "Patient Name:",
+   "value": "Elena Rostova",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Date of Birth:",
+   "value": "1984-09-14",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Medical Record No:",
+   "value": "MRN-604912",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Sex:",
+   "value": "Female",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Phone Number:",
+   "value": "(617) 555-0183",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Insurance Provider:",
+   "value": "Beacon Mutual Health",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Policy ID:",
+   "value": "BMH-9924180",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Whole Blood",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Serum",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Plasma",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Urine",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Ordering clinician:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}
