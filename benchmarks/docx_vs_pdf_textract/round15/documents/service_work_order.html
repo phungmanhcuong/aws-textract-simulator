@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cascade Mechanical Service Work Order</title>
+<style>
+@page {
+  size: letter;
+  margin: 0.55in 0.6in 0.55in 0.6in;
+}
+body {
+  font-family: Arial, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.38;
+  color: #1f2933;
+  margin: 0;
+}
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2.5px solid #2c3e50;
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+}
+h1 {
+  font-size: 18pt;
+  font-weight: bold;
+  color: #2c3e50;
+  margin: 0;
+}
+.wo-number {
+  font-size: 10.5pt;
+  color: #2c3e50;
+}
+.wo-number .field-key {
+  font-weight: bold;
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.info-card {
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  padding: 10px 12px;
+}
+.info-card h2 {
+  font-size: 10.5pt;
+  font-weight: bold;
+  color: #2c3e50;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 4px;
+  margin: 0 0 8px 0;
+}
+.detail-line {
+  margin: 0 0 4px 0;
+}
+.detail-line .field-key {
+  font-weight: bold;
+  color: #334155;
+}
+h2.section-title {
+  font-size: 11pt;
+  font-weight: bold;
+  color: #2c3e50;
+  margin: 14px 0 7px 0;
+}
+table.parts-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+}
+table.parts-table th,
+table.parts-table td {
+  border: 1px solid #94a3b8;
+  padding: 5.5px 8px;
+}
+table.parts-table th {
+  background-color: #2c3e50;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: left;
+}
+table.parts-table th.num,
+table.parts-table td.num {
+  text-align: right;
+}
+table.parts-table td.total-label {
+  text-align: right;
+  font-weight: bold;
+  background-color: #f1f5f9;
+}
+table.parts-table tr.grand-total td {
+  font-weight: bold;
+  background-color: #e2e8f0;
+}
+.status-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 20px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  margin-bottom: 16px;
+}
+.cb-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.cb-label input[type="checkbox"] {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+}
+.sig-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 12px;
+}
+.sig-item {
+  padding-top: 8px;
+}
+.sig-item .field-key {
+  font-weight: bold;
+  color: #334155;
+}
+.blank {
+  display: inline-block;
+  width: 185px;
+  border-bottom: 1px solid #1f2933;
+  height: 1em;
+  vertical-align: bottom;
+}
+</style>
+</head>
+<body>
+<div class="header-row">
+<h1>Cascade Mechanical Service Work Order</h1>
+<div class="wo-number"><span class="field-key">Work Order No:</span> <span class="field-val">WO-2026-4812</span></div>
+</div>
+<div class="info-grid">
+<div class="info-card">
+<h2>Customer Details</h2>
+<p class="detail-line"><span class="field-key">Customer Name:</span> <span class="field-val">Briarwood Medical Clinic</span></p>
+<p class="detail-line"><span class="field-key">Account Number:</span> <span class="field-val">ACC-7049</span></p>
+<p class="detail-line"><span class="field-key">Contact Person:</span> <span class="field-val">Dr. Hannah Morales</span></p>
+<p class="detail-line"><span class="field-key">Phone Number:</span> <span class="field-val">(503) 555-0148</span></p>
+</div>
+<div class="info-card">
+<h2>Site Details</h2>
+<p class="detail-line"><span class="field-key">Service Address:</span> <span class="field-val">840 Cedar Avenue, Suite 210</span></p>
+<p class="detail-line"><span class="field-key">City and Postal:</span> <span class="field-val">Portland, OR 97205</span></p>
+<p class="detail-line"><span class="field-key">Equipment Unit:</span> <span class="field-val">Carrier Rooftop HVAC 48TC</span></p>
+<p class="detail-line"><span class="field-key">Service Date:</span> <span class="field-val">October 14, 2026</span></p>
+</div>
+</div>
+<h2 class="section-title">Labour and Parts</h2>
+<table class="parts-table">
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Description</th>
+      <th class="num">Qty</th>
+      <th class="num">Unit price</th>
+      <th class="num">Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>LAB-01</td>
+      <td>On-site HVAC diagnostic inspection</td>
+      <td class="num">2</td>
+      <td class="num">$95.00</td>
+      <td class="num">$190.00</td>
+    </tr>
+    <tr>
+      <td>LAB-02</td>
+      <td>Compressor relay replacement labour</td>
+      <td class="num">3</td>
+      <td class="num">$110.00</td>
+      <td class="num">$330.00</td>
+    </tr>
+    <tr>
+      <td>PRT-104</td>
+      <td>Dual-run capacitor 45/5 MFD</td>
+      <td class="num">2</td>
+      <td class="num">$42.50</td>
+      <td class="num">$85.00</td>
+    </tr>
+    <tr>
+      <td>PRT-218</td>
+      <td>Contactor switch 24V 40A</td>
+      <td class="num">1</td>
+      <td class="num">$68.00</td>
+      <td class="num">$68.00</td>
+    </tr>
+    <tr>
+      <td>PRT-309</td>
+      <td>Condenser fan motor assembly</td>
+      <td class="num">1</td>
+      <td class="num">$245.00</td>
+      <td class="num">$245.00</td>
+    </tr>
+    <tr>
+      <td>PRT-412</td>
+      <td>Pleated MERV-11 air filter 20x25</td>
+      <td class="num">4</td>
+      <td class="num">$18.50</td>
+      <td class="num">$74.00</td>
+    </tr>
+    <tr>
+      <td>MAT-055</td>
+      <td>R-410A refrigerant recharge (lb)</td>
+      <td class="num">3</td>
+      <td class="num">$62.00</td>
+      <td class="num">$186.00</td>
+    </tr>
+    <tr>
+      <td>MAT-089</td>
+      <td>Insulated copper line seal kit</td>
+      <td class="num">1</td>
+      <td class="num">$72.00</td>
+      <td class="num">$72.00</td>
+    </tr>
+    <tr>
+      <td colspan="4" class="total-label">Subtotal</td>
+      <td class="num">$1,250.00</td>
+    </tr>
+    <tr>
+      <td colspan="4" class="total-label">Tax</td>
+      <td class="num">$100.00</td>
+    </tr>
+    <tr class="grand-total">
+      <td colspan="4" class="total-label">Total</td>
+      <td class="num">$1,350.00</td>
+    </tr>
+  </tbody>
+</table>
+<h2 class="section-title">Job Status</h2>
+<div class="status-row">
+  <label class="cb-label"><input type="checkbox" checked> Completed</label>
+  <label class="cb-label"><input type="checkbox"> Parts on order</label>
+  <label class="cb-label"><input type="checkbox"> Follow-up required</label>
+  <label class="cb-label"><input type="checkbox"> Customer declined repair</label>
+</div>
+<h2 class="section-title">Authorization Signatures</h2>
+<div class="sig-grid">
+<div class="sig-item"><span class="field-key">Technician Signature:</span> <span class="blank"></span></div>
+<div class="sig-item"><span class="field-key">Customer Signature:</span> <span class="blank"></span></div>
+</div>
+</body>
+</html>

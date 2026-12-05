@@ -1,0 +1,269 @@
+{
+ "document": "hotel_booking_confirmation.docx",
+ "headings": [
+  {
+   "text": "Hotel Booking Confirmation",
+   "level": 0
+  },
+  {
+   "text": "Summary of Charges",
+   "level": 1
+  },
+  {
+   "text": "Stay Preferences",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Guest Name",
+     "Elena Rostova",
+     "Confirmation Number",
+     "HVG-784920"
+    ],
+    [
+     "Check-In Date",
+     "May 12, 2026",
+     "Check-Out Date",
+     "May 16, 2026"
+    ],
+    [
+     "Room Type",
+     "Deluxe Harbor King",
+     "Guests",
+     "2 Adults"
+    ],
+    [
+     "Loyalty Tier",
+     "Gold Member",
+     "Booking Channel",
+     "Direct Corporate"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Description",
+     "Nights",
+     "Rate",
+     "Amount"
+    ],
+    [
+     "2026-05-12",
+     "Deluxe Harbor King - Night 1",
+     "1",
+     "$240.00",
+     "$240.00"
+    ],
+    [
+     "2026-05-13",
+     "Deluxe Harbor King - Night 2",
+     "1",
+     "$240.00",
+     "$240.00"
+    ],
+    [
+     "2026-05-14",
+     "Deluxe Harbor King - Night 3",
+     "1",
+     "$260.00",
+     "$260.00"
+    ],
+    [
+     "2026-05-15",
+     "Deluxe Harbor King - Night 4",
+     "1",
+     "$260.00",
+     "$260.00"
+    ],
+    [
+     "2026-05-12",
+     "Daily Breakfast Package",
+     "4",
+     "$35.00",
+     "$140.00"
+    ],
+    [
+     "2026-05-12",
+     "Valet Parking Pass",
+     "4",
+     "$40.00",
+     "$160.00"
+    ],
+    [
+     "Subtotal",
+     null,
+     null,
+     null,
+     "$1,300.00"
+    ],
+    [
+     "Tax",
+     null,
+     null,
+     null,
+     "$156.00"
+    ],
+    [
+     "Total",
+     null,
+     null,
+     null,
+     "$1,456.00"
+    ]
+   ],
+   "merges": [
+    [
+     7,
+     0,
+     1,
+     4
+    ],
+    [
+     8,
+     0,
+     1,
+     4
+    ],
+    [
+     9,
+     0,
+     1,
+     4
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  }
+ ],
+ "fields": [
+  {
+   "key": "Guest Name",
+   "value": "Elena Rostova",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Confirmation Number",
+   "value": "HVG-784920",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Check-In Date",
+   "value": "May 12, 2026",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Check-Out Date",
+   "value": "May 16, 2026",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Room Type",
+   "value": "Deluxe Harbor King",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Guests",
+   "value": "2 Adults",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Loyalty Tier",
+   "value": "Gold Member",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Booking Channel",
+   "value": "Direct Corporate",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Subtotal",
+   "value": "$1,300.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Tax",
+   "value": "$156.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Total",
+   "value": "$1,456.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "High floor",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Non-smoking",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Feather-free pillows",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Late check-out",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Guest signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Date signed:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

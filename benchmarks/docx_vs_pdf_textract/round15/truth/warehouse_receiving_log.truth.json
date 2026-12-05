@@ -1,0 +1,224 @@
+{
+ "document": "warehouse_receiving_log.pdf",
+ "headings": [
+  {
+   "text": "Northgate Logistics - Warehouse Receiving Log",
+   "level": 0
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Receipt",
+     "Supplier",
+     "Item",
+     "Qty received",
+     "Unit cost"
+    ],
+    [
+     "RCV-26101",
+     "Brampton Fasteners Co.",
+     "M8 Hex Flange Bolts (Box)",
+     "120",
+     "$18.40"
+    ],
+    [
+     "RCV-26102",
+     "Crestline Packaging Ltd.",
+     "Corrugated Cartons 18x14",
+     "450",
+     "$2.15"
+    ],
+    [
+     "RCV-26103",
+     "Redwood Electric Supply",
+     "24V Relay Modules",
+     "65",
+     "$34.00"
+    ],
+    [
+     "RCV-26104",
+     "Kestrel Hydraulics",
+     "Braided Pressure Hose 6ft",
+     "32",
+     "$47.50"
+    ],
+    [
+     "RCV-26105",
+     "Alder Steel Works",
+     "Cold-Rolled Angle Bar 10ft",
+     "80",
+     "$29.75"
+    ],
+    [
+     "RCV-26106",
+     "Monarch Safety Gear",
+     "Cut-Resistant Work Gloves",
+     "240",
+     "$6.80"
+    ],
+    [
+     "RCV-26107",
+     "Summit Bearings Group",
+     "Sealed Ball Bearings 6204",
+     "180",
+     "$9.25"
+    ],
+    [
+     "RCV-26108",
+     "Brampton Fasteners Co.",
+     "Stainless Lock Washers",
+     "300",
+     "$11.60"
+    ],
+    [
+     "RCV-26109",
+     "Clearwater Adhesives",
+     "Industrial Epoxy Cartridges",
+     "96",
+     "$14.90"
+    ],
+    [
+     "RCV-26110",
+     "Pacific Thermal Corp.",
+     "Silicone Gasket Sheets",
+     "50",
+     "$22.30"
+    ],
+    [
+     "RCV-26111",
+     "Crestline Packaging Ltd.",
+     "Pallet Stretch Wrap 80ga",
+     "75",
+     "$19.50"
+    ],
+    [
+     "RCV-26112",
+     "Halcyon Pneumatics",
+     "Quick-Connect Air Couplers",
+     "140",
+     "$8.45"
+    ],
+    [
+     "RCV-26113",
+     "Redwood Electric Supply",
+     "Shielded Control Cable 50m",
+     "24",
+     "$86.00"
+    ],
+    [
+     "RCV-26114",
+     "Timberline Woodcraft",
+     "Heat-Treated Euro Pallets",
+     "60",
+     "$24.00"
+    ],
+    [
+     "RCV-26115",
+     "Kestrel Hydraulics",
+     "Hydraulic Oil ISO 46 (20L)",
+     "18",
+     "$94.20"
+    ],
+    [
+     "RCV-26116",
+     "Verve Industrial Labels",
+     "Thermal Shipping Roll 4x6",
+     "200",
+     "$12.10"
+    ],
+    [
+     "RCV-26117",
+     "Alder Steel Works",
+     "Aluminum Mounting Rails",
+     "110",
+     "$16.85"
+    ],
+    [
+     "RCV-26118",
+     "Monarch Safety Gear",
+     "High-Vis Mesh Vests (L)",
+     "90",
+     "$13.50"
+    ],
+    [
+     "RCV-26119",
+     "Summit Bearings Group",
+     "Flanged Pillow Block Unit",
+     "40",
+     "$41.75"
+    ],
+    [
+     "RCV-26120",
+     "Clearwater Adhesives",
+     "Threadlocker Blue 50ml",
+     "85",
+     "$15.40"
+    ],
+    [
+     "RCV-26121",
+     "Halcyon Pneumatics",
+     "Inline Air Filter Assembly",
+     "28",
+     "$53.60"
+    ],
+    [
+     "RCV-26122",
+     "Pacific Thermal Corp.",
+     "Ceramic Fiber Tape Roll",
+     "64",
+     "$27.90"
+    ],
+    [
+     "RCV-26123",
+     "Brampton Fasteners Co.",
+     "Socket Head Cap Screws",
+     "250",
+     "$14.20"
+    ],
+    [
+     "RCV-26124",
+     "Redwood Electric Supply",
+     "DIN Rail Terminal Blocks",
+     "160",
+     "$4.65"
+    ],
+    [
+     "RCV-26125",
+     "Verve Industrial Labels",
+     "Barcode Ribbon Wax 110mm",
+     "120",
+     "$7.80"
+    ],
+    [
+     "RCV-26126",
+     "Crestline Packaging Ltd.",
+     "Kraft Void Fill Paper Roll",
+     "45",
+     "$31.00"
+    ],
+    [
+     "RCV-26127",
+     "Timberline Woodcraft",
+     "Plywood Crating Panels",
+     "55",
+     "$38.50"
+    ],
+    [
+     "RCV-26128",
+     "Kestrel Hydraulics",
+     "Stainless Check Valve 1/2in",
+     "36",
+     "$62.40"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": []
+}

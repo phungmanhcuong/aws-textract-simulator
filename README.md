@@ -117,17 +117,18 @@ order, how each box is drawn) was taken from real responses. Details: [how it wo
 <p align="center"><em>Agreement with real AnalyzeDocument output kept in this repository. Every measure, the boxes
 and what the numbers do not say: <a href="docs/accuracy.md">accuracy</a>.</em></p>
 
-Against ground truth that neither side produced ([benchmark](docs/benchmark.md), 12 rounds, the last one held out):
+Against ground truth that neither side produced ([benchmark](docs/benchmark.md), 15 rounds, two of them held out):
 
 | | Result |
 |---|---|
 | `.docx` simulator vs "convert to PDF, call Textract" | Table structure: the simulator got every table's shape right, Textract split or merged rows in 9 of 25 documents. Word positions: Textract is better (about 0.35 pt against 5 to 15 pt) |
-| PDF simulator vs real Textract, 25 held-out PDFs | No structure measure clearly different (cells 95.0 vs 97.7%, table shapes 92 vs 94%, merged cells 100 vs 94.4%) |
+| PDF simulator vs real Textract, 25 held-out PDFs (round 12) | No structure measure clearly different (cells 95.0 vs 97.7%, table shapes 92 vs 94%, merged cells 100 vs 94.4%) |
+| Second held-out round (round 15: 21 new documents, form fields included) | `.docx` and HTML: tables clearly better than real Textract on the PDF (cell texts 99.3 vs 91.4% and 100 vs 92.3%), form fields equal (98.0 vs 98.0%, 95.1 vs 97.2%). PDF: tables not clearly different (97.4 vs 89.5% right shape); real Textract clearly better on list items (68.4 vs 100%), form fields (88.7 vs 98.2%) and headings (96.0 vs 100%), mostly on pages set in columns |
 
 > [!NOTE]
 > Not simulated: `QUERIES` and `SIGNATURES`. `Confidence` is one value for all blocks unless you ask for
-> `confidence="realistic"`. Fonts other than Calibri, Cambria, Arial, Times New Roman and Aptos use unmeasured metrics. Fonts other
-> than Calibri and Cambria use unmeasured metrics. The full list is in [limits](docs/limits.md).
+> `confidence="realistic"`. Fonts other than Calibri, Cambria, Arial, Times New Roman and Aptos use unmeasured
+> metrics. HTML positions are approximate. The full list is in [limits](docs/limits.md).
 
 ## Supported formats
 

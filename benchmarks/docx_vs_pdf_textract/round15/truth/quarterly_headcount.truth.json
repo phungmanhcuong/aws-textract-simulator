@@ -1,0 +1,130 @@
+{
+ "document": "quarterly_headcount.pdf",
+ "headings": [
+  {
+   "text": "Meridian Systems - Q3 2026 Quarterly Headcount Report",
+   "level": 0
+  },
+  {
+   "text": "Regional Distribution",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Department",
+     "Location",
+     "Open roles",
+     "Total staff"
+    ],
+    [
+     "Platform Engineering",
+     "Seattle",
+     "9",
+     "84"
+    ],
+    [
+     "Data Infrastructure",
+     "Seattle",
+     "5",
+     "42"
+    ],
+    [
+     "Product Design",
+     "Seattle",
+     "3",
+     "28"
+    ],
+    [
+     "Cloud Security",
+     "Seattle",
+     "4",
+     "31"
+    ],
+    [
+     "Enterprise Sales",
+     "Chicago",
+     "7",
+     "56"
+    ],
+    [
+     "Customer Onboarding",
+     "Chicago",
+     "4",
+     "38"
+    ],
+    [
+     "Revenue Operations",
+     "Chicago",
+     "2",
+     "19"
+    ],
+    [
+     "Regional Support",
+     "Chicago",
+     "6",
+     "47"
+    ],
+    [
+     "Financial Planning",
+     "Boston",
+     "2",
+     "24"
+    ],
+    [
+     "Legal and Compliance",
+     "Boston",
+     "1",
+     "16"
+    ],
+    [
+     "People Operations",
+     "Boston",
+     "3",
+     "22"
+    ],
+    [
+     "Research Analytics",
+     "Boston",
+     "5",
+     "35"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 2: Consolidated open roles and total staff by primary office hub.",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Location",
+     "Open roles",
+     "Total staff"
+    ],
+    [
+     "Seattle",
+     "21",
+     "185"
+    ],
+    [
+     "Chicago",
+     "19",
+     "160"
+    ],
+    [
+     "Boston",
+     "11",
+     "97"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": []
+}

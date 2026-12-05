@@ -1,0 +1,155 @@
+{
+ "document": "research_grant_summary.docx",
+ "headings": [
+  {
+   "text": "Research Grant Summary: Coastal Microgrid Resilience",
+   "level": 0
+  },
+  {
+   "text": "Project Scope and Methodology",
+   "level": 1
+  },
+  {
+   "text": "Field Sensor Deployment",
+   "level": 2
+  },
+  {
+   "text": "Predictive Outage Modeling",
+   "level": 2
+  },
+  {
+   "text": "Budget Allocation",
+   "level": 1
+  },
+  {
+   "text": "Project Milestones",
+   "level": 1
+  },
+  {
+   "text": "Investigator Details",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Complete utility interconnection safety agreements and finalize feeder instrumentation schematics by Month 3.",
+   "label": null
+  },
+  {
+   "text": "Procure, bench-calibrate, and weatherproof all twelve phasor telemetry units and six aerosol sensor assemblies by Month 6.",
+   "label": null
+  },
+  {
+   "text": "Deploy field sensors across both coastal utility territories and validate continuous data ingestion pipelines by Month 10.",
+   "label": null
+  },
+  {
+   "text": "Publish Version 1.0 of the feeder fault survival model and benchmark sub-200 millisecond islanding latency by Month 15.",
+   "label": null
+  },
+  {
+   "text": "Execute two live switchover drills with municipal emergency management partners during winter storm readiness exercises by Month 20.",
+   "label": null
+  },
+  {
+   "text": "Deliver the final technical report, open-source controller repository, and peer-reviewed journal manuscript by Month 24.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Category",
+     "Year 1",
+     "Year 2",
+     "Total"
+    ],
+    [
+     "Principal Investigator Salary",
+     "$48,000",
+     "$49,500",
+     "$97,500"
+    ],
+    [
+     "Graduate Research Assistants",
+     "$36,000",
+     "$37,200",
+     "$73,200"
+    ],
+    [
+     "Field Telemetry Hardware",
+     "$28,500",
+     "$12,400",
+     "$40,900"
+    ],
+    [
+     "Cloud Compute and Storage",
+     "$9,600",
+     "$10,800",
+     "$20,400"
+    ],
+    [
+     "Site Travel and Conferences",
+     "$6,400",
+     "$7,100",
+     "$13,500"
+    ],
+    [
+     "Institutional Indirect Costs",
+     "$19,200",
+     "$17,500",
+     "$36,700"
+    ],
+    [
+     "Total",
+     "$147,700",
+     "$134,500",
+     "$282,200"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": [
+  {
+   "key": "Grant Identifier:",
+   "value": "NSF-CMR-2026-0891",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Principal Investigator:",
+   "value": "Dr. Nathaniel Brooks",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Co-Investigator:",
+   "value": "Prof. Mei-Ling Zhou",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Host Institution:",
+   "value": "Pacific Northwest Institute of Marine and Energy Systems, Department of Electrical and Computer Engineering, 1400 University Boulevard, Portland, OR 97201",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Sponsor Program:",
+   "value": "Resilient Grid Infrastructure Initiative",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Performance Period:",
+   "value": "July 1, 2026 to June 30, 2028",
+   "kind": "text",
+   "in_table": false
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "document": "grant_application_form.pdf",
+ "headings": [
+  {
+   "text": "Alderbrook Civic Foundation - Community Grant Application",
+   "level": 0
+  },
+  {
+   "text": "Applicant and Project Information",
+   "level": 1
+  },
+  {
+   "text": "Program Focus Areas",
+   "level": 1
+  },
+  {
+   "text": "Proposed Project Budget",
+   "level": 1
+  },
+  {
+   "text": "Applicant Certification",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Category",
+     "Item Description",
+     "Qty",
+     "Amount"
+    ],
+    [
+     "Equipment",
+     "Microcontroller starter kits",
+     "30",
+     "$5,400"
+    ],
+    [
+     "Equipment",
+     "Benchtop soldering stations",
+     "10",
+     "$3,200"
+    ],
+    [
+     "Instruction",
+     "Lead workshop instructor stipend",
+     "1",
+     "$8,500"
+    ],
+    [
+     "Supplies",
+     "Sensors, wiring, and consumables",
+     "1",
+     "$4,100"
+    ],
+    [
+     "Facilities",
+     "Community lab rental and utilities",
+     "6",
+     "$3,300"
+    ],
+    [
+     "Total:",
+     null,
+     null,
+     "$24,500"
+    ]
+   ],
+   "merges": [
+    [
+     6,
+     0,
+     1,
+     3
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  },
+  {
+   "checked": true,
+   "in_table": false
+  },
+  {
+   "checked": false,
+   "in_table": false
+  }
+ ],
+ "fields": [
+  {
+   "key": "Organization:",
+   "value": "Harborview Youth Robotics",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Tax ID:",
+   "value": "84-3920147",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Project Title:",
+   "value": "After-School STEM Workshop",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Grant Cycle:",
+   "value": "Fall 2026",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Applicant Name:",
+   "value": "Claire Donovan",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Role:",
+   "value": "Program Director",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Email:",
+   "value": "cdonovan@harborviewstem.org",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Phone:",
+   "value": "(503) 555-0148",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "City:",
+   "value": "Portland, OR",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Start Date:",
+   "value": "2026-11-01",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Requested Grant:",
+   "value": "$24,500",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Matching Funds:",
+   "value": "$6,000",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Youth Education",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Public Health",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Housing Support",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Workforce Training",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Arts and Culture",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Senior Services",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Clean Energy",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Digital Literacy",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Food Security",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Total:",
+   "value": "$24,500",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Applicant Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

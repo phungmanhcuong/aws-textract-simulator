@@ -27,7 +27,8 @@ simulated low value does not point at a block Textract would doubt.
 - Positions and page breaks are computed, not rendered. Character widths and WORD box heights are measured for
   Calibri and Cambria (the fonts of the test documents) and, on one specimen page each, for Arial, Times New Roman
   and Aptos: against real Textract output of Word's PDF, 94.7%, 94.4% and 87.1% of their WORD boxes reach an IoU of
-  0.75. Those three were fitted on the specimen pages and are not yet confirmed on other documents. Any other font
+  0.75. On six unseen documents (held-out round 15) the median word distance was 0.40 and 0.42 pt for
+  Arial, 0.38 and 1.06 pt for Times New Roman, 0.94 and 5.71 pt for Aptos: Aptos is not confirmed. Any other font
   uses scaled Helvetica or Times metrics: not measured, and it can wrap differently.
 - The layout follows Microsoft Word. A PDF made from the same file by Apple Pages is laid out differently (median
   word distance 7.86 pt on the held-out round, against 1.38 pt for Word's PDFs).
@@ -54,7 +55,9 @@ documents of the benchmark, against ground truth (real Textract on the PDF Chrom
   3 pt left, 8 pt down on first pages), but a word can sit up to about 50 pt from where Chrome prints it, and 6 of 35
   documents break onto a different number of pages. Boxes are not comparable with real output; text, tables, lists,
   headings and form fields are.
-- These 35 documents are the ones the simulator was developed on; the numbers are not yet confirmed on unseen ones.
+- These 35 documents are the ones the simulator was developed on. On 5 unseen HTML documents (held-out round 15):
+  cell texts, tables, headings and lists 100%, page count right 5 of 5, form fields 95.1%, median word distance
+  42.9 pt.
 - Read: the document's own `<style>` rules (tag, class and id selectors, descendants), inline styles, `@page` size,
   margins and page-number boxes, flex rows and grids of blocks (set as columns), table spans, `<thead>` header rows.
 - Not read: external style sheets, scripts, images, floats, absolute positioning, `column-count`, pseudo-elements and
@@ -65,9 +68,12 @@ documents of the benchmark, against ground truth (real Textract on the PDF Chrom
 
 Tested on PDFs from Word for Mac and Apple Pages (Quartz), Chrome (Skia), ReportLab and PyMuPDF.
 
-- Multi-column pages under a full-width title are read as tables, or with lines running across the columns (open).
-- A table with only horizontal rules that runs over two pages can lose its columns (one document of the held-out
-  round).
+- Pages set in two or three text columns: the columns are no longer read as a table, but a bulleted or numbered
+  list inside a column is often missed, and so are some headings above the columns (held-out round 15: list items
+  found 68.4% against 100% for real Textract).
+- Form fields set in two columns side by side can be missed (round 15: one ReportLab form 50%).
+- A Word table drawn with horizontal rules only and shaded header cells can be split into several tables (one
+  document of round 13).
 - Characters that a PDF gives no Unicode mapping for come out as `(cid:N)` (ReportLab's bullet is mapped).
 - An OCR'd PDF is read as its invisible text layer.
 - Rotated and vertical text are not handled.

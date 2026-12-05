@@ -1,0 +1,118 @@
+{
+ "document": "laboratory_safety_rules.pdf",
+ "headings": [
+  {
+   "text": "Bramble Research Laboratories - Analytical Safety Rules",
+   "level": 0
+  },
+  {
+   "text": "1. Personal Protective Equipment",
+   "level": 1
+  },
+  {
+   "text": "2. Hazardous Chemical Handling",
+   "level": 1
+  },
+  {
+   "text": "3. Emergency Spill Response",
+   "level": 1
+  },
+  {
+   "text": "4. Waste Segregation and Storage Limits",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Wear impact-rated safety goggles and a fastened cotton laboratory coat at all times inside active wet-chemistry benches and reagent storage bays.",
+   "label": "1."
+  },
+  {
+   "text": "Verify fume hood sash height and airflow gauge indicators before opening any volatile organic solvent bottle or heating acidic digestion mixtures.",
+   "label": "2."
+  },
+  {
+   "text": "Label every secondary flask, sample vial, and wash bottle with full chemical name, concentration, preparation date, and the responsible analyst initials.",
+   "label": "3."
+  },
+  {
+   "text": "Keep food, beverages, cosmetics, and personal drink containers strictly outside the laboratory corridor and never store lunch items inside reagent chillers.",
+   "label": "4."
+  },
+  {
+   "text": "Inspect glassware for hairline cracks, star fractures, or chipped rims prior to vacuum filtration and discard damaged vessels into rigid glass disposal boxes.",
+   "label": "5."
+  },
+  {
+   "text": "Transport winchester bottles and pressurized gas cylinders exclusively inside secondary spill carriers or chained cylinder carts with valve caps secured.",
+   "label": "6."
+  },
+  {
+   "text": "Neutralize or segregate spent aqueous streams according to compatibility charts and log every carboy addition on the bench hazardous waste manifest sheet.",
+   "label": "7."
+  },
+  {
+   "text": "Locate the nearest eyewash fountain, safety shower pull ring, and dry-chemical extinguisher before starting unsupervised evening or weekend instrumentation runs.",
+   "label": "8."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Hazard Class",
+     "Storage Cabinet",
+     "Required PPE",
+     "Max Volume"
+    ],
+    [
+     "Flammable Solvents",
+     "Yellow Vented Bay A",
+     "Nitrile gloves, safety goggles",
+     "20 L"
+    ],
+    [
+     "Corrosive Acids",
+     "Blue Acid Cabinet B",
+     "Neoprene gloves, face shield",
+     "10 L"
+    ],
+    [
+     "Caustic Bases",
+     "Blue Base Cabinet C",
+     "Butyl gloves, splash apron",
+     "10 L"
+    ],
+    [
+     "Oxidizing Agents",
+     "Stainless Locker D",
+     "Nitrile gloves, lab coat",
+     "5 L"
+    ],
+    [
+     "Toxic Organics",
+     "Locked Poison Vault E",
+     "Double nitrile, fume hood",
+     "2 L"
+    ],
+    [
+     "Water-Reactive Solids",
+     "Dry Desiccator Bay F",
+     "Leather gloves, face shield",
+     "1 kg"
+    ],
+    [
+     "Cryogenic Liquids",
+     "Dewar Floor Bay G",
+     "Cryo gloves, face shield",
+     "50 L"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": []
+}

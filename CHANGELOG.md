@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-05
+
+Form fields, HTML input, realistic confidence, more fonts, and a comparison with 14 other parsers. A second held-out
+round (21 new documents, code frozen first) is in the [benchmark](docs/benchmark.md#second-held-out-round-round-15):
+the `.docx` and HTML simulators match or beat real Textract on structure; the PDF simulator is behind on lists and
+form fields on pages set in columns.
+
 ### Added
 - **`FORMS` feature type**: `KEY_VALUE_SET` blocks (label and value, blanks to fill in, checkboxes with their labels)
   and the checkboxes outside tables, for `.docx` and PDF. The rules come from real Textract FORMS responses for 39
@@ -20,7 +27,8 @@ All notable changes to this project are documented here. The format follows
 - `tools/forms_report.py`: agreement with the real FORMS responses; form-field measures in the benchmark scorer.
 - `benchmarks/competitors` and [docs/comparison.md](docs/comparison.md): 14 other open-source parsers scored on the
   benchmark documents with the benchmark's scorer.
-- Benchmark rounds 13 and 14: 20 form documents (Word, ReportLab, Chrome, PyMuPDF) with ground-truth fields.
+- Benchmark rounds 13 and 14: 20 form documents (Word, ReportLab, Chrome, PyMuPDF) with ground-truth fields; round 15:
+  a held-out round of 21 documents.
 - Documentation set: [getting started](docs/getting-started.md), [reference](docs/reference.md),
   [how it works](docs/how-it-works.md), [accuracy](docs/accuracy.md), [benchmark](docs/benchmark.md),
   [limits](docs/limits.md); this changelog, `CONTRIBUTING.md` and `SECURITY.md`.
@@ -63,5 +71,6 @@ First public version.
   PDF producers, kept as test fixtures.
 - Benchmark against "convert to PDF, then call Textract" over 12 rounds of generated documents, the last one held out.
 
-[Unreleased]: https://github.com/phungmanhcuong/aws-textract-simulator/compare/4c6dda2...HEAD
+[Unreleased]: https://github.com/phungmanhcuong/aws-textract-simulator/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/phungmanhcuong/aws-textract-simulator/compare/4c6dda2...v0.2.0
 [0.1.0]: https://github.com/phungmanhcuong/aws-textract-simulator/commits/4c6dda2

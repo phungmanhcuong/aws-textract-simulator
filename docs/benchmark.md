@@ -7,7 +7,8 @@ round and per document are in
 
 ## Method
 
-- **Documents:** 12 rounds of generated documents (135 in total). The generators were written by Google Gemini on
+- **Documents:** 12 rounds of generated documents (135 in total) for layout and tables, then rounds 13 to 15 for
+  form fields, new formats and a second held-out round (see below). The generators were written by Google Gemini on
   request, so the documents were not designed around what the simulator handles.
 - **Ground truth:** the printed words come from the text layer of the reference PDF; the structure (tables, merged
   cells, header rows, headings, lists, checkbox states) comes from the data the generator built each document from.
@@ -67,6 +68,66 @@ Held-out round, 25 PDFs. PDF simulator / real Textract, against the documents' g
 > 4 (Chrome and PyMuPDF, then new to the rules) and on none in rounds 5 to 11. Pooled, those 80 first-run documents
 > still favour real Textract on cells (91.7 vs 95.7%), checkboxes (80.4 vs 100%) and lists (84.3 vs 99.6%), mostly
 > from the early rounds. The held-out round is what the final code does.
+
+## Form fields (FORMS): rounds 13 and 14
+
+Twenty form documents with ground-truth fields (label, value, kind: text, blank, checkbox), from Word, ReportLab,
+Chrome and PyMuPDF. Real Textract was called with FORMS + TABLES + LAYOUT. First run of each round, simulator / real
+Textract:
+
+| Measure | Round 13 `.docx` (5) | Round 13 PDF (10) | Round 14 PDF (10) |
+|---|---|---|---|
+| Form fields found with the right value | 97.8% / 98.6% | 95.7% / 99.3% | 92.3% / 91.5% |
+| Form field labels found | 97.8% / 100% | 95.7% / 100%, **real Textract better** | 93.2% / 93.7% |
+| Key/value pairs that are form fields | 98.5% / 91.5%, **simulator better** | 92.1% / 87.4%, **simulator better** | 86.7% / 89.3% |
+
+- Round 13 showed what the first rules missed (a value that wraps onto a second line, checkbox labels inside
+  borderless grids, a label with an empty value cell); they were fixed before round 14.
+- Round 14, on new documents from two other producers, shows no clear difference on any measure.
+- Where the two differ most is which pairs they add beyond the document's fields: real Textract pairs some headings
+  with the paragraph below them and table captions with their text; the simulator does not.
+
+## Second held-out round: round 15
+
+For round 15 the code was frozen and pushed (commit `8bf31b9`) before its 21 documents were generated; they were
+scored once, and no simulator change was made on them afterwards. It tests what this release added on documents
+nobody had seen: form fields, HTML input, the fonts Arial, Times New Roman and Aptos, and four PDF table fixes.
+Simulator / real Textract on the PDF, against the documents' ground truth:
+
+| Measure | `.docx` simulator (6 Word documents) | HTML simulator (5) | PDF simulator (21 PDFs) |
+|---|---|---|---|
+| Table cell texts, F1 | 99.3% / 91.4%, **simulator better** | 100% / 92.3%, **simulator better** | 87.7% / 84.5% |
+| Tables found | 100% / 75.0%, **simulator better** | 100% / 100% | 97.4% / 92.1% |
+| Tables with the right rows and columns | 100% / 66.7%, **simulator better** | 100% / 100% | 97.4% / 89.5% |
+| Tables with the right header rows | 100% / 75.0%, **simulator better** | 100% / 100% | 97.4% / 92.1% |
+| Headings found | 100% / 100% | 100% / 100% | 96.0% / 100%, **real Textract better** |
+| List items found | 100% / 100% | 100% / 100% | 68.4% / 100%, **real Textract better** |
+| Form fields found with the right value | 98.0% / 98.0% | 95.1% / 97.2% | 88.7% / 98.2%, **real Textract better** |
+| Form field labels found | 98.0% / 100% | 95.1% / 100% | 88.7% / 100%, **real Textract better** |
+| Key/value pairs that are form fields | 94.0% / 78.4%, **simulator better** | 95.1% / 98.0% | 91.0% / 88.6% |
+| Page count right | 100% / 100% | 100% / 100% | 100% / 100% |
+| Word position, median distance | 1.48 / 0.29 pt, **real Textract better** | 42.9 / 0.43 pt, **real Textract better** | 0.33 / 0.48 pt, **simulator better** |
+
+Cells without a verdict show no clear difference.
+
+- **`.docx` and HTML:** every structure measure is equal or better than converting to PDF and calling Textract;
+  positions are worse, for HTML by a wide margin (its layout is Word's, not a browser's).
+- **Fonts:** median word distance per document: Arial 0.40 and 0.42 pt, Times New Roman 0.38 and 1.06 pt, Aptos 0.94
+  and 5.71 pt (real Textract: 0.25 to 0.35 pt). Arial and Times New Roman are confirmed; Aptos is not (one document
+  wraps differently from Word).
+- **PDF, where it lost:**
+  - *List items* (68.4%): text set in two or three columns with a bulleted or numbered list in one of them
+    (`community_notice` 40%, `staff_bulletin` 40%, `site_access_policy` 38%, `laboratory_safety_rules` 50%,
+    `company_newsletter` 80%). This was an open item before the round and still is.
+  - *Form fields* (88.7%): "Label: value" lines set in two columns by ReportLab (`membership_application` 50%), and
+    two Word and Chrome forms (69% and 83%).
+  - *Headings* (96.0%): headings above text columns in the same documents.
+- **PDF, what held:** the tables ruled with horizontal lines only over two pages (`fleet_fuel_log`,
+  `warehouse_receiving_log`) and the two-word headers over right-aligned figures (`sales_by_region`,
+  `quarterly_headcount`) are read like real Textract reads them or better: two of the four table fixes of this
+  release are confirmed on unseen documents. The fix for text columns is not: it stops the false table, but the
+  lists inside the columns are still missed.
+
 
 ## Cost and time
 

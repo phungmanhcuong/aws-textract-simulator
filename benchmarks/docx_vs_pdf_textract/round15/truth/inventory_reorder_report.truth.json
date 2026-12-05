@@ -1,0 +1,266 @@
+{
+ "document": "inventory_reorder_report.html",
+ "headings": [
+  {
+   "text": "Midwest Distribution Center Inventory Reorder Report",
+   "level": 0
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "SKU",
+     "Item",
+     "On hand",
+     "Reorder point",
+     "Order qty"
+    ],
+    [
+     "EL-1004",
+     "LED High-Bay Fixture 150W",
+     "6",
+     "15",
+     "20"
+    ],
+    [
+     "EL-1019",
+     "Heavy-Duty Extension Cord 50ft",
+     "11",
+     "25",
+     "30"
+    ],
+    [
+     "EL-1042",
+     "Industrial Surge Protector 8-Outlet",
+     "8",
+     "20",
+     "24"
+    ],
+    [
+     "EL-1088",
+     "Replacement Ballast 277V Dual",
+     "4",
+     "12",
+     "16"
+    ],
+    [
+     "PK-2011",
+     "Corrugated Shipping Box 18x14x12",
+     "140",
+     "300",
+     "400"
+    ],
+    [
+     "PK-2025",
+     "Corrugated Shipping Box 24x18x18",
+     "95",
+     "250",
+     "300"
+    ],
+    [
+     "PK-2038",
+     "Clear Acrylic Packing Tape 2in",
+     "36",
+     "96",
+     "120"
+    ],
+    [
+     "PK-2054",
+     "Stretch Pallet Wrap 80-Gauge",
+     "14",
+     "40",
+     "48"
+    ],
+    [
+     "PK-2077",
+     "Kraft Void-Fill Paper Roll 30in",
+     "7",
+     "18",
+     "24"
+    ],
+    [
+     "PK-2093",
+     "Thermal Shipping Labels 4x6 (Roll)",
+     "22",
+     "60",
+     "80"
+    ],
+    [
+     "PK-2110",
+     "Poly Mailer Padded 12x15",
+     "180",
+     "400",
+     "500"
+    ],
+    [
+     "PK-2126",
+     "Corner Board Pallet Protector 48in",
+     "64",
+     "150",
+     "200"
+    ],
+    [
+     "SF-3005",
+     "Nitrile Coated Work Gloves (Large)",
+     "28",
+     "75",
+     "100"
+    ],
+    [
+     "SF-3018",
+     "High-Visibility Safety Vest Class 2",
+     "9",
+     "24",
+     "30"
+    ],
+    [
+     "SF-3031",
+     "Anti-Fog Safety Glasses Clear",
+     "19",
+     "50",
+     "60"
+    ],
+    [
+     "SF-3049",
+     "Foam Earplug Dispenser Refill",
+     "5",
+     "16",
+     "20"
+    ],
+    [
+     "SF-3062",
+     "Steel-Toe Overshoe Guard Medium",
+     "3",
+     "10",
+     "12"
+    ],
+    [
+     "SF-3074",
+     "Universal Spill Absorbent Pads",
+     "12",
+     "30",
+     "40"
+    ],
+    [
+     "SF-3090",
+     "First Aid Cabinet Refill Kit",
+     "2",
+     "8",
+     "10"
+    ],
+    [
+     "MH-4012",
+     "Pallet Jack Polyurethane Wheel",
+     "4",
+     "12",
+     "16"
+    ],
+    [
+     "MH-4027",
+     "Retractable Utility Knife Metal",
+     "15",
+     "40",
+     "50"
+    ],
+    [
+     "MH-4039",
+     "Replacement Utility Blades (100pk)",
+     "8",
+     "25",
+     "30"
+    ],
+    [
+     "MH-4055",
+     "Ratchet Cargo Strap 2in x 27ft",
+     "10",
+     "28",
+     "36"
+    ],
+    [
+     "MH-4068",
+     "Aluminum Dock Plate Edge Pin",
+     "6",
+     "16",
+     "20"
+    ],
+    [
+     "MH-4083",
+     "Magnetic Warehouse Aisle Sign",
+     "14",
+     "35",
+     "40"
+    ],
+    [
+     "MH-4099",
+     "Steel Shelving Clip Pack (24ct)",
+     "11",
+     "30",
+     "36"
+    ],
+    [
+     "JN-5014",
+     "Industrial Floor Degreaser 1-Gal",
+     "9",
+     "24",
+     "32"
+    ],
+    [
+     "JN-5028",
+     "Heavy-Duty Push Broom 24in",
+     "4",
+     "12",
+     "12"
+    ],
+    [
+     "JN-5041",
+     "Microfiber Cleaning Cloth (50pk)",
+     "13",
+     "30",
+     "40"
+    ],
+    [
+     "JN-5056",
+     "Trash Liner 55-Gallon Black (100ct)",
+     "7",
+     "20",
+     "25"
+    ],
+    [
+     "OF-6010",
+     "Barcode Scanner Battery Pack",
+     "5",
+     "15",
+     "20"
+    ],
+    [
+     "OF-6024",
+     "Laser Printer Toner Cartridge Black",
+     "3",
+     "10",
+     "12"
+    ],
+    [
+     "OF-6037",
+     "Clipboard Storage Case Aluminum",
+     "6",
+     "18",
+     "24"
+    ],
+    [
+     "OF-6052",
+     "Permanent Black Marker (12pk)",
+     "16",
+     "40",
+     "48"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": []
+}

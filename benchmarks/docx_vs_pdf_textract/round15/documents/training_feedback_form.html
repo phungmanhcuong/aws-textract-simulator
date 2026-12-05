@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Professional Development Training Feedback Form</title>
+<style>
+@page {
+  size: A4;
+  margin: 16mm 18mm 16mm 18mm;
+}
+body {
+  font-family: "Times New Roman", serif;
+  font-size: 10.5pt;
+  line-height: 1.38;
+  color: #1f1a1c;
+  margin: 0;
+}
+h1 {
+  font-size: 18pt;
+  font-weight: bold;
+  color: #5b2333;
+  border-bottom: 2px solid #5b2333;
+  padding-bottom: 5px;
+  margin: 0 0 12px 0;
+}
+.course-details {
+  background-color: #faf6f7;
+  border: 1px solid #d9c5cb;
+  padding: 9px 12px;
+  margin-bottom: 14px;
+}
+.detail-line {
+  margin: 0 0 4px 0;
+}
+.detail-line .field-key {
+  font-weight: bold;
+  color: #5b2333;
+}
+h2 {
+  font-size: 12pt;
+  font-weight: bold;
+  color: #5b2333;
+  margin: 14px 0 6px 0;
+}
+.scale-note {
+  font-style: italic;
+  color: #4a3f43;
+  margin: 0 0 6px 0;
+}
+table.rating-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+}
+table.rating-table th,
+table.rating-table td {
+  border: 1px solid #b59aa2;
+  padding: 6px 8px;
+}
+table.rating-table th {
+  background-color: #5b2333;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: left;
+}
+table.rating-table th.num,
+table.rating-table td.num {
+  text-align: center;
+  width: 7%;
+}
+table.rating-table input[type="checkbox"] {
+  width: 13px;
+  height: 13px;
+  vertical-align: middle;
+  margin: 0;
+}
+.recommend-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 10px;
+  border: 1px solid #d9c5cb;
+  background-color: #faf6f7;
+  margin-bottom: 12px;
+}
+.question-text {
+  font-weight: bold;
+  color: #3d1822;
+}
+.cb-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.cb-inline input[type="checkbox"] {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+}
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px 14px;
+  margin-bottom: 12px;
+}
+.cb-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.cb-topic input[type="checkbox"] {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+}
+.comments-text {
+  border-left: 3px solid #5b2333;
+  padding: 4px 0 4px 10px;
+  margin: 0 0 16px 0;
+  color: #2c2427;
+}
+.optional-name {
+  margin-top: 12px;
+}
+.optional-name .field-key {
+  font-weight: bold;
+  color: #3d1822;
+}
+.blank {
+  display: inline-block;
+  width: 220px;
+  border-bottom: 1px solid #1f1a1c;
+  height: 1em;
+  vertical-align: bottom;
+}
+</style>
+</head>
+<body>
+<h1>Professional Development Training Feedback Form</h1>
+<div class="course-details">
+  <p class="detail-line"><span class="field-key">Course Title:</span> <span class="field-val">Applied Project Risk Management</span></p>
+  <p class="detail-line"><span class="field-key">Instructor:</span> <span class="field-val">Rebecca Lindqvist</span></p>
+  <p class="detail-line"><span class="field-key">Session Date:</span> <span class="field-val">November 18, 2026</span></p>
+  <p class="detail-line"><span class="field-key">Location:</span> <span class="field-val">Meridian Conference Center, Room 4B</span></p>
+</div>
+<h2>Course Evaluation</h2>
+<p class="scale-note">Rate each statement from 1 (Strongly disagree) to 5 (Strongly agree).</p>
+<table class="rating-table">
+  <thead>
+    <tr>
+      <th>Statement</th>
+      <th class="num">1</th>
+      <th class="num">2</th>
+      <th class="num">3</th>
+      <th class="num">4</th>
+      <th class="num">5</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>The course objectives were clearly communicated at the start.</td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox" checked></td>
+    </tr>
+    <tr>
+      <td>The instructional materials were well organized and relevant.</td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox" checked></td>
+      <td class="num"><input type="checkbox"></td>
+    </tr>
+    <tr>
+      <td>The instructor answered participant questions effectively.</td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox" checked></td>
+    </tr>
+    <tr>
+      <td>Practical exercises reinforced the key concepts covered.</td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox" checked></td>
+      <td class="num"><input type="checkbox"></td>
+    </tr>
+    <tr>
+      <td>The pacing allowed enough time for group discussion.</td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox" checked></td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox"></td>
+    </tr>
+    <tr>
+      <td>I can apply these methods directly in my daily work.</td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox"></td>
+      <td class="num"><input type="checkbox" checked></td>
+    </tr>
+  </tbody>
+</table>
+<div class="recommend-row">
+  <span class="question-text">Would you recommend this course?</span>
+  <label class="cb-inline"><input type="checkbox" checked> Yes</label>
+  <label class="cb-inline"><input type="checkbox"> No</label>
+</div>
+<h2>Topics of Interest</h2>
+<div class="topics-grid">
+  <label class="cb-topic"><input type="checkbox" checked> Budget Forecasting</label>
+  <label class="cb-topic"><input type="checkbox"> Agile Scheduling</label>
+  <label class="cb-topic"><input type="checkbox" checked> Vendor Negotiation</label>
+  <label class="cb-topic"><input type="checkbox"> Stakeholder Communication</label>
+  <label class="cb-topic"><input type="checkbox"> Quality Assurance</label>
+  <label class="cb-topic"><input type="checkbox" checked> Compliance Auditing</label>
+  <label class="cb-topic"><input type="checkbox"> Data Visualization</label>
+  <label class="cb-topic"><input type="checkbox"> Change Management</label>
+  <label class="cb-topic"><input type="checkbox"> Resource Allocation</label>
+</div>
+<h2>Comments</h2>
+<p class="comments-text">The tabletop risk-register walkthrough in the afternoon session was especially useful for comparing mitigation thresholds across departments. Adding ten extra minutes to the final case debrief would let teams share lessons from their own active schedules.</p>
+<p class="optional-name"><span class="field-key">Name (optional):</span> <span class="blank"></span></p>
+</body>
+</html>

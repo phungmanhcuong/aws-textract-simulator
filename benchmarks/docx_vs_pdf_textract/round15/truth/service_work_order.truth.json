@@ -1,0 +1,274 @@
+{
+ "document": "service_work_order.html",
+ "headings": [
+  {
+   "text": "Cascade Mechanical Service Work Order",
+   "level": 0
+  },
+  {
+   "text": "Customer Details",
+   "level": 1
+  },
+  {
+   "text": "Site Details",
+   "level": 1
+  },
+  {
+   "text": "Labour and Parts",
+   "level": 1
+  },
+  {
+   "text": "Job Status",
+   "level": 1
+  },
+  {
+   "text": "Authorization Signatures",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Item",
+     "Description",
+     "Qty",
+     "Unit price",
+     "Amount"
+    ],
+    [
+     "LAB-01",
+     "On-site HVAC diagnostic inspection",
+     "2",
+     "$95.00",
+     "$190.00"
+    ],
+    [
+     "LAB-02",
+     "Compressor relay replacement labour",
+     "3",
+     "$110.00",
+     "$330.00"
+    ],
+    [
+     "PRT-104",
+     "Dual-run capacitor 45/5 MFD",
+     "2",
+     "$42.50",
+     "$85.00"
+    ],
+    [
+     "PRT-218",
+     "Contactor switch 24V 40A",
+     "1",
+     "$68.00",
+     "$68.00"
+    ],
+    [
+     "PRT-309",
+     "Condenser fan motor assembly",
+     "1",
+     "$245.00",
+     "$245.00"
+    ],
+    [
+     "PRT-412",
+     "Pleated MERV-11 air filter 20x25",
+     "4",
+     "$18.50",
+     "$74.00"
+    ],
+    [
+     "MAT-055",
+     "R-410A refrigerant recharge (lb)",
+     "3",
+     "$62.00",
+     "$186.00"
+    ],
+    [
+     "MAT-089",
+     "Insulated copper line seal kit",
+     "1",
+     "$72.00",
+     "$72.00"
+    ],
+    [
+     "Subtotal",
+     null,
+     null,
+     null,
+     "$1,250.00"
+    ],
+    [
+     "Tax",
+     null,
+     null,
+     null,
+     "$100.00"
+    ],
+    [
+     "Total",
+     null,
+     null,
+     null,
+     "$1,350.00"
+    ]
+   ],
+   "merges": [
+    [
+     9,
+     0,
+     1,
+     4
+    ],
+    [
+     10,
+     0,
+     1,
+     4
+    ],
+    [
+     11,
+     0,
+     1,
+     4
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Work Order No:",
+   "value": "WO-2026-4812",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Customer Name:",
+   "value": "Briarwood Medical Clinic",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Account Number:",
+   "value": "ACC-7049",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Contact Person:",
+   "value": "Dr. Hannah Morales",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Phone Number:",
+   "value": "(503) 555-0148",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Service Address:",
+   "value": "840 Cedar Avenue, Suite 210",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "City and Postal:",
+   "value": "Portland, OR 97205",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Equipment Unit:",
+   "value": "Carrier Rooftop HVAC 48TC",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Service Date:",
+   "value": "October 14, 2026",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Subtotal",
+   "value": "$1,250.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Tax",
+   "value": "$100.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Total",
+   "value": "$1,350.00",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Completed",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Parts on order",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Follow-up required",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Customer declined repair",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Technician Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Customer Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "chrome_print": {
+  "annual_benefits_enrollment": 1.08,
+  "company_newsletter": 0.49,
+  "inventory_reorder_report": 0.61,
+  "service_work_order": 0.71,
+  "training_feedback_form": 0.62
+ },
+ "word_export": {
+  "hotel_booking_confirmation": 1.14,
+  "product_return_form": 0.71,
+  "research_grant_summary": 0.91,
+  "supplier_quality_audit": 0.71,
+  "tenancy_inspection_report": 0.92,
+  "weekly_status_report": 1.07
+ },
+ "textract": {
+  "annual_benefits_enrollment": 6.49,
+  "community_notice": 3.91,
+  "company_newsletter": 6.97,
+  "fleet_fuel_log": 5.87,
+  "grant_application_form": 3.1,
+  "hotel_booking_confirmation": 2.9,
+  "inventory_reorder_report": 6.14,
+  "laboratory_safety_rules": 6.23,
+  "membership_application": 3.02,
+  "product_return_form": 2.81,
+  "quarterly_headcount": 2.97,
+  "research_grant_summary": 6.41,
+  "sales_by_region": 3.1,
+  "service_work_order": 3.04,
+  "site_access_policy": 6.58,
+  "staff_bulletin": 3.42,
+  "supplier_quality_audit": 6.21,
+  "tenancy_inspection_report": 2.67,
+  "training_feedback_form": 3.17,
+  "warehouse_receiving_log": 5.94,
+  "weekly_status_report": 6.06
+ },
+ "textract_pages": 31
+}

@@ -1,0 +1,250 @@
+{
+ "document": "tenancy_inspection_report.docx",
+ "headings": [
+  {
+   "text": "Residential Tenancy Inspection Report",
+   "level": 0
+  },
+  {
+   "text": "Room-by-Room Condition Checklist",
+   "level": 1
+  },
+  {
+   "text": "Signatures",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Room",
+     "Good",
+     "Fair",
+     "Poor",
+     "Notes"
+    ],
+    [
+     "Entryway",
+     "",
+     "",
+     "",
+     "Front deadbolt operates smoothly; hardwood flooring clean."
+    ],
+    [
+     "Living Room",
+     "",
+     "",
+     "",
+     "Freshly painted walls; window blinds intact on both frames."
+    ],
+    [
+     "Kitchen",
+     "",
+     "",
+     "",
+     "Minor scuff on lower sink cabinet door; all appliances tested."
+    ],
+    [
+     "Primary Bedroom",
+     "",
+     "",
+     "",
+     "Carpet freshly steam-cleaned; closet sliding doors aligned."
+    ],
+    [
+     "Second Bedroom",
+     "",
+     "",
+     "",
+     "No wall marks; ceiling fan and overhead dimmer functional."
+    ],
+    [
+     "Main Bathroom",
+     "",
+     "",
+     "",
+     "Light grout wear near shower corner; exhaust fan clear."
+    ],
+    [
+     "Utility Balcony",
+     "",
+     "",
+     "",
+     "Exterior railing paint peeling; maintenance scheduled for April."
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Landlord signature: ________________",
+     "Tenant signature: ________________"
+    ],
+    [
+     "Landlord date: ________________",
+     "Tenant date: ________________"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": false,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": true
+  },
+  {
+   "checked": true,
+   "in_table": false
+  }
+ ],
+ "fields": [
+  {
+   "key": "Property Address:",
+   "value": "218 Maplewood Terrace, Apt 4B, Austin, TX 78704",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Inspection Type:",
+   "value": "Move-In Condition Audit",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Inspection Date:",
+   "value": "March 28, 2026",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Landlord Name:",
+   "value": "Arthur Pendelton",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Tenant Name:",
+   "value": "Priya Nair",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Both parties confirm that this report accurately records the condition of the premises at handover and serves as the baseline for end-of-lease deposit assessment.",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Landlord signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": true
+  },
+  {
+   "key": "Tenant signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": true
+  },
+  {
+   "key": "Landlord date:",
+   "value": "",
+   "kind": "blank",
+   "in_table": true
+  },
+  {
+   "key": "Tenant date:",
+   "value": "",
+   "kind": "blank",
+   "in_table": true
+  }
+ ]
+}

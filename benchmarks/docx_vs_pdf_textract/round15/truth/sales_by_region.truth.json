@@ -1,0 +1,126 @@
+{
+ "document": "sales_by_region.pdf",
+ "headings": [
+  {
+   "text": "Meridian Industrial Supply - Q3 2026 Sales by Region",
+   "level": 0
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Region",
+     "Manager",
+     "Units sold",
+     "Net revenue"
+    ],
+    [
+     "Northeast",
+     "Margaret Ellis",
+     "480",
+     "$44,160"
+    ],
+    [
+     "Mid-Atlantic",
+     "Gregory Vance",
+     "525",
+     "$46,200"
+    ],
+    [
+     "Southeast",
+     "Cynthia Brooks",
+     "610",
+     "$57,950"
+    ],
+    [
+     "Great Lakes",
+     "Martin Gallagher",
+     "445",
+     "$40,050"
+    ],
+    [
+     "Midwest",
+     "Valerie Cho",
+     "390",
+     "$33,540"
+    ],
+    [
+     "South Central",
+     "Kenneth Morales",
+     "560",
+     "$50,960"
+    ],
+    [
+     "Mountain West",
+     "Diane Holloway",
+     "315",
+     "$29,610"
+    ],
+    [
+     "Pacific Northwest",
+     "Victor Ramirez",
+     "470",
+     "$41,830"
+    ],
+    [
+     "Northern California",
+     "Lauren Foster",
+     "640",
+     "$61,440"
+    ],
+    [
+     "Southern California",
+     "Patrick Donnelly",
+     "695",
+     "$64,635"
+    ],
+    [
+     "New England",
+     "Naomi Takahashi",
+     "360",
+     "$33,120"
+    ],
+    [
+     "Southwest",
+     "Arthur Lindholm",
+     "510",
+     "$44,370"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 2: Q3 2026 Revenue Reconciliation by Sales Channel",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Sales Channel",
+     "Units Sold",
+     "Net Revenue"
+    ],
+    [
+     "Direct Enterprise",
+     "2,950",
+     "$274,250"
+    ],
+    [
+     "Regional Distributors",
+     "1,920",
+     "$173,415"
+    ],
+    [
+     "Online B2B Portal",
+     "1,130",
+     "$100,200"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": []
+}

@@ -1,0 +1,101 @@
+{
+ "document": "company_newsletter.html",
+ "headings": [
+  {
+   "text": "Northstar Logistics Quarterly Chronicle",
+   "level": 0
+  },
+  {
+   "text": "Tacoma Cold-Chain Hub Opens Ahead of Schedule",
+   "level": 1
+  },
+  {
+   "text": "Fleet Electrification Reaches Forty Regional Vans",
+   "level": 1
+  },
+  {
+   "text": "Five Priorities for Peak-Season Readiness",
+   "level": 1
+  },
+  {
+   "text": "Customer On-Time Score Hits 98.4 Percent",
+   "level": 1
+  },
+  {
+   "text": "Mentorship Cohort Welcomes Thirty-Two Associates",
+   "level": 1
+  },
+  {
+   "text": "Upcoming Company Events",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Complete winter tire and battery inspections across all line-haul tractors.",
+   "label": null
+  },
+  {
+   "text": "Cross-train twenty-five dock coordinators on automated parcel sorting lanes.",
+   "label": null
+  },
+  {
+   "text": "Verify backup generator fuel reserves at all coastal and mountain depots.",
+   "label": null
+  },
+  {
+   "text": "Publish updated two-hour appointment windows with top carrier partners.",
+   "label": null
+  },
+  {
+   "text": "Audit handheld scanner spares and thermal label stock before November 1.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1: Northstar Logistics Events Calendar (November 2026 - March 2027)",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Event",
+     "Date",
+     "Location"
+    ],
+    [
+     "Peak-Season Safety Stand-Down",
+     "November 12, 2026",
+     "All Regional Depots"
+    ],
+    [
+     "Q4 All-Hands Town Hall",
+     "December 3, 2026",
+     "Seattle HQ Auditorium and Livestream"
+    ],
+    [
+     "Annual Carrier Partner Forum",
+     "January 21, 2027",
+     "Chicago Riverfront Center"
+    ],
+    [
+     "Cold-Chain Compliance Workshop",
+     "February 9, 2027",
+     "Tacoma Transfer Hub, Room B"
+    ],
+    [
+     "Regional Driver Recognition Banquet",
+     "February 26, 2027",
+     "Minneapolis Civic Hall"
+    ],
+    [
+     "Spring Logistics Innovation Summit",
+     "March 18, 2027",
+     "Denver Operations Center"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": []
+}

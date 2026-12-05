@@ -424,6 +424,13 @@ def score_set(names: list, docx_dir: Path, layer_dir: Path, real_dir: Path, with
             if fields:
                 row["pdf_simulator"].update(form_measures(
                     analyze_document(pdf_dir / f"{name}.pdf", FORMS, response="sync"), truth))
+        if (docx_dir / f"{name}.html").exists():
+            # the document's HTML source, read by the HTML simulator (Chrome printed it to the PDF the others read)
+            sim, row["html_simulator_seconds"] = _timed(docx_dir / f"{name}.html")
+            row["html_simulator"] = measure(sim, layer, truth)
+            if fields:
+                row["html_simulator"].update(form_measures(
+                    analyze_document(docx_dir / f"{name}.html", FORMS, response="sync"), truth))
         rows[name] = row
     return rows
 
@@ -434,7 +441,8 @@ def verdicts(rows: dict, keys: list, route: str = "simulator") -> dict:
     have = [r for r in rows.values() if r.get(route) is not None]
     for k, label, group, higher in MEASURES:
         if k in keys:
-            c = compare([r[route][k] for r in have], [r["pdf_route"][k] for r in have], higher)
+            # rows kept from a round's first run may lack measures added later (form fields): those count as absent
+            c = compare([r[route].get(k) for r in have], [r["pdf_route"].get(k) for r in have], higher)
             if c:
                 out[k] = {"label": label, "group": group, **c}
     return out
@@ -469,7 +477,7 @@ def document_table(rows: dict, keys: list, route: str = "simulator") -> str:
     for name, r in rows.items():
         if r.get(route) is None:
             continue
-        cells = [f"{_fmt(k, r[route][k])} / {_fmt(k, r['pdf_route'][k])}" for k in keys]
+        cells = [f"{_fmt(k, r[route].get(k))} / {_fmt(k, r['pdf_route'].get(k))}" for k in keys]
         lines.append(f"| {name} | {r['pages']} | " + " | ".join(cells) + " |")
     return "\n".join(lines)
 
@@ -488,12 +496,14 @@ def first_run(name: str) -> None:
     first = {"code": git("rev-parse", "--short", "HEAD"),
              "note": f"{name} scored once, with the simulators as they were before these documents were seen",
              "documents": rows, "verdicts": verdicts(rows, keys), "verdicts_pdf": verdicts(rows, keys, "pdf_simulator"),
-             "producers": producers(rd)}
+             "verdicts_html": verdicts(rows, keys, "html_simulator"), "producers": producers(rd)}
     first["by_producer"] = by_producer(rows, first["producers"], keys)
     out.write_text(json.dumps(first, indent=1))
     print(f"{name}: first run with code {first['code']}")
     print(verdict_table(first["verdicts"], ".docx simulator"))
     print(verdict_table(first["verdicts_pdf"], "PDF simulator"))
+    if first["verdicts_html"]:
+        print(verdict_table(first["verdicts_html"], "HTML simulator"))
     for p, v in first["by_producer"].items():
         print(f"\n{p} ({len(v['documents'])} documents)")
         if v["verdicts"]:

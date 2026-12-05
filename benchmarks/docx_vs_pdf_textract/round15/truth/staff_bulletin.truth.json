@@ -1,0 +1,50 @@
+{
+ "document": "staff_bulletin.pdf",
+ "headings": [
+  {
+   "text": "Alderbrook Manufacturing - Monthly Staff Bulletin",
+   "level": 0
+  },
+  {
+   "text": "Warehouse Relocation Schedule",
+   "level": 1
+  },
+  {
+   "text": "Annual Safety Refresher",
+   "level": 1
+  },
+  {
+   "text": "IT Support Portal Upgrades",
+   "level": 1
+  },
+  {
+   "text": "Quarter Four Reminders",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Submit unused floating holiday requests to your manager by November 14.",
+   "label": null
+  },
+  {
+   "text": "Verify direct deposit routing details inside the payroll self-service page.",
+   "label": null
+  },
+  {
+   "text": "Return temporary visitor access badges to main reception before Friday evening.",
+   "label": null
+  },
+  {
+   "text": "Register dependents for the winter flu vaccination clinic held in Nurse Station 2.",
+   "label": null
+  },
+  {
+   "text": "Clear personal items from shared locker bays ahead of the annual deep cleaning.",
+   "label": null
+  }
+ ],
+ "tables": [],
+ "checkboxes": [],
+ "fields": []
+}

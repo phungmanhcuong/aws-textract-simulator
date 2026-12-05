@@ -1,0 +1,176 @@
+{
+ "document": "weekly_status_report.docx",
+ "headings": [
+  {
+   "text": "Weekly Program Status Report: Core Ledger Migration",
+   "level": 0
+  },
+  {
+   "text": "Executive Summary",
+   "level": 1
+  },
+  {
+   "text": "Active Workstream Tasks",
+   "level": 1
+  },
+  {
+   "text": "Key Risks and Mitigations",
+   "level": 1
+  },
+  {
+   "text": "Next Steps",
+   "level": 1
+  },
+  {
+   "text": "Delivery Metrics",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Legacy wire-reversal error codes are inconsistently mapped in downstream statements.",
+   "label": null
+  },
+  {
+   "text": "Third-party clearinghouse sandbox maintenance scheduled for next weekend may compress the final end-to-end settlement soak test window unless synthetic replay fixtures are approved by compliance before Wednesday.",
+   "label": null
+  },
+  {
+   "text": "Month-end reporting queries exhibit elevated read latency during concurrent batch exports.",
+   "label": null
+  },
+  {
+   "text": "Pending security review comments on the partner webhook mutual-TLS certificate rotation script could delay staging sign-off if key vault automation is not verified across both failover availability zones.",
+   "label": null
+  },
+  {
+   "text": "Resolve the reversed wire exception mapping defect and rerun the 30-day parity suite.",
+   "label": "1."
+  },
+  {
+   "text": "Execute the 3x peak-load benchmark and archive latency histograms for capacity sign-off.",
+   "label": "2."
+  },
+  {
+   "text": "Approve synthetic clearinghouse replay payloads with compliance ahead of weekend maintenance.",
+   "label": "3."
+  },
+  {
+   "text": "Close all remaining webhook gateway penetration test findings and retest mutual-TLS rotation.",
+   "label": "4."
+  },
+  {
+   "text": "Conduct a tabletop walkthrough of the production cutover runbook with treasury and SRE leads.",
+   "label": "5."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Task",
+     "Owner",
+     "Status",
+     "Due"
+    ],
+    [
+     "Complete 12-month historical journal backfill for Region West",
+     "Devon Patel",
+     "Completed",
+     "2026-04-10"
+    ],
+    [
+     "Validate end-of-day trial balance parity across 18 currency books",
+     "Sonia Lindqvist",
+     "In Progress",
+     "2026-04-17"
+    ],
+    [
+     "Finalize IAM least-privilege roles for settlement batch workers",
+     "Kenji Takahashi",
+     "Completed",
+     "2026-04-11"
+    ],
+    [
+     "Run peak-load stress test at 3x month-end posting throughput",
+     "Alicia Romero",
+     "In Progress",
+     "2026-04-18"
+    ],
+    [
+     "Reconcile exception queues for reversed wire transfers",
+     "Owen Gallagher",
+     "At Risk",
+     "2026-04-16"
+    ],
+    [
+     "Sign off regulatory audit log retention encryption policies",
+     "Farah Al-Mansoor",
+     "Completed",
+     "2026-04-12"
+    ],
+    [
+     "Deploy automated schema drift checks to staging CI pipeline",
+     "Devon Patel",
+     "Completed",
+     "2026-04-13"
+    ],
+    [
+     "Train treasury operations staff on new dispute adjustment console",
+     "Sonia Lindqvist",
+     "Scheduled",
+     "2026-04-22"
+    ],
+    [
+     "Complete penetration test remediation for partner webhook gateway",
+     "Kenji Takahashi",
+     "In Progress",
+     "2026-04-19"
+    ],
+    [
+     "Publish cutover runbook and rollback decision checkpoints",
+     "Alicia Romero",
+     "Scheduled",
+     "2026-04-24"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Table 2: Weekly Delivery Metrics",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Metric",
+     "This week",
+     "Last week"
+    ],
+    [
+     "Completed Story Points",
+     "42",
+     "38"
+    ],
+    [
+     "Reconciliation Match Rate",
+     "99.94%",
+     "99.81%"
+    ],
+    [
+     "Open High-Severity Defects",
+     "2",
+     "5"
+    ],
+    [
+     "Automated Regression Pass Rate",
+     "98.6%",
+     "97.4%"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": []
+}

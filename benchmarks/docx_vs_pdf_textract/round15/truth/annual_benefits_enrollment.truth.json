@@ -1,0 +1,294 @@
+{
+ "document": "annual_benefits_enrollment.html",
+ "headings": [
+  {
+   "text": "Veridian Industries 2027 Annual Benefits Enrollment",
+   "level": 0
+  },
+  {
+   "text": "Employee Details",
+   "level": 1
+  },
+  {
+   "text": "Plan Choices",
+   "level": 1
+  },
+  {
+   "text": "Covered Dependents",
+   "level": 1
+  },
+  {
+   "text": "Employee Acknowledgements",
+   "level": 1
+  },
+  {
+   "text": "Authorization",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Employee Name",
+     "Marcus Holloway",
+     "Employee ID",
+     "EMP-30942"
+    ],
+    [
+     "Department",
+     "Product Operations",
+     "Work Location",
+     "Chicago Headquarters"
+    ],
+    [
+     "Hire Date",
+     "March 12, 2021",
+     "Pay Frequency",
+     "Biweekly"
+    ],
+    [
+     "Work Email",
+     "m.holloway@veridianind.com",
+     "Phone Number",
+     "(312) 555-0194"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Plan",
+     "Employee only",
+     "Employee + family",
+     "Waive"
+    ],
+    [
+     "Medical PPO Plan",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Dental Premier Plan",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Vision Care Plan",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Basic Life Insurance",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Short-Term Disability",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Name",
+     "Relationship",
+     "Date of birth"
+    ],
+    [
+     "Clara Holloway",
+     "Spouse",
+     "July 19, 1989"
+    ],
+    [
+     "Owen Holloway",
+     "Child",
+     "November 4, 2016"
+    ],
+    [
+     "Nora Holloway",
+     "Child",
+     "April 22, 2019"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Employee Name",
+   "value": "Marcus Holloway",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Employee ID",
+   "value": "EMP-30942",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Department",
+   "value": "Product Operations",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Work Location",
+   "value": "Chicago Headquarters",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Hire Date",
+   "value": "March 12, 2021",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Pay Frequency",
+   "value": "Biweekly",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Work Email",
+   "value": "m.holloway@veridianind.com",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Phone Number",
+   "value": "(312) 555-0194",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "I certify that the employee and dependent information provided on this form is accurate and complete to the best of my knowledge.",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "I authorize Veridian Industries to deduct my elected benefit contributions from payroll on a pre-tax basis where permitted by plan rules.",
+   "value": "SELECTED",
+   "kind": "checkbox",
+   "in_table": false
+  },
+  {
+   "key": "Employee Signature:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank",
+   "in_table": false
+  }
+ ]
+}

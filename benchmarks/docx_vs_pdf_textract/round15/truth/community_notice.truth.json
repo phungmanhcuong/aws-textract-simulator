@@ -1,0 +1,54 @@
+{
+ "document": "community_notice.pdf",
+ "headings": [
+  {
+   "text": "Oakridge Business Park - Autumn Utility Maintenance Notice",
+   "level": 0
+  },
+  {
+   "text": "Scheduled Water Main Inspection",
+   "level": 1
+  },
+  {
+   "text": "Parking Deck Access Changes",
+   "level": 1
+  },
+  {
+   "text": "HVAC and Chilled Water Loop",
+   "level": 1
+  },
+  {
+   "text": "Tenant Preparation Steps",
+   "level": 1
+  },
+  {
+   "text": "On-Site Support and Restoration",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Shut off inline supply valves on breakroom coffee brewers, ice makers, and under-sink filters.",
+   "label": null
+  },
+  {
+   "text": "Confirm that all laboratory or studio utility faucets are fully closed and free of loose hoses.",
+   "label": null
+  },
+  {
+   "text": "Store drinking water in advance for any staff working Saturday morning shifts on site.",
+   "label": null
+  },
+  {
+   "text": "Notify weekend cleaning vendors and IT contractors about the temporary east ramp closure.",
+   "label": null
+  },
+  {
+   "text": "Post the building notice near suite exits so late-shift personnel know restoration timing.",
+   "label": null
+  }
+ ],
+ "tables": [],
+ "checkboxes": [],
+ "fields": []
+}

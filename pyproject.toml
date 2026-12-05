@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aws-textract-simulator"
-version = "0.1.0"
-description = "Amazon Textract-shaped JSON (AnalyzeDocument LAYOUT + TABLES) for .docx, and for PDFs read from their text layer instead of OCR"
+version = "0.2.0"
+description = "Amazon Textract-shaped JSON (AnalyzeDocument LAYOUT, TABLES, FORMS) for .docx and HTML, and for PDFs read from their text layer instead of OCR"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]

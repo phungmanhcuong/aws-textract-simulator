@@ -1,0 +1,128 @@
+{
+ "document": "site_access_policy.pdf",
+ "headings": [
+  {
+   "text": "Vanguard BioLabs - Facility Site Access and Security Policy",
+   "level": 0
+  },
+  {
+   "text": "1. Badge Issuance and Activation",
+   "level": 1
+  },
+  {
+   "text": "2. Visitor Escort and Sign-In Controls",
+   "level": 1
+  },
+  {
+   "text": "3. After-Hours and Restricted Lab Entry",
+   "level": 1
+  },
+  {
+   "text": "4. Credential Revocation and Audit Logging",
+   "level": 1
+  },
+  {
+   "text": "5. Security Zone Clearance Schedule",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Every employee and resident contractor must display a photo access badge above the waist at all times inside secure corridors.",
+   "label": "1."
+  },
+  {
+   "text": "Tailgating through card-controlled doors is strictly prohibited, even when accompanying known colleagues from the same department.",
+   "label": "2."
+  },
+  {
+   "text": "External visitors must present government identification at the main lobby desk and remain under continuous staff escort.",
+   "label": "3."
+  },
+  {
+   "text": "Lost, damaged, or unreadable access badges must be reported to site security within two hours so credentials can be disabled.",
+   "label": "4."
+  },
+  {
+   "text": "Personal laptops, removable USB media, and recording cameras may not enter cleanroom or analytical laboratory zones without clearance.",
+   "label": "5."
+  },
+  {
+   "text": "Loading dock personnel must log vehicle license plates and seal numbers before opening any interior receiving bay doors.",
+   "label": "6."
+  },
+  {
+   "text": "After-hours entry between 9:00 PM and 6:00 AM requires advance supervisor approval recorded in the facility access ledger.",
+   "label": "7."
+  },
+  {
+   "text": "Shared master keys and temporary contractor passes must be signed back into the security cabinet before leaving the campus.",
+   "label": "8."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Security Zone",
+     "Clearance Tier",
+     "Escort Required",
+     "Access Window"
+    ],
+    [
+     "Main Reception Lobby",
+     "Tier 0 - Public",
+     "No",
+     "Mon-Fri 07:00-19:00"
+    ],
+    [
+     "Administrative Offices",
+     "Tier 1 - Staff",
+     "Visitors only",
+     "Mon-Fri 06:30-21:00"
+    ],
+    [
+     "Shipping and Receiving Bay",
+     "Tier 2 - Logistics",
+     "Drivers only",
+     "Mon-Sat 06:00-18:00"
+    ],
+    [
+     "Dry Assembly Wing",
+     "Tier 2 - Operations",
+     "Visitors only",
+     "Daily 06:00-22:00"
+    ],
+    [
+     "Cleanroom Corridor A",
+     "Tier 3 - Controlled",
+     "All non-certified",
+     "Authorized shift"
+    ],
+    [
+     "Analytical Testing Lab",
+     "Tier 3 - Controlled",
+     "All non-certified",
+     "Authorized shift"
+    ],
+    [
+     "Cold Storage Vault",
+     "Tier 4 - Restricted",
+     "Dual custody",
+     "Approved ticket only"
+    ],
+    [
+     "Server and Telecom Room",
+     "Tier 4 - Restricted",
+     "IT Lead required",
+     "Approved ticket only"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": []
+}

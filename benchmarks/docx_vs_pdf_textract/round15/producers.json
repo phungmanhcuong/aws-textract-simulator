@@ -1,0 +1,23 @@
+{
+ "annual_benefits_enrollment": "chrome",
+ "community_notice": "pymupdf",
+ "company_newsletter": "chrome",
+ "fleet_fuel_log": "reportlab",
+ "grant_application_form": "pymupdf",
+ "hotel_booking_confirmation": "word",
+ "inventory_reorder_report": "chrome",
+ "laboratory_safety_rules": "reportlab",
+ "membership_application": "reportlab",
+ "product_return_form": "word",
+ "quarterly_headcount": "pymupdf",
+ "research_grant_summary": "word",
+ "sales_by_region": "reportlab",
+ "service_work_order": "chrome",
+ "site_access_policy": "pymupdf",
+ "staff_bulletin": "reportlab",
+ "supplier_quality_audit": "word",
+ "tenancy_inspection_report": "word",
+ "training_feedback_form": "chrome",
+ "warehouse_receiving_log": "pymupdf",
+ "weekly_status_report": "word"
+}

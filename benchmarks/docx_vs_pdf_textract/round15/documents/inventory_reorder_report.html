@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Midwest Distribution Center Inventory Reorder Report</title>
+<style>
+@page {
+  size: letter;
+  margin: 0.65in 0.65in 0.75in 0.65in;
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: Helvetica, sans-serif;
+    font-size: 9pt;
+    color: #4b5563;
+  }
+}
+body {
+  font-family: Helvetica, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.38;
+  color: #111827;
+  margin: 0;
+}
+h1 {
+  font-size: 16pt;
+  font-weight: bold;
+  color: #111827;
+  border-bottom: 2px solid #111827;
+  padding-bottom: 6px;
+  margin: 0 0 10px 0;
+}
+.summary {
+  margin: 0 0 14px 0;
+  color: #374151;
+}
+table.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 14px;
+}
+table.inv-table thead {
+  display: table-header-group;
+}
+table.inv-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+table.inv-table th {
+  text-align: left;
+  font-weight: bold;
+  padding: 7px 8px;
+  border-top: 1.5px solid #111827;
+  border-bottom: 1.5px solid #111827;
+  background-color: #f3f4f6;
+}
+table.inv-table td {
+  padding: 6.5px 8px;
+  border-bottom: 1px solid #d1d5db;
+}
+table.inv-table th.num,
+table.inv-table td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+table.inv-table td.sku {
+  white-space: nowrap;
+}
+.note {
+  margin: 10px 0 0 0;
+  color: #374151;
+}
+</style>
+</head>
+<body>
+<h1>Midwest Distribution Center Inventory Reorder Report</h1>
+<p class="summary">This report lists 34 active warehouse SKUs that fell below their established reorder points during the October 2026 cycle count. Approved replenishment quantities total 2,475 units across electrical, packaging, safety, material handling, janitorial, and office supply categories.</p>
+<table class="inv-table">
+  <thead>
+    <tr>
+      <th>SKU</th>
+      <th>Item</th>
+      <th class="num">On hand</th>
+      <th class="num">Reorder point</th>
+      <th class="num">Order qty</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="sku">EL-1004</td>
+      <td>LED High-Bay Fixture 150W</td>
+      <td class="num">6</td>
+      <td class="num">15</td>
+      <td class="num">20</td>
+    </tr>
+    <tr>
+      <td class="sku">EL-1019</td>
+      <td>Heavy-Duty Extension Cord 50ft</td>
+      <td class="num">11</td>
+      <td class="num">25</td>
+      <td class="num">30</td>
+    </tr>
+    <tr>
+      <td class="sku">EL-1042</td>
+      <td>Industrial Surge Protector 8-Outlet</td>
+      <td class="num">8</td>
+      <td class="num">20</td>
+      <td class="num">24</td>
+    </tr>
+    <tr>
+      <td class="sku">EL-1088</td>
+      <td>Replacement Ballast 277V Dual</td>
+      <td class="num">4</td>
+      <td class="num">12</td>
+      <td class="num">16</td>
+    </tr>
+    <tr>
+      <td class="sku">PK-2011</td>
+      <td>Corrugated Shipping Box 18x14x12</td>
+      <td class="num">140</td>
+      <td class="num">300</td>
+      <td class="num">400</td>
+    </tr>
+    <tr>
+      <td class="sku">PK-2025</td>
+      <td>Corrugated Shipping Box 24x18x18</td>
+      <td class="num">95</td>
+      <td class="num">250</td>
+      <td class="num">300</td>
+    </tr>
+    <tr>
+      <td class="sku">PK-2038</td>
+      <td>Clear Acrylic Packing Tape 2in</td>
+      <td class="num">36</td>
+      <td class="num">96</td>
+      <td class="num">120</td>
+    </tr>
+    <tr>
+      <td class="sku">PK-2054</td>
+      <td>Stretch Pallet Wrap 80-Gauge</td>
+      <td class="num">14</td>
+      <td class="num">40</td>
+      <td class="num">48</td>
+    </tr>
+    <tr>
+      <td class="sku">PK-2077</td>
+      <td>Kraft Void-Fill Paper Roll 30in</td>
+      <td class="num">7</td>
+      <td class="num">18</td>
+      <td class="num">24</td>
+    </tr>
+    <tr>
+      <td class="sku">PK-2093</td>
+      <td>Thermal Shipping Labels 4x6 (Roll)</td>
+      <td class="num">22</td>
+      <td class="num">60</td>
+      <td class="num">80</td>
+    </tr>
+    <tr>
+      <td class="sku">PK-2110</td>
+      <td>Poly Mailer Padded 12x15</td>
+      <td class="num">180</td>
+      <td class="num">400</td>
+      <td class="num">500</td>
+    </tr>
+    <tr>
+      <td class="sku">PK-2126</td>
+      <td>Corner Board Pallet Protector 48in</td>
+      <td class="num">64</td>
+      <td class="num">150</td>
+      <td class="num">200</td>
+    </tr>
+    <tr>
+      <td class="sku">SF-3005</td>
+      <td>Nitrile Coated Work Gloves (Large)</td>
+      <td class="num">28</td>
+      <td class="num">75</td>
+      <td class="num">100</td>
+    </tr>
+    <tr>
+      <td class="sku">SF-3018</td>
+      <td>High-Visibility Safety Vest Class 2</td>
+      <td class="num">9</td>
+      <td class="num">24</td>
+      <td class="num">30</td>
+    </tr>
+    <tr>
+      <td class="sku">SF-3031</td>
+      <td>Anti-Fog Safety Glasses Clear</td>
+      <td class="num">19</td>
+      <td class="num">50</td>
+      <td class="num">60</td>
+    </tr>
+    <tr>
+      <td class="sku">SF-3049</td>
+      <td>Foam Earplug Dispenser Refill</td>
+      <td class="num">5</td>
+      <td class="num">16</td>
+      <td class="num">20</td>
+    </tr>
+    <tr>
+      <td class="sku">SF-3062</td>
+      <td>Steel-Toe Overshoe Guard Medium</td>
+      <td class="num">3</td>
+      <td class="num">10</td>
+      <td class="num">12</td>
+    </tr>
+    <tr>
+      <td class="sku">SF-3074</td>
+      <td>Universal Spill Absorbent Pads</td>
+      <td class="num">12</td>
+      <td class="num">30</td>
+      <td class="num">40</td>
+    </tr>
+    <tr>
+      <td class="sku">SF-3090</td>
+      <td>First Aid Cabinet Refill Kit</td>
+      <td class="num">2</td>
+      <td class="num">8</td>
+      <td class="num">10</td>
+    </tr>
+    <tr>
+      <td class="sku">MH-4012</td>
+      <td>Pallet Jack Polyurethane Wheel</td>
+      <td class="num">4</td>
+      <td class="num">12</td>
+      <td class="num">16</td>
+    </tr>
+    <tr>
+      <td class="sku">MH-4027</td>
+      <td>Retractable Utility Knife Metal</td>
+      <td class="num">15</td>
+      <td class="num">40</td>
+      <td class="num">50</td>
+    </tr>
+    <tr>
+      <td class="sku">MH-4039</td>
+      <td>Replacement Utility Blades (100pk)</td>
+      <td class="num">8</td>
+      <td class="num">25</td>
+      <td class="num">30</td>
+    </tr>
+    <tr>
+      <td class="sku">MH-4055</td>
+      <td>Ratchet Cargo Strap 2in x 27ft</td>
+      <td class="num">10</td>
+      <td class="num">28</td>
+      <td class="num">36</td>
+    </tr>
+    <tr>
+      <td class="sku">MH-4068</td>
+      <td>Aluminum Dock Plate Edge Pin</td>
+      <td class="num">6</td>
+      <td class="num">16</td>
+      <td class="num">20</td>
+    </tr>
+    <tr>
+      <td class="sku">MH-4083</td>
+      <td>Magnetic Warehouse Aisle Sign</td>
+      <td class="num">14</td>
+      <td class="num">35</td>
+      <td class="num">40</td>
+    </tr>
+    <tr>
+      <td class="sku">MH-4099</td>
+      <td>Steel Shelving Clip Pack (24ct)</td>
+      <td class="num">11</td>
+      <td class="num">30</td>
+      <td class="num">36</td>
+    </tr>
+    <tr>
+      <td class="sku">JN-5014</td>
+      <td>Industrial Floor Degreaser 1-Gal</td>
+      <td class="num">9</td>
+      <td class="num">24</td>
+      <td class="num">32</td>
+    </tr>
+    <tr>
+      <td class="sku">JN-5028</td>
+      <td>Heavy-Duty Push Broom 24in</td>
+      <td class="num">4</td>
+      <td class="num">12</td>
+      <td class="num">12</td>
+    </tr>
+    <tr>
+      <td class="sku">JN-5041</td>
+      <td>Microfiber Cleaning Cloth (50pk)</td>
+      <td class="num">13</td>
+      <td class="num">30</td>
+      <td class="num">40</td>
+    </tr>
+    <tr>
+      <td class="sku">JN-5056</td>
+      <td>Trash Liner 55-Gallon Black (100ct)</td>
+      <td class="num">7</td>
+      <td class="num">20</td>
+      <td class="num">25</td>
+    </tr>
+    <tr>
+      <td class="sku">OF-6010</td>
+      <td>Barcode Scanner Battery Pack</td>
+      <td class="num">5</td>
+      <td class="num">15</td>
+      <td class="num">20</td>
+    </tr>
+    <tr>
+      <td class="sku">OF-6024</td>
+      <td>Laser Printer Toner Cartridge Black</td>
+      <td class="num">3</td>
+      <td class="num">10</td>
+      <td class="num">12</td>
+    </tr>
+    <tr>
+      <td class="sku">OF-6037</td>
+      <td>Clipboard Storage Case Aluminum</td>
+      <td class="num">6</td>
+      <td class="num">18</td>
+      <td class="num">24</td>
+    </tr>
+    <tr>
+      <td class="sku">OF-6052</td>
+      <td>Permanent Black Marker (12pk)</td>
+      <td class="num">16</td>
+      <td class="num">40</td>
+      <td class="num">48</td>
+    </tr>
+  </tbody>
+</table>
+<p class="note">Note: All replenishment orders listed above are scheduled for automated vendor release at 14:00 Central Time. Shift supervisors must verify physical bin counts for any SKU showing fewer than five units on hand prior to final purchase approval.</p>
+</body>
+</html>

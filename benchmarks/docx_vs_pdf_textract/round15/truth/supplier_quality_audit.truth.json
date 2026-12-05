@@ -1,0 +1,188 @@
+{
+ "document": "supplier_quality_audit.docx",
+ "headings": [
+  {
+   "text": "Supplier Quality Audit Report",
+   "level": 0
+  },
+  {
+   "text": "Audit Findings",
+   "level": 1
+  },
+  {
+   "text": "Corrective Actions",
+   "level": 1
+  },
+  {
+   "text": "Audit Sign-Off",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Quarantine all measuring instruments with expired calibration dates, complete retroactive product impact reviews, and deploy automated 14-day advance alerts in the metrology database.",
+   "label": "1."
+  },
+  {
+   "text": "Remove obsolete hardcopy work instructions from all manufacturing cells and implement barcode revision checks at the start of every shift.",
+   "label": "2."
+  },
+  {
+   "text": "Install keycard access control on the Receiving Bay 1 quarantine cage and apply red non-conforming disposition tags to every segregated carton.",
+   "label": "3."
+  },
+  {
+   "text": "Require incoming quality technicians to verify mill certificate chemistry against drawing limits before releasing raw material lots into ERP inventory.",
+   "label": "4."
+  },
+  {
+   "text": "Update the corrective action closure checklist to mandate documented 60-day audit sampling before any major or minor finding may be marked closed.",
+   "label": "5."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Clause",
+     "Finding",
+     "Severity",
+     "Due date"
+    ],
+    [
+     "7.1.5.2",
+     "Three digital micrometers in CNC Cell B displayed expired calibration stickers from February 2026, and no out-of-tolerance impact assessment was documented for stainless housing batches measured since expiration.",
+     "Major",
+     "2026-05-05"
+    ],
+    [
+     "7.2",
+     "Training matrices for second-shift incoming inspectors did not include current proficiency records for optical comparator measurements introduced after the January 2026 fixture upgrade.",
+     "Minor",
+     "2026-05-19"
+    ],
+    [
+     "7.5.3.2",
+     "Work instruction WI-408 at Assembly Station 4 remained at Revision C while the controlled engineering repository had superseded the procedure with Revision E two months earlier.",
+     "Major",
+     "2026-05-01"
+    ],
+    [
+     "8.4.2",
+     "Certificates of analysis for raw aluminum bar stock from two Tier-2 mills were archived without verifying chemical composition values against the purchase specification tolerances.",
+     "Minor",
+     "2026-05-26"
+    ],
+    [
+     "8.5.1",
+     "Preventive maintenance logs for Press Line 2 omitted hydraulic pressure checks during weeks 10 and 11, leaving gaps in routine equipment verification evidence prior to high-volume production runs.",
+     "Minor",
+     "2026-05-22"
+    ],
+    [
+     "8.5.2",
+     "Two pallets of anodized brackets awaiting final coating inspection lacked traveler tags linking the parts to heat lot numbers, creating a traceability break between anodizing and pack-out.",
+     "Major",
+     "2026-05-08"
+    ],
+    [
+     "8.5.4",
+     "Humidity monitoring charts inside the precision bearing storage cabinet were not reviewed weekly as mandated by SOP-119, and one excursion above 60 percent relative humidity went uninvestigated.",
+     "Observation",
+     "2026-06-02"
+    ],
+    [
+     "8.7.1",
+     "The quarantine cage in Receiving Bay 1 remained unlocked during audit walkthroughs and contained four unmarked cartons of rejected fasteners alongside approved customer return stock.",
+     "Major",
+     "2026-04-30"
+    ],
+    [
+     "10.2.1",
+     "Closure packages for two prior corrective actions lacked objective effectiveness verification data after 60 days of operation, relying solely on supervisor verbal confirmation.",
+     "Minor",
+     "2026-05-29"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 0,
+   "cells": [
+    [
+     "Audit Lead Approval:",
+     "Clara Jensen, Principal Quality Auditor"
+    ],
+    [
+     "Supplier Representative:",
+     "Marcus Thorne, Director of Quality Assurance"
+    ],
+    [
+     "Sign-Off Date:",
+     "April 21, 2026"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": [
+  {
+   "key": "Audit Reference:",
+   "value": "SQA-2026-0418",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Supplier Name:",
+   "value": "Veridian Precision Components Ltd.",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Facility Address:",
+   "value": "4120 Industrial Parkway, Columbus, OH 43228",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Lead Auditor:",
+   "value": "Clara Jensen",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Audit Date:",
+   "value": "April 14, 2026",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Audit Scope:",
+   "value": "ISO 9001:2015 Incoming Inspection, Calibration, and Lot Traceability",
+   "kind": "text",
+   "in_table": false
+  },
+  {
+   "key": "Audit Lead Approval:",
+   "value": "Clara Jensen, Principal Quality Auditor",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Supplier Representative:",
+   "value": "Marcus Thorne, Director of Quality Assurance",
+   "kind": "text",
+   "in_table": true
+  },
+  {
+   "key": "Sign-Off Date:",
+   "value": "April 21, 2026",
+   "kind": "text",
+   "in_table": true
+  }
+ ]
+}
