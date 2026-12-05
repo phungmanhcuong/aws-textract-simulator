@@ -1,0 +1,260 @@
+"""Form fields (FeatureTypes FORMS): which printed label goes with which value.
+
+Works on the format-neutral page model, so every format simulator gets the same fields. The rules follow what real
+Textract returned for 39 form pages (benchmarks/forms/seed, 426 key/value pairs); the count after each rule is the
+number of real pairs of that kind:
+
+  label ending in ":" with its value on the same row, in the same cell or in the next cell   232 (42 with no value)
+  checkbox with its label: the label is the KEY, the SELECTION_ELEMENT the VALUE                87
+  two-cell table rows without a colon ("Subtotal" | "$12,450.00"; a two-column label grid)      63
+  "Page" -> "1 of 2"                                                                             6 of 6 such lines
+
+Real Textract also pairs some headings with the paragraph below them (13) and makes pairs no rule predicts (about 30,
+most with a low Confidence); those are not simulated.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+
+_MAX_KEY_WORDS = 6
+_MONEY = re.compile(r"^[($\-+€£]*\d[\d,]*(\.\d+)?\)?%?$")
+_PAGE_OF = re.compile(r"^\d+ of \d+$")
+
+
+@dataclass
+class Field:
+    key: list                                   # WORD objects of the label
+    value: list = field(default_factory=list)   # WORD objects of the value (may be empty)
+    sels: list = field(default_factory=list)    # SELECTION_ELEMENT objects of the value (a checkbox field)
+    blank: tuple = None                         # box of an empty value: the space to fill in right of the label
+    key_sels: list = field(default_factory=list)  # a checkbox that is part of the KEY (a box before a sentence)
+
+
+def _box(words) -> tuple:
+    x0 = min(w.x for w in words)
+    y0 = min(w.y for w in words)
+    return x0, y0, max(w.x + w.w for w in words), max(w.y + w.h for w in words)
+
+
+def _same_row(a: tuple, b: tuple) -> bool:
+    """Vertical centres within half the smaller height."""
+    return abs((a[1] + a[3]) / 2 - (b[1] + b[3]) / 2) <= 0.5 * min(a[3] - a[1], b[3] - b[1])
+
+
+def _label_end(words: list):
+    """Index of the word that ends a leading label ("Start Date:"), or None."""
+    for i, w in enumerate(words[:_MAX_KEY_WORDS]):
+        t = w.text
+        if len(t) > 1 and t.endswith(":") and not t[:-1].replace(".", "").isdigit():
+            # a label starts with a capital or a digit; "settlement without delay:" is the end of a sentence
+            return i if not words[0].text[:1].islower() else None
+    return None
+
+
+def _wraps_under(line, lines: list, cell_of: dict) -> bool:
+    """The text goes on in a next line that starts at the label's left edge (a paragraph, not a field's value)."""
+    lb = _box(line.words)
+    h = lb[3] - lb[1]
+    for o in lines:
+        if o is line or len(o.words) < 3 or id(o.words[0]) in cell_of:
+            continue
+        ob = _box(o.words)
+        if abs(ob[0] - lb[0]) <= 2 and 0 < ob[1] - lb[1] <= 1.7 * h and _label_end(o.words) is None:
+            return True
+    return False
+
+
+def _blank(key: list, lines: list, cell_of: dict, pg) -> tuple:
+    """Box of an empty value. Real output (42 empty values): it starts about 2.4 pt right of the label, at the label's
+    height, and covers the space to fill in: here the "____" run on the row, else the rest of the cell, else 100 pt."""
+    kb = _box(key)
+    x0 = kb[2] + 2.4
+    marks = [m for l in lines for m in l.marks
+             if m[0] >= kb[2] - 1 and kb[1] - 2 <= m[1] + m[3] / 2 <= kb[3] + 4]
+    home = cell_of.get(id(key[0]))
+    if marks:
+        first = min(marks, key=lambda m: m[0])
+        x1 = first[0] + first[2]
+    elif home is not None:
+        x1 = home[1].x + home[1].w - 3
+    else:
+        x1 = min(x0 + 100, pg.pw - 36)
+    return (x0, kb[1], max(x1 - x0, 6.0), kb[3] - kb[1])
+
+
+def fields(pg) -> list:
+    """The form fields of one page, in reading order."""
+    lines = [l for z in ("head", "body", "foot") for l in pg.lines[z] if l.words]
+    cell_of: dict = {}
+    for ti, t in enumerate(pg.tables):
+        for c in t.cells:
+            for w in c.words:
+                cell_of[id(w)] = (ti, c)
+    used: set = set()
+    out: list = []
+
+    def take(f: Field):
+        used.update(id(w) for w in f.key + f.value)
+        out.append(f)
+
+    def free(words) -> bool:
+        return not any(id(w) in used for w in words)
+
+    # ---- checkboxes in table cells
+    ncols_of: dict = {}
+    for t in pg.tables:
+        rows: dict = {}
+        for c in t.cells:
+            rows.setdefault(c.row, []).append(c)
+        ncols_of[id(t)] = max((len(r) for r in rows.values()), default=0)
+        for cells in rows.values():
+            cells.sort(key=lambda c: c.x)
+            for k, c in enumerate(cells):
+                if not c.sels:
+                    continue
+                if c.words:
+                    sels = sorted(c.sels, key=lambda s: (round(s.y), s.x))
+                    if len(sels) == 1:
+                        take(Field(list(c.words), [], sels))
+                        continue
+                    for n, s in enumerate(sels):    # several boxes in a cell: each takes the words up to the next box
+                        sb = (s.x, s.y, s.x + s.w, s.y + s.h)
+                        nxt = [o for o in sels if o is not s and o.x > s.x and _same_row(sb, (o.x, o.y, o.x + o.w, o.y + o.h))]
+                        stop = min((o.x for o in nxt), default=float("inf"))
+                        ws = [w for w in c.words if s.x + s.w - 1 <= w.x < stop and _same_row(sb, (w.x, w.y, w.x + w.w, w.y + w.h))]
+                        if ws and free(ws):
+                            take(Field(ws, [], [s]))
+                    continue
+                # cells that hold only a box are fields in tables of two or three columns (real: 59 of 59 boxes) and
+                # not in wider ones (0 of 42). The label is the text cell next to the box, right before left; two
+                # boxes in a row (Yes | No) are one value
+                if ncols_of[id(t)] > 3:
+                    continue
+                boxes = [o for o in cells if o.sels and not o.words]
+                if c is not boxes[0]:
+                    continue
+                right = cells[k + 1] if k + 1 < len(cells) else None
+                left = cells[k - 1] if k else None
+                label = right if (right is not None and right.words and not right.sels) else \
+                    left if (left is not None and left.words and not left.sels) else None
+                if label is not None and free(label.words):
+                    take(Field(list(label.words), [], [s for o in boxes for s in o.sels]))
+
+    # ---- checkboxes outside tables: the label is the text right of the box, up to the next box
+    free_sels = sorted(getattr(pg, "sels", []), key=lambda s: (round(s.y), s.x))
+    for s in free_sels:
+        sb = (s.x, s.y, s.x + s.w, s.y + s.h)
+        stop = min((o.x for o in free_sels if o is not s and o.x > s.x
+                    and _same_row(sb, (o.x, o.y, o.x + o.w, o.y + o.h))), default=float("inf"))
+        best = None
+        for l in lines:
+            ws = [w for w in l.words if w.x >= s.x + s.w - 1 and w.x < stop and id(w) not in cell_of]
+            if not ws or not _same_row(sb, _box(ws)):
+                continue
+            if ws[0].x - (s.x + s.w) <= 3 * s.w and (best is None or ws[0].x < best[0].x):
+                best = ws
+        if best and free(best):
+            # the sentence after a box may run on below, starting under its first word
+            cur = best
+            while True:
+                cb = _box(cur)
+                nxt = [l.words for l in lines if free(l.words) and l.words[0] is not cur[0]
+                       and abs(l.words[0].x - best[0].x) <= 2 and 0 < _box(l.words)[1] - cb[1] <= 1.7 * (cb[3] - cb[1])
+                       and id(l.words[0]) not in cell_of and _label_end(l.words) is None]
+                if len(nxt) != 1 or len(cur) < 4:
+                    break
+                cur = nxt[0]
+                best = best + cur
+            take(Field(best, [], [s]))
+
+    # ---- "Label:" with the value on the same row
+    def neighbour(key_words: list):
+        """The LINE right of a label on its row: in the same cell, in the next cell of the row, or both outside
+        tables."""
+        kb = _box(key_words)
+        home = cell_of.get(id(key_words[0]))
+        best = None
+        for l in lines:
+            if not free(l.words) or l.words[0] is key_words[0]:
+                continue
+            lb = _box(l.words)
+            if lb[0] < kb[2] - 1 or not _same_row(kb, lb) or lb[0] - kb[2] > 0.5 * pg.pw:
+                continue
+            there = cell_of.get(id(l.words[0]))
+            if (home is None) != (there is None):
+                continue
+            if home is not None and there[1] is not home[1] and (there[0] != home[0] or there[1].row != home[1].row):
+                continue
+            if best is None or lb[0] < _box(best.words)[0]:
+                best = l
+        return best
+
+    for l in lines:
+        ws = [w for w in l.words if id(w) not in used]
+        if len(ws) != len(l.words):
+            continue
+        i = _label_end(ws)
+        if i is None:
+            if len(ws) >= 4 and ws[0].text == "Page" and _PAGE_OF.match(" ".join(w.text for w in ws[1:])):
+                take(Field(ws[:1], ws[1:]))
+            continue
+        key, value = ws[:i + 1], ws[i + 1:]
+        home = cell_of.get(id(key[0]))
+        if home is not None and ncols_of[id(pg.tables[home[0]])] >= 3 and getattr(pg.tables[home[0]], "head_rows", None):
+            continue                 # "Keynote: ..." in a cell of a data table is content, not a field
+        if value and home is None and _wraps_under(l, lines, cell_of):
+            continue                 # "Overall assessment: ..." that runs on below the label is a paragraph
+        j = _label_end(value)
+        if j is not None:            # "City: Bellevue State: WA": the first value ends where the next label starts
+            value = value[:max(0, j - (_MAX_KEY_WORDS - 1))] if j >= _MAX_KEY_WORDS else []
+        if not value:
+            n = neighbour(key)
+            if n is not None and _label_end(n.words) is None:
+                value = list(n.words)
+        f = Field(key, value)
+        if not value:
+            f.blank = _blank(key, lines, cell_of, pg)
+        take(f)
+
+    # ---- table rows of a label cell and a value cell, without a colon
+    for t in pg.tables:
+        rows = {}
+        for c in t.cells:
+            rows.setdefault(c.row, []).append(c)
+        ncols = max((len(r) for r in rows.values()), default=0)
+        # a label grid: label | value | label | value in every row, the labels bold and the values not
+        lab = [c for r in rows.values() for c in sorted(r, key=lambda c: c.x)[0::2] if c.words]
+        val = [c for r in rows.values() for c in sorted(r, key=lambda c: c.x)[1::2] if c.words]
+        grid = ncols in (2, 4, 6) and all(len(r) == ncols for r in rows.values()) and bool(lab) and bool(val) \
+            and not any(c.sels for c in t.cells) and any(
+                sum(m(c) for c in lab) >= 0.8 * len(lab) and sum(m(c) for c in val) <= 0.1 * len(val)
+                for m in (lambda c: c.bold, lambda c: c.shaded))
+        heads = getattr(t, "head_rows", set())
+        pairs = [r for k, r in rows.items() if k not in heads and len([c for c in r if c.words]) == 2
+                 and not any(c.sels for c in r)]
+        # a two-column table is a label grid when most rows hold a label and a value (a signature table has rows of
+        # blank lines and one row of captions: not a grid)
+        label_table = ncols == 2 and len(pairs) >= 2 and len(pairs) >= 0.6 * len(rows)
+        for ri, cells in rows.items():
+            cells.sort(key=lambda c: c.x)
+            full = [c for c in cells if c.words]
+            if len(full) < 2 or ri in heads or any(c.header for c in cells) or any(c.sels for c in cells):
+                continue
+            a, b = full[-2], full[-1]
+            if not (free(a.words) and free(b.words)) or len(a.words) > _MAX_KEY_WORDS:
+                continue
+            text_a = " ".join(w.text for w in a.words)
+            if not any(ch.isalpha() for ch in text_a) or _MONEY.match(text_a.replace(" ", "")):
+                continue
+            two_col = label_table and len(full) == 2
+            total = ncols >= 3 and len(full) <= 3 and b is cells[-1] and \
+                bool(_MONEY.match("".join(w.text for w in b.words)))
+            if two_col or total:
+                take(Field(list(a.words), list(b.words)))
+            elif grid:
+                for a, b in zip(cells[0::2], cells[1::2]):
+                    if a.words and b.words and free(a.words) and free(b.words):
+                        take(Field(list(a.words), list(b.words)))
+    out.sort(key=lambda f: (round(min(w.y for w in f.key) / 4), min(w.x for w in f.key)))
+    return out

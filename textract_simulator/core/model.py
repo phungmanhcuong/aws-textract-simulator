@@ -102,6 +102,7 @@ class _TableOut:
     first: bool
     last: bool = False
     lines: list = field(default_factory=list)
+    head_rows: set = field(default_factory=set)   # header rows found when the table is emitted
 
 
 class _Page:
@@ -111,6 +112,7 @@ class _Page:
         self.lines = {"head": [], "body": [], "foot": []}
         self.recs = {"head": [], "body": [], "foot": []}
         self.tables: list = []
+        self.sels: list = []        # checkboxes outside tables (returned with FORMS only)
         self.fn_ids: list = []
         self.fn_seen: set = set()
         self.fn_h = 0.0

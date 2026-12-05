@@ -808,6 +808,7 @@ class _PdfLayout:
                 for s in segs:
                     page.lines[z].append(_line(s))
                     segs_by_zone[z].append(s)
+            self.cb_used = set()
             tables = []
             for g in sorted(ruled + free, key=lambda g: (g.ys[0], g.xs[0])):
                 if any(g is f for f in free):
@@ -816,6 +817,7 @@ class _PdfLayout:
                     # only the page's first table can continue a table from the page before
                     tables.append(self._table(g, p, page, prev_grid if not any(t["ruled"] for t in tables) else None))
             prev_grid = next((t for t in reversed(tables) if t["ruled"]), None)
+            page.sels = [self._selection(cb) for cb in p.checkboxes if id(cb) not in self.cb_used]
             # a borderless label/value grid is running text for LAYOUT; a borderless data table or signature grid
             # gets its own layout blocks, like a ruled one
             kv = [t["grid"] for t in tables if t["kind"] == "kv"]
@@ -886,6 +888,7 @@ class _PdfLayout:
             for cb in p.checkboxes:
                 if x <= (cb.x0 + cb.x1) / 2 <= x + w_ and y <= (cb.top + cb.bottom) / 2 <= y + h_:
                     cell.sels.append(self._selection(cb))
+                    self.cb_used.add(id(cb))
             cells.append(cell)
         to = _TableOut(info, cells, list(g.ys), first, True, lines)
         if not first and prev is not None:
@@ -926,6 +929,7 @@ class _PdfLayout:
             for cb in p.checkboxes:
                 if x <= (cb.x0 + cb.x1) / 2 <= x + w_ and y <= (cb.top + cb.bottom) / 2 <= y + h_:
                     cell.sels.append(self._selection(cb))
+                    self.cb_used.add(id(cb))
             cells.append(cell)
         to = _TableOut(TableInfo(), cells, list(g.ys), True, True, lines)
         page.tables.append(to)

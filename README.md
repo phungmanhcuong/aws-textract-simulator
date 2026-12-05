@@ -17,7 +17,7 @@
 ---
 
 aws-textract-simulator returns the JSON that Amazon Textract's **AnalyzeDocument / GetDocumentAnalysis** (FeatureTypes
-`LAYOUT` + `TABLES`) would return for a document, so code written for Textract responses takes the document
+`LAYOUT`, `TABLES` and `FORMS`) would return for a document, so code written for Textract responses takes the document
 unchanged. It reads the file itself: no OCR, no AWS account, no network.
 
 ## Highlights
@@ -73,6 +73,7 @@ The same call reads a PDF, and one option switches the shape:
 resp = analyze_document("statement.pdf")                       # PDF: words from the text layer
 resp = analyze_document("contract.docx", response="sync")      # like AnalyzeDocument: no Page field
 resp = analyze_document("contract.docx", ["TABLES"])           # FeatureTypes subset
+resp = analyze_document("claim_form.pdf", ["FORMS", "TABLES"]) # key/value pairs and checkboxes
 text = detect_document_text("contract.docx")                   # PAGE / LINE / WORD only
 pages = paginate(resp)                                         # 1,000-block pages + NextToken
 ```
@@ -123,7 +124,7 @@ Against ground truth that neither side produced ([benchmark](docs/benchmark.md),
 | PDF simulator vs real Textract, 25 held-out PDFs | No structure measure clearly different (cells 95.0 vs 97.7%, table shapes 92 vs 94%, merged cells 100 vs 94.4%) |
 
 > [!NOTE]
-> Not simulated: `FORMS`, `QUERIES`, `SIGNATURES`, and per-block `Confidence` (one value for all blocks). Fonts other
+> Not simulated: `QUERIES`, `SIGNATURES`, and per-block `Confidence` (one value for all blocks). Fonts other
 > than Calibri and Cambria use unmeasured metrics. The full list is in [limits](docs/limits.md).
 
 ## Supported formats

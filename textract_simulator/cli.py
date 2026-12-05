@@ -15,7 +15,7 @@ def main(argv=None) -> int:
                                              f"(supported: {', '.join(supported_formats())}).")
     ap.add_argument("document", help="input file, e.g. report.docx or report.pdf")
     ap.add_argument("-o", "--output", help="output .json (default: stdout)")
-    ap.add_argument("--features", default="LAYOUT,TABLES", help='comma list of LAYOUT,TABLES; "" for text only')
+    ap.add_argument("--features", default="LAYOUT,TABLES", help='comma list of LAYOUT,TABLES,FORMS; "" for text only')
     ap.add_argument("--response", choices=("async", "sync"), default="async")
     ap.add_argument("--confidence", type=float, default=99.0)
     ap.add_argument("--paginate", action="store_true", help="write a list of 1,000-block GetDocumentAnalysis pages")

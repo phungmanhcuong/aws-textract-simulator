@@ -534,10 +534,11 @@ class _Layout:
                 last_end = None          # a "|" separator starts a new LINE
             elif kind == "img":
                 self.figure(payload, ax, base - h, w, h, zone, in_table=cell is not None)
-            elif kind == "chk" and cell is not None:
+            elif kind == "chk":
                 s = font.size if font is not None else h / 0.8
                 _, bearing, top, bw, bh, _, _ = _checkbox(font)
-                cell.sels.append(_SelOut(ax + bearing * s, base - top * s, bw * s, bh * s, payload))
+                sel = _SelOut(ax + bearing * s, base - top * s, bw * s, bh * s, payload)
+                (cell.sels if cell is not None else page.sels).append(sel)
         page.fn_ids.extend(ln.fns)
         if zone == "body" and self.fields_now is None:
             for kind, nid in ln.fns:

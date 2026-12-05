@@ -27,7 +27,8 @@ __version__ = "0.1.0"
 __all__ = ["analyze_document", "detect_document_text", "analyze_docx", "paginate", "register_format",
            "supported_formats", "FormatSimulator", "UnsupportedFormatError", "FEATURE_TYPES"]
 
-FEATURE_TYPES = ("LAYOUT", "TABLES")
+FEATURE_TYPES = ("LAYOUT", "TABLES", "FORMS")
+DEFAULT_FEATURE_TYPES = ("LAYOUT", "TABLES")
 
 
 def _read(document, filename: Optional[str]):
@@ -39,7 +40,7 @@ def _read(document, filename: Optional[str]):
     return data, filename or getattr(document, "name", None)
 
 
-def analyze_document(document, feature_types=FEATURE_TYPES, response: str = "async", confidence: float = 99.0,
+def analyze_document(document, feature_types=DEFAULT_FEATURE_TYPES, response: str = "async", confidence: float = 99.0,
                      ocr_images: Optional[Callable[[bytes], dict]] = None, filename: Optional[str] = None,
                      format: Optional[str] = None) -> dict:
     """Textract-shaped response for a .docx or PDF document (images are refused: send them to Textract).
@@ -73,7 +74,7 @@ def detect_document_text(document, response: str = "async", **kwargs) -> dict:
     return analyze_document(document, (), response, **kwargs)
 
 
-def analyze_docx(document, feature_types=FEATURE_TYPES, response: str = "async", confidence: float = 99.0,
+def analyze_docx(document, feature_types=DEFAULT_FEATURE_TYPES, response: str = "async", confidence: float = 99.0,
                  ocr_images: Optional[Callable[[bytes], dict]] = None) -> dict:
     """analyze_document() for a .docx."""
     return analyze_document(document, feature_types, response, confidence, ocr_images, format="docx")

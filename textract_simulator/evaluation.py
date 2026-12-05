@@ -100,9 +100,21 @@ def structure_errors(resp: dict, async_shape: bool = True, field_orders: Optiona
             errs.append(f"LINE '{b['Text'][:20]}' in {parents.count('PAGE')} PAGEs")
         if t == "PAGE" and b.get("Relationships"):
             kinds = {B[i]["BlockType"] for i in b["Relationships"][0]["Ids"] if i in B}
-            bad = {k for k in kinds if k not in ("LINE", "TABLE") and not k.startswith("LAYOUT_")}
+            # with FORMS the KEY_VALUE_SET blocks are PAGE children too (852 of 852 in the real responses)
+            bad = {k for k in kinds if k not in ("LINE", "TABLE", "KEY_VALUE_SET") and not k.startswith("LAYOUT_")}
             if bad:
                 errs.append(f"PAGE children {bad}")
+        if t == "KEY_VALUE_SET":
+            ent = b.get("EntityTypes")
+            rels = {r["Type"]: r["Ids"] for r in b.get("Relationships") or []}
+            if ent == ["KEY"]:
+                vals = [B[i] for i in rels.get("VALUE", []) if i in B]
+                if len(vals) != 1 or vals[0].get("EntityTypes") != ["VALUE"] or not rels.get("CHILD"):
+                    errs.append("KEY without exactly one VALUE and its own words")
+            elif ent != ["VALUE"]:
+                errs.append(f"KEY_VALUE_SET EntityTypes {ent}")
+            if any(B[i]["BlockType"] not in ("WORD", "SELECTION_ELEMENT") for i in rels.get("CHILD", []) if i in B):
+                errs.append("KEY_VALUE_SET child that is not a WORD or SELECTION_ELEMENT")
         if t == "TABLE":
             cells = [B[i] for rel in b["Relationships"] if rel["Type"] == "CHILD" for i in rel["Ids"] if i in B]
             grid = collections.Counter((c["RowIndex"], c["ColumnIndex"]) for c in cells)
@@ -284,3 +296,76 @@ def rates(s: collections.Counter) -> dict:
         out[kind + "_box_iou50"] = r(kind + "_iou50", kind + "_n")
         out[kind + "_box_iou75"] = r(kind + "_iou75", kind + "_n")
     return out
+
+
+def without_forms(resp: dict) -> dict:
+    """A FORMS + TABLES + LAYOUT response as the same call without FORMS returns it: no KEY_VALUE_SET blocks and no
+    SELECTION_ELEMENT outside table cells. On 39 of 39 real pages requested both ways nothing else differs."""
+    in_cell = {i for b in resp["Blocks"] if b["BlockType"] in ("CELL", "MERGED_CELL")
+               for rel in b.get("Relationships") or [] for i in rel["Ids"]}
+    drop = {b["Id"] for b in resp["Blocks"] if b["BlockType"] == "KEY_VALUE_SET"
+            or (b["BlockType"] == "SELECTION_ELEMENT" and b["Id"] not in in_cell)}
+    if not drop:
+        return resp
+    blocks = []
+    for b in resp["Blocks"]:
+        if b["Id"] in drop:
+            continue
+        if b["BlockType"] == "PAGE" and b.get("Relationships"):
+            b = dict(b, Relationships=[dict(r, Ids=[i for i in r["Ids"] if i not in drop]) for r in b["Relationships"]])
+        blocks.append(b)
+    return dict(resp, Blocks=blocks)
+
+
+def form_pairs(blocks: list) -> list:
+    """(key text, value text) of every KEY_VALUE_SET pair of one page; a checkbox value reads "[X]" or "[ ]"."""
+    B = {b["Id"]: b for b in blocks}
+
+    def text(b: dict) -> str:
+        parts = []
+        for rel in b.get("Relationships") or []:
+            if rel["Type"] == "CHILD":
+                for i in rel["Ids"]:
+                    c = B.get(i)
+                    if c is None:
+                        continue
+                    if c["BlockType"] == "SELECTION_ELEMENT":
+                        parts.append("[X]" if c.get("SelectionStatus") == "SELECTED" else "[ ]")
+                    else:
+                        parts.append(c.get("Text") or "")
+        return norm(" ".join(parts))
+
+    out = []
+    for b in blocks:
+        if b["BlockType"] == "KEY_VALUE_SET" and "KEY" in (b.get("EntityTypes") or []):
+            vids = [i for rel in b.get("Relationships") or [] if rel["Type"] == "VALUE" for i in rel["Ids"]]
+            value = " ".join(text(B[i]) for i in vids if i in B)
+            if value and set(value.split()) <= {"[X]", "[ ]"}:
+                value = " ".join(sorted(value.split()))      # the order of several boxes in a value is not fixed
+            out.append((text(b), value))
+    return out
+
+
+def forms_agreement(simulated: dict, real_pages: list) -> collections.Counter:
+    """Counts for FORMS: real pairs, simulated pairs, pairs whose key text is equal (each real pair matched once),
+    and of those the ones whose value is equal too."""
+    s = collections.Counter()
+    sim_pages = by_page(simulated)
+    for i, real in enumerate(real_pages):
+        rp = form_pairs(real)
+        sp = form_pairs(sim_pages[i]) if i < len(sim_pages) else []
+        s["keys_real"] += len(rp)
+        s["keys_sim"] += len(sp)
+        pool = collections.defaultdict(list)
+        for k, v in sp:
+            pool[k.lower()].append(v)
+        for k, v in rp:
+            cands = pool.get(k.lower())
+            if cands:
+                s["keys_match"] += 1
+                if v in cands:
+                    cands.remove(v)
+                    s["values_match"] += 1
+                else:
+                    cands.pop(0)
+    return s

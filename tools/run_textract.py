@@ -24,7 +24,9 @@ def main():
     ap.add_argument("--out", default="tests/fixtures/docx/real/sync")
     ap.add_argument("--profile")
     ap.add_argument("--region")
+    ap.add_argument("--features", default="LAYOUT,TABLES", help="comma list of FeatureTypes, e.g. FORMS,TABLES,LAYOUT")
     a = ap.parse_args()
+    features = [f.strip().upper() for f in a.features.split(",") if f.strip()]
     out_dir = Path(a.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     base = ["aws", "textract", "analyze-document"]
@@ -45,7 +47,7 @@ def main():
                     one.insert_pdf(doc, from_page=i, to_page=i)
                     req = Path(tmp) / "request.json"
                     req.write_text(json.dumps({"Document": {"Bytes": base64.b64encode(one.tobytes()).decode()},
-                                               "FeatureTypes": ["LAYOUT", "TABLES"]}))
+                                               "FeatureTypes": features}))
                     r = subprocess.run(base + ["--cli-input-json", f"file://{req}"], capture_output=True, text=True)
                     calls += 1
                     if r.returncode != 0:

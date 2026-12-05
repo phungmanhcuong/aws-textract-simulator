@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- **`FORMS` feature type**: `KEY_VALUE_SET` blocks (label and value, blanks to fill in, checkboxes with their labels)
+  and the checkboxes outside tables, for `.docx` and PDF. The rules come from real Textract FORMS responses for 39
+  form pages kept in `benchmarks/forms/seed`. The default feature types stay `LAYOUT` + `TABLES`.
+- `tools/forms_report.py`: agreement with the real FORMS responses; form-field measures in the benchmark scorer.
+- `benchmarks/competitors`: other open-source parsers scored on the benchmark documents with the benchmark's scorer.
 - Documentation set: [getting started](docs/getting-started.md), [reference](docs/reference.md),
   [how it works](docs/how-it-works.md), [accuracy](docs/accuracy.md), [benchmark](docs/benchmark.md),
   [limits](docs/limits.md); this changelog, `CONTRIBUTING.md` and `SECURITY.md`.

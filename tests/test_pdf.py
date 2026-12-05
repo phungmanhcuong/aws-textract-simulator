@@ -11,7 +11,7 @@ pytest.importorskip("pdfplumber")
 from conftest import FIX  # noqa: E402
 
 from textract_simulator import UnsupportedFormatError, analyze_document, supported_formats  # noqa: E402
-from textract_simulator.evaluation import agreement, by_page, rates, structure_errors  # noqa: E402
+from textract_simulator.evaluation import agreement, by_page, rates, structure_errors, without_forms  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BENCH = ROOT / "benchmarks" / "docx_vs_pdf_textract"
@@ -20,7 +20,7 @@ PDFS = FIX.parent / "pdf"
 
 def _pages(real_dir: Path, name: str) -> list:
     files = sorted(real_dir.glob(f"{name}.p*.json"), key=lambda p: int(p.name.rsplit(".p", 1)[1].split(".")[0]))
-    return [by_page(json.loads(p.read_text()))[0] for p in files]
+    return [by_page(without_forms(json.loads(p.read_text())))[0] for p in files]
 
 
 # every PDF with real Textract responses: the 10 fixture documents and the benchmark rounds

@@ -30,6 +30,8 @@ def main():
     ap.add_argument("step", choices=("export", "textract"))
     ap.add_argument("--profile")
     ap.add_argument("--region")
+    ap.add_argument("--features", default="LAYOUT,TABLES",
+                    help="FeatureTypes for the textract step; a round with form fields uses FORMS,TABLES,LAYOUT")
     a = ap.parse_args()
     rd = HERE / a.round
     tf = rd / "timings.json"
@@ -58,7 +60,8 @@ def main():
         for pdf in sorted((rd / "pdf").glob("*.pdf")):
             with pymupdf.open(pdf) as p:
                 pages += len(p)
-            cmd = [sys.executable, str(ROOT / "tools" / "run_textract.py"), str(pdf), "--out", str(rd / "real")]
+            cmd = [sys.executable, str(ROOT / "tools" / "run_textract.py"), str(pdf), "--out", str(rd / "real"),
+                   "--features", a.features]
             cmd += ["--profile", a.profile] if a.profile else []
             cmd += ["--region", a.region] if a.region else []
             t0 = time.perf_counter()

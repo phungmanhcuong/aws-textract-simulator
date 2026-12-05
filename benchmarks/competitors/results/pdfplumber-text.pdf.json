@@ -1,0 +1,1896 @@
+{
+ "tool": "pdfplumber-text",
+ "kind": "pdf",
+ "documents": {
+  "round1/bank_statement": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.4707379134860051,
+    "tables_found": 0.5,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.578
+  },
+  "round1/insurance_claim": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.174
+  },
+  "round1/lab_report": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.4321608040201005,
+    "tables_found": 0.5,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.113
+  },
+  "round1/medical_intake": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.145
+  },
+  "round1/policy_excerpt": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.264
+  },
+  "round1/product_spec": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.144
+  },
+  "round1/project_status": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.05693950177935943,
+    "tables_found": 0.3333333333333333,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.198
+  },
+  "round1/purchase_order": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.157
+  },
+  "round1/shipping_manifest": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.532620320855615,
+    "tables_found": 0.25,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.482
+  },
+  "round1/travel_itinerary": {
+   "round": "round1",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.193
+  },
+  "round2/course_transcript": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.2919334186939821,
+    "tables_found": 0.3333333333333333,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.43
+  },
+  "round2/employee_timesheet": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.47249190938511326,
+    "tables_found": 0.3333333333333333,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.17
+  },
+  "round2/event_registration": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.204
+  },
+  "round2/incident_report": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.21
+  },
+  "round2/lease_summary": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.009433962264150943,
+    "tables_found": 0.3333333333333333,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.322
+  },
+  "round2/maintenance_checklist": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.205
+  },
+  "round2/meeting_agenda": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.149
+  },
+  "round2/product_catalog": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.164
+  },
+  "round2/sales_report": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.26
+  },
+  "round2/supplier_onboarding": {
+   "round": "round2",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.258
+  },
+  "round3/board_resolution": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.1892744479495268,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.185
+  },
+  "round3/price_quotation": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.182
+  },
+  "round3/quarterly_budget": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.103
+  },
+  "round3/rental_application": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.207
+  },
+  "round3/research_brief": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.14
+  },
+  "round3/safety_audit": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.432
+  },
+  "round3/training_attendance": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.9360613810741688,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.114
+  },
+  "round3/utility_bill": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.29608938547486036,
+    "tables_found": 0.3333333333333333,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.112
+  },
+  "round3/vehicle_inspection": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.217
+  },
+  "round3/warranty_registration": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.057
+  },
+  "round4/bank_statement": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.5387931034482759,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.154
+  },
+  "round4/clinic_intake": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.199
+  },
+  "round4/employee_timesheet": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.58,
+    "tables_found": 0.5,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.042
+  },
+  "round4/event_agenda": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.164
+  },
+  "round4/freight_invoice": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.43817787418655096,
+    "tables_found": 0.3333333333333333,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.191
+  },
+  "round4/packing_list": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.077
+  },
+  "round4/policy_handbook": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.412
+  },
+  "round4/project_status": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.176
+  },
+  "round4/sales_report": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.179
+  },
+  "round4/vendor_onboarding": {
+   "round": "round4",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.132
+  },
+  "round5/board_minutes": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.306
+  },
+  "round5/course_syllabus": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.205
+  },
+  "round5/hotel_folio": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.39864864864864863,
+    "tables_found": 0.25,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.117
+  },
+  "round5/insurance_claim": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.12
+  },
+  "round5/it_access_request": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.19
+  },
+  "round5/lab_results": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.091
+  },
+  "round5/loan_amortization": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.9022556390977443,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.132
+  },
+  "round5/maintenance_log": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.4416961130742049,
+    "tables_found": 0.3333333333333333,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.167
+  },
+  "round5/product_catalog": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.233
+  },
+  "round5/survey_results": {
+   "round": "round5",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.235
+  },
+  "round6/annual_letter": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": null,
+    "table_shape": null,
+    "merge_recall": null,
+    "header_rows": null,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.344
+  },
+  "round6/audit_findings": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.18
+  },
+  "round6/clinical_trial_summary": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 0.7593220338983051,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.168
+  },
+  "round6/delivery_note": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.08
+  },
+  "round6/expense_report": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 0.48484848484848486,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.06
+  },
+  "round6/policy_renewal": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 0.2828282828282828,
+    "tables_found": 0.5,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.085
+  },
+  "round6/price_list": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.171
+  },
+  "round6/purchase_requisition": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.08
+  },
+  "round6/tender_notice": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.173
+  },
+  "round6/warehouse_report": {
+   "round": "round6",
+   "measures": {
+    "cell_f1": 0.2827586206896552,
+    "tables_found": 0.5,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.196
+  },
+  "round7/compliance_checklist": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.284
+  },
+  "round7/employee_handbook_excerpt": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.214
+  },
+  "round7/fleet_dashboard": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.085
+  },
+  "round7/incident_log": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.195
+  },
+  "round7/menu_card": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.066
+  },
+  "round7/order_confirmation": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.115
+  },
+  "round7/research_poster_summary": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.431
+  },
+  "round7/shipping_label_sheet": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.06
+  },
+  "round7/training_certificate_register": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.6782608695652174,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.158
+  },
+  "round7/utility_statement": {
+   "round": "round7",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.109
+  },
+  "round8/catering_order": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.145
+  },
+  "round8/it_change_request": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.182
+  },
+  "round8/lease_renewal_notice": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.144
+  },
+  "round8/meeting_agenda": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.081
+  },
+  "round8/project_charter": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.368
+  },
+  "round8/quarterly_kpi_report": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.165
+  },
+  "round8/student_progress_report": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.135
+  },
+  "round8/travel_expense_claim": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.204
+  },
+  "round8/vendor_scorecard": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.205
+  },
+  "round8/warranty_claim_form": {
+   "round": "round8",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.121
+  },
+  "round9/bank_reconciliation": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.177
+  },
+  "round9/conference_schedule": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.127
+  },
+  "round9/donor_acknowledgement": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.079
+  },
+  "round9/inspection_report": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.163
+  },
+  "round9/insurance_quote": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.133
+  },
+  "round9/job_posting": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.344
+  },
+  "round9/lab_equipment_inventory": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.5763612217795485,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.362
+  },
+  "round9/purchase_order_form": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.4,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.208
+  },
+  "round9/school_newsletter": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.321
+  },
+  "round9/sprint_review": {
+   "round": "round9",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.155
+  },
+  "round10/account_statement_letter": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.101
+  },
+  "round10/exam_timetable": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.125
+  },
+  "round10/grant_budget": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.32,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.166
+  },
+  "round10/house_rules_notice": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": null,
+    "table_shape": null,
+    "merge_recall": null,
+    "header_rows": null,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.1
+  },
+  "round10/maintenance_request": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": null,
+    "table_shape": null,
+    "merge_recall": null,
+    "header_rows": null,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.034
+  },
+  "round10/payroll_summary": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.9580246913580247,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.123
+  },
+  "round10/product_datasheet": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.108
+  },
+  "round10/supplier_comparison": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.125
+  },
+  "round10/visitor_log": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.6548042704626335,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.138
+  },
+  "round10/volunteer_signup": {
+   "round": "round10",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.06
+  },
+  "round11/annual_general_meeting_notice": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.155
+  },
+  "round11/board_report_kpis": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.20261437908496732,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.199
+  },
+  "round11/clinic_price_list": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.227
+  },
+  "round11/course_registration_form": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.117
+  },
+  "round11/equipment_rental_agreement": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.211
+  },
+  "round11/inventory_count_sheet": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.084
+  },
+  "round11/quarterly_tax_summary": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.34
+  },
+  "round11/safety_data_sheet_excerpt": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.272
+  },
+  "round11/sales_commission_report": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.9333333333333333,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.08
+  },
+  "round11/tenant_newsletter": {
+   "round": "round11",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": null,
+    "table_shape": null,
+    "merge_recall": null,
+    "header_rows": null,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.404
+  },
+  "round12/annual_leave_summary-pages": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.148
+  },
+  "round12/annual_leave_summary-word": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.18681318681318682,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.18
+  },
+  "round12/event_registration": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.053
+  },
+  "round12/freight_quote": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.095
+  },
+  "round12/hosting_invoice": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.134
+  },
+  "round12/incident_report_form": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.073
+  },
+  "round12/invoice_dispute_letter-pages": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.076
+  },
+  "round12/invoice_dispute_letter-word": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.097
+  },
+  "round12/member_renewal_form": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.14
+  },
+  "round12/monthly_budget_report": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.9176470588235294,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.072
+  },
+  "round12/new_hire_checklist-pages": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.1
+  },
+  "round12/new_hire_checklist-word": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.121
+  },
+  "round12/office_move_plan-pages": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.151
+  },
+  "round12/office_move_plan-word": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.185
+  },
+  "round12/policy_acknowledgement": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.079
+  },
+  "round12/product_roadmap": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.133
+  },
+  "round12/quarterly_newsletter": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.398
+  },
+  "round12/service_level_report-pages": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.15
+  },
+  "round12/service_level_report-word": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.19830028328611898,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.175
+  },
+  "round12/site_visit_report": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.191
+  },
+  "round12/stock_take_variance": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.6426966292134831,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.102
+  },
+  "round12/tax_invoice": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": 0.0,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.075
+  },
+  "round12/training_plan": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.093
+  },
+  "round12/vendor_contact_sheet": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.44,
+    "tables_found": 1.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": null
+   },
+   "seconds": 0.04
+  },
+  "round12/warehouse_safety_audit": {
+   "round": "round12",
+   "measures": {
+    "cell_f1": 0.0,
+    "tables_found": 0.0,
+    "table_shape": 0.0,
+    "merge_recall": null,
+    "header_rows": 0.0,
+    "heading_recall": 0.0,
+    "heading_precision": null,
+    "list_recall": 0.0
+   },
+   "seconds": 0.318
+  }
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "tool": "docling",
+ "kind": "pdf",
+ "documents": {
+  "round3/board_resolution": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 10.296
+  },
+  "round3/price_quotation": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.9354838709677419,
+    "tables_found": 0.5,
+    "table_shape": 0.5,
+    "merge_recall": 1.0,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 0.8,
+    "list_recall": 1.0
+   },
+   "seconds": 2.778
+  },
+  "round3/quarterly_budget": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.8235294117647058,
+    "tables_found": 0.5,
+    "table_shape": 0.5,
+    "merge_recall": 0.6666666666666666,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 2.174
+  },
+  "round3/rental_application": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.9259259259259259,
+    "tables_found": 0.6666666666666666,
+    "table_shape": 0.6666666666666666,
+    "merge_recall": null,
+    "header_rows": 0.6666666666666666,
+    "heading_recall": 1.0,
+    "heading_precision": 0.75,
+    "list_recall": 1.0
+   },
+   "seconds": 2.518
+  },
+  "round3/research_brief": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.8571428571428571,
+    "tables_found": 0.5,
+    "table_shape": 0.5,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 2.629
+  },
+  "round3/safety_audit": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 0.5,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": 1.0
+   },
+   "seconds": 3.766
+  },
+  "round3/training_attendance": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 6.633
+  },
+  "round3/utility_bill": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.8995215311004785,
+    "tables_found": 0.6666666666666666,
+    "table_shape": 0.6666666666666666,
+    "merge_recall": 0.0,
+    "header_rows": 0.6666666666666666,
+    "heading_recall": 1.0,
+    "heading_precision": 0.8333333333333334,
+    "list_recall": null
+   },
+   "seconds": 3.289
+  },
+  "round3/vehicle_inspection": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 0.7692307692307693,
+    "tables_found": 0.3333333333333333,
+    "table_shape": 0.3333333333333333,
+    "merge_recall": null,
+    "header_rows": 0.3333333333333333,
+    "heading_recall": 1.0,
+    "heading_precision": 0.6666666666666666,
+    "list_recall": null
+   },
+   "seconds": 4.481
+  },
+  "round3/warranty_registration": {
+   "round": "round3",
+   "measures": {
+    "cell_f1": 1.0,
+    "tables_found": 1.0,
+    "table_shape": 1.0,
+    "merge_recall": null,
+    "header_rows": 1.0,
+    "heading_recall": 1.0,
+    "heading_precision": 1.0,
+    "list_recall": null
+   },
+   "seconds": 4.42
+  }
+ }
+}

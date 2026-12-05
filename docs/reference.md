@@ -10,7 +10,7 @@ analyze_document(document, feature_types=("LAYOUT", "TABLES"), response="async",
 | Argument | Type | Meaning |
 |---|---|---|
 | `document` | path, `bytes`, binary file object | The `.docx` or PDF to read |
-| `feature_types` | iterable of `"LAYOUT"`, `"TABLES"` | As boto3 `FeatureTypes`. Empty gives the DetectDocumentText shape. Any other value raises `ValueError` |
+| `feature_types` | iterable of `"LAYOUT"`, `"TABLES"`, `"FORMS"` | As boto3 `FeatureTypes`; the default is `LAYOUT` + `TABLES`. Empty gives the DetectDocumentText shape. Any other value raises `ValueError` |
 | `response` | `"async"` or `"sync"` | `"async"`: like GetDocumentAnalysis (`JobStatus`, `Page` on every block), all pages in one dict. `"sync"`: like AnalyzeDocument (no `Page` field) |
 | `confidence` | float 0-100 | The value of every `Confidence` field (default 99.0) |
 | `ocr_images` | `callable(png_bytes) -> dict` | Returns a Textract response for one image. Used for text inside embedded pictures and for PDF pages without a text layer (rendered at 200 dpi) |
@@ -40,7 +40,7 @@ textract-simulator FILE [-o OUT.json] [--features LAYOUT,TABLES] [--response asy
 | Option | Meaning |
 |---|---|
 | `-o`, `--output` | Output file; standard output when left out |
-| `--features` | Comma list of `LAYOUT`, `TABLES`; `""` for text only |
+| `--features` | Comma list of `LAYOUT`, `TABLES`, `FORMS`; `""` for text only |
 | `--response` | `async` (default) or `sync` |
 | `--confidence` | Value of every `Confidence` field |
 | `--paginate` | Write a list of 1,000-block GetDocumentAnalysis pages |
@@ -55,10 +55,11 @@ PDF with scanned pages is refused.
 |---|---|
 | always | `PAGE`, `LINE`, `WORD` |
 | `TABLES` | `TABLE`, `CELL`, `MERGED_CELL`, `TABLE_TITLE`, `TABLE_FOOTER`, and `SELECTION_ELEMENT` for checkboxes |
+| `FORMS` | `KEY_VALUE_SET` (a `KEY` block followed by its `VALUE` block), and `SELECTION_ELEMENT` for every checkbox, also outside tables |
 | `LAYOUT` | `LAYOUT_TITLE`, `LAYOUT_SECTION_HEADER`, `LAYOUT_TEXT`, `LAYOUT_LIST`, `LAYOUT_TABLE`, `LAYOUT_KEY_VALUE`, `LAYOUT_FIGURE`, `LAYOUT_HEADER`, `LAYOUT_FOOTER`, `LAYOUT_PAGE_NUMBER` |
 
 Per page the order is the one real responses use: PAGE, all LINEs, all WORDs, SELECTION_ELEMENTs, each TABLE with its
-CELLs and MERGED_CELLs, TABLE_TITLE / TABLE_FOOTER, then the LAYOUT blocks in reading order.
+CELLs and MERGED_CELLs, TABLE_TITLE / TABLE_FOOTER, the KEY_VALUE_SET pairs, then the LAYOUT blocks in reading order.
 
 ## Top-level keys
 

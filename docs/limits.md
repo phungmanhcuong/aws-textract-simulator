@@ -6,7 +6,8 @@ What the simulator does not do, or does only approximately. Each item was measur
 
 | Feature | Status |
 |---|---|
-| `FORMS`, `QUERIES`, `SIGNATURES` feature types | not simulated; `analyze_document` raises `ValueError` for them |
+| `QUERIES`, `SIGNATURES` feature types | not simulated; `analyze_document` raises `ValueError` for them |
+| `FORMS`: a heading paired with the paragraph below it, and pairs no rule predicts | not simulated (about 10% of the pairs real Textract returns); see [accuracy](accuracy.md) |
 | AnalyzeExpense, AnalyzeID, lending APIs | not simulated |
 | Images (PNG, JPEG, TIFF) | refused: Textract reads them natively |
 | `.doc`, and other formats | not supported; see [adding a format](adding-a-format.md) |

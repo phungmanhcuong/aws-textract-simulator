@@ -62,7 +62,7 @@ def test_feature_switch():
     d = detect_document_text(doc_path("s1_report"))
     assert kinds(d) == {"PAGE", "LINE", "WORD"} and "DetectDocumentTextModelVersion" in d
     with pytest.raises(ValueError):
-        analyze_document(doc_path("s1_report"), ["FORMS"])
+        analyze_document(doc_path("s1_report"), ["QUERIES"])
 
 
 def test_paginate():

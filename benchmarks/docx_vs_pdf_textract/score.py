@@ -37,7 +37,7 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT))
 
 from textract_simulator import analyze_document  # noqa: E402
-from textract_simulator.evaluation import by_page, text_of  # noqa: E402
+from textract_simulator.evaluation import by_page, form_pairs, text_of, without_forms  # noqa: E402
 
 FIXTURES = ROOT / "tests" / "fixtures" / "docx"
 
@@ -54,6 +54,9 @@ MEASURES = [
     ("heading_recall", "T7 headings found", "content", True),
     ("heading_precision", "T7 heading blocks that are headings", "content", True),
     ("list_recall", "T8 list items found", "content", True),
+    ("field_recall", "F1 form fields found with the right value", "content", True),
+    ("field_key_recall", "F1 form field labels found", "content", True),
+    ("field_precision", "F1 key/value pairs that are form fields", "content", True),
     ("page_count", "P1 page count right", "layout", True),
     ("page_text_f1", "P2 printed words on the right page, F1", "layout", True),
     ("position_pt", "P3 word centre to the printed word, median pt", "layout", False),
@@ -85,9 +88,44 @@ def simulator_response(path: Path) -> dict:
     return analyze_document(path, response="sync")
 
 
-def pdf_route_response(name: str, real_dir: Path) -> dict:
+def pdf_route_response(name: str, real_dir: Path, forms: bool = False) -> dict:
+    """The real responses of a document, page after page. A round with form fields was requested with FORMS + TABLES
+    + LAYOUT; forms=False gives what LAYOUT + TABLES alone returns (see evaluation.without_forms)."""
     files = sorted(real_dir.glob(f"{name}.p*.json"), key=lambda p: int(p.name.rsplit(".p", 1)[1].split(".")[0]))
-    return {"Blocks": [b for p in files for b in json.loads(p.read_text())["Blocks"]]}
+    pages = [json.loads(p.read_text()) for p in files]
+    return {"Blocks": [b for r in pages for b in (r if forms else without_forms(r))["Blocks"]]}
+
+
+FORMS = ["FORMS", "TABLES", "LAYOUT"]
+
+
+def form_measures(resp: dict, truth: dict) -> dict:
+    """F1: the truth's form fields against the KEY_VALUE_SET pairs. A label is found when a pair's key reads the same
+    (case and a trailing colon aside, similarity 0.9); the field is right when that pair's value is the printed value
+    ("" for a blank, the box's state for a checkbox). Precision: the share of pairs whose key is a truth label."""
+    want = truth.get("fields") or []
+    if not want:
+        return {}
+    k = lambda s: key(s).lower().rstrip(":").strip()
+    got = [(k(a), b) for blocks in by_page(resp) for a, b in form_pairs(blocks)]
+    used, labels, right = set(), 0, 0
+    for f in want:
+        tk = k(f["key"])
+        tv = {"checkbox": "[X]" if f["value"] == "SELECTED" else "[ ]", "blank": ""}.get(f["kind"], key(f["value"]))
+        best, score_, value_ok = None, 0.9, False
+        for j, (gk, gv) in enumerate(got):
+            if j in used or not gk:
+                continue
+            s = difflib.SequenceMatcher(None, tk, gk, autojunk=False).ratio()
+            ok = (gv == tv) if f["kind"] != "text" else (key(gv) == tv)
+            if s > score_ or (s >= score_ and best is not None and ok and not value_ok):
+                best, score_, value_ok = j, s, ok
+        if best is not None:
+            used.add(best)
+            labels += 1
+            right += value_ok
+    return {"field_recall": right / len(want), "field_key_recall": labels / len(want),
+            "field_precision": labels / len(got) if got else None}
 
 
 # ----------------------------------------------------------------------------------------------- measures
@@ -368,15 +406,24 @@ def score_set(names: list, docx_dir: Path, layer_dir: Path, real_dir: Path, with
     for name in names:
         layer = json.loads((layer_dir / f"{name}.text.json").read_text())
         truth = json.loads((layer_dir / f"{name}.truth.json").read_text()) if with_truth else None
+        fields = bool(truth and truth.get("fields"))
         row = {"simulator": None, "pdf_simulator": None, "pages": len(layer["pages"]), "simulator_seconds": 0.0,
                "pdf_simulator_seconds": 0.0,
                "pdf_route": measure(pdf_route_response(name, real_dir), layer, truth)}
+        if fields:
+            row["pdf_route"].update(form_measures(pdf_route_response(name, real_dir, forms=True), truth))
         if (docx_dir / f"{name}.docx").exists():
             sim, row["simulator_seconds"] = _timed(docx_dir / f"{name}.docx")
             row["simulator"] = measure(sim, layer, truth)
+            if fields:
+                row["simulator"].update(form_measures(
+                    analyze_document(docx_dir / f"{name}.docx", FORMS, response="sync"), truth))
         if pdf_dir is not None and (pdf_dir / f"{name}.pdf").exists():
             sim, row["pdf_simulator_seconds"] = _timed(pdf_dir / f"{name}.pdf")
             row["pdf_simulator"] = measure(sim, layer, truth)
+            if fields:
+                row["pdf_simulator"].update(form_measures(
+                    analyze_document(pdf_dir / f"{name}.pdf", FORMS, response="sync"), truth))
         rows[name] = row
     return rows
 

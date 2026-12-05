@@ -11,6 +11,7 @@ import struct
 import uuid
 from typing import Callable
 
+from .forms import fields
 from .model import _CellOut, _Page, _Rec, _SelOut, _TableOut, _union
 
 
@@ -134,6 +135,7 @@ def _table_blocks(to: _TableOut, page: _Page, ids: _Ids, conf: float, G: Callabl
         if hr < nrows - 1 and ((info.first_row_styled and hr == 0) or (texts and all(c.bold for c in texts))
                                or (row and all(c.shaded for c in row) and not all(c.shaded for c in to.cells))):
             head_rows = {hr}
+    to.head_rows = set(head_rows)       # read by core.forms: a header row is not a label/value row
     if to.first:
         info.has_header = bool(head_rows)
     last_row = sorted((rg for rg in regions if rg[1] == nrows - 1 and rg[0].words), key=lambda rg: rg[3])
@@ -257,6 +259,34 @@ def _layout_blocks(recs: list, ids: _Ids, conf: float, G: Callable, fin: Callabl
     return out
 
 
+def _form_blocks(pg: _Page, ids: _Ids, conf: float, G: Callable, fin: Callable) -> list:
+    """KEY_VALUE_SET blocks as real output writes them: each KEY followed by its VALUE; the KEY's Relationships are
+    VALUE then CHILD; a VALUE with nothing in it has no Relationships (45 of 426); KEY and VALUE boxes are the union
+    of their words (within 0.5 pt); both are children of the PAGE."""
+    out = []
+    for f in fields(pg):
+        key = [w for w in f.key if w.id]
+        if not key:
+            continue
+        kids = [w.id for w in f.value if w.id] + [s.id for s in f.sels if s.id]
+        if f.value or f.sels:
+            box = _union([w.ink() for w in f.value if w.id] + [(s.x, s.y, s.w, s.h) for s in f.sels if s.id])
+        else:
+            box = f.blank or _union(w.ink() for w in key)
+        vid = ids()
+        out.append(fin({"BlockType": "KEY_VALUE_SET", "Confidence": conf, "Geometry": G(*_union(w.ink() for w in key)),
+                        "Id": ids(), "Relationships": [{"Type": "VALUE", "Ids": [vid]},
+                                                       {"Type": "CHILD", "Ids": [s.id for s in f.key_sels if s.id]
+                                                        + [w.id for w in key]}],
+                        "EntityTypes": ["KEY"]}))
+        value = {"BlockType": "KEY_VALUE_SET", "Confidence": conf, "Geometry": G(*box), "Id": vid}
+        if kids:
+            value["Relationships"] = [{"Type": "CHILD", "Ids": kids}]
+        value["EntityTypes"] = ["VALUE"]
+        out.append(fin(value))
+    return out
+
+
 def paginate(response: dict, max_results: int = 1000) -> list:
     """Split a response into the pages GetDocumentAnalysis returns: at most max_results blocks each, NextToken on
     every page but the last (MaxResults: "The default value is 1,000")."""
@@ -312,7 +342,26 @@ def _emit(pages: list, feats: set, mode: str, conf: float, seed: bytes) -> dict:
                 extra_all += extra
                 sel_all += sels
                 children.append(tb[0]["Id"])
-            out += sel_all + tab_all + extra_all
+        else:
+            sel_all, tab_all, extra_all = [], [], []
+        if "FORMS" in feats:
+            if "TABLES" not in feats:
+                # the checkboxes in cells are returned by FORMS too; the tables themselves are not
+                for to in pg.tables:
+                    if to.cells:
+                        sel_all += _table_blocks(to, pg, ids, conf, G, fin)[2]
+            # FORMS adds the checkboxes outside tables (10 of 10 real pages that have them; TABLES alone returns only
+            # those in cells)
+            for s in pg.sels:
+                s.id = ids()
+            sel_all = sel_all + [fin({"BlockType": "SELECTION_ELEMENT", "Confidence": conf,
+                                      "Geometry": G(s.x, s.y, s.w, s.h), "Id": s.id,
+                                      "SelectionStatus": "SELECTED" if s.selected else "NOT_SELECTED"}) for s in pg.sels]
+        out += sel_all + tab_all + extra_all
+        if "FORMS" in feats:
+            kv = _form_blocks(pg, ids, conf, G, fin)
+            out += kv
+            children += [b["Id"] for b in kv]
         if "LAYOUT" in feats:
             recs = [r for z in ("head", "body", "foot") for r in pg.recs[z] if r.lines or r.kind == "FIGURE"]
             for r in recs:
