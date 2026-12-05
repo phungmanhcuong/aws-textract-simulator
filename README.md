@@ -124,7 +124,8 @@ Against ground truth that neither side produced ([benchmark](docs/benchmark.md),
 | PDF simulator vs real Textract, 25 held-out PDFs | No structure measure clearly different (cells 95.0 vs 97.7%, table shapes 92 vs 94%, merged cells 100 vs 94.4%) |
 
 > [!NOTE]
-> Not simulated: `QUERIES`, `SIGNATURES`, and per-block `Confidence` (one value for all blocks). Fonts other
+> Not simulated: `QUERIES` and `SIGNATURES`. `Confidence` is one value for all blocks unless you ask for
+> `confidence="realistic"`. Fonts other
 > than Calibri and Cambria use unmeasured metrics. The full list is in [limits](docs/limits.md).
 
 ## Supported formats

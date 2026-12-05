@@ -96,3 +96,28 @@ def test_parsers_read_the_fields():
     assert len(doc.checkboxes) >= 10
     form = trp.Document(analyze_document(doc_path("hr_form"), ["FORMS"], response="sync")).pages[0].form
     assert form.getFieldByKey("Employee Name:").value.text == "Daniel K. Chen"
+
+
+def test_realistic_confidence_follows_the_real_distribution_per_block_type():
+    """confidence="realistic": the medians per block type are those of real responses (a constant is not), a KEY and
+    its VALUE share one value, the result is the same on every call, and the default stays one value."""
+    import statistics
+
+    from textract_simulator.core.confidence_data import POINTS, QUANTILES
+    pytest.importorskip("pdfplumber")
+    pdf = ROOT / "benchmarks/docx_vs_pdf_textract/round8/pdf/travel_expense_claim.pdf"
+    resp = analyze_document(pdf, ALL, confidence="realistic")
+    assert resp == analyze_document(pdf, ALL, confidence="realistic")
+    by_type = collections.defaultdict(list)
+    for b in resp["Blocks"]:
+        if "Confidence" in b:
+            by_type[b["BlockType"]].append(b["Confidence"])
+    med = POINTS.index(50)
+    for kind in ("WORD", "LINE", "CELL"):
+        assert abs(statistics.median(by_type[kind]) - QUANTILES[kind][med]) < 1.0, kind
+    assert statistics.median(by_type["CELL"]) < statistics.median(by_type["WORD"]) - 3
+    blocks = {b["Id"]: b for b in resp["Blocks"]}
+    keys = [b for b in resp["Blocks"] if b["BlockType"] == "KEY_VALUE_SET" and b["EntityTypes"] == ["KEY"]]
+    assert keys and all(blocks[b["Relationships"][0]["Ids"][0]]["Confidence"] == b["Confidence"] for b in keys)
+    flat = {b["Confidence"] for b in analyze_document(pdf, ALL)["Blocks"] if "Confidence" in b}
+    assert flat == {99.0}

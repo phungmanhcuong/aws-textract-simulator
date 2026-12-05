@@ -15,8 +15,12 @@ What the simulator does not do, or does only approximately. Each item was measur
 
 ## `Confidence`
 
-One value for all blocks (default 99.0). Real Textract varies it per block: WORD and LINE about 100, CELL about 91,
-layout blocks 85 to 98. Code that filters on a confidence threshold is not exercised realistically.
+By default one value for all blocks (99.0). Real Textract varies it per block: WORD and LINE about 100, CELL about
+93, checkboxes about 74, layout blocks 82 to 99. `confidence="realistic"` draws each block's value from the
+distribution of its block type in the real responses of this repository (186 documents; fitted on one half of them,
+the medians of the other half are within 2 points for WORD, LINE, CELL, tables and most layout blocks, and 13 points
+apart for checkboxes). The distribution is right per block type; which block gets a low value is not predicted, so a
+simulated low value does not point at a block Textract would doubt.
 
 ## `.docx`
 

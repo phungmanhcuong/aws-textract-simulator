@@ -12,7 +12,7 @@ analyze_document(document, feature_types=("LAYOUT", "TABLES"), response="async",
 | `document` | path, `bytes`, binary file object | The `.docx` or PDF to read |
 | `feature_types` | iterable of `"LAYOUT"`, `"TABLES"`, `"FORMS"` | As boto3 `FeatureTypes`; the default is `LAYOUT` + `TABLES`. Empty gives the DetectDocumentText shape. Any other value raises `ValueError` |
 | `response` | `"async"` or `"sync"` | `"async"`: like GetDocumentAnalysis (`JobStatus`, `Page` on every block), all pages in one dict. `"sync"`: like AnalyzeDocument (no `Page` field) |
-| `confidence` | float 0-100 | The value of every `Confidence` field (default 99.0) |
+| `confidence` | float 0-100, or `"realistic"` | The value of every `Confidence` field (default 99.0); `"realistic"` gives each block a value from the real distribution of its block type, the same on every call ([limits](limits.md#confidence)) |
 | `ocr_images` | `callable(png_bytes) -> dict` | Returns a Textract response for one image. Used for text inside embedded pictures and for PDF pages without a text layer (rendered at 200 dpi) |
 | `filename` | str | Picks the format when `document` is bytes or a file object |
 | `format` | `"docx"` or `"pdf"` | Forces a format instead of detecting it |
@@ -42,7 +42,7 @@ textract-simulator FILE [-o OUT.json] [--features LAYOUT,TABLES] [--response asy
 | `-o`, `--output` | Output file; standard output when left out |
 | `--features` | Comma list of `LAYOUT`, `TABLES`, `FORMS`; `""` for text only |
 | `--response` | `async` (default) or `sync` |
-| `--confidence` | Value of every `Confidence` field |
+| `--confidence` | Value of every `Confidence` field, or `realistic` |
 | `--paginate` | Write a list of 1,000-block GetDocumentAnalysis pages |
 | `--indent` | JSON indent |
 

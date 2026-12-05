@@ -40,7 +40,7 @@ def _read(document, filename: Optional[str]):
     return data, filename or getattr(document, "name", None)
 
 
-def analyze_document(document, feature_types=DEFAULT_FEATURE_TYPES, response: str = "async", confidence: float = 99.0,
+def analyze_document(document, feature_types=DEFAULT_FEATURE_TYPES, response: str = "async", confidence=99.0,
                      ocr_images: Optional[Callable[[bytes], dict]] = None, filename: Optional[str] = None,
                      format: Optional[str] = None) -> dict:
     """Textract-shaped response for a .docx or PDF document (images are refused: send them to Textract).
@@ -49,7 +49,9 @@ def analyze_document(document, feature_types=DEFAULT_FEATURE_TYPES, response: st
     feature_types  any of "LAYOUT", "TABLES" (as boto3 FeatureTypes); empty gives the DetectDocumentText shape
     response       "async": like GetDocumentAnalysis (JobStatus, Page on every block), all pages in one dict
                    (paginate() splits it into 1,000-block pages); "sync": like AnalyzeDocument (no Page field)
-    confidence     the value of every Confidence field (0-100)
+    confidence     the value of every Confidence field (0-100), or "realistic": a value per block drawn from the
+                   distribution real Textract shows for that block type (the same document always gets the same
+                   values)
     ocr_images     optional callable(image_bytes) -> Textract response, e.g.
                    lambda b: boto3.client("textract").detect_document_text(Document={"Bytes": b}); reads text
                    inside embedded pictures, and for a PDF the pages without a text layer (scans): such a page is
@@ -66,7 +68,11 @@ def analyze_document(document, feature_types=DEFAULT_FEATURE_TYPES, response: st
         raise ValueError('response must be "async" or "sync"')
     data, name = _read(document, filename)
     sim = get_format(format) if format else detect_format(data, name)
-    return sim.simulate(data, feats, response, confidence, ocr_images)
+    if confidence == "realistic":
+        from .core.confidence import realistic
+        placeholder = 99.03125      # a float32 value no real response is likely to hold for a whole page
+        return realistic(sim.simulate(data, feats, response, placeholder, ocr_images), placeholder)
+    return sim.simulate(data, feats, response, float(confidence), ocr_images)
 
 
 def detect_document_text(document, response: str = "async", **kwargs) -> dict:
@@ -74,7 +80,7 @@ def detect_document_text(document, response: str = "async", **kwargs) -> dict:
     return analyze_document(document, (), response, **kwargs)
 
 
-def analyze_docx(document, feature_types=DEFAULT_FEATURE_TYPES, response: str = "async", confidence: float = 99.0,
+def analyze_docx(document, feature_types=DEFAULT_FEATURE_TYPES, response: str = "async", confidence=99.0,
                  ocr_images: Optional[Callable[[bytes], dict]] = None) -> dict:
     """analyze_document() for a .docx."""
     return analyze_document(document, feature_types, response, confidence, ocr_images, format="docx")

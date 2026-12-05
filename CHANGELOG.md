@@ -9,6 +9,8 @@ All notable changes to this project are documented here. The format follows
 - **`FORMS` feature type**: `KEY_VALUE_SET` blocks (label and value, blanks to fill in, checkboxes with their labels)
   and the checkboxes outside tables, for `.docx` and PDF. The rules come from real Textract FORMS responses for 39
   form pages kept in `benchmarks/forms/seed`. The default feature types stay `LAYOUT` + `TABLES`.
+- `confidence="realistic"` (CLI `--confidence realistic`): a Confidence per block from the distribution real Textract
+  shows for that block type, fitted by `tools/fit_confidence.py` on the real responses in the repository.
 - `tools/forms_report.py`: agreement with the real FORMS responses; form-field measures in the benchmark scorer.
 - `benchmarks/competitors` and [docs/comparison.md](docs/comparison.md): 14 other open-source parsers scored on the
   benchmark documents with the benchmark's scorer.

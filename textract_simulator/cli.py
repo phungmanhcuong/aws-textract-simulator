@@ -17,13 +17,14 @@ def main(argv=None) -> int:
     ap.add_argument("-o", "--output", help="output .json (default: stdout)")
     ap.add_argument("--features", default="LAYOUT,TABLES", help='comma list of LAYOUT,TABLES,FORMS; "" for text only')
     ap.add_argument("--response", choices=("async", "sync"), default="async")
-    ap.add_argument("--confidence", type=float, default=99.0)
+    ap.add_argument("--confidence", default="99.0", help='a number for every block, or "realistic"')
     ap.add_argument("--paginate", action="store_true", help="write a list of 1,000-block GetDocumentAnalysis pages")
     ap.add_argument("--indent", type=int, default=None)
     a = ap.parse_args(argv)
     feats = [f.strip() for f in a.features.split(",") if f.strip()]
     try:
-        resp = analyze_document(a.document, feats, a.response, a.confidence)
+        conf = a.confidence if a.confidence == "realistic" else float(a.confidence)
+        resp = analyze_document(a.document, feats, a.response, conf)
     except (UnsupportedFormatError, ValueError) as e:
         sys.stderr.write(f"textract-simulator: {e}\n")
         return 2
