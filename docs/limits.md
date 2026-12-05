@@ -24,9 +24,11 @@ simulated low value does not point at a block Textract would doubt.
 
 ## `.docx`
 
-- Positions and page breaks are computed, not rendered. Character widths and WORD box heights are measured against
-  real output for Calibri and Cambria, the fonts of the test documents. Other fonts (Arial, Times New Roman, Aptos
-  and the rest) use scaled metrics: not measured, and they can wrap differently.
+- Positions and page breaks are computed, not rendered. Character widths and WORD box heights are measured for
+  Calibri and Cambria (the fonts of the test documents) and, on one specimen page each, for Arial, Times New Roman
+  and Aptos: against real Textract output of Word's PDF, 94.7%, 94.4% and 87.1% of their WORD boxes reach an IoU of
+  0.75. Those three were fitted on the specimen pages and are not yet confirmed on other documents. Any other font
+  uses scaled Helvetica or Times metrics: not measured, and it can wrap differently.
 - The layout follows Microsoft Word. A PDF made from the same file by Apple Pages is laid out differently (median
   word distance 7.86 pt on the held-out round, against 1.38 pt for Word's PDFs).
 - Checkbox boxes are measured for ☐/☒ printed in Segoe UI Symbol and MS Gothic; Wingdings symbols and legacy form

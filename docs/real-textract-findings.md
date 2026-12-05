@@ -101,8 +101,9 @@ Measured against Word for Mac's own PDF export and the real Textract word boxes:
   0.95 em ascent. Segoe UI Symbol (plain ☐/☒) has 1.082 em ascent and 0.247 em descent; MS Gothic (content controls)
   has 1.038 and 0.258. These were fitted to 4 measured row pitches: 15.36 / 14.88 pt with Calibri and 15.12 / 14.76 pt
   with Cambria, each less a 0.5 pt border;
-- line heights (single spacing, em): Calibri 1.22, Cambria 1.17, Symbol 1.262; Arial and Times New Roman 1.15 are not
-  measured;
+- line heights (single spacing, em): Calibri 1.22, Cambria 1.17, Symbol 1.262, Aptos 1.2174; Arial and Times New
+  Roman 1.15 (Word's PDF alternates lines of 12.48 and 12.72 pt at 11 pt, 12.65 pt on average; with 1.1522, the
+  median pitch over the PDF's own font size, WORD boxes with IoU of 0.75 fell from 93.9% to 89.8%);
 - character widths: Calibri measured from Word's PDFs (`tools/measure_font_widths.py`) and scaled by 0.995, a factor
   fitted on the real line breaks (92.2% → 94.8% identical lines); Cambria from Times metrics x 1.09 (fitted);
   Arial = Helvetica metrics.

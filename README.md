@@ -126,7 +126,7 @@ Against ground truth that neither side produced ([benchmark](docs/benchmark.md),
 
 > [!NOTE]
 > Not simulated: `QUERIES` and `SIGNATURES`. `Confidence` is one value for all blocks unless you ask for
-> `confidence="realistic"`. Fonts other
+> `confidence="realistic"`. Fonts other than Calibri, Cambria, Arial, Times New Roman and Aptos use unmeasured metrics. Fonts other
 > than Calibri and Cambria use unmeasured metrics. The full list is in [limits](docs/limits.md).
 
 ## Supported formats

@@ -12,6 +12,9 @@ All notable changes to this project are documented here. The format follows
 - **HTML input** (`.html`, `.htm`): the page becomes a Word document in memory and is laid out by the `.docx`
   simulator. Text and structure against ground truth on 35 HTML documents: cells 99.9%, tables, headings and lists
   100%; positions are approximate and 6 of 35 documents get another page count ([limits](docs/limits.md#html)).
+- Measured WORD box heights for Arial, Times New Roman and Aptos (`tools/fit_ink.py`, specimen pages in
+  `tests/fixtures/fonts`); Arial and Times New Roman widths confirmed against Word's PDF (no character off by more
+  than 0.6% of an em).
 - `confidence="realistic"` (CLI `--confidence realistic`): a Confidence per block from the distribution real Textract
   shows for that block type, fitted by `tools/fit_confidence.py` on the real responses in the repository.
 - `tools/forms_report.py`: agreement with the real FORMS responses; form-field measures in the benchmark scorer.
@@ -26,6 +29,11 @@ All notable changes to this project are documented here. The format follows
 - `examples/quickstart.py`, the example the README shows.
 
 ### Fixed
+- `.docx`: a "~" or "}" in bold Times New Roman (or another serif font set with Times metrics) raised `IndexError`.
+  The bold Times width table was two entries short, so every bold serif width from "O" on was another character's.
+  The table now equals the widths Word writes to its PDF (95 of 95 characters).
+- `.docx`: Aptos, the default font of Word 365, has measured character widths and line height (it used Helvetica
+  x 0.95; WORD boxes with IoU of 0.75 against real output on a specimen page: 24.5% before, 87.1% now).
 - PDF: text columns with bulleted lists are no longer read as a borderless table; a page-length rule between two
   text columns no longer joins heading rules and a table into one grid; a table ruled with horizontal lines only
   keeps its rows when they are far apart; the first word of a two-word header over right-aligned figures is no

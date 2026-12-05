@@ -173,3 +173,48 @@ def test_textractor_reads_the_s1_table(expected):
     assert norm(t.title.text) == exp["title"] and norm(t.footers[0].text) == exp["footer"]
     assert {c.row_index for c in t.table_cells if c.is_column_header} == {exp["column_header_row"]}
     assert {c.row_index for c in t.table_cells if c.is_summary} == {exp["summary_row"]}
+
+
+def test_times_bold_width_table_is_complete():
+    """A '~' or '}' in bold Times New Roman raised IndexError: the bold Times table was two entries short, and every
+    width from 'O' on was another character's. The table now equals the widths Word writes to its PDF."""
+    import io
+
+    import docx
+
+    from textract_simulator.core import fonts
+    assert {len(t) for t in (fonts._HELV, fonts._HELV_B, fonts._TIMES, fonts._TIMES_B)} == {95}
+    assert fonts._TIMES_B[ord("O") - 32] == 778 and fonts._TIMES_B[ord("W") - 32] == 1000
+    d = docx.Document()
+    r = d.add_paragraph().add_run("ROW ~{total}~ OK")
+    r.bold, r.font.name = True, "Times New Roman"
+    buf = io.BytesIO()
+    d.save(buf)
+    words = [b["Text"] for b in analyze_document(buf.getvalue(), filename="t.docx")["Blocks"] if b["BlockType"] == "WORD"]
+    assert words == ["ROW", "~{total}~", "OK"]
+
+
+@pytest.mark.parametrize("font,floor", [("arial", 0.93), ("times_new_roman", 0.93), ("aptos", 0.86)])
+def test_word_boxes_of_measured_fonts_meet_real_ones(font, floor):
+    """Specimen pages in Arial, Times New Roman and Aptos: share of WORD boxes with IoU >= 0.75 against real Textract
+    output of Word's PDF (the metrics were fitted on these pages; the floors keep them from drifting)."""
+    import json
+    from pathlib import Path
+    fix = Path(__file__).resolve().parent / "fixtures" / "fonts"
+    sim = [b for b in analyze_document(fix / f"specimen_{font}.docx", response="sync")["Blocks"] if b["BlockType"] == "WORD"]
+    real = [b for b in json.loads((fix / f"specimen_{font}.p1.json").read_text())["Blocks"] if b["BlockType"] == "WORD"]
+    used, good, n = set(), 0, 0
+    for s in sim:
+        g = s["Geometry"]["BoundingBox"]
+        cand = [(abs(r["Geometry"]["BoundingBox"]["Left"] - g["Left"]) * 612 + abs(r["Geometry"]["BoundingBox"]["Top"] - g["Top"]) * 792, i)
+                for i, r in enumerate(real) if r["Text"] == s["Text"] and i not in used]
+        if not cand or min(cand)[0] > 8:
+            continue
+        i = min(cand)[1]
+        used.add(i)
+        r = real[i]["Geometry"]["BoundingBox"]
+        ix = max(0, min(g["Left"] + g["Width"], r["Left"] + r["Width"]) - max(g["Left"], r["Left"]))
+        iy = max(0, min(g["Top"] + g["Height"], r["Top"] + r["Height"]) - max(g["Top"], r["Top"]))
+        n += 1
+        good += ix * iy / (g["Width"] * g["Height"] + r["Width"] * r["Height"] - ix * iy) >= 0.75
+    assert n >= 0.95 * len(real) and good / n >= floor
