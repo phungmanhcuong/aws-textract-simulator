@@ -7,9 +7,9 @@ from dataclasses import dataclass, field
 from typing import Callable, Optional
 
 from ...core.fonts import _TEXT_ASCENT, _char_w, _checkbox, _ink, _line_h
-from ...core.model import TableInfo, _CellOut, _LineOut, _Page, _Rec, _SelOut, _TableOut, _WordOut, _union
+from ...core.model import TableInfo, _CellOut, _LineOut, _Page, _Rec, _SelOut, _TableOut, _union, _WordOut
 from ...core.ocr import reading_kind
-from .reader import _HEADING, _Img, _Para, _Reader, _TCell, _Table, _Tok, _fmt_num, _num, _on, _true, _tw
+from .reader import _HEADING, _fmt_num, _Img, _num, _on, _Para, _Reader, _Table, _TCell, _Tok, _true, _tw
 
 
 # ----------------------------------------------------------------------------------------------- line breaking

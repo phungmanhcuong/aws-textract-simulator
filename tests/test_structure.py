@@ -4,10 +4,16 @@ import copy
 import json
 
 import pytest
-
 from conftest import DOCS, doc_path
-from textract_simulator import (UnsupportedFormatError, analyze_document, analyze_docx, detect_document_text,
-                                paginate, supported_formats)
+
+from textract_simulator import (
+    UnsupportedFormatError,
+    analyze_document,
+    analyze_docx,
+    detect_document_text,
+    paginate,
+    supported_formats,
+)
 from textract_simulator.evaluation import norm, structure_errors
 
 

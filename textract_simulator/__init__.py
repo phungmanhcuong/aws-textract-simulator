@@ -14,8 +14,14 @@ from pathlib import Path
 from typing import Callable, Optional
 
 from .core.emit import paginate
-from .registry import (FormatSimulator, UnsupportedFormatError, detect_format, get_format, register_format,
-                       supported_formats)
+from .registry import (
+    FormatSimulator,
+    UnsupportedFormatError,
+    detect_format,
+    get_format,
+    register_format,
+    supported_formats,
+)
 
 __version__ = "0.1.0"
 __all__ = ["analyze_document", "detect_document_text", "analyze_docx", "paginate", "register_format",

@@ -4,8 +4,8 @@ import collections
 import json
 
 import pytest
-
 from conftest import DOCS, FIX, doc_path, real_sync_files
+
 from textract_simulator import analyze_document, paginate
 from textract_simulator.evaluation import agreement, by_page, rates
 

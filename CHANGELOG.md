@@ -1,0 +1,38 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+- Documentation set: [getting started](docs/getting-started.md), [reference](docs/reference.md),
+  [how it works](docs/how-it-works.md), [accuracy](docs/accuracy.md), [benchmark](docs/benchmark.md),
+  [limits](docs/limits.md); this changelog, `CONTRIBUTING.md` and `SECURITY.md`.
+- `tools/gen_docs.py` writes the accuracy page and its chart from measured numbers (`docs/data/agreement.json`);
+  `tests/test_docs.py` fails on a stale generated page, a broken link, or a README example that no longer runs.
+- `examples/quickstart.py`, the example the README shows.
+
+### Changed
+- README shortened to an overview; the benchmark tables moved to the docs pages.
+- CI runs `ruff check` and Python 3.10, 3.13 and 3.14.
+
+## [0.1.0] - 2026-12-02
+
+First public version.
+
+### Added
+- `.docx` simulator: the document is laid out the way Microsoft Word prints it (line breaking with measured font
+  widths, Word's spacing and pagination rules) and returned as Textract blocks for `LAYOUT` and `TABLES`.
+- PDF simulator (`[pdf]` extra): words from the text layer; tables, columns, headings, lists, checkboxes, page headers
+  and footers inferred from the page layout; pages without a text layer go to the caller's `ocr_images` function.
+- `analyze_document`, `detect_document_text`, `analyze_docx`, `paginate`, and the `textract-simulator` command.
+- Response shapes of both the synchronous (AnalyzeDocument) and asynchronous (GetDocumentAnalysis) operations, with
+  the field order, block order and float32 geometry of real responses.
+- Format registry (`register_format`) so other formats can be added.
+- Validation against real Amazon Textract output: 10 `.docx` documents (27 pages) and 145 PDFs (278 pages) from five
+  PDF producers, kept as test fixtures.
+- Benchmark against "convert to PDF, then call Textract" over 12 rounds of generated documents, the last one held out.
+
+[Unreleased]: https://github.com/phungmanhcuong/aws-textract-simulator/compare/4c6dda2...HEAD
+[0.1.0]: https://github.com/phungmanhcuong/aws-textract-simulator/commits/4c6dda2

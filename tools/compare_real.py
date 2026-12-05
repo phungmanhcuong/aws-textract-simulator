@@ -17,8 +17,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from textract_simulator import analyze_document                                                   # noqa: E402
-from textract_simulator.evaluation import best_match, by_page, layout_items, norm, table_grid      # noqa: E402
+from textract_simulator import analyze_document  # noqa: E402
+from textract_simulator.evaluation import best_match, by_page, layout_items, norm, table_grid  # noqa: E402
 
 
 def runs(seq):

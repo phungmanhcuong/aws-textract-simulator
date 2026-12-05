@@ -1,0 +1,68 @@
+# How it works
+
+Each format is one simulator plugged into a shared core. A simulator turns the file into a page model (words with
+positions, tables, layout regions); the core writes that model as a Textract response.
+
+```mermaid
+flowchart LR
+    D[".docx"] --> DR["read<br/>python-docx + XML"] --> DL["lay out like Word<br/>line breaks, pagination"]
+    P["PDF"] --> PR["read text layer<br/>pdfplumber"] --> PL["infer structure<br/>tables, columns, headings"]
+    P -. "page without text layer" .-> O(["your ocr_images function"])
+    DL --> M[("page model<br/>core/model.py")]
+    PL --> M
+    O -. "that page's blocks" .-> E
+    M --> E["emit<br/>core/emit.py"] --> J["Textract-shaped JSON"]
+```
+
+## `.docx`
+
+1. **Read** the file with python-docx and its XML: text as it prints (tracked insertions kept; deletions, hidden text
+   and field codes dropped; list numbers generated; PAGE / NUMPAGES fields filled), tables, sections, headers,
+   footers, footnotes, text boxes, pictures, checkboxes.
+2. **Lay out** like Word: line breaking with measured font widths, Word's spacing and pagination rules (the larger of
+   space after and space before, widow control, keep-with-next, repeated table header rows, footnote space), and the
+   page breaks Word saved in the file when present.
+3. **Emit** Textract blocks with the conventions seen in real output.
+
+## PDF
+
+1. **Read** the PDF with pdfplumber: characters with font, size and baseline (glyphs pdfminer cannot decode in
+   embedded fonts, such as Apple Pages' ligatures, are read again with PDFium); ruling lines, rectangles, fills and
+   general paths; images; checkbox glyphs, drawn and rounded squares, and AcroForm checkboxes.
+2. **Infer the structure:**
+   - tables from ruling lines (border pieces joined), from cell backgrounds that tile a grid, from zebra row bands,
+     and from column-aligned rows (header rows aligned differently, section rows, wrapped and vertically centred
+     cells, dot leaders);
+   - text columns from gutters, so LINEs never run across them;
+   - running headers, footers and page numbers from repetition and position;
+   - paragraphs, headings, lists, key/value groups and figures.
+3. **Scanned pages:** a page without a text layer is rendered at 200 dpi and sent to `ocr_images`; that page of its
+   response is spliced in unchanged.
+
+## Emit: the conventions of real output
+
+| What | Convention | Where |
+|---|---|---|
+| Text | dashes become "-", curly quotes straight; bullets, lone separators and "____" runs are not WORDs | `core/ocr.py` |
+| Order | per page: PAGE, LINEs, WORDs, SELECTION_ELEMENTs, TABLEs with cells, titles and footers, LAYOUT blocks; LINEs row-major across columns | `core/emit.py` |
+| Tables | a CELL for every grid position, MERGED_CELL over merged regions, entity types, one TABLE per page for a table that continues | `core/emit.py` |
+| Boxes | a WORD box hugs the ink, a LINE is the union of its WORDs, a CELL is its grid cell, a checkbox is its glyph's ink | `core/fonts.py`, `core/model.py` |
+| Numbers | float32 coordinates, `RotationAngle` on WORDs only | `core/emit.py` |
+
+Every convention, with the count of real cases that show it, is in
+[real Textract findings](real-textract-findings.md).
+
+## Layout of the code
+
+```text
+textract_simulator/
+  __init__.py, cli.py      public API and command line
+  registry.py              format registry (one simulator per format)
+  core/                    shared: page model, response assembly, reading conventions, font metrics
+  formats/docx/            the .docx simulator (reader + Word-like layout)
+  formats/pdf/             the PDF simulator (text-layer reader + layout inference)
+  evaluation.py            structure checks and agreement with real responses
+tests/fixtures/            documents, PDFs, REAL Textract responses, generators
+benchmarks/                rounds of generated documents with ground truth
+tools/                     collect real responses (AWS CLI), compare, export with Word, generate docs
+```

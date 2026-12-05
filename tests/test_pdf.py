@@ -8,9 +8,10 @@ import pytest
 
 pytest.importorskip("pdfplumber")
 
-from conftest import FIX                                                          # noqa: E402
-from textract_simulator import UnsupportedFormatError, analyze_document, supported_formats   # noqa: E402
-from textract_simulator.evaluation import agreement, by_page, rates, structure_errors          # noqa: E402
+from conftest import FIX  # noqa: E402
+
+from textract_simulator import UnsupportedFormatError, analyze_document, supported_formats  # noqa: E402
+from textract_simulator.evaluation import agreement, by_page, rates, structure_errors  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BENCH = ROOT / "benchmarks" / "docx_vs_pdf_textract"

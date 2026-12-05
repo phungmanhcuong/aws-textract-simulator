@@ -10,7 +10,6 @@ from lxml import etree
 
 from ...core.fonts import _Font
 
-
 # ----------------------------------------------------------------------------------------------- XML names
 NS = {
     "w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",

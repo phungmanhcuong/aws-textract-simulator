@@ -17,7 +17,7 @@ import pytest
 
 BENCH = Path(__file__).resolve().parent.parent / "benchmarks" / "docx_vs_pdf_textract"
 sys.path.insert(0, str(BENCH))
-import score   # noqa: E402
+import score  # noqa: E402
 
 DOCS = [(rd.name, n) for rd in score.rounds() for n in score.round_docs(rd)]
 IDS = [f"{r}/{n}" for r, n in DOCS]

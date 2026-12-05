@@ -37,4 +37,10 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 120
-extend-exclude = ["tests/fixtures/docx/generators/gemini_gen_*.py"]
+target-version = "py310"
+# generator scripts written by Gemini are kept as they were received
+extend-exclude = ["tests/fixtures/docx/generators/gemini_gen_*.py", "benchmarks/**/generators"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "W", "I"]
+ignore = ["E731", "E741"]   # short lambdas and single-letter names are used throughout the layout code

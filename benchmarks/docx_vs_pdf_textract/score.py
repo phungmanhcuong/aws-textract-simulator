@@ -36,8 +36,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT))
 
-from textract_simulator import analyze_document              # noqa: E402
-from textract_simulator.evaluation import by_page, text_of   # noqa: E402
+from textract_simulator import analyze_document  # noqa: E402
+from textract_simulator.evaluation import by_page, text_of  # noqa: E402
 
 FIXTURES = ROOT / "tests" / "fixtures" / "docx"
 

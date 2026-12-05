@@ -14,8 +14,8 @@ import docx
 from lxml import etree
 
 from ...core.emit import _emit
-from .layout import _Layout, _header_footer_table
-from .reader import LRPB, P, PPR, _Para, _Reader, _Table, _sect, q
+from .layout import _header_footer_table, _Layout
+from .reader import LRPB, PPR, P, _Para, _Reader, _sect, _Table, q
 
 NAME = "docx"
 EXTENSIONS = (".docx",)

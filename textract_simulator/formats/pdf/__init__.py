@@ -83,7 +83,7 @@ def simulate(data: bytes, feats: set, response: str, confidence: float,
     pdfplumber = _pdfplumber()
     ocr: dict = {}
     pictures: dict = {}
-    import pypdfium2      # installed with pdfplumber (its renderer)
+    import pypdfium2  # installed with pdfplumber (its renderer)
     with pdfplumber.open(io.BytesIO(data)) as pdf:
         fium = pypdfium2.PdfDocument(data)
         try:

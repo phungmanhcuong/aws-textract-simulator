@@ -1,0 +1,47 @@
+# Limits
+
+What the simulator does not do, or does only approximately. Each item was measured or is stated as untested.
+
+## Not simulated
+
+| Feature | Status |
+|---|---|
+| `FORMS`, `QUERIES`, `SIGNATURES` feature types | not simulated; `analyze_document` raises `ValueError` for them |
+| AnalyzeExpense, AnalyzeID, lending APIs | not simulated |
+| Images (PNG, JPEG, TIFF) | refused: Textract reads them natively |
+| `.doc`, and other formats | not supported; see [adding a format](adding-a-format.md) |
+| Handwriting (`TextType: HANDWRITING`) | every WORD is `PRINTED` |
+
+## `Confidence`
+
+One value for all blocks (default 99.0). Real Textract varies it per block: WORD and LINE about 100, CELL about 91,
+layout blocks 85 to 98. Code that filters on a confidence threshold is not exercised realistically.
+
+## `.docx`
+
+- Positions and page breaks are computed, not rendered. Character widths and WORD box heights are measured against
+  real output for Calibri and Cambria, the fonts of the test documents. Other fonts (Arial, Times New Roman, Aptos
+  and the rest) use scaled metrics: not measured, and they can wrap differently.
+- The layout follows Microsoft Word. A PDF made from the same file by Apple Pages is laid out differently (median
+  word distance 7.86 pt on the held-out round, against 1.38 pt for Word's PDFs).
+- Checkbox boxes are measured for ☐/☒ printed in Segoe UI Symbol and MS Gothic; Wingdings symbols and legacy form
+  checkboxes use the Segoe UI Symbol values.
+- Not handled: text wrapping around floating objects, floating tables, right-to-left and vertical text.
+
+## PDF
+
+Tested on PDFs from Word for Mac and Apple Pages (Quartz), Chrome (Skia), ReportLab and PyMuPDF.
+
+- Multi-column pages under a full-width title are read as tables, or with lines running across the columns (open).
+- A table with only horizontal rules that runs over two pages can lose its columns (one document of the held-out
+  round).
+- Characters that a PDF gives no Unicode mapping for come out as `(cid:N)` (ReportLab's bullet is mapped).
+- An OCR'd PDF is read as its invisible text layer.
+- Rotated and vertical text are not handled.
+- Borderless tables, headings and page headers are inferred from the layout and can differ from Textract's model.
+
+## Decisions of Textract's model
+
+Some of what real Textract returns cannot be predicted from the file, and the simulator does not try: a lone line on
+a page called LAYOUT_HEADER, one Word table returned as two TABLEs, OCR slips ("IoT" read as "loT"). The cases seen
+are listed in [real Textract findings](real-textract-findings.md).
