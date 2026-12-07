@@ -23,9 +23,20 @@ from .registry import (
     supported_formats,
 )
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 __all__ = ["analyze_document", "detect_document_text", "analyze_docx", "paginate", "register_format",
-           "supported_formats", "FormatSimulator", "UnsupportedFormatError", "FEATURE_TYPES"]
+           "supported_formats", "FormatSimulator", "UnsupportedFormatError", "FEATURE_TYPES", "Simulator", "view"]
+
+
+def __getattr__(name):
+    """Simulator (the boto3 hook, needs boto3) and view are loaded on first use."""
+    if name == "Simulator":
+        from .hook import Simulator
+        return Simulator
+    if name == "view":
+        from .reader import view
+        return view
+    raise AttributeError(name)
 
 FEATURE_TYPES = ("LAYOUT", "TABLES", "FORMS")
 DEFAULT_FEATURE_TYPES = ("LAYOUT", "TABLES")

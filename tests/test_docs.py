@@ -88,3 +88,30 @@ def test_readme_numbers_are_the_measured_ones():
     text = (ROOT / "README.md").read_text()
     assert f"{d['pdf']['documents']} PDFs / {d['pdf']['pages']} pages" in text
     assert f"{d['docx']['documents']} documents / {d['docx']['pages']} pages" in text
+
+
+GUIDES = ["docs/getting-started.md", "docs/testing.md", "docs/migrating.md"]
+
+
+@pytest.mark.parametrize("page", GUIDES)
+def test_every_python_block_runs(page, tmp_path, monkeypatch):
+    """Blocks of one page share a namespace, in order, run from the repository root; a block that defines test_
+    functions is run by pytest with the package's fixtures."""
+    import importlib.util
+    import os
+    pytest.importorskip("boto3")
+    monkeypatch.chdir(ROOT)
+    shared: dict = {}
+    for i, code in enumerate(re.findall(r"^```python\n(.*?)\n```", (ROOT / page).read_text(), re.S | re.M)):
+        if "textractor" in code and importlib.util.find_spec("textractor") is None:
+            continue
+        if re.search(r"^def test_", code, re.M):
+            path = tmp_path / f"test_block_{i}.py"
+            path.write_text(code + "\n")
+            from conftest import PLUGIN_INSTALLED
+            plugin = [] if PLUGIN_INSTALLED else ["-p", "textract_simulator.pytest_plugin"]
+            run = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *plugin, str(path)],
+                                 capture_output=True, text=True, cwd=ROOT, env={**os.environ, "PYTHONPATH": str(ROOT)})
+            assert run.returncode == 0, f"{page} block {i}:\n{run.stdout[-1500:]}"
+            continue
+        exec(compile(code, f"{page}#block{i}", "exec"), shared)

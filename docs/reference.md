@@ -30,6 +30,47 @@ format, or a PDF with a scanned page and no `ocr_images`.
 | `supported_formats()` | `{name: (extensions, validation note)}` for every registered format |
 | `register_format(FormatSimulator(...))` | Adds a format; see [adding a format](adding-a-format.md) |
 
+## `Simulator` (boto3)
+
+```python
+Simulator(strict=False, in_progress=1, s3=None, ocr_images=None, confidence=99.0)
+```
+
+Answers every boto3 Textract client in the process (`with Simulator():`, or `start()` / `stop()`), needs the `boto3`
+extra. Operations: `AnalyzeDocument`, `DetectDocumentText`, `StartDocumentAnalysis`, `GetDocumentAnalysis`,
+`StartDocumentTextDetection`, `GetDocumentTextDetection`. Anything else raises `NotSimulated`.
+
+| Member | Meaning |
+|---|---|
+| `strict` | `True`: `.docx` and HTML are refused with `UnsupportedDocumentException`, as real Textract refuses them |
+| `in_progress` | how many `Get...` calls of a job answer `IN_PROGRESS` first |
+| `s3` | the S3 client `S3Object` documents are read with (default: `boto3.client("s3")` at call time) |
+| `ocr_images`, `confidence` | passed to `analyze_document` |
+| `calls` | `[(operation name, parameters), ...]` |
+| `jobs` | the started jobs by `JobId` |
+| `fail_next(operation="*", code="ProvisionedThroughputExceededException", message="Provisioned rate exceeded", status=400, times=1)` | make the next call fail |
+| `fail_next_job(status="FAILED", message=..., warnings=None)` | make the next started job end `FAILED` or `PARTIAL_SUCCESS` |
+| `reset()` | drop jobs, tokens, pending failures and recorded calls |
+
+Errors, as recorded on real Textract (`tests/fixtures/api/real_textract_api.json`):
+
+| Situation | Code | Message |
+|---|---|---|
+| `FeatureTypes` empty or with an unknown value | `InvalidParameterException` | Request has invalid parameters |
+| a document of more than one page in a synchronous call; `.docx`/HTML with `strict=True`; a file that does not parse | `UnsupportedDocumentException` | Request has unsupported document format |
+| an S3 object that cannot be read | `InvalidS3ObjectException` | Unable to get object metadata from S3. Check object key, region and/or access permissions. |
+| an unknown job id, or an analysis job read with the text-detection call | `InvalidJobIdException` | Request has invalid Job Id |
+| a `NextToken` that is not one of the job's | `InvalidParameterException` | Invalid Pagination Token In Request |
+| the same `ClientRequestToken` with another request | `IdempotentParameterMismatchException` | (not recorded) |
+
+pytest fixtures (`pytest11` entry point): `textract_simulator` and `textract_client`.
+
+## `view`
+
+`view(response)` takes a response, a list of paged responses, or a list of blocks, and returns `lines`, `words`,
+`tables` (each a list of rows of cell text; merged cells repeat their text), `forms` (key text to value text),
+`pages`, `blocks`, and `text()`.
+
 ## Command line
 
 ```bash

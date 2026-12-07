@@ -5,6 +5,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-07
+
+### Added
+- `Simulator`: answers boto3 Textract clients (`AnalyzeDocument`, `DetectDocumentText`, the asynchronous Start/Get
+  pairs with S3 documents, polling, paging, idempotent tokens), with the error codes and messages recorded on real
+  Textract (`tests/fixtures/api/real_textract_api.json`); synchronous calls refuse documents of more than one page, as
+  Textract does; `strict=True` refuses `.docx` and HTML as Textract does; `fail_next`, `fail_next_job`, `reset`.
+- `view()`: lines, words, tables and form fields of any Textract response, for assertions.
+- pytest fixtures `textract_simulator` and `textract_client` (`pytest11` entry point); the `boto3` extra.
+- Docs: [testing](docs/testing.md), [migrating](docs/migrating.md), [FAQ](docs/faq.md); getting started runs as copied
+  (it used files that were not in the repository).
+
+### Changed
+- `docs/adding-a-format.md`: the `simulate()` contract includes FORMS and the confidence placeholder.
+
 ## [0.2.0] - 2026-12-05
 
 Form fields, HTML input, realistic confidence, more fonts, and a comparison with 14 other parsers. A second held-out

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aws-textract-simulator"
-version = "0.2.0"
+version = "0.3.0"
 description = "Amazon Textract-shaped JSON (AnalyzeDocument LAYOUT, TABLES, FORMS) for .docx and HTML, and for PDFs read from their text layer instead of OCR"
 readme = "README.md"
 license = "Apache-2.0"
@@ -19,9 +19,13 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=7", "amazon-textract-textractor>=1.7", "amazon-textract-response-parser>=1.0", "pandas", "tabulate"]
+test = ["pytest>=7", "boto3>=1.36", "amazon-textract-textractor>=1.7", "amazon-textract-response-parser>=1.0", "pandas", "tabulate"]
 pdf = ["pdfplumber>=0.11"]
+boto3 = ["boto3>=1.36"]
 tools = ["pymupdf>=1.23"]
+
+[project.entry-points.pytest11]
+textract_simulator = "textract_simulator.pytest_plugin"
 
 [project.scripts]
 textract-simulator = "textract_simulator.cli:main"

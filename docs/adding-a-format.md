@@ -7,7 +7,8 @@ Amazon Textract reads PDF, PNG, JPEG and TIFF. Each other format becomes one sub
 
 ```python
 def simulate(data: bytes, feats: set, response: str, confidence: float, ocr_images=None) -> dict:
-    """feats: subset of {"LAYOUT", "TABLES"}; response: "async" or "sync"."""
+    """feats: subset of {"LAYOUT", "TABLES", "FORMS"}; response: "async" or "sync"; confidence: a number (the package
+    turns "realistic" into a placeholder number and replaces it afterwards, so a format never sees the string)."""
 ```
 
 Most formats should not build blocks themselves. Lay the document out into the page model of

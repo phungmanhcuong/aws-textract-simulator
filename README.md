@@ -35,7 +35,7 @@ unchanged. It reads the file itself: no OCR, no AWS account, no network.
 ## Installation
 
 ```bash
-pip install "aws-textract-simulator[pdf] @ git+https://github.com/phungmanhcuong/aws-textract-simulator"
+pip install "aws-textract-simulator[pdf,boto3] @ git+https://github.com/phungmanhcuong/aws-textract-simulator@v0.3.0"
 ```
 
 Python 3.10+. `.docx` needs only `python-docx`; the `pdf` extra adds `pdfplumber`.
@@ -84,7 +84,7 @@ textract-simulator contract.docx -o contract.json [--response sync] [--features 
 
 > [!TIP]
 > One function can route every format: `.docx` and PDF to the simulator, images to real Textract. See
-> [getting started](docs/getting-started.md#5-route-every-format-through-one-function).
+> [getting started](docs/getting-started.md#6-route-every-format-through-one-function).
 
 ## How it works
 
@@ -144,7 +144,10 @@ Against ground truth that neither side produced ([benchmark](docs/benchmark.md),
 
 | Guide | What is in it |
 |---|---|
-| [Getting started](docs/getting-started.md) | Install, first call, response shapes, parsers, one router for every format |
+| [Getting started](docs/getting-started.md) | Install, first call, response shapes, `view()`, parsers, one router for every format |
+| [Testing](docs/testing.md) | The boto3 `Simulator`: sync and async calls, S3, polling, paging, failures, pytest fixtures, strict mode |
+| [Migrating](docs/migrating.md) | From `Stubber`, recorded JSON or moto |
+| [FAQ](docs/faq.md) | .docx through boto3, images and OCR, QUERIES, aioboto3, accuracy |
 | [Reference](docs/reference.md) | Every argument, the command line, block types and top-level keys |
 | [How it works](docs/how-it-works.md) | Read, lay out, emit; the layout of the code |
 | [Accuracy](docs/accuracy.md) | Agreement with real Textract: text, structure, boxes |

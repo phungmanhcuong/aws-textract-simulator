@@ -35,3 +35,10 @@ def field_orders():
 @pytest.fixture(scope="session")
 def expected():
     return json.loads((FIX / "expected.json").read_text())
+
+# the fixtures come from the pytest11 entry point once the package is installed; from a plain checkout, load them
+import importlib.metadata as _md  # noqa: E402
+
+PLUGIN_INSTALLED = any(ep.value == "textract_simulator.pytest_plugin" for ep in _md.entry_points(group="pytest11"))
+if not PLUGIN_INSTALLED:
+    pytest_plugins = ["textract_simulator.pytest_plugin"]

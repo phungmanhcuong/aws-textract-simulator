@@ -57,6 +57,15 @@ flowchart LR
 | Tables | a CELL for every grid position, MERGED_CELL over merged regions, entity types, one TABLE per page for a table that continues | `core/emit.py` |
 | Boxes | a WORD box hugs the ink, a LINE is the union of its WORDs, a CELL is its grid cell, a checkbox is its glyph's ink | `core/fonts.py`, `core/model.py` |
 | Numbers | float32 coordinates, `RotationAngle` on WORDs only | `core/emit.py` |
+| Forms | KEY_VALUE_SET pairs from label/value patterns (`FORMS`) | `core/forms.py` |
+| Confidence | one number, or `"realistic"`: per block type from the distribution real Textract shows | `core/confidence.py` |
+
+## The boto3 hook
+
+`textract_simulator/hook.py` holds `Simulator`: it registers a `before-call` handler on every Textract client, reads
+the document (bytes, or an S3 object through a boto3 S3 client), runs `analyze_document`, and answers as the operation
+would, with the errors and job states recorded on real Textract (`tests/fixtures/api/real_textract_api.json`,
+`tools/record_textract_api.py`). `textract_simulator/reader.py` holds `view()`.
 
 Every convention, with the count of real cases that show it, is in
 [real Textract findings](real-textract-findings.md).

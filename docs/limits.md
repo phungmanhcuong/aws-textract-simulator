@@ -2,6 +2,16 @@
 
 What the simulator does not do, or does only approximately. Each item was measured or is stated as untested.
 
+## The boto3 hook
+
+| Topic | Here |
+|---|---|
+| Operations | `AnalyzeDocument`, `DetectDocumentText`, `Start`/`GetDocumentAnalysis`, `Start`/`GetDocumentTextDetection`; others raise `NotSimulated` |
+| Formats | `.docx`, HTML and PDF with a text layer; images and scanned pages need `ocr_images`; `strict=True` refuses all but PDF, as Textract refuses `.docx` |
+| Jobs | finish after `in_progress` polls; `NotificationChannel` is accepted and ignored; `OutputConfig` and `AdaptersConfig` raise `NotSimulated` |
+| Throttling, limits | none unless a test asks (`fail_next`); document size and page limits are not checked |
+| A file that does not parse | `UnsupportedDocumentException` (Textract's answer for unsupported formats; the answer for corrupt files was not recorded) |
+
 ## Not simulated
 
 | Feature | Status |

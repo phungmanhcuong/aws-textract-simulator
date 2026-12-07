@@ -1,0 +1,219 @@
+{
+ "analyze_docx_bytes": {
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "analyze_garbage_bytes": {
+  "ok": false,
+  "code": "ProvisionedThroughputExceededException",
+  "message": "Provisioned rate exceeded",
+  "status": 400
+ },
+ "analyze_empty_features": {
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "analyze_queries_without_config": {
+  "ok": false,
+  "code": "ProvisionedThroughputExceededException",
+  "message": "Provisioned rate exceeded",
+  "status": 400
+ },
+ "analyze_bad_feature": {
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "analyze_missing_s3_object": {
+  "ok": false,
+  "code": "InvalidS3ObjectException",
+  "message": "Unable to get object metadata from S3. Check object key, region and/or access permissions.",
+  "status": 400
+ },
+ "analyze_pdf_sync_s3": {
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "detect_pdf_sync": {
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "get_bad_job_id": {
+  "ok": false,
+  "code": "InvalidJobIdException",
+  "message": "Request has invalid Job Id",
+  "status": 400
+ },
+ "get_bad_job_id_text": {
+  "ok": false,
+  "code": "InvalidJobIdException",
+  "message": "Request has invalid Job Id",
+  "status": 400
+ },
+ "start_missing_object": {
+  "ok": false,
+  "code": "InvalidS3ObjectException",
+  "message": "Unable to get object metadata from S3. Check object key, region and/or access permissions.",
+  "status": 400
+ },
+ "start_bytes_not_allowed": {
+  "ok": false,
+  "code": "ParamValidationError",
+  "message": "Parameter validation failed:\nUnknown parameter in DocumentLocation: \"Bytes\", must be one of: S3Object"
+ },
+ "start_ok": {
+  "ok": true,
+  "keys": [
+   "JobId"
+  ],
+  "JobStatus": null,
+  "blocks": 0,
+  "next": false,
+  "meta": null,
+  "first_block_keys": null,
+  "has_page_field": false,
+  "warnings": null,
+  "model": null,
+  "JobId": true
+ },
+ "start_same_token": {
+  "ok": true,
+  "keys": [
+   "JobId"
+  ],
+  "JobStatus": null,
+  "blocks": 0,
+  "next": false,
+  "meta": null,
+  "first_block_keys": null,
+  "has_page_field": false,
+  "warnings": null,
+  "model": null,
+  "JobId": true
+ },
+ "same_token_same_job": true,
+ "get_in_progress": {
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "JobStatus"
+  ],
+  "JobStatus": "IN_PROGRESS",
+  "blocks": 0,
+  "next": false,
+  "meta": null,
+  "first_block_keys": null,
+  "has_page_field": false,
+  "warnings": null,
+  "model": "1.0",
+  "JobId": false
+ },
+ "get_done": {
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "JobStatus": "SUCCEEDED",
+  "blocks": 758,
+  "next": false,
+  "meta": {
+   "Pages": 2
+  },
+  "first_block_keys": [
+   "BlockType",
+   "Geometry",
+   "Id",
+   "Page",
+   "Relationships"
+  ],
+  "has_page_field": true,
+  "warnings": null,
+  "model": "1.0",
+  "JobId": false
+ },
+ "get_page_maxresults_2": {
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata",
+   "JobStatus",
+   "NextToken"
+  ],
+  "JobStatus": "SUCCEEDED",
+  "blocks": 2,
+  "next": true,
+  "meta": {
+   "Pages": 2
+  },
+  "first_block_keys": [
+   "BlockType",
+   "Geometry",
+   "Id",
+   "Page",
+   "Relationships"
+  ],
+  "has_page_field": true,
+  "warnings": null,
+  "model": "1.0",
+  "JobId": false
+ },
+ "get_next_page": {
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata",
+   "JobStatus",
+   "NextToken"
+  ],
+  "JobStatus": "SUCCEEDED",
+  "blocks": 2,
+  "next": true,
+  "meta": {
+   "Pages": 2
+  },
+  "first_block_keys": [
+   "BlockType",
+   "Confidence",
+   "Geometry",
+   "Id",
+   "Page",
+   "Relationships",
+   "Text"
+  ],
+  "has_page_field": true,
+  "warnings": null,
+  "model": "1.0",
+  "JobId": false
+ },
+ "get_maxresults_0": {
+  "ok": false,
+  "code": "ParamValidationError",
+  "message": "Parameter validation failed:\nInvalid value for parameter MaxResults, value: 0, valid min value: 1"
+ },
+ "get_bad_next_token": {
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Invalid Pagination Token In Request",
+  "status": 400
+ },
+ "get_analysis_with_text_api": {
+  "ok": false,
+  "code": "InvalidJobIdException",
+  "message": "Request has invalid Job Id",
+  "status": 400
+ }
+}
