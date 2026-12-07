@@ -120,3 +120,21 @@ def test_failures_and_job_outcomes(tx):
 def test_fixtures(textract_client, textract_simulator):
     out = textract_client.detect_document_text(Document={"Bytes": DOCX})
     assert "DetectDocumentTextModelVersion" in out and textract_simulator.calls[0][0] == "DetectDocumentText"
+
+
+def test_review_fixes(tx):
+    t, sim = tx
+    with pytest.raises(t.exceptions.InvalidParameterException):
+        t.analyze_document(Document={"Bytes": DOCX, "S3Object": {"Bucket": "bkt", "Name": "mixed.pdf"}},
+                           FeatureTypes=["TABLES"])
+    with pytest.raises(t.exceptions.UnsupportedDocumentException):            # two pages, one scanned: refused first
+        t.analyze_document(Document={"Bytes": PDF}, FeatureTypes=["TABLES"])
+    job = t.start_document_analysis(DocumentLocation=LOC, FeatureTypes=["TABLES"], JobTag="batch-7",
+                                    NotificationChannel={"SNSTopicArn": "arn:aws:sns:us-east-1:123456789012:done",
+                                                         "RoleArn": "arn:aws:iam::123456789012:role/textract"})["JobId"]
+    t.get_document_analysis(JobId=job)
+    t.get_document_analysis(JobId=job)
+    assert sim.notifications[0]["Message"] == {"JobId": job, "Status": "SUCCEEDED", "API": "StartDocumentAnalysis",
+                                               "JobTag": "batch-7",
+                                               "DocumentLocation": {"S3ObjectName": "mixed.pdf", "S3Bucket": "bkt"}}
+    assert len(t.get_document_analysis(JobId=job, MaxResults=5000)["Blocks"]) <= 1000

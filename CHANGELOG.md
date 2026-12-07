@@ -17,6 +17,12 @@ All notable changes to this project are documented here. The format follows
 - Docs: [testing](docs/testing.md), [migrating](docs/migrating.md), [FAQ](docs/faq.md); getting started runs as copied
   (it used files that were not in the repository).
 
+- From the Gemini review of the plan (checked in the code): `Document` with neither or both of `Bytes` and `S3Object`
+  is `InvalidParameterException`; a PDF of more than one page is refused before it is read (a scanned page no longer
+  decides the answer); `strict=True` refuses at `Start*` too; `MaxResults` above 1,000 gives 1,000; `AdaptersConfig`
+  and `HumanLoopConfig` raise `NotSimulated`; `sim.notifications` holds what Textract would publish to a job's
+  `NotificationChannel`; `view()` fills MERGED_CELL spans and keeps every form pair in `form_pairs`.
+
 ### Changed
 - `docs/adding-a-format.md`: the `simulate()` contract includes FORMS and the confidence placeholder.
 

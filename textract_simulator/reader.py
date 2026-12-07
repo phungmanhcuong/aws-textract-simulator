@@ -30,7 +30,8 @@ class View:
     lines: list = field(default_factory=list)      # LINE texts in order
     words: list = field(default_factory=list)      # WORD texts in order
     tables: list = field(default_factory=list)     # each a list of rows, each a list of cell texts (merged cells repeat)
-    forms: dict = field(default_factory=dict)      # key text -> value text (FORMS)
+    forms: dict = field(default_factory=dict)      # key text -> value text (FORMS; a repeated key keeps the last)
+    form_pairs: list = field(default_factory=list) # every (key text, value text), repeated keys included
     pages: int = 0
 
     def text(self) -> str:
@@ -59,8 +60,16 @@ def view(response) -> View:
             for r in range(c["RowIndex"], c["RowIndex"] + c.get("RowSpan", 1)):
                 for k in range(c["ColumnIndex"], c["ColumnIndex"] + c.get("ColumnSpan", 1)):
                     grid[r - 1][k - 1] = _text(c, by_id)
+        for m in _children(t, by_id, "MERGED_CELL"):      # Textract's merged cells: one text over the whole span
+            text = " ".join(x for x in (_text(c, by_id) for c in _children(m, by_id)) if x)
+            for r in range(m["RowIndex"], m["RowIndex"] + m.get("RowSpan", 1)):
+                for k in range(m["ColumnIndex"], m["ColumnIndex"] + m.get("ColumnSpan", 1)):
+                    if r - 1 < len(grid) and k - 1 < len(grid[0]):
+                        grid[r - 1][k - 1] = text
         v.tables.append(grid)
     for key in (b for b in blocks if b["BlockType"] == "KEY_VALUE_SET" and "KEY" in (b.get("EntityTypes") or [])):
         values = _children(key, by_id, "VALUE")
-        v.forms[_text(key, by_id)] = " ".join(_text(x, by_id) for x in values)
+        pair = (_text(key, by_id), " ".join(_text(x, by_id) for x in values))
+        v.form_pairs.append(pair)
+        v.forms[pair[0]] = pair[1]
     return v

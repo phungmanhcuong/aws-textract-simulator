@@ -51,6 +51,7 @@ class Simulator:
         self.strict, self.in_progress, self.s3 = strict, in_progress, s3
         self.ocr_images, self.confidence = ocr_images, confidence
         self.calls: list = []
+        self.notifications: list = []      # what Textract would publish to each job's NotificationChannel
         self.jobs: dict = {}               # JobId -> job
         self._tokens: dict = {}            # (api, ClientRequestToken) -> (JobId, request)
         self._failures: list = []
@@ -112,6 +113,7 @@ class Simulator:
     def reset(self):
         """Drop every job, token, pending failure and recorded call."""
         self.calls.clear()
+        self.notifications.clear()
         self.jobs.clear()
         self._tokens.clear()
         self._failures.clear()
@@ -156,6 +158,8 @@ class Simulator:
 
     # -- documents
     def _bytes(self, document: dict) -> tuple:
+        if (document.get("Bytes") is None) == (not document.get("S3Object")):
+            raise TextractError(*INVALID)            # neither, or both, of Bytes and S3Object
         if document.get("Bytes") is not None:
             return bytes(document["Bytes"]), None
         obj = document.get("S3Object") or {}
@@ -186,7 +190,8 @@ class Simulator:
             fmt = detect_format(data, name)
         except UnsupportedFormatError as e:
             if "natively" in str(e):            # images: Textract reads them, this package does not OCR
-                raise NotSimulated(f"{e} (pass ocr_images=... to Simulator to answer them)") from None
+                raise NotSimulated(f"{e}: images are not simulated (ocr_images= handles pictures inside documents "
+                                   "and scanned PDF pages)") from None
             raise TextractError(*UNSUPPORTED) from None
         if self.strict and fmt.name != "pdf":
             raise TextractError(*UNSUPPORTED)
@@ -199,7 +204,12 @@ class Simulator:
             raise TextractError(*UNSUPPORTED) from None
 
     def _sync(self, p: dict, feats: tuple) -> dict:
+        for unsupported in ("AdaptersConfig", "HumanLoopConfig"):
+            if p.get(unsupported):
+                raise NotSimulated(f"{unsupported} is not simulated")
         data, name = self._bytes(p.get("Document") or {})
+        if data[:5] == b"%PDF-" and _pdf_pages(data) > 1:
+            raise TextractError(*UNSUPPORTED)   # checked first: a scanned second page must not decide the answer
         out = self._simulate(data, name, feats, "sync")
         if (out.get("DocumentMetadata") or {}).get("Pages", 1) > 1:
             raise TextractError(*UNSUPPORTED)   # synchronous calls take single-page documents only (recorded)
@@ -226,9 +236,13 @@ class Simulator:
             raise TextractError("IdempotentParameterMismatchException", "The ClientRequestToken you provided is "
                                 "already in use with different parameters.")
         data, name = self._bytes(p.get("DocumentLocation") or {})
+        if self.strict and data[:5] != b"%PDF-":
+            raise TextractError(*UNSUPPORTED)   # a format Textract does not read is refused at the start
         job_id = hashlib.sha256(uuid.uuid4().bytes).hexdigest()
         outcome = self._job_outcomes.pop(0) if self._job_outcomes else None
-        job = {"kind": kind, "polls": 0, "outcome": outcome, "tag": p.get("JobTag"), "result": None, "error": None}
+        job = {"kind": kind, "polls": 0, "outcome": outcome, "tag": p.get("JobTag"), "result": None, "error": None,
+               "channel": p.get("NotificationChannel"), "location": (p.get("DocumentLocation") or {}).get("S3Object"),
+               "notified": False}
         try:
             job["result"] = self._simulate(data, name, feats, "async")
         except TextractError as e:              # an unreadable document fails the job, not the start call
@@ -247,10 +261,11 @@ class Simulator:
         job["polls"] += 1
         if job["polls"] <= self.in_progress:
             return {version: "1.0", "JobStatus": "IN_PROGRESS"}
+        self._notify(p["JobId"], job)
         if job["error"] is not None or (job["outcome"] and job["outcome"][0] == "FAILED"):
             message = job["outcome"][1] if job["outcome"] else job["error"].message
             return {version: "1.0", "JobStatus": "FAILED", "StatusMessage": message}
-        pages = paginate(job["result"], p.get("MaxResults") or 1000)
+        pages = paginate(job["result"], min(p.get("MaxResults") or 1000, 1000))     # at most 1,000 blocks a page
         index = 0
         if p.get("NextToken"):
             tokens = [page.get("NextToken") for page in pages]
@@ -263,6 +278,20 @@ class Simulator:
             if job["outcome"][2]:
                 page["Warnings"] = job["outcome"][2]
         return page
+
+    def _notify(self, job_id: str, job: dict):
+        """The message Textract publishes to the job's NotificationChannel when it finishes, kept in
+        `sim.notifications` (no SNS topic is called)."""
+        if job["channel"] and not job["notified"]:
+            job["notified"] = True
+            failed = job["error"] is not None or (job["outcome"] and job["outcome"][0] == "FAILED")
+            status = "FAILED" if failed else (job["outcome"][0] if job["outcome"] else "SUCCEEDED")
+            self.notifications.append({
+                "TopicArn": job["channel"].get("SNSTopicArn"), "RoleArn": job["channel"].get("RoleArn"),
+                "Message": {"JobId": job_id, "Status": status, "API": "StartDocumentAnalysis" if job["kind"] == "analysis"
+                            else "StartDocumentTextDetection", "JobTag": job["tag"],
+                            "DocumentLocation": {"S3ObjectName": (job["location"] or {}).get("Name"),
+                                                 "S3Bucket": (job["location"] or {}).get("Bucket")}}})
 
     def _op_StartDocumentAnalysis(self, p):
         return self._start(p, "analysis", self._features(p))
@@ -279,3 +308,10 @@ class Simulator:
 
 class NotSimulated(NotImplementedError):
     """The operation or option is outside what this simulator covers (see docs/limits.md)."""
+
+
+def _pdf_pages(data: bytes) -> int:
+    """The page count of a PDF, from its page objects (no parsing library needed)."""
+    import re
+    counts = [int(n) for n in re.findall(rb"/Type\s*/Pages\b[^>]*?/Count\s+(\d+)", data)]
+    return max(counts) if counts else len(re.findall(rb"/Type\s*/Page\b", data))
