@@ -134,7 +134,21 @@ def test_review_fixes(tx):
                                                          "RoleArn": "arn:aws:iam::123456789012:role/textract"})["JobId"]
     t.get_document_analysis(JobId=job)
     t.get_document_analysis(JobId=job)
-    assert sim.notifications[0]["Message"] == {"JobId": job, "Status": "SUCCEEDED", "API": "StartDocumentAnalysis",
+    assert {k: v for k, v in sim.notifications[0]["Message"].items() if k != "Timestamp"} == {"JobId": job, "Status": "SUCCEEDED", "API": "StartDocumentAnalysis",
                                                "JobTag": "batch-7",
                                                "DocumentLocation": {"S3ObjectName": "mixed.pdf", "S3Bucket": "bkt"}}
     assert len(t.get_document_analysis(JobId=job, MaxResults=5000)["Blocks"]) <= 1000
+
+
+def test_r4_review_fixes(tx):
+    t, sim = tx
+    job = t.start_document_analysis(DocumentLocation=LOC, FeatureTypes=["TABLES"])["JobId"]
+    t.get_document_analysis(JobId=job)
+    first = t.get_document_analysis(JobId=job, MaxResults=10)
+    second = t.get_document_analysis(JobId=job, MaxResults=50, NextToken=first["NextToken"])     # another page size
+    everything = t.get_document_analysis(JobId=job)["Blocks"]
+    assert [b["Id"] for b in first["Blocks"] + second["Blocks"]] == [b["Id"] for b in everything[:60]]
+    a = t.start_document_analysis(DocumentLocation=LOC, FeatureTypes=["TABLES", "FORMS"], ClientRequestToken="tok")
+    b = t.start_document_analysis(DocumentLocation=LOC, FeatureTypes=["FORMS", "TABLES"], ClientRequestToken="tok")
+    assert a["JobId"] == b["JobId"]
+    assert view(iter([t.get_document_analysis(JobId=job)])).pages == 2

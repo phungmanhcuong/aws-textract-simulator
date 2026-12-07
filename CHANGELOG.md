@@ -23,6 +23,12 @@ All notable changes to this project are documented here. The format follows
   and `HumanLoopConfig` raise `NotSimulated`; `sim.notifications` holds what Textract would publish to a job's
   `NotificationChannel`; `view()` fills MERGED_CELL spans and keeps every form pair in `form_pairs`.
 
+### Fixed (from the Gemini review of the 0.3.0 diff, each checked in the code)
+- Pages of a job: a `NextToken` holds its position, so `MaxResults` may change between pages; PDF pages are counted
+  with pdfplumber when installed (compressed object streams); a job with `in_progress=0` publishes its notification at
+  once (with a `Timestamp`); a queued `fail_next_job` outcome is kept when a start fails; the same token with
+  `FeatureTypes` in another order is the same request; `view()` takes any iterable and blocks without `Text`.
+
 ### Changed
 - `docs/adding-a-format.md`: the `simulate()` contract includes FORMS and the confidence placeholder.
 

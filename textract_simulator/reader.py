@@ -18,7 +18,7 @@ def _text(block: dict, by_id: dict) -> str:
     words = []
     for c in _children(block, by_id):
         if c["BlockType"] == "WORD":
-            words.append(c["Text"])
+            words.append(c.get("Text", ""))
         elif c["BlockType"] == "SELECTION_ELEMENT":
             words.append("[X]" if c.get("SelectionStatus") == "SELECTED" else "[ ]")
     return " ".join(words)
@@ -42,29 +42,31 @@ def view(response) -> View:
     """Read a response dict, a list of paged responses (GetDocumentAnalysis pages), or a list of blocks."""
     if isinstance(response, dict):
         blocks = response.get("Blocks") or []
-    elif response and isinstance(response[0], dict) and "Blocks" in response[0]:
-        blocks = [b for page in response for b in page.get("Blocks") or []]
     else:
-        blocks = list(response or [])
+        items = list(response or [])           # a list or any iterable: pages of responses, or blocks
+        if items and isinstance(items[0], dict) and "BlockType" not in items[0]:
+            blocks = [b for page in items for b in page.get("Blocks") or []]
+        else:
+            blocks = items
     by_id = {b["Id"]: b for b in blocks}
     v = View(blocks)
-    v.lines = [b["Text"] for b in blocks if b["BlockType"] == "LINE"]
-    v.words = [b["Text"] for b in blocks if b["BlockType"] == "WORD"]
+    v.lines = [b.get("Text", "") for b in blocks if b["BlockType"] == "LINE"]
+    v.words = [b.get("Text", "") for b in blocks if b["BlockType"] == "WORD"]
     v.pages = sum(1 for b in blocks if b["BlockType"] == "PAGE")
     for t in (b for b in blocks if b["BlockType"] == "TABLE"):
         cells = [c for c in _children(t, by_id) if c["BlockType"] == "CELL"]
-        rows = max((c["RowIndex"] + c.get("RowSpan", 1) - 1 for c in cells), default=0)
-        cols = max((c["ColumnIndex"] + c.get("ColumnSpan", 1) - 1 for c in cells), default=0)
+        rows = max((c["RowIndex"] + (c.get("RowSpan") or 1) - 1 for c in cells), default=0)
+        cols = max((c["ColumnIndex"] + (c.get("ColumnSpan") or 1) - 1 for c in cells), default=0)
         grid = [["" for _ in range(cols)] for _ in range(rows)]
         for c in cells:
-            for r in range(c["RowIndex"], c["RowIndex"] + c.get("RowSpan", 1)):
-                for k in range(c["ColumnIndex"], c["ColumnIndex"] + c.get("ColumnSpan", 1)):
+            for r in range(c["RowIndex"], c["RowIndex"] + (c.get("RowSpan") or 1)):
+                for k in range(c["ColumnIndex"], c["ColumnIndex"] + (c.get("ColumnSpan") or 1)):
                     grid[r - 1][k - 1] = _text(c, by_id)
         for m in _children(t, by_id, "MERGED_CELL"):      # Textract's merged cells: one text over the whole span
             text = " ".join(x for x in (_text(c, by_id) for c in _children(m, by_id)) if x)
-            for r in range(m["RowIndex"], m["RowIndex"] + m.get("RowSpan", 1)):
-                for k in range(m["ColumnIndex"], m["ColumnIndex"] + m.get("ColumnSpan", 1)):
-                    if r - 1 < len(grid) and k - 1 < len(grid[0]):
+            for r in range(m["RowIndex"], m["RowIndex"] + (m.get("RowSpan") or 1)):
+                for k in range(m["ColumnIndex"], m["ColumnIndex"] + (m.get("ColumnSpan") or 1)):
+                    if 0 < r <= len(grid) and 0 < k <= len(grid[0]):
                         grid[r - 1][k - 1] = text
         v.tables.append(grid)
     for key in (b for b in blocks if b["BlockType"] == "KEY_VALUE_SET" and "KEY" in (b.get("EntityTypes") or [])):

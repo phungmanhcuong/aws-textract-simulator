@@ -228,7 +228,8 @@ class Simulator:
             if p.get(unsupported):
                 raise NotSimulated(f"{unsupported} is not simulated")
         token = p.get("ClientRequestToken")
-        shape = json.dumps({k: v for k, v in p.items() if k != "ClientRequestToken"}, sort_keys=True, default=str)
+        shape = json.dumps({k: (sorted(v) if k == "FeatureTypes" else v) for k, v in p.items() if k != "ClientRequestToken"},
+                           sort_keys=True, default=str)
         if token and (kind, token) in self._tokens:
             job_id, earlier = self._tokens[(kind, token)]
             if earlier == shape:                 # the same request again: the same job (recorded)
@@ -239,7 +240,7 @@ class Simulator:
         if self.strict and data[:5] != b"%PDF-":
             raise TextractError(*UNSUPPORTED)   # a format Textract does not read is refused at the start
         job_id = hashlib.sha256(uuid.uuid4().bytes).hexdigest()
-        outcome = self._job_outcomes.pop(0) if self._job_outcomes else None
+        outcome = None
         job = {"kind": kind, "polls": 0, "outcome": outcome, "tag": p.get("JobTag"), "result": None, "error": None,
                "channel": p.get("NotificationChannel"), "location": (p.get("DocumentLocation") or {}).get("S3Object"),
                "notified": False}
@@ -247,7 +248,11 @@ class Simulator:
             job["result"] = self._simulate(data, name, feats, "async")
         except TextractError as e:              # an unreadable document fails the job, not the start call
             job["error"] = e
+        job["outcome"] = self._job_outcomes.pop(0) if self._job_outcomes else None     # only once a job exists
+        job["id"] = job_id
         self.jobs[job_id] = job
+        if self.in_progress == 0:
+            self._notify(job_id, job)           # finished at once: published at once
         if token:
             self._tokens[(kind, token)] = (job_id, shape)
         return {"JobId": job_id}
@@ -265,14 +270,19 @@ class Simulator:
         if job["error"] is not None or (job["outcome"] and job["outcome"][0] == "FAILED"):
             message = job["outcome"][1] if job["outcome"] else job["error"].message
             return {version: "1.0", "JobStatus": "FAILED", "StatusMessage": message}
-        pages = paginate(job["result"], min(p.get("MaxResults") or 1000, 1000))     # at most 1,000 blocks a page
-        index = 0
-        if p.get("NextToken"):
-            tokens = [page.get("NextToken") for page in pages]
-            if p["NextToken"] not in tokens:
+        size = min(p.get("MaxResults") or 1000, 1000)     # at most 1,000 blocks a page
+        start = 0
+        if p.get("NextToken") is not None:      # a token holds the position, so MaxResults may change between pages
+            start = job.setdefault("tokens", {}).get(p["NextToken"], -1)
+            if start < 0:
                 raise TextractError(*BAD_TOKEN)
-            index = tokens.index(p["NextToken"]) + 1
-        page = {k: v for k, v in pages[index].items() if k != "ResponseMetadata"}
+        blocks = job["result"]["Blocks"]
+        page = {k: v for k, v in paginate({**job["result"], "Blocks": blocks[start:start + size]}, size)[0].items()
+                if k not in ("ResponseMetadata", "NextToken")}
+        if start + size < len(blocks):
+            token = hashlib.sha256(f"{job.get('id', '')}:{start + size}".encode()).hexdigest()
+            job.setdefault("tokens", {})[token] = start + size
+            page["NextToken"] = token
         if job["outcome"] and job["outcome"][0] == "PARTIAL_SUCCESS":
             page.update(JobStatus="PARTIAL_SUCCESS", StatusMessage=job["outcome"][1])
             if job["outcome"][2]:
@@ -286,10 +296,12 @@ class Simulator:
             job["notified"] = True
             failed = job["error"] is not None or (job["outcome"] and job["outcome"][0] == "FAILED")
             status = "FAILED" if failed else (job["outcome"][0] if job["outcome"] else "SUCCEEDED")
+            import datetime
             self.notifications.append({
                 "TopicArn": job["channel"].get("SNSTopicArn"), "RoleArn": job["channel"].get("RoleArn"),
                 "Message": {"JobId": job_id, "Status": status, "API": "StartDocumentAnalysis" if job["kind"] == "analysis"
                             else "StartDocumentTextDetection", "JobTag": job["tag"],
+                            "Timestamp": int(datetime.datetime.now(datetime.timezone.utc).timestamp() * 1000),
                             "DocumentLocation": {"S3ObjectName": (job["location"] or {}).get("Name"),
                                                  "S3Bucket": (job["location"] or {}).get("Bucket")}}})
 
@@ -311,7 +323,17 @@ class NotSimulated(NotImplementedError):
 
 
 def _pdf_pages(data: bytes) -> int:
-    """The page count of a PDF, from its page objects (no parsing library needed)."""
+    """The page count of a PDF: pdfplumber when installed (compressed object streams too), else the page tree."""
+    try:
+        import io
+
+        import pdfplumber
+        with pdfplumber.open(io.BytesIO(data)) as pdf:
+            return len(pdf.pages)
+    except ImportError:
+        pass
+    except Exception:  # noqa: BLE001  (unreadable: let the format reader decide)
+        return 1
     import re
     counts = [int(n) for n in re.findall(rb"/Type\s*/Pages\b[^>]*?/Count\s+(\d+)", data)]
     return max(counts) if counts else len(re.findall(rb"/Type\s*/Page\b", data))
