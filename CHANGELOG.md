@@ -5,6 +5,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-07
+
+### Fixed
+- From a held-out file Gemini wrote for the boto3 hook, recorded on real Textract and scored once on 0.3.0 (18 of
+  29 cases agreed; now 25 of 29, `tests/test_holdout.py`): QUERIES without QueriesConfig, or QueriesConfig without
+  QUERIES, is `InvalidParameterException` "QueriesConfig must be used with QUERIES FeatureType." (it was refused as
+  not simulated, or accepted); an empty `Document` has its own message; an S3 location without a name is "Document
+  Location parameter must contain valid bucket/name values"; a JobTag or ClientRequestToken outside its pattern is
+  refused; a reused token with other parameters says "Request has invalid Client token". The four cases that still
+  differ are by design (`.docx` is read unless `strict=True`; SIGNATURES and QUERIES are not simulated).
+
 ## [0.3.0] - 2026-12-07
 
 ### Added

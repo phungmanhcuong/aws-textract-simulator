@@ -1,0 +1,200 @@
+{
+ "analyze_sync_multipage_pdf_bytes": {
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format"
+ },
+ "detect_sync_docx_bytes": {
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format"
+ },
+ "detect_sync_garbage_bytes": {
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format"
+ },
+ "detect_sync_missing_s3_object": {
+  "ok": false,
+  "code": "InvalidS3ObjectException",
+  "message": "Unable to get object metadata from S3. Check object key, region and/or access permissions."
+ },
+ "start_analysis_missing_s3_object": {
+  "ok": false,
+  "code": "InvalidS3ObjectException",
+  "message": "Unable to get object metadata from S3. Check object key, region and/or access permissions."
+ },
+ "detect_empty_document": {
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Requested document should either contain bytes or s3 object."
+ },
+ "detect_both_bytes_and_s3": {
+  "ok": false,
+  "code": "ProvisionedThroughputExceededException",
+  "message": "Provisioned rate exceeded"
+ },
+ "analyze_empty_feature_types": {
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters"
+ },
+ "analyze_invalid_feature_type": {
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters"
+ },
+ "start_detect_s3_missing_name": {
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Document Location parameter must contain valid bucket/name values"
+ },
+ "start_analysis_queries_missing_config": {
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "QueriesConfig must be used with QUERIES FeatureType."
+ },
+ "start_analysis_queries_config_without_feature": {
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "QueriesConfig must be used with QUERIES FeatureType."
+ },
+ "start_analysis_invalid_job_tag": {
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters"
+ },
+ "start_detect_invalid_client_token": {
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters"
+ },
+ "start_detect_basic": {
+  "ok": true,
+  "keys": [
+   "JobId"
+  ],
+  "JobStatus": null,
+  "next": false
+ },
+ "get_detect_before_finish": {
+  "ok": true,
+  "keys": [
+   "DetectDocumentTextModelVersion",
+   "JobStatus"
+  ],
+  "JobStatus": "IN_PROGRESS",
+  "next": false
+ },
+ "start_analysis_tables": {
+  "ok": true,
+  "keys": [
+   "JobId"
+  ],
+  "JobStatus": null,
+  "next": false
+ },
+ "start_analysis_idempotent_same": {
+  "ok": true,
+  "keys": [
+   "JobId"
+  ],
+  "JobStatus": null,
+  "next": false
+ },
+ "start_analysis_idempotent_diff_features": {
+  "ok": false,
+  "code": "IdempotentParameterMismatchException",
+  "message": "Request has invalid Client token"
+ },
+ "start_analysis_all_features": {
+  "ok": true,
+  "keys": [
+   "JobId"
+  ],
+  "JobStatus": null,
+  "next": false
+ },
+ "get_detect_after_finish_page1": {
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus",
+   "NextToken"
+  ],
+  "JobStatus": "SUCCEEDED",
+  "next": true
+ },
+ "get_detect_after_finish_page2": {
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "JobStatus": "SUCCEEDED",
+  "next": false
+ },
+ "get_analysis_tables_page1": {
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata",
+   "JobStatus",
+   "NextToken"
+  ],
+  "JobStatus": "SUCCEEDED",
+  "next": true
+ },
+ "get_analysis_all_features": {
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "JobStatus": "SUCCEEDED",
+  "next": false
+ },
+ "get_analysis_max_results_over_1000": {
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "JobStatus": "SUCCEEDED",
+  "next": false
+ },
+ "get_analysis_max_results_zero": {
+  "ok": false,
+  "code": "ParamValidationError",
+  "message": "Parameter validation failed:\nInvalid value for parameter MaxResults, value: 0, valid min value: 1"
+ },
+ "get_analysis_token_from_other_job": {
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Invalid Pagination Token In Request"
+ },
+ "get_analysis_made_up_token": {
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Invalid Pagination Token In Request"
+ },
+ "get_analysis_nonexistent_job_id": {
+  "ok": false,
+  "code": "InvalidJobIdException",
+  "message": "Request has invalid Job Id"
+ },
+ "get_analysis_with_detect_job_id": {
+  "ok": false,
+  "code": "InvalidJobIdException",
+  "message": "Request has invalid Job Id"
+ }
+}

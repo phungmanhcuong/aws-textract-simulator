@@ -1,0 +1,385 @@
+[
+ {
+  "name": "analyze_sync_multipage_pdf_bytes",
+  "op": "analyze_document",
+  "params": {
+   "Document": {
+    "Bytes": "${pdf}"
+   },
+   "FeatureTypes": [
+    "TABLES"
+   ]
+  },
+  "expect": "UnsupportedDocumentException ('Request has unsupported document format'); sync Textract rejects multi-page PDFs while PDF-parsing emulators often process them."
+ },
+ {
+  "name": "detect_sync_docx_bytes",
+  "op": "detect_document_text",
+  "params": {
+   "Document": {
+    "Bytes": "${docx}"
+   }
+  },
+  "expect": "UnsupportedDocumentException; DOCX is a ZIP container and emulators often parse it or wrongly raise BadDocumentException."
+ },
+ {
+  "name": "detect_sync_garbage_bytes",
+  "op": "detect_document_text",
+  "params": {
+   "Document": {
+    "Bytes": "${garbage}"
+   }
+  },
+  "expect": "UnsupportedDocumentException; arbitrary non-document bytes trip emulators that confuse UnsupportedDocumentException with BadDocumentException or crash on decode."
+ },
+ {
+  "name": "detect_sync_missing_s3_object",
+  "op": "detect_document_text",
+  "params": {
+   "Document": {
+    "S3Object": {
+     "Bucket": "${bucket}",
+     "Name": "${missing_key}"
+    }
+   }
+  },
+  "expect": "InvalidS3ObjectException ('Unable to get object metadata from S3...'); emulators often let raw S3 NoSuchKey errors leak through."
+ },
+ {
+  "name": "start_analysis_missing_s3_object",
+  "op": "start_document_analysis",
+  "params": {
+   "DocumentLocation": {
+    "S3Object": {
+     "Bucket": "${bucket}",
+     "Name": "${missing_key}"
+    }
+   },
+   "FeatureTypes": [
+    "TABLES"
+   ]
+  },
+  "expect": "InvalidS3ObjectException synchronously on start; emulators often return a JobId and defer S3 failure to get_document_analysis with JobStatus FAILED."
+ },
+ {
+  "name": "detect_empty_document",
+  "op": "detect_document_text",
+  "params": {
+   "Document": {}
+  },
+  "expect": "InvalidParameterException; both Bytes and S3Object are optional in botocore, so naive emulators crash with KeyError or return ValidationException."
+ },
+ {
+  "name": "detect_both_bytes_and_s3",
+  "op": "detect_document_text",
+  "params": {
+   "Document": {
+    "Bytes": "${garbage}",
+    "S3Object": {
+     "Bucket": "${bucket}",
+     "Name": "${missing_key}"
+    }
+   }
+  },
+  "expect": "InvalidParameterException for supplying both Bytes and S3Object; emulators checking Bytes first silently ignore S3Object and raise UnsupportedDocumentException."
+ },
+ {
+  "name": "analyze_empty_feature_types",
+  "op": "analyze_document",
+  "params": {
+   "Document": {
+    "Bytes": "${pdf}"
+   },
+   "FeatureTypes": []
+  },
+  "expect": "InvalidParameterException before reading the document; emulators often allow empty FeatureTypes or validate the PDF first and return UnsupportedDocumentException."
+ },
+ {
+  "name": "analyze_invalid_feature_type",
+  "op": "analyze_document",
+  "params": {
+   "Document": {
+    "Bytes": "${pdf}"
+   },
+   "FeatureTypes": [
+    "UNKNOWN_FEATURE"
+   ]
+  },
+  "expect": "InvalidParameterException or ValidationException; botocore skips enum validation, and emulators often ignore unknown features or return the wrong error code."
+ },
+ {
+  "name": "start_detect_s3_missing_name",
+  "op": "start_document_text_detection",
+  "params": {
+   "DocumentLocation": {
+    "S3Object": {
+     "Bucket": "${bucket}"
+    }
+   }
+  },
+  "expect": "InvalidParameterException; Name is optional in botocore's S3Object shape, so emulators often hit KeyError or raise InvalidS3ObjectException."
+ },
+ {
+  "name": "start_analysis_queries_missing_config",
+  "op": "start_document_analysis",
+  "params": {
+   "DocumentLocation": {
+    "S3Object": {
+     "Bucket": "${bucket}",
+     "Name": "${pdf_key}"
+    }
+   },
+   "FeatureTypes": [
+    "QUERIES"
+   ]
+  },
+  "expect": "InvalidParameterException ('QueriesConfig must be used with QUERIES FeatureType.'); emulators frequently omit cross-field validation for QUERIES."
+ },
+ {
+  "name": "start_analysis_queries_config_without_feature",
+  "op": "start_document_analysis",
+  "params": {
+   "DocumentLocation": {
+    "S3Object": {
+     "Bucket": "${bucket}",
+     "Name": "${pdf_key}"
+    }
+   },
+   "FeatureTypes": [
+    "TABLES"
+   ],
+   "QueriesConfig": {
+    "Queries": [
+     {
+      "Text": "What is the title?"
+     }
+    ]
+   }
+  },
+  "expect": "InvalidParameterException; emulators that check QUERIES without QueriesConfig often diverge from real Textract on the reverse mismatch."
+ },
+ {
+  "name": "start_analysis_invalid_job_tag",
+  "op": "start_document_analysis",
+  "params": {
+   "DocumentLocation": {
+    "S3Object": {
+     "Bucket": "${bucket}",
+     "Name": "${pdf_key}"
+    }
+   },
+   "FeatureTypes": [
+    "TABLES"
+   ],
+   "JobTag": "bad tag with spaces!"
+  },
+  "expect": "InvalidParameterException; JobTag must match [a-zA-Z0-9_.\\-:]+ (1-64 chars), which emulators rarely validate."
+ },
+ {
+  "name": "start_detect_invalid_client_token",
+  "op": "start_document_text_detection",
+  "params": {
+   "DocumentLocation": {
+    "S3Object": {
+     "Bucket": "${bucket}",
+     "Name": "${pdf_key}"
+    }
+   },
+   "ClientRequestToken": "bad.token:1"
+  },
+  "expect": "InvalidParameterException; dots and colons are valid in JobTag but forbidden by ClientRequestToken's ^[a-zA-Z0-9-_]+$ pattern."
+ },
+ {
+  "name": "start_detect_basic",
+  "op": "start_document_text_detection",
+  "params": {
+   "DocumentLocation": {
+    "S3Object": {
+     "Bucket": "${bucket}",
+     "Name": "${pdf_key}"
+    }
+   },
+   "JobTag": "valid_tag-1.0:pdf"
+  },
+  "expect": "Succeeds with only top-level key JobId while accepting dot and colon in JobTag; emulators may over-restrict JobTag or return extra keys."
+ },
+ {
+  "name": "get_detect_before_finish",
+  "op": "get_document_text_detection",
+  "params": {
+   "JobId": "${job:start_detect_basic}"
+  },
+  "expect": "JobStatus IN_PROGRESS with only JobStatus (no Blocks, DocumentMetadata, DetectDocumentTextModelVersion, or NextToken); synchronous emulators immediately return SUCCEEDED."
+ },
+ {
+  "name": "start_analysis_tables",
+  "op": "start_document_analysis",
+  "params": {
+   "DocumentLocation": {
+    "S3Object": {
+     "Bucket": "${bucket}",
+     "Name": "${pdf_key}"
+    }
+   },
+   "FeatureTypes": [
+    "TABLES"
+   ],
+   "ClientRequestToken": "sim5-tx-r3-analysis-tok-1"
+  },
+  "expect": "Succeeds with only top-level key JobId; verifies start_document_analysis response keys and seeds a ClientRequestToken."
+ },
+ {
+  "name": "start_analysis_idempotent_same",
+  "op": "start_document_analysis",
+  "params": {
+   "DocumentLocation": {
+    "S3Object": {
+     "Bucket": "${bucket}",
+     "Name": "${pdf_key}"
+    }
+   },
+   "FeatureTypes": [
+    "TABLES"
+   ],
+   "ClientRequestToken": "sim5-tx-r3-analysis-tok-1"
+  },
+  "expect": "Succeeds with only JobId (reusing the earlier job); emulators without idempotency tracking start a new job or raise a conflict error."
+ },
+ {
+  "name": "start_analysis_idempotent_diff_features",
+  "op": "start_document_analysis",
+  "params": {
+   "DocumentLocation": {
+    "S3Object": {
+     "Bucket": "${bucket}",
+     "Name": "${pdf_key}"
+    }
+   },
+   "FeatureTypes": [
+    "FORMS"
+   ],
+   "ClientRequestToken": "sim5-tx-r3-analysis-tok-1"
+  },
+  "expect": "IdempotentParameterMismatchException; emulators often ignore FeatureTypes when checking ClientRequestToken reuse or raise InvalidParameterException."
+ },
+ {
+  "name": "start_analysis_all_features",
+  "op": "start_document_analysis",
+  "params": {
+   "DocumentLocation": {
+    "S3Object": {
+     "Bucket": "${bucket}",
+     "Name": "${pdf_key}"
+    }
+   },
+   "FeatureTypes": [
+    "FORMS",
+    "LAYOUT",
+    "SIGNATURES",
+    "QUERIES"
+   ],
+   "QueriesConfig": {
+    "Queries": [
+     {
+      "Text": "What is the title?",
+      "Alias": "doc_title",
+      "Pages": [
+       "1-2"
+      ]
+     }
+    ]
+   }
+  },
+  "expect": "Succeeds with only JobId; emulators often reject LAYOUT/SIGNATURES or mishandle QueriesConfig Pages interval syntax '1-2'."
+ },
+ {
+  "name": "get_detect_after_finish_page1",
+  "op": "get_document_text_detection",
+  "params": {
+   "JobId": "${job:start_detect_basic}",
+   "MaxResults": 5
+  },
+  "wait": true,
+  "expect": "JobStatus SUCCEEDED with NextToken and keys Blocks, DetectDocumentTextModelVersion, DocumentMetadata, JobStatus, NextToken; emulators often omit the model-version key or ignore MaxResults."
+ },
+ {
+  "name": "get_detect_after_finish_page2",
+  "op": "get_document_text_detection",
+  "params": {
+   "JobId": "${job:start_detect_basic}",
+   "NextToken": "${next:get_detect_after_finish_page1}"
+  },
+  "expect": "JobStatus SUCCEEDED with DocumentMetadata and DetectDocumentTextModelVersion still present and no NextToken (default 1000 fits remaining blocks); emulators often drop DocumentMetadata on page 2."
+ },
+ {
+  "name": "get_analysis_tables_page1",
+  "op": "get_document_analysis",
+  "params": {
+   "JobId": "${job:start_analysis_tables}",
+   "MaxResults": 5
+  },
+  "wait": true,
+  "expect": "JobStatus SUCCEEDED with NextToken and AnalyzeDocumentModelVersion (not DetectDocumentTextModelVersion); shared response builders in emulators often emit the wrong model-version key."
+ },
+ {
+  "name": "get_analysis_all_features",
+  "op": "get_document_analysis",
+  "params": {
+   "JobId": "${job:start_analysis_all_features}"
+  },
+  "wait": true,
+  "expect": "JobStatus SUCCEEDED with AnalyzeDocumentModelVersion, Blocks, DocumentMetadata, JobStatus (no NextToken, no Warnings); emulators often emit empty Warnings: [] or omit AnalyzeDocumentModelVersion."
+ },
+ {
+  "name": "get_analysis_max_results_over_1000",
+  "op": "get_document_analysis",
+  "params": {
+   "JobId": "${job:start_analysis_tables}",
+   "MaxResults": 1001
+  },
+  "expect": "Succeeds with JobStatus SUCCEEDED and no NextToken because Textract clamps MaxResults above 1000 to 1000; emulators frequently reject values over 1000 with InvalidParameterException."
+ },
+ {
+  "name": "get_analysis_max_results_zero",
+  "op": "get_document_analysis",
+  "params": {
+   "JobId": "${job:start_analysis_tables}",
+   "MaxResults": 0
+  },
+  "expect": "InvalidParameterException or ValidationException; MaxResults minimum is 1, while emulators slicing blocks[:0] or treating 0 as falsy return an empty list or default to 1000."
+ },
+ {
+  "name": "get_analysis_token_from_other_job",
+  "op": "get_document_analysis",
+  "params": {
+   "JobId": "${job:start_analysis_all_features}",
+   "NextToken": "${next:get_analysis_tables_page1}"
+  },
+  "expect": "InvalidParameterException; pagination tokens are bound to a single JobId, whereas emulators encoding plain integer offsets accept another job's NextToken."
+ },
+ {
+  "name": "get_analysis_made_up_token",
+  "op": "get_document_analysis",
+  "params": {
+   "JobId": "${job:start_analysis_tables}",
+   "NextToken": "made-up-pagination-token-xyz"
+  },
+  "expect": "InvalidParameterException; emulators that swallow decode errors or fall back to offset 0 return page 1 instead of rejecting fabricated tokens."
+ },
+ {
+  "name": "get_analysis_nonexistent_job_id",
+  "op": "get_document_analysis",
+  "params": {
+   "JobId": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "expect": "InvalidJobIdException ('Request has invalid Job Id'); emulators often raise ResourceNotFoundException or a mismatched message."
+ },
+ {
+  "name": "get_analysis_with_detect_job_id",
+  "op": "get_document_analysis",
+  "params": {
+   "JobId": "${job:start_detect_basic}"
+  },
+  "expect": "InvalidJobIdException because the job was started by StartDocumentTextDetection; emulators storing all jobs in one map without checking job kind return the detection result."
+ }
+]

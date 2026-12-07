@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import threading
 import uuid
 import weakref
@@ -178,6 +179,8 @@ class Simulator:
         feats = p.get("FeatureTypes")
         if required and (not feats or any(f not in FEATURES for f in feats)):
             raise TextractError(*INVALID)
+        if ("QUERIES" in (feats or ())) != bool(p.get("QueriesConfig")):    # checked before anything else (recorded)
+            raise TextractError("InvalidParameterException", "QueriesConfig must be used with QUERIES FeatureType.")
         unsupported = [f for f in feats or () if f in ("QUERIES", "SIGNATURES")]
         if unsupported:
             raise NotSimulated(f"FeatureTypes {unsupported} are not simulated (see docs/limits.md)")
@@ -207,7 +210,10 @@ class Simulator:
         for unsupported in ("AdaptersConfig", "HumanLoopConfig"):
             if p.get(unsupported):
                 raise NotSimulated(f"{unsupported} is not simulated")
-        data, name = self._bytes(p.get("Document") or {})
+        document = p.get("Document") or {}
+        if document.get("Bytes") is None and not document.get("S3Object"):
+            raise TextractError("InvalidParameterException", "Requested document should either contain bytes or s3 object.")
+        data, name = self._bytes(document)
         if data[:5] == b"%PDF-" and _pdf_pages(data) > 1:
             raise TextractError(*UNSUPPORTED)   # checked first: a scanned second page must not decide the answer
         out = self._simulate(data, name, feats, "sync")
@@ -228,14 +234,20 @@ class Simulator:
             if p.get(unsupported):
                 raise NotSimulated(f"{unsupported} is not simulated")
         token = p.get("ClientRequestToken")
+        tag = p.get("JobTag")
+        if (token is not None and not re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", token)) or \
+                (tag is not None and not re.fullmatch(r"[a-zA-Z0-9_.\-:]{1,64}", tag)):
+            raise TextractError(*INVALID)      # the documented patterns of ClientRequestToken and JobTag (recorded)
+        place = (p.get("DocumentLocation") or {}).get("S3Object")
+        if place is not None and not (place.get("Bucket") and place.get("Name")):
+            raise TextractError("InvalidParameterException", "Document Location parameter must contain valid bucket/name values")
         shape = json.dumps({k: (sorted(v) if k == "FeatureTypes" else v) for k, v in p.items() if k != "ClientRequestToken"},
                            sort_keys=True, default=str)
         if token and (kind, token) in self._tokens:
             job_id, earlier = self._tokens[(kind, token)]
             if earlier == shape:                 # the same request again: the same job (recorded)
                 return {"JobId": job_id}
-            raise TextractError("IdempotentParameterMismatchException", "The ClientRequestToken you provided is "
-                                "already in use with different parameters.")
+            raise TextractError("IdempotentParameterMismatchException", "Request has invalid Client token")
         data, name = self._bytes(p.get("DocumentLocation") or {})
         if self.strict and data[:5] != b"%PDF-":
             raise TextractError(*UNSUPPORTED)   # a format Textract does not read is refused at the start
