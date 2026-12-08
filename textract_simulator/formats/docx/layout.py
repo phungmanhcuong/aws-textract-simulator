@@ -294,7 +294,7 @@ class _TMeas:
     def height(self):
         return sum(self.row_h)
 _PAGE_NO = re.compile(r"(?i)^\W*(page\s*)?([0-9]+|[ivxlcdm]+)(\s*(of|/)\s*[0-9]+)?\W*$")
-_PARTY = re.compile(r"\b(inc|corp|corporation|llc|l\.l\.c|ltd|limited|plc|gmbh|co|company|lp|llp)\b\.?|\([^)]+\)\s*$", re.I)
+_PARTY = re.compile(r"(?:\b(inc|corp|corporation|llc|l\.l\.c|ltd|limited|plc|gmbh|co|company|lp|llp)\b\.?)|(?:\([^)]+\)\s*$)", re.I)
 
 
 class _Layout:
