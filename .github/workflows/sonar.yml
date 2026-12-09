@@ -16,8 +16,11 @@ jobs:
     uses: phungmanhcuong/sonar-ci/.github/workflows/sonar.yml@4573201ca6bf40fa65acd11a5f582162be02503f # v1.2.0
     with:
       language: python
-      setup-command: "pip install -e '.[test]' pytest-cov"
-      test-command: "pytest -q --cov=. --cov-report=xml:coverage.xml"
+      # [pdf]: without pdfplumber the PDF tests are skipped and formats/pdf counts as uncovered
+      setup-command: "pip install -e '.[test,pdf]' coverage"
+      # coverage starts before pytest loads this package as a plugin (pytest --cov starts after it, and misses every
+      # line that runs at import); the report is written even when a test fails. Files measured: pyproject.toml
+      test-command: "coverage run -m pytest -q || failed=$?; coverage xml -o coverage.xml; exit ${failed:-0}"
       python-version: "3.13"
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

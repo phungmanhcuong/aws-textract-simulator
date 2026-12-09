@@ -39,6 +39,14 @@ include = ["textract_simulator*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
+# the files SonarQube analyses (sonar-project.properties); scripts in tools/ that no test imports count as uncovered
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", "benchmarks/*", "examples/*", "docs/*", ".venv/*", "build/*"]
+
+[tool.coverage.report]
+include_namespace_packages = true
+
 [tool.ruff]
 line-length = 120
 target-version = "py310"
