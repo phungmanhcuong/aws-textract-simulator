@@ -146,7 +146,7 @@ def test_fit_confidence_reads_the_real_responses_of_the_repository():
 
 def test_fit_confidence_check_compares_two_halves(monkeypatch, capsys):
     _, code, lines = run(monkeypatch, capsys, "fit_confidence", "--check")
-    assert code == 0 and "two halves of" in lines[0]
+    assert code is None and "two halves of" in lines[0]
     rows = {ln.split()[0]: [float(v) for v in re.findall(r"\d+\.\d\d", ln)] for ln in lines[1:]}
     assert {"WORD", "LINE", "CELL", "TABLE"} <= set(rows)
     p10a, p10b, p50a, p50b, p90a, p90b = rows["WORD"]
@@ -165,7 +165,7 @@ def test_fit_confidence_writes_the_model_file(monkeypatch, capsys, tmp_path):
     (real / "letter.p2.json").write_text(json.dumps({"Blocks": blocks[15:]}))
     monkeypatch.setattr(tool, "ROOT", tmp_path)
     _, code, lines = run(monkeypatch, capsys, "fit_confidence")
-    assert code == 0 and lines == ["wrote confidence_data.py: 1 block types from 1 documents"]
+    assert code is None and lines == ["wrote confidence_data.py: 1 block types from 1 documents"]
     spec = importlib.util.spec_from_file_location("written", tmp_path / "textract_simulator/core/confidence_data.py")
     written = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(written)

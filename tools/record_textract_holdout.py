@@ -57,14 +57,15 @@ def run(target: str, cases: list) -> dict:
     ctx = {"pdf": PDF, "docx": DOCX, "garbage": b"not a document at all", "bucket": bucket, "pdf_key": "mixed.pdf",
            "missing_key": "missing.pdf"}
     s3 = boto3.client("s3", region_name=REGION)
+    account = None      # the bucket's owner: later calls fail if a bucket of this name belongs to someone else
     if target == "real":
+        account = boto3.client("sts", region_name=REGION).get_caller_identity()["Account"]
         s3.create_bucket(Bucket=bucket, CreateBucketConfiguration={"LocationConstraint": REGION})
-        s3.put_object(Bucket=bucket, Key="mixed.pdf", Body=PDF)
+        s3.put_object(Bucket=bucket, Key="mixed.pdf", Body=PDF, ExpectedBucketOwner=account)
     else:
         sys.path.insert(0, str(REPO))
         from textract_simulator import Simulator
-        sim = Simulator(s3=FakeS3()).start()
-        tx = boto3.client("textract", region_name="us-east-1", aws_access_key_id="t", aws_secret_access_key="t")
+        sim = Simulator(s3=FakeS3()).start()    # answers every Textract client, also the one made above
     try:
         for case in cases:
             if case.get("op") not in OPS:
@@ -95,9 +96,9 @@ def run(target: str, cases: list) -> dict:
             print(target, case["name"], json.dumps(out[case["name"]])[:160], flush=True)
     finally:
         if target == "real":
-            for obj in s3.list_objects_v2(Bucket=bucket).get("Contents", []):
-                s3.delete_object(Bucket=bucket, Key=obj["Key"])
-            s3.delete_bucket(Bucket=bucket)
+            for obj in s3.list_objects_v2(Bucket=bucket, ExpectedBucketOwner=account).get("Contents", []):
+                s3.delete_object(Bucket=bucket, Key=obj["Key"], ExpectedBucketOwner=account)
+            s3.delete_bucket(Bucket=bucket, ExpectedBucketOwner=account)
         elif sim is not None:
             sim.stop()
     return out

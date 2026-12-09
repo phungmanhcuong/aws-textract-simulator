@@ -5,6 +5,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- The CSS, `font`, `@page size`, dot-leader, length and summary-row parsers no longer backtrack: a style sheet or
+  cell with a very long run of blanks, digits or dots is read in linear time (20,000 characters took 0.4 to 5.5 s
+  per pattern). Results are unchanged. `formats.pdf.layout.LEADER` (a compiled pattern) is now `LEADER_CHARS`.
+- The `textract_client` fixture takes its dummy credentials from the environment `textract_simulator` sets.
+- `tools/record_textract_api.py` and `tools/record_textract_holdout.py` pass `ExpectedBucketOwner` (the caller's
+  account, from STS) on every S3 call that accepts it.
+
 ## [0.3.1] - 2026-12-07
 
 ### Fixed

@@ -13,6 +13,8 @@ import botocore
 REGION = "ap-southeast-1"
 tx = boto3.client("textract", region_name=REGION)
 s3 = boto3.client("s3", region_name=REGION)
+# the bucket's owner: the calls below fail if a bucket of this name belongs to someone else
+account = boto3.client("sts", region_name=REGION).get_caller_identity()["Account"]
 root = pathlib.Path(sys.argv[1])
 out = {}
 pdf = (root / "tests/fixtures/pdf/mixed.pdf").read_bytes()
@@ -33,7 +35,7 @@ def run(name, fn):
         out[name] = {"ok": False, "code": "ParamValidationError", "message": str(e)[:200]}
 try:
     s3.create_bucket(Bucket=bucket, CreateBucketConfiguration={"LocationConstraint": REGION})
-    s3.put_object(Bucket=bucket, Key="mixed.pdf", Body=pdf)
+    s3.put_object(Bucket=bucket, Key="mixed.pdf", Body=pdf, ExpectedBucketOwner=account)
     run("analyze_docx_bytes", lambda: tx.analyze_document(Document={"Bytes": docx}, FeatureTypes=["TABLES"]))
     run("analyze_garbage_bytes", lambda: tx.analyze_document(Document={"Bytes": b"not a document at all"}, FeatureTypes=["TABLES"]))
     run("analyze_empty_features", lambda: tx.analyze_document(Document={"Bytes": pdf}, FeatureTypes=[]))
@@ -63,9 +65,9 @@ try:
     run("get_bad_next_token", lambda: tx.get_document_analysis(JobId=job["JobId"], NextToken="bogus"))
     run("get_analysis_with_text_api", lambda: tx.get_document_text_detection(JobId=job["JobId"]))
 finally:
-    for o in s3.list_objects_v2(Bucket=bucket).get("Contents", []):
-        s3.delete_object(Bucket=bucket, Key=o["Key"])
-    s3.delete_bucket(Bucket=bucket)
+    for o in s3.list_objects_v2(Bucket=bucket, ExpectedBucketOwner=account).get("Contents", []):
+        s3.delete_object(Bucket=bucket, Key=o["Key"], ExpectedBucketOwner=account)
+    s3.delete_bucket(Bucket=bucket, ExpectedBucketOwner=account)
 p = pathlib.Path(__file__).resolve().parent.parent / "tests/fixtures/api/real_textract_api.json"
 p.write_text(json.dumps(out, indent=1, default=str))
 print("cases", len(out), "->", p)

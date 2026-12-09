@@ -29,7 +29,7 @@ BLANK = re.compile(r"_{3,}")       # a fill-in blank ("____" in a sign-off table
 LABEL = re.compile(r"^\s*([^:\n]{1,40}?)\s*:")
 PARTY = re.compile(r"\b(inc|corp|corporation|llc|l\.l\.c|ltd|limited|plc|gmbh|co|company|lp|llp)\b\.?"
                    r"|\([^)]+\)\s*$", re.I)
-LEADER = re.compile(r"[.\u00b7\u2026]{4,}$")   # a dot leader, alone or glued to the word before it
+LEADER_CHARS = ".\u00b7\u2026"    # a dot leader is four or more of these, alone or glued to the word before it
 CONTACT = re.compile(r"\S@\S|\b(tel|phone|fax|e-?mail|www)\b|\b(?-i:[A-Z]{2})\s+\d{5}(-\d{4})?\b"
                      r"|\(?\+?\d{1,3}\)?[\s.-]?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}"
                      r"|\b\d{1,6}\s+\w.*\b(street|st|avenue|ave|boulevard|blvd|road|rd|parkway|pkwy|drive|dr|lane|way|"
@@ -132,6 +132,13 @@ def _rows(words: list) -> list:
     return [sorted(r, key=lambda w: w.x0) for r in sorted(rows, key=lambda r: min(w.base for w in r))]
 
 
+def _leader_start(text: str) -> Optional[int]:
+    """Where the dot leader that ends `text` starts (a line break may follow it), or None."""
+    end = len(text.removesuffix("\n"))
+    start = len(text[:end].rstrip(LEADER_CHARS))
+    return start if end - start >= 4 else None
+
+
 def _segments(row: list) -> list:
     """A visual row cut into LINEs: a gap wider than 1.8 font sizes or a lone "|" starts a new LINE; bullets and
     "____" runs are not WORDs (marks of the LINE they lead or follow)."""
@@ -145,12 +152,12 @@ def _segments(row: list) -> list:
             pending_bullet = (w.x0, w.top, w.x1, w.bottom)
             last_end = None
             continue
-        lead = LEADER.search(w.text)
-        if lead:
+        lead = _leader_start(w.text)
+        if lead is not None:
             lead_end = w.x1
             # dot leaders ("Widget A ........ $12.00") are not WORDs in real output; they separate LINEs
-            if lead.start() > 0:
-                head = w.text[:lead.start()]
+            if lead > 0:
+                head = w.text[:lead]
                 frac = len(head) / len(w.text)
                 w = PdfWord(head, w.x0, w.x0 + (w.x1 - w.x0) * frac, w.top, w.bottom, w.base, w.size, w.font, w.bold,
                             w.italic)

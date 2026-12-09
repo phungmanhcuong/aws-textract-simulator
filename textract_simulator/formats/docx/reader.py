@@ -52,7 +52,7 @@ def _tw(value, default: float = 0.0) -> float:
     """An OOXML length (twips, or a number with a unit) in points."""
     if value is None:
         return default
-    m = re.fullmatch(r"\s*(-?[\d.]+)\s*([a-z]*)\s*", str(value))
+    m = re.fullmatch(r"(-?[\d.]+)\s*([a-z]*)", str(value).strip())
     if not m:
         return default
     num, unit = float(m.group(1)), m.group(2)
@@ -483,7 +483,7 @@ def _css(style: str) -> dict:
 
 
 def _css_len(v) -> float:
-    m = re.fullmatch(r"\s*(-?[\d.]+)\s*([a-z%]*)\s*", v or "")
+    m = re.fullmatch(r"(-?[\d.]+)\s*([a-z%]*)", (v or "").strip())
     if not m:
         return 0.0
     n, unit = float(m.group(1)), m.group(2)

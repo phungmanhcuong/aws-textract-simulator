@@ -55,7 +55,7 @@ def main():
         for k in halves[0]:
             if k in halves[1]:
                 print(f"{k:24s} " + "  ".join(f"{halves[0][k][i]:6.2f}/{halves[1][k][i]:6.2f}" for i in mid))
-        return 0
+        return
     model = fit([docs[n] for n in names])
     lines = ['"""Confidence quantiles per block type, fitted by tools/fit_confidence.py on the real Textract responses in',
              f'this repository ({len(names)} documents). POINTS are percentiles; a value is drawn between them."""',
@@ -64,7 +64,6 @@ def main():
     lines += ["}", ""]
     (ROOT / "textract_simulator/core/confidence_data.py").write_text("\n".join(lines))
     print(f"wrote confidence_data.py: {len(model)} block types from {len(names)} documents")
-    return 0
 
 
 if __name__ == "__main__":
