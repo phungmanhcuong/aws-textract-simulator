@@ -42,7 +42,7 @@ testpaths = ["tests"]
 # the files SonarQube analyses (sonar-project.properties); scripts in tools/ that no test imports count as uncovered
 [tool.coverage.run]
 source = ["."]
-omit = ["tests/*", "benchmarks/*", "examples/*", "docs/*", ".venv/*", "build/*"]
+omit = ["tests/*", "benchmarks/*", "examples/*", "docs/*", ".venv/*", "*/site-packages/*", "build/*"]
 
 [tool.coverage.report]
 include_namespace_packages = true
