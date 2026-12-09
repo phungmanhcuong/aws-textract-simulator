@@ -345,6 +345,8 @@ def test_fixtures_replace_the_aws_environment(real_looking_aws_env, textract_sim
     assert [os.environ[n] for n in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_DEFAULT_REGION", "AWS_REGION")] \
         == ["testing", "testing", "us-east-1", "us-east-1"]
     assert textract_client.meta.region_name == "us-east-1"
+    signs_with = textract_client._request_signer._credentials       # the dummy values, not a profile or a session token
+    assert (signs_with.access_key, signs_with.secret_key, signs_with.token) == ("testing", "testing", None)
 
     out = textract_client.analyze_document(Document={"Bytes": INVOICE.read_bytes()}, FeatureTypes=["TABLES"])
     assert view(out).tables == view(analyze_document(INVOICE, ["TABLES"], "sync")).tables

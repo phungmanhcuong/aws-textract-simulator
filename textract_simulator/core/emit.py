@@ -81,6 +81,11 @@ def _row_order(lines: list) -> list:
     return [l for _, _, row in rows for _, l in sorted(row, key=lambda b: b[0][0])]
 
 
+def _is_summary(text: str) -> bool:
+    """The first cell of a table's last row names a total."""
+    return bool(re.match(r"(?i)^\s*(sub\s*(?:-\s*)?total|grand total|total|sum)\b", text))
+
+
 def _cell_text(c: _CellOut) -> str:
     return " ".join(w.text for w in c.words)
 
@@ -139,8 +144,7 @@ def _table_blocks(to: _TableOut, page: _Page, ids: _Ids, conf: float, G: Callabl
     if to.first:
         info.has_header = bool(head_rows)
     last_row = sorted((rg for rg in regions if rg[1] == nrows - 1 and rg[0].words), key=lambda rg: rg[3])
-    summary = bool(to.last and nrows > 1 and last_row and re.match(
-        r"(?i)^\s*(sub\s*-?\s*total|grand total|total|sum)\b", _cell_text(last_row[0][0])))
+    summary = bool(to.last and nrows > 1 and last_row and _is_summary(_cell_text(last_row[0][0])))
     embedded: dict = {}
     for c, r0, r1, c0, c1 in regions:
         full = ncols > 1 and c0 == 0 and c1 == ncols and bool(c.words)

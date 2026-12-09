@@ -98,13 +98,56 @@ class _Dom(html.parser.HTMLParser):
 
 
 # ---------------------------------------------------------------------------------------------------------- CSS
+_BRACE = re.compile(r"[{}]")
+_MEDIA, _OPEN = re.compile("@media"), re.compile(r"\{")
+_AT_RULE, _OPEN_OR_END = re.compile(r"@[a-z-]"), re.compile(r"[{;]")
+_COMBINATORS = str.maketrans(">+~", "   ")              # a child or sibling is matched like a descendant
+_FONT_TAIL = re.compile(r"(px|pt|em|rem|%)(?:/[\w.%]+)?(\s+)")
+_PAGE_UNITS = ("in", "cm", "mm", "pt", "px")
+
+
 def _decls(text: str) -> dict:
     out = {}
     for part in text.split(";"):
         k, sep, v = part.partition(":")
         if sep and k.strip():
-            out[k.strip().lower()] = re.sub(r"\s*!important", "", v).strip()
+            *before, last = v.split("!important")
+            out[k.strip().lower()] = ("".join(piece.rstrip() for piece in before) + last).strip()
     return out
+
+
+def _block_end(css: str, brace: int) -> int:
+    """The index after the } that closes the block opened at `brace`, or -1. Blocks inside it may not hold blocks."""
+    pos = brace + 1
+    while True:
+        first = _BRACE.search(css, pos)
+        if first is None:
+            return -1
+        if first.group() == "}":
+            return first.end()
+        second = _BRACE.search(css, first.end())
+        if second is None or second.group() == "{":
+            return -1
+        pos = second.end()
+
+
+def _cut_at_rules(css: str, head: re.Pattern, stop: re.Pattern, unwrap: bool) -> str:
+    """`css` without its at-rules: `head`, then text with no `stop` character, then a block. With unwrap, only the
+    rules with "print" before the block are taken, and what their block holds stays."""
+    out, pos = [], 0
+    while (at := head.search(css, pos)) and (cut := stop.search(css, at.end())):
+        end = -1
+        if cut.group() == "{" and (not unwrap or "print" in css[at.end():cut.start()]):
+            end = _block_end(css, cut.start())
+        if end < 0:                         # no rule starts before this character: go on behind it
+            out.append(css[pos:cut.end()])
+            pos = cut.end()
+            continue
+        out.append(css[pos:at.start()])
+        if unwrap:
+            out.append(css[cut.end():end - 1])
+        pos = end
+    return "".join(out) + css[pos:]
 
 
 def _rules(css: str) -> tuple:
@@ -121,8 +164,8 @@ def _rules(css: str) -> tuple:
                 page[f"@{box.group(1)}"] = (box.group(2), content, _decls(box.group(3)))
         page.update(_decls(re.sub(r"@[a-z-]+\s*\{[^{}]*\}", "", body)))
     css = re.sub(at_page, "", css)
-    css = re.sub(r"@media[^{]*print[^{]*\{((?:[^{}]*\{[^{}]*\})*[^{}]*)\}", r"\1", css)
-    css = re.sub(r"@[a-z-]+[^{;]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}", "", css)
+    css = _cut_at_rules(css, _MEDIA, _OPEN, unwrap=True)
+    css = _cut_at_rules(css, _AT_RULE, _OPEN_OR_END, unwrap=False)
     rules = []
     for n, m in enumerate(re.finditer(r"([^{}]+)\{([^{}]*)\}", css)):
         decl = _decls(m.group(2))
@@ -130,7 +173,7 @@ def _rules(css: str) -> tuple:
             sel = sel.strip()
             if not sel or "::" in sel or re.search(r":(?!first-child|last-child)[a-z-]+", sel):
                 continue
-            parts = [p for p in re.split(r"\s*[>+~]\s*|\s+", sel) if p]
+            parts = sel.translate(_COMBINATORS).split()
             spec = (sel.count("#"), sel.count(".") + sel.count(":"), len(re.findall(r"(?:^|[\s>+~])[a-z]", sel)))
             rules.append((spec, n, parts, decl))
     rules.sort(key=lambda r: (r[0], r[1]))
@@ -179,6 +222,18 @@ def _px(value: str, em: float, base: float = 0.0) -> Optional[float]:
                 "mm": 96 / 25.4}[unit]
 
 
+def _font_shorthand(value: str) -> Optional[tuple]:
+    """(font-size, font-family) of a `font` value: the first length with blank space behind it and then a family
+    that runs to the end of the value on the same line."""
+    end = len(value.removesuffix("\n"))
+    line = value.rfind("\n", 0, end) + 1                # where the last line starts
+    for number in re.finditer(r"[\d.]+", value):
+        tail = _FONT_TAIL.match(value, number.end())
+        if tail and max(line, tail.start(2) + 1) <= min(tail.end(), end - 1):
+            return number.group() + tail.group(1), value[min(tail.end(), end - 1):end]
+    return None
+
+
 def _compute(el: _El, rules: list, parent: dict):
     """el.style: the declared properties plus the inherited ones, font-size resolved to pixels."""
     own: dict = {}
@@ -197,10 +252,10 @@ def _compute(el: _El, rules: list, parent: dict):
             own.update(decl)
     own.update(_decls(el.attrs.get("style") or ""))
     if "font" in own and "font-family" not in own:
-        m = re.search(r"([\d.]+(?:px|pt|em|rem|%))(?:/[\w.%]+)?\s+(.+)$", own["font"])
-        if m:
-            own.setdefault("font-size", m.group(1))
-            own["font-family"] = m.group(2)
+        font = _font_shorthand(own["font"])
+        if font:
+            own.setdefault("font-size", font[0])
+            own["font-family"] = font[1]
     style = {k: parent[k] for k in _INHERIT if k in parent}
     psize = parent.get("_size", 16.0)
     size = _px(own.get("font-size", ""), psize, psize)
@@ -262,7 +317,8 @@ class _Builder:
         size = (page.get("size") or "").lower()
         if "a4" in size:
             w, h = 595.3, 841.9
-        m = re.findall(r"([\d.]+(?:in|cm|mm|pt|px))", size)
+        m = [n.group() + size[n.end():n.end() + 2] for n in re.finditer(r"[\d.]+", size)
+             if size.startswith(_PAGE_UNITS, n.end())]
         if len(m) == 2:
             w, h = (_px(v, 16.0) * 0.75 for v in m)
         if "landscape" in size and w < h:

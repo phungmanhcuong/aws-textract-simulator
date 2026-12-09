@@ -28,4 +28,4 @@ def textract_simulator(monkeypatch):
 @pytest.fixture()
 def textract_client(textract_simulator):
     import boto3
-    return boto3.client("textract", region_name="us-east-1", aws_access_key_id="testing", aws_secret_access_key="testing")
+    return boto3.client("textract", region_name="us-east-1")    # credentials: the dummy values textract_simulator set
