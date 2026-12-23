@@ -5,7 +5,8 @@
 2. Every measure that a round's first run found "simulator better" (round<N>/first_measured.json), for the .docx
    simulator and for the PDF simulator, still is (whole 95% interval above 0), recomputed offline from the stored real
    Textract responses with the current code. The PDF simulator's claims need pdfplumber (the [pdf] extra).
-"""
+
+Written as stories (mockkit): Given / When / Then."""
 import copy
 import importlib.util
 import itertools
@@ -14,6 +15,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from mockkit.story import feature
 
 BENCH = Path(__file__).resolve().parent.parent / "benchmarks" / "docx_vs_pdf_textract"
 sys.path.insert(0, str(BENCH))
@@ -23,7 +25,7 @@ DOCS = [(rd.name, n) for rd in score.rounds() for n in score.round_docs(rd)]
 IDS = [f"{r}/{n}" for r, n in DOCS]
 CONTENT = [k for k, _, group, _ in score.MEASURES if group == "content"]
 HAVE_PDF = importlib.util.find_spec("pdfplumber") is not None
-pytestmark = pytest.mark.skipif(not DOCS, reason="no benchmark documents")
+pytestmark = [feature("The benchmark"), pytest.mark.skipif(not DOCS, reason="no benchmark documents")]
 
 
 def truth_response(truth: dict, layer: dict) -> dict:
@@ -83,12 +85,15 @@ def load(doc: tuple):
 
 
 @pytest.mark.parametrize("doc", DOCS, ids=IDS)
-def test_truth_scores_full_marks(doc):
+def test_truth_scores_full_marks(story, doc):
+    """The scorer gives 100% to a response that says what the document says."""
+    story.given(f"a response made from the ground truth of {doc[1]}")
     truth, layer = load(doc)
     m = score.measure(truth_response(truth, layer), layer, truth)
-    for k in CONTENT + ["page_count", "page_text_f1"]:
-        assert m[k] in (None, 1.0), (k, m[k])
-    assert m["position_pt"] == pytest.approx(0.0, abs=1e-9)
+    with story.then("every measure is 100% and no word is out of place"):
+        for k in CONTENT + ["page_count", "page_text_f1"]:
+            assert m[k] in (None, 1.0), (k, m[k])
+        assert m["position_pt"] == pytest.approx(0.0, abs=1e-9)
 
 
 def _plant(resp: dict, kind: str) -> dict:
@@ -125,28 +130,35 @@ PLANTS = {"word": ({"text_f1", "number_f1"}, "text_f1"),
 
 
 @pytest.mark.parametrize("kind", sorted(PLANTS))
-def test_planted_error_lowers_only_its_measure(kind):
+def test_planted_error_lowers_only_its_measure(story, kind):
+    """The scorer notices an error, and only where it is."""
+    story.given(f"a perfect response with one planted error: {kind}")
     need = {"table_row": "tables", "checkbox": "checkboxes", "heading": "headings", "list_item": "list_items"}.get(kind)
     ok = {"tables": lambda t: len(t["cells"]) >= 3, "checkboxes": lambda c: c.get("in_table")}.get(need, lambda x: True)
     doc = next(d for d in DOCS if not need or any(ok(x) for x in load(d)[0].get(need) or []))
     truth, layer = load(doc)
     m = score.measure(_plant(truth_response(truth, layer), kind), layer, truth)
-    may, target = PLANTS[kind]
-    assert m[target] < 1.0
-    for k in CONTENT:
-        if k not in may:
-            assert m[k] in (None, 1.0), (kind, k, m[k])
+    with story.then("its measure is below 100%"):
+        may, target = PLANTS[kind]
+        assert m[target] < 1.0
+    with story.then("every other one is still 100%"):
+        for k in CONTENT:
+            if k not in may:
+                assert m[k] in (None, 1.0), (kind, k, m[k])
 
 
 @pytest.mark.parametrize("rd", [rd for rd in score.rounds() if (rd / "first_measured.json").exists()],
                          ids=lambda rd: rd.name)
-def test_reported_wins_still_hold(rd):
+def test_reported_wins_still_hold(story, rd):
+    """What the benchmark claims is still true with today's code."""
+    story.given(f"the claims of {rd.name}, and its documents scored again")
     first = json.loads((rd / "first_measured.json").read_text())
     rows = score.score_round(rd, pdf=HAVE_PDF)
-    for vkey, route in (("verdicts", "simulator"), ("verdicts_pdf", "pdf_simulator")):
-        claimed = [k for k, v in (first.get(vkey) or {}).items() if v["verdict"] == "simulator better"]
-        if not claimed or (route == "pdf_simulator" and not HAVE_PDF):
-            continue
-        now = score.verdicts(rows, claimed, route)
-        for k in claimed:
-            assert now[k]["low"] > 0, (route, k, now[k])
+    with story.then("each claim still holds, with its whole 95% interval"):
+        for vkey, route in (("verdicts", "simulator"), ("verdicts_pdf", "pdf_simulator")):
+            claimed = [k for k, v in (first.get(vkey) or {}).items() if v["verdict"] == "simulator better"]
+            if not claimed or (route == "pdf_simulator" and not HAVE_PDF):
+                continue
+            now = score.verdicts(rows, claimed, route)
+            for k in claimed:
+                assert now[k]["low"] > 0, (route, k, now[k])

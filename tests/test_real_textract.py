@@ -1,13 +1,18 @@
 """Agreement with REAL Amazon Textract output (AnalyzeDocument, FeatureTypes LAYOUT + TABLES, on Word's PDF export of
-each fixture document). These numbers are the project's claim; a change that lowers them fails here."""
+each fixture document). These numbers are the project's claim; a change that lowers them fails here.
+
+Written as stories (mockkit): Given / When / Then."""
 import collections
 import json
 
 import pytest
 from conftest import DOCS, FIX, doc_path, real_sync_files
+from mockkit.story import feature
 
 from textract_simulator import analyze_document, paginate
 from textract_simulator.evaluation import agreement, by_page, rates
+
+pytestmark = feature("Agreement with real Textract")
 
 # measured on the 10 fixture documents (27 pages); thresholds sit at or just under the measured values
 MIN = {"words": 0.98, "lines": 0.96, "layout": 0.94, "table_shape": 0.77, "table_type": 0.83, "table_title": 0.83,
@@ -30,25 +35,37 @@ def totals():
     return tot, pages_ok
 
 
-def test_page_count_matches_real(totals):
-    assert totals[1] == len(DOCS)
+def test_page_count_matches_real(story, totals):
+    """Every document has as many pages as real Textract counted."""
+    with story.then("the page counts of all documents agree"):
+        assert totals[1] == len(DOCS)
 
 
 @pytest.mark.parametrize("metric", sorted(MIN))
-def test_agreement_at_least(totals, metric):
-    assert rates(totals[0])[metric] >= MIN[metric]
+def test_agreement_at_least(story, totals, metric):
+    """Text, tables, layout and boxes agree with real output as measured."""
+    with story.then(f"{metric} is at least {MIN[metric]:.0%}"):
+        assert rates(totals[0])[metric] >= MIN[metric]
 
 
 @pytest.mark.parametrize("metric", sorted(MAX))
-def test_box_error_at_most(totals, metric):
-    assert rates(totals[0])[metric] <= MAX[metric]
+def test_box_error_at_most(story, totals, metric):
+    """Word boxes are where real Textract sees them."""
+    with story.then(f"{metric} is at most {MAX[metric]} of the page"):
+        assert rates(totals[0])[metric] <= MAX[metric]
 
 
-def test_async_shape_matches_the_real_async_job():
+def test_async_shape_matches_the_real_async_job(story):
+    """The pages of a job look like those of a real job."""
+    story.given("the recorded pages of a real job")
     real = [json.loads(p.read_text()) for p in sorted((FIX / "real" / "async").glob("financial_report.part*.json"))]
-    ours = paginate(analyze_document(doc_path("financial_report")))
-    assert [k for k in ours[0] if k != "ResponseMetadata"] == list(real[0])     # boto3 adds ResponseMetadata
-    assert [k for k in ours[-1] if k != "ResponseMetadata"] == list(real[-1])
-    assert len(ours[0]["Blocks"]) == len(real[0]["Blocks"]) == 1000
-    assert all("Page" in b for p in ours for b in p["Blocks"])
-    assert ours[0]["DocumentMetadata"] == real[0]["DocumentMetadata"]
+    with story.when("the simulated response is cut into pages"):
+        ours = paginate(analyze_document(doc_path("financial_report")))
+    with story.then("first and last page have the same fields in the same order"):
+        assert [k for k in ours[0] if k != "ResponseMetadata"] == list(real[0])     # boto3 adds ResponseMetadata
+        assert [k for k in ours[-1] if k != "ResponseMetadata"] == list(real[-1])
+    with story.then("pages hold 1000 blocks, and each block names its page"):
+        assert len(ours[0]["Blocks"]) == len(real[0]["Blocks"]) == 1000
+        assert all("Page" in b for p in ours for b in p["Blocks"])
+    with story.then("the document metadata is the same"):
+        assert ours[0]["DocumentMetadata"] == real[0]["DocumentMetadata"]
