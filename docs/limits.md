@@ -8,15 +8,16 @@ What the simulator does not do, or does only approximately. Each item was measur
 |---|---|
 | Operations | `AnalyzeDocument`, `DetectDocumentText`, `Start`/`GetDocumentAnalysis`, `Start`/`GetDocumentTextDetection`; others raise `NotSimulated` |
 | Formats | `.docx`, HTML and PDF with a text layer; images and scanned pages need `ocr_images`; `strict=True` refuses all but PDF, as Textract refuses `.docx` |
-| Jobs | finish after `in_progress` polls; `NotificationChannel` is accepted and ignored; `OutputConfig` and `AdaptersConfig` raise `NotSimulated` |
+| Jobs | finish after `in_progress` polls; the message for a `NotificationChannel` is kept in `sim.notifications`, no topic is called; `KMSKeyId` is accepted without effect; `OutputConfig` and `AdaptersConfig` raise `NotSimulated` |
 | Throttling, limits | none unless a test asks (`fail_next`); document size and page limits are not checked |
-| A file that does not parse | `UnsupportedDocumentException` (Textract's answer for unsupported formats; the answer for corrupt files was not recorded) |
+| PDF without `pdfplumber` installed | `ImportError` that names the extra to install |
+| A file that does not parse, or an error in your `ocr_images` function | `UnsupportedDocumentException` (Textract's answer for unsupported formats; the answer for corrupt files was not recorded) |
 
 ## Not simulated
 
 | Feature | Status |
 |---|---|
-| `QUERIES`, `SIGNATURES` feature types | not simulated; `analyze_document` raises `ValueError` for them |
+| `QUERIES`, `SIGNATURES` feature types | not simulated: `NotSimulated` through boto3, `ValueError` from `analyze_document` |
 | `FORMS`: a heading paired with the paragraph below it, and pairs no rule predicts | not simulated (about 10% of the pairs real Textract returns); see [accuracy](accuracy.md) |
 | AnalyzeExpense, AnalyzeID, lending APIs | not simulated |
 | Images (PNG, JPEG, TIFF) | refused: Textract reads them natively |

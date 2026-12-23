@@ -30,6 +30,12 @@ class FakeS3:
 
 
 @pytest.fixture()
+def pdf():
+    """Asked for before `aws`, so that a skip leaves no canned answer unused."""
+    pytest.importorskip("pdfplumber")
+
+
+@pytest.fixture()
 def aws(monkeypatch):
     """A started simulator and the S3 calls a recorder made. boto3.client("s3") and ("sts") give stubbed clients: a
     bucket is made, one object put, listed and deleted, the bucket deleted, each call after the first only with
@@ -89,8 +95,7 @@ def test_holdout_recorder_empties_the_bucket_when_a_case_stops_the_run(aws):
     aws.assert_no_pending_responses()
 
 
-def test_api_recorder_names_the_bucket_owner_and_writes_the_cases(aws, monkeypatch, tmp_path):
-    pytest.importorskip("pdfplumber")
+def test_api_recorder_names_the_bucket_owner_and_writes_the_cases(pdf, aws, monkeypatch, tmp_path):
     script = ROOT / "tools/record_textract_api.py"
     (tmp_path / "tests/fixtures/api").mkdir(parents=True)      # the script writes beside the folder it is in
     monkeypatch.setattr(sys, "argv", [script.name, str(ROOT)])

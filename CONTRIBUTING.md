@@ -30,6 +30,8 @@ responses and the PDFs are fixtures.
 - **New documents are scored once before any fix.** For a benchmark round, commit the first-run scores before changing
   the code, then fix, then check that no earlier round got worse
   ([benchmark method](docs/benchmark.md#method)).
+- **New tests are stories.** Each tells what a user can rely on, with mockkit's `story` fixture: a one-line docstring, then
+  Given, When and Then. After a change write the document again: `pytest --mockkit-stories=docs/stories.md`.
 - **No private documents.** Fixtures are generated documents with invented data. Do not add real contracts, invoices
   or personal data.
 

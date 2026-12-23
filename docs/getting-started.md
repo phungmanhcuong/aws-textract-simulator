@@ -5,7 +5,7 @@ The Python blocks on this page run in the test suite from the repository root (`
 ## 1. Install
 
 ```bash
-pip install "aws-textract-simulator[pdf,boto3] @ git+https://github.com/phungmanhcuong/aws-textract-simulator@v0.3.0"
+pip install "aws-textract-simulator[pdf,boto3] @ git+https://github.com/phungmanhcuong/aws-textract-simulator@v0.3.2"
 ```
 
 Python 3.10 or newer. `.docx` needs only `python-docx`; the `pdf` extra adds `pdfplumber`; the `boto3` extra is for

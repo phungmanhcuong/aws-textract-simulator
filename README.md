@@ -35,7 +35,7 @@ unchanged. It reads the file itself: no OCR, no AWS account, no network.
 ## Installation
 
 ```bash
-pip install "aws-textract-simulator[pdf,boto3] @ git+https://github.com/phungmanhcuong/aws-textract-simulator@v0.3.0"
+pip install "aws-textract-simulator[pdf,boto3] @ git+https://github.com/phungmanhcuong/aws-textract-simulator@v0.3.2"
 ```
 
 Python 3.10+. `.docx` needs only `python-docx`; the `pdf` extra adds `pdfplumber`.
@@ -155,6 +155,7 @@ Against ground truth that neither side produced ([benchmark](docs/benchmark.md),
 | [Comparison](docs/comparison.md) | 14 other open-source parsers on the same documents, and what was learned from them |
 | [Real Textract findings](docs/real-textract-findings.md) | What real Textract returns, with the count of cases behind each rule |
 | [Limits](docs/limits.md) | What is not simulated or only approximate |
+| [Stories](docs/stories.md) | Tests as Given / When / Then: what the simulator is checked to do |
 | [Adding a format](docs/adding-a-format.md) | The simulator function, the registry, validation steps |
 
 ## Contributing
