@@ -5,6 +5,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-23
+
+### Fixed
+- A PDF read through boto3 without `pdfplumber` installed raises the `ImportError` that says what to install. It was
+  answered with `UnsupportedDocumentException`, as if the file were at fault.
+- The tests run without `pdfplumber`: the ones that need it are skipped, one ended in an error.
+- [Limits](docs/limits.md): `NotificationChannel` messages are kept in `sim.notifications` (it said ignored); `KMSKeyId`.
+
 ### Changed
 - The CSS, `font`, `@page size`, dot-leader, length and summary-row parsers no longer backtrack: a style sheet or
   cell with a very long run of blanks, digits or dots is read in linear time (20,000 characters took 0.4 to 5.5 s

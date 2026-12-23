@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aws-textract-simulator"
-version = "0.3.1"
+version = "0.3.2"
 description = "Amazon Textract-shaped JSON (AnalyzeDocument LAYOUT, TABLES, FORMS) for .docx and HTML, and for PDFs read from their text layer instead of OCR"
 readme = "README.md"
 license = "Apache-2.0"
@@ -19,7 +19,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=7", "boto3>=1.36", "amazon-textract-textractor>=1.7", "amazon-textract-response-parser>=1.0", "pandas", "tabulate"]
+test = ["pytest>=7", "mockkit @ git+https://github.com/phungmanhcuong/mockkit@v0.8.0", "boto3>=1.36", "amazon-textract-textractor>=1.7", "amazon-textract-response-parser>=1.0", "pandas", "tabulate"]
 pdf = ["pdfplumber>=0.11"]
 boto3 = ["boto3>=1.36"]
 tools = ["pymupdf>=1.23"]
@@ -38,6 +38,7 @@ include = ["textract_simulator*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+mockkit_aws = false
 
 # the files SonarQube analyses (sonar-project.properties); scripts in tools/ that no test imports count as uncovered
 [tool.coverage.run]

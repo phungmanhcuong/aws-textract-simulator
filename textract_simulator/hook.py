@@ -201,7 +201,7 @@ class Simulator:
         try:
             return analyze_document(data, feats, response=response, confidence=self.confidence,
                                     ocr_images=self.ocr_images, format=fmt.name)
-        except NotSimulated:
+        except (NotSimulated, ImportError):     # pdfplumber is missing: the installation is at fault, not the file
             raise
         except Exception:  # noqa: BLE001  (a file that does not parse as its format: not recorded, Textract's usual answer)
             raise TextractError(*UNSUPPORTED) from None

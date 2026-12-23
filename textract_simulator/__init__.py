@@ -23,7 +23,7 @@ from .registry import (
     supported_formats,
 )
 
-__version__ = "0.3.1"
+__version__ = "0.3.2"
 __all__ = ["analyze_document", "detect_document_text", "analyze_docx", "paginate", "register_format",
            "supported_formats", "FormatSimulator", "UnsupportedFormatError", "FEATURE_TYPES", "Simulator", "view"]
 
