@@ -157,24 +157,24 @@ INVOICE_CASES = [
 ]
 
 
-@pytest.mark.parametrize("damage, message", INVOICE_CASES, ids=[c[0].__name__ for c in INVOICE_CASES])
+@pytest.mark.parametrize("damage, message", [(c[0].__name__, c[1]) for c in INVOICE_CASES], ids=[c[0].__name__ for c in INVOICE_CASES])
 def test_each_kind_of_damage_is_reported(story, good, damage, message):
     """Every kind of damage has its own message."""
-    story.given(f"a good response with one damage: {damage.__name__}")
+    story.given(f"a good response with one damage: {damage}")
     resp = copy.deepcopy(good)
-    damage(resp)
+    globals()[damage](resp)
     with story.when("it is checked"):
         errors = structure_errors(resp)
     with story.then(f"the errors name it: {message!r}"):
         assert any(message in e for e in errors), errors
 
 
-@pytest.mark.parametrize("damage", [merged_cell_span, merged_cell_child_of_another_table], ids=lambda d: d.__name__)
+@pytest.mark.parametrize("damage", ["merged_cell_span", "merged_cell_child_of_another_table"])
 def test_merged_cell_damage_is_reported(story, merged, damage):
     """A merged cell must have the cells of its span."""
-    story.given(f"a good response with one damage: {damage.__name__}")
+    story.given(f"a good response with one damage: {damage}")
     resp = copy.deepcopy(merged)
-    damage(resp)
+    globals()[damage](resp)
     with story.then("it is reported"):
         assert "MERGED_CELL children do not match its span" in structure_errors(resp)
 
