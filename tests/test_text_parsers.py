@@ -183,7 +183,7 @@ def test_font_shorthand_of_a_long_value(story):
     ("", (612, 792)), ("letter", (612, 792)), ("A4", (595.3, 841.9)), ("a4 landscape", (841.9, 595.3)),
     ("5in 7in", (360, 504)), ("7in 5in landscape", (504, 360)), ("5IN,7in", (360, 504)), ("100mm 20cm", (283.4, 567.0)),
     ("300pt 400px", (300, 300)), ("5in", (612, 792)), ("5in 6in 7in", (612, 792)), ("5 7", (612, 792)),
-    ("x5.5in/-7inch", (396, 504)), ("1" * LONG, (612, 792)),
+    ("x5.5in/-7inch", (396, 504)),
 ])
 def test_page_size(story, size, points):
     """The size of @page is read in names and lengths."""
@@ -197,8 +197,7 @@ def test_page_size(story, size, points):
 
 @pytest.mark.parametrize("text, start", [
     ("....", 0), ("Total....", 5), ("Total.....\n", 5), ("a·….·", 1), ("...", None), ("a...", None),
-    ("....a", None), ("....\n\n", None), ("3.5.....", 3), ("", None), ("\n", None), ("." * LONG + "x", None),
-    ("x" + "." * LONG, 1),
+    ("....a", None), ("....\n\n", None), ("3.5.....", 3), ("", None), ("\n", None),
 ])
 def test_leader_start(story, text, start):
     """Dots that lead to a page number are not part of a word."""
@@ -242,9 +241,22 @@ def test_ooxml_and_css_lengths(story):
     ("Total", True), ("  TOTAL due", True), ("Subtotal", True), ("sub total", True), ("Sub-Total", True),
     ("sub - \ttotal:", True), ("Grand Total", True), ("Sum", True), ("sub--total", False), ("sub -", False),
     ("Totals", False), ("Summary", False), ("grand  total", False), ("The total", False), ("", False),
-    ("sub" + " " * LONG + "x", False), ("sub" + " " * LONG + "- total", True),
 ])
 def test_summary_row_label(story, text, summary):
     """A row that starts with Total or Subtotal is a summary."""
     with story.then(f"{text[:16]!r} is {'a' if summary else 'no'} summary"):
         assert quick(_is_summary, text) is summary
+
+
+def test_long_values_of_a_page_a_leader_and_a_label(story):
+    """A value of 200,000 characters does not take long, wherever it stands."""
+    with story.then("a page size that is one long number is not used"):
+        pytest.importorskip("docx")
+        section = quick(_Builder, _El("body"), {"size": "1" * LONG}).doc.sections[0]
+        assert (round(section.page_width.pt, 1), round(section.page_height.pt, 1)) == (612, 792)
+    with story.then("dots before a word are no leader, and dots after it are"):
+        assert quick(_leader_start, "." * LONG + "x") is None
+        assert quick(_leader_start, "x" + "." * LONG) == 1
+    with story.then("a label is read through its blanks"):
+        assert quick(_is_summary, "sub" + " " * LONG + "x") is False
+        assert quick(_is_summary, "sub" + " " * LONG + "- total") is True
