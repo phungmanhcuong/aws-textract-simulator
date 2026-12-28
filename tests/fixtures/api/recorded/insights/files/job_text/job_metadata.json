@@ -1,0 +1,1 @@
+{"job_id": "d2bb956c-3e47-4b03-80c3-03d0815c7f13", "job_status": "PROCESSED", "output_metadata": [{"asset_id": 0, "asset_input_path": {"s3_bucket": "simtest-bucket", "s3_key": "docs/invoice"}, "segment_metadata": [{"extraction_path": "s3://simtest-bucket/insights/d2bb956c-3e47-4b03-80c3-03d0815c7f13/0/extraction/0/result.json"}]}]}

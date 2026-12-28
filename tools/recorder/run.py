@@ -260,7 +260,7 @@ def simulate(family: str, **options) -> dict:
                 out[c["name"]] = json.loads(scrub(json.dumps(got), bucket, ctx["account"]))
                 if full is not None:
                     out[c["name"]]["full"] = full
-    out["_files"] = {scrub(k, bucket, "-"): v for k, v in s3.files.items() if not k.startswith("docs/")}
+    out["_files"] = {scrub(k, bucket, ctx["account"]): v for k, v in s3.files.items() if not k.startswith("docs/")}
     return out
 
 

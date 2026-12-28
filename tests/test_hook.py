@@ -219,10 +219,11 @@ class VersionedS3:
         return {"Body": io.BytesIO(DOCX)}
 
 
-def test_options_outside_the_simulator_raise_not_simulated(story, tx, no_ocr):
+def test_options_outside_the_simulator_raise_not_simulated(story, tx, no_ocr, monkeypatch):
     """An option that is not simulated never returns a guess."""
-    story.given("calls with operations, features and options outside the simulator, and an image")
+    story.given("an operation a newer boto3 could have, and an image without the OCR package")
     t, sim = tx
+    monkeypatch.delattr("textract_simulator.api.adapters.Adapters._op_ListAdapters")
     cases = {
         "textract.ListAdapters is not simulated": lambda: t.list_adapters(),
         "Pictures and scanned pages need ocr_images=": lambda: t.detect_document_text(Document={"Bytes": PNG}),

@@ -1,0 +1,1 @@
+{"job_id": "103039bf-8e1d-438e-bed2-51c068064caf", "job_status": "PROCESSED", "output_metadata": [{"asset_id": 0, "asset_input_path": {"s3_bucket": "simtest-bucket", "s3_key": "docs/paper_passport"}, "segment_metadata": [{"custom_path": "s3://simtest-bucket/insights/103039bf-8e1d-438e-bed2-51c068064caf/0/custom/0/result.json", "custom_status": "MATCH"}]}]}

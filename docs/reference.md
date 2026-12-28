@@ -37,8 +37,8 @@ Simulator(strict=False, in_progress=1, s3=None, ocr_images=None, confidence=99.0
 ```
 
 Answers every boto3 Textract client in the process (`with Simulator():`, or `start()` / `stop()`), needs the `boto3`
-extra. Operations: `AnalyzeDocument`, `DetectDocumentText`, `StartDocumentAnalysis`, `GetDocumentAnalysis`,
-`StartDocumentTextDetection`, `GetDocumentTextDetection`. Anything else raises `NotSimulated`.
+extra. All 38 operations of boto3: documents, invoices, identity and loan papers, their jobs, adapters, tags and Insights.
+An operation a newer boto3 adds raises `NotSimulated`.
 
 | Member | Meaning |
 |---|---|

@@ -1,0 +1,1 @@
+{"job_id": "c710b740-1dbd-448e-9959-3242c0a7cf19", "job_status": "PROCESSED", "output_metadata": [{"asset_id": 0, "asset_input_path": {"s3_bucket": "simtest-bucket", "s3_key": "docs/paper_licence_oregon"}, "segment_metadata": [{"custom_path": "s3://simtest-bucket/insights/c710b740-1dbd-448e-9959-3242c0a7cf19/0/custom/0/result.json", "custom_status": "MATCH"}]}]}

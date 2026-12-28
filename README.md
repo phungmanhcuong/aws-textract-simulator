@@ -32,6 +32,7 @@ unchanged. It reads the file on your computer: no AWS account, no network, no co
 | 🖼️ **Scans and photos** | PNG, JPEG, TIFF and scanned PDF pages are cleaned, straightened and read with a free OCR engine (`[ocr]` extra) |
 | ❓ **Questions and signatures** | `QUERIES` with aliases and pages, `SIGNATURES` drawn or scanned; a test can set any answer |
 | 🧾 **Invoices, IDs, loan papers** | `AnalyzeExpense`, `AnalyzeID`, `AnalyzeLending` with their jobs: 474 of 492 recorded fields the same as real Textract |
+| 🧠 **Adapters and Insights** | projects, blueprints, jobs and their S3 files: 145 recorded calls answered as real Textract does |
 | ⚡ **Fast and free** | About 0.03 s per `.docx` and 0.1 to 0.3 s per PDF page, against 2.5 s and $0.015 per page |
 
 ## Installation

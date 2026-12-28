@@ -18,7 +18,7 @@ sys.path.insert(0, str(REPO))
 from tools.recorder import run  # noqa: E402
 
 # the calls of these families all get the recorded answer; how many blocks an answer has is compared elsewhere
-FAMILIES = ("core", "signatures", "queries_jobs", "documents", "papers")
+FAMILIES = ("core", "signatures", "queries_jobs", "documents", "papers", "adapters", "insights")
 
 
 @pytest.mark.parametrize("family", FAMILIES)

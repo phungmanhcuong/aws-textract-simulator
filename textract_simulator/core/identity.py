@@ -102,6 +102,15 @@ def _address(got: dict, street: str, place: str):
         got["CITY_IN_ADDRESS"], got["STATE_IN_ADDRESS"], got["ZIP_CODE_IN_ADDRESS"] = m[1], m[2], m[3]
 
 
+def printed(sheet: Sheet, label: str) -> str:
+    """The value printed beside or under a small label ("SEX F", "Authority" over "United States ...")."""
+    for b in sheet.lines:
+        if m := re.match(rf"(\d{{1,2}}[a-d]?\.?\s*)?({label})\b\s*:?\s*", b.flat.lower()):
+            value = b.flat[m.end():] or _beside(b, sheet.lines) or _below(b, sheet.lines)
+            return "" if _label(value)[0] is not None and len(value.split()) <= 2 and not re.search(r"\d", value) else value
+    return ""
+
+
 def fields(sheet: Sheet, confidence: float, given: dict = {}) -> list:  # noqa: B006
     got = {**read(sheet), **{k: v or "" for k, v in given.items()}}
     empty = not got

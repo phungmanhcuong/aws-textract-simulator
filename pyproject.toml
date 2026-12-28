@@ -37,6 +37,9 @@ Repository = "https://github.com/phungmanhcuong/aws-textract-simulator"
 [tool.setuptools.packages.find]
 include = ["textract_simulator*"]
 
+[tool.setuptools.package-data]
+textract_simulator = ["data/*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 mockkit_aws = false

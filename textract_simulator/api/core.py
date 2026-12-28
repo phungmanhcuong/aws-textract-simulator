@@ -99,9 +99,6 @@ class Core:
             self._check_adapters(p["AdaptersConfig"]["Adapters"])
         return tuple(dict.fromkeys(feats))
 
-    def _check_adapters(self, adapters: list):
-        raise TextractError(*err.NO_ADAPTER)
-
     # -- operations
     def _sync(self, p: dict, feats: tuple) -> dict:
         questions = (p.get("QueriesConfig") or {}).get("Queries") or []

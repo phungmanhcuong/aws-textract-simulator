@@ -25,6 +25,8 @@ All notable changes to this project are documented here. The format follows
 - **AnalyzeExpense, AnalyzeID, AnalyzeLending** and their jobs: vendor, receiver, addresses taken apart, dates, totals with
   currency, line items; the 21 fields of licences and passports; 35 kinds of loan paper, their fields, the summary and
   the split PDFs in S3. `sim.field(name, text)` sets a field.
+- **Adapters, tags and Textract Insights**: every operation of boto3 (38) now has a simulator. Blueprints, projects, versions,
+  jobs with their files in S3 (JSON, Markdown, HTML, text, CSV), the 35 public blueprints, splitting, masked sensitive data.
 - `benchmarks/scans`: scans of 17 qualities with known content, scored against real Textract.
 
 ### Improved

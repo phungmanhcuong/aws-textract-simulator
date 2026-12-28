@@ -16,7 +16,7 @@ LABELS = [      # the first pattern that fits a label names the field
     ("INVOICE_RECEIPT_ID", r"\b(invoice|receipt|bill|order confirmation|confirmation|check|ticket|work order)( (no|number|id|#)\b\.?|\s*#|$)|^(no|check|receipt)\.?$"),
     ("SUBTOTAL", r"\bsub-?\s?total\b"), ("GRATUITY", r"\b(tip|gratuity)\b"), ("DISCOUNT", r"\bdiscount\b"),
     ("SHIPPING_HANDLING_CHARGE", r"^(shipping|freight|delivery|postage|shipping (&|and) handling)( (fee|charge|cost)s?)?$"),
-    ("TAX", r"^(sales )?(tax|vat|gst|hst)\b"), ("AMOUNT_DUE", r"\b(amount|balance) due\b"), ("AMOUNT_PAID", r"\b(amount paid|paid|cash|debit card|credit card)\b"),
+    ("TAX", r"^(sales )?(tax|vat|gst|hst)\b(?! ?(id|no|number|reg|payer|invoice))"), ("AMOUNT_DUE", r"\b(amount|balance) due\b"), ("AMOUNT_PAID", r"\b(amount paid|paid|cash|debit card|credit card)\b"),
     ("TOTAL", r"\b(grand )?total\b(?!.*(quantity|qty|weight))"), ("TAX_PAYER_ID", r"^(abn|ein|vat (no|reg)|tax id|tin)\b"),
 ]
 MONEY = ("SUBTOTAL", "GRATUITY", "DISCOUNT", "SHIPPING_HANDLING_CHARGE", "TAX", "AMOUNT_DUE", "TOTAL")

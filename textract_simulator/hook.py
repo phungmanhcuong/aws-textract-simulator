@@ -17,17 +17,20 @@ import weakref
 from typing import Callable, Optional
 
 from .api import errors, rules
+from .api.adapters import Adapters
 from .api.clock import Clock
 from .api.core import Core
 from .api.errors import NotSimulated, TextractError
+from .api.insights import Insights
 from .api.jobs import Jobs
 from .api.papers import Papers
+from .api.store import Store
 
 _ID = "aws-textract-simulator"
 __all__ = ["Simulator", "NotSimulated", "TextractError", "Clock"]
 
 
-class Simulator(Core, Jobs, Papers):
+class Simulator(Adapters, Core, Jobs, Papers, Insights, Store):
     """Textract for every boto3 / botocore Textract client in the process.
 
     strict      False (default): .docx and HTML are accepted as if Textract read their printed pages; True: they are
@@ -62,6 +65,12 @@ class Simulator(Core, Jobs, Papers):
         self._tokens: dict = {}            # (Start operation, ClientRequestToken) -> (JobId, request)
         self._failures: list = []
         self._job_outcomes: list = []
+        self.adapters: dict = {}           # AdapterId -> adapter, with its versions
+        self.blueprints: dict = {}         # BlueprintArn -> blueprint
+        self.projects: dict = {}           # ProjectArn -> project
+        self.insights: dict = {}           # JobArn -> document insights job
+        self.region = "us-east-1"          # of the client that calls
+        self._made: dict = {}              # (operation, ClientRequestToken) -> (answer, request)
         self.fields: dict = {}             # the value a test wants for a field (see field())
         self.answers: dict = {}            # question -> the answer a test wants (see answer())
         self._clients: list = []
@@ -130,8 +139,8 @@ class Simulator(Core, Jobs, Papers):
 
     def reset(self):
         """Drop every job, token, pending failure, recorded call and given answer."""
-        self.answers.clear()
-        self.fields.clear()
+        for store in (self.answers, self.fields, self.adapters, self.blueprints, self.projects, self.insights, self._made):
+            store.clear()
         self.calls.clear()
         self.notifications.clear()
         self.jobs.clear()
@@ -154,6 +163,7 @@ class Simulator(Core, Jobs, Papers):
         context["textract_simulator_params"] = params
 
     def _answer(self, client, model, params, context, **kwargs):
+        self.region = client.meta.region_name or self.region
         attempts = 1
         while True:
             with self._lock:

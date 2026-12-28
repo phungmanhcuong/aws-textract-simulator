@@ -6,7 +6,10 @@ What the simulator does not do, or does only approximately. Each item was measur
 
 | Topic | Here |
 |---|---|
-| Operations | all that read documents: `AnalyzeDocument`, `DetectDocumentText`, `AnalyzeExpense`, `AnalyzeID` and the text, analysis, expense and lending jobs; adapters and Insights raise `NotSimulated` |
+| Operations | all 38 of boto3. An operation a newer boto3 adds raises `NotSimulated` until it is written |
+| Adapters | made, listed, tagged, versioned, deleted as on Textract. Nothing is trained: a version with a readable manifest becomes `ACTIVE` with made-up evaluation figures, and does not change answers (use `sim.answer`) |
+| Insights | projects, blueprints, jobs and their files in S3, compared with 12 recorded result files. Values are looked up by rules, where AWS asks a language model: 62 of 63 recorded values are the same (the other one Textract cut off), but all on four papers. Summaries begin with `[simulated]` unless a test sets them; figures get no caption; bold text and links are not marked; documents in a packet are split by their page numbers |
+| Sensitive data in Insights | found by form: addresses, email, phone, bank, card and social security numbers, names with a label. Names in running text are missed |
 | Formats | `.docx`, HTML, PDF, PNG, JPEG and TIFF; pictures and scanned pages need the `[ocr]` extra or `ocr_images`; `strict=True` refuses `.docx` and HTML, as Textract refuses `.docx` |
 | Jobs | finish after `in_progress` polls, or at once with `in_progress=0` (use that when your code waits for a message and never polls); a JobId ends after 7 days of `sim.clock` |
 | Messages | kept in `sim.notifications`; with `sns=` a boto3 SNS client they are published to the topic. The `RoleArn` is not checked |

@@ -127,6 +127,21 @@ with Simulator() as sim:
 
 `analyze_id` and the expense and lending jobs work the same way.
 
+## Textract Insights
+
+Give the simulator an S3 client (a real one, or one of another simulator): it reads the document there and writes the
+result files there. `sim.answer("summary", "...")` and `sim.field("InvoiceNumber", "...")` set what a language model would
+have written on AWS.
+
+```mermaid
+flowchart LR
+    B[create_blueprint] --> P[create_project]
+    P --> S[start_document_insights]
+    I[(S3: document)] --> S
+    S --> G[get_document_insights]
+    S --> O[(S3: job_metadata.json, extraction/, custom/)]
+```
+
 ## pytest
 
 Installing the package registers two fixtures: `textract_simulator` (a started `Simulator`; dummy AWS credentials and
