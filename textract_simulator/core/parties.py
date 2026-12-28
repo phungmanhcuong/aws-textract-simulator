@@ -12,7 +12,11 @@ OTHERS = [re.compile(p) for p in (       # Germany, France ...; the United Kingd
     r"^(?:[A-Z]{1,2}-)?(?P<zip>\d{4,5}) (?P<city>[A-Z\u00c0-\u00dd][^\W\d]+(?:[ -][A-Za-z\u00c0-\u00ff.]+){0,3})(?:, (?P<country>[A-Z][a-z]+(?: [A-Z][a-z]+)?))?$",
     r"(?P<city>[A-Z][A-Za-z.' -]*?),?\s+(?P<zip>[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2})$",
     r"(?P<city>[A-Z][\w.' -]*?),?\s+(?P<state>[A-Z]{2})\s+(?P<zip>[A-Z]\d[A-Z] \d[A-Z]\d)$",
-    r"^(?P<city>Singapore)\s+(?P<zip>\d{6})$")]
+    r"^(?P<city>Singapore)\s+(?P<zip>\d{6})$",
+    r"(?:^|, )(?P<zip>\d{4} ?[A-Z]{2}) (?P<city>[A-Z][a-z]+(?:[ -][A-Z]?[a-z]+){0,3})$",                # the Netherlands
+    r"^(?P<city>)(?P<zip>[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2})$",                                          # a UK postcode on a line of its own
+    r"(?:^|, )(?P<city>(?!Invoice|Order|Receipt|January|February|March|April|May|June|July|August|September|October|November|December)"
+    r"[A-Z][a-z]+(?: [A-Z][a-z]+){0,2}) (?P<zip>\d{4})$")]                                             # New Zealand, Australia, Denmark
 COUNTRY = re.compile(r"^(Germany|France|Spain|Italy|Austria|Switzerland|Netherlands|The Netherlands|Belgium|Ireland|United Kingdom|UK|USA|United States|Canada|"
                      r"Australia|New Zealand|Singapore|Japan|India|Sweden|Norway|Denmark|Finland|Portugal|Poland|Deutschland)$", re.I)
 RECEIVER = re.compile(r"^(bill(ed)?|invoiced?|sold|issued|charge)[ -]?to:?$|^(for|to|customer|client|guest|buyer|patient|tenant|account holder):?$", re.I)
@@ -47,10 +51,24 @@ def _aligned(a: Bit, b: Bit) -> bool:
     return abs(p[0] - q[0]) < 0.012 or abs(p[0] + p[2] - q[0] - q[2]) < 0.024 or abs(p[2] - q[2]) < 0.006
 
 
+ONE_LINE = re.compile(r"((?:\d+[A-Za-z]?|P\.? ?O\.? Box \d+|Unit \d+)[^|]*?, ?[A-Z][\w .'-]+?,? (?:[A-Z]{2} \d{5}(?:-\d{4})?|[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}|[A-Z]{2,3} \d{4}))(?=\s|$)"
+                      r"|([A-Z][a-z]+ \d+[a-z]?, \d{4,5}(?: ?[A-Z]{2})? [A-Z][a-z]+)(?=\s|$)")
+
+
+def one_line(b: Bit) -> Optional[Bit]:
+    """A whole address in one line that says more than that ("PO Box 7710, Fenton, KS 67099   Customer service 620-555-0173")."""
+    m = ONE_LINE.search(b.flat)
+    return b.cut(*m.span()) if m and len(b.words) > len(m[0].split()) else None
+
+
 def addresses(sheet: Sheet, taken: set) -> list:
     """Every address on the page that is not taken: the line with the city, and the lines above it in the same column."""
     out = []
-    free = [b for b in sheet.lines if not {w["Id"] for w in b.words} & taken]
+    free, whole = [], {}
+    for b in sheet.lines:
+        if not {w["Id"] for w in b.words} & taken:
+            free.append(one_line(b) or b)
+            whole[id(free[-1])] = b                 # a line stands under another as a whole, also when only its address counts
     for at in free:
         if not place(at.flat) or len(at.words) > 12:
             continue
@@ -60,7 +78,7 @@ def addresses(sheet: Sheet, taken: set) -> list:
             gap = top.box()[1] - b.box()[3]
             if gap > 2.6 * size or len(above) == 5:
                 break
-            if not _aligned(b, top) or CONTACT.search(b.flat):
+            if not _aligned(b, whole.get(id(top), top)) or CONTACT.search(b.flat):
                 continue
             if RECEIVER.match(b.flat) or VENDOR.match(b.flat) or SHIP.match(b.flat):
                 label = b
@@ -83,6 +101,26 @@ def addresses(sheet: Sheet, taken: set) -> list:
     return out
 
 
+def plain_block(sheet: Sheet, taken: set) -> Optional[list]:
+    """A name and an address without a postcode or a heading ("Ms Orlaith Penhallow / The Old Creamery / Ballytrust / Co. Kildare"):
+    three to six short lines set close under each other in the upper part of the page."""
+    free = [b for b in sheet.lines if not {w["Id"] for w in b.words} & taken and b.box()[1] < 0.45]
+    for first in free:
+        if re.search(r"\d|:|,$", first.flat) or not 2 <= len(first.words) <= 6 or not all(w["Text"][:1].isupper() or len(w["Text"]) < 4 for w in first.words) \
+                or TITLE.search(first.flat) or first.box()[0] > 0.6:
+            continue
+        block, size = [first], first.box()[3] - first.box()[1]
+        for b in sorted((b for b in free if b.box()[1] > first.box()[1]), key=lambda b: b.box()[1]):
+            if abs(b.box()[0] - first.box()[0]) > 0.004 or not 0 <= b.box()[1] - block[-1].box()[3] + 0.3 * size < 1.3 * size:
+                continue
+            if ":" in b.flat or CONTACT.search(b.flat) or len(b.words) > 6 or abs(b.box()[3] - b.box()[1] - size) > 0.35 * size:
+                break
+            block.append(b)
+        if 3 <= len(block) <= 6:
+            return block
+    return None
+
+
 def letterhead(sheet: Sheet, taken: set) -> Optional[Bit]:
     """The largest text in the upper part of the page that is no title: whose paper this is."""
     size = lambda b: b.box()[3] - b.box()[1]
@@ -92,4 +130,4 @@ def letterhead(sheet: Sheet, taken: set) -> Optional[Bit]:
         return None
     best = max(some, key=lambda b: (round(size(b), 3), -b.box()[1]))
     usual = sorted(map(size, sheet.lines))[len(sheet.lines) // 2]
-    return best if size(best) > 1.25 * usual or best is min(some, key=lambda b: b.box()[1]) and best.box()[1] < 0.12 else None
+    return best if size(best) > 1.25 * usual or best is min(some, key=lambda b: b.box()[1]) and best.box()[1] < 0.08 else None
