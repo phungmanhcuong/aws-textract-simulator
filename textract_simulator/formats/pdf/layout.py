@@ -208,6 +208,7 @@ def _line(seg: _Seg) -> _LineOut:
         words.append(_WordOut(w.text, w.x0, w.top, w.x1 - w.x0, w.bottom - w.top, ink=(w.base - up, up + down)))
     out = _LineOut(words)
     out.marks = [(m[0], m[1], m[2] - m[0], m[3] - m[1]) for m in seg.marks]     # (x, y, w, h), as core expects
+    out.style = (seg.bold, re.split(r"[-,]", seg.words[0].font)[0], round(seg.size))
     seg.out = out
     return out
 
@@ -793,6 +794,24 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
     return grids
 
 
+def _writing_spaces(pg: PdfPage, tables: list) -> list:
+    """Where a form is to be filled in: drawn boxes one line high, and single lines ("Seal No. ______")."""
+    out = []
+    hs = [h for h in _merge(pg.hsegs, True) if 30 <= h[2] - h[1] <= 0.7 * pg.width]
+    free = lambda x0, y0, x1, y1: not any(_overlap((x0, y0, x1, y1), t) for t in tables)
+    used = set()
+    for i, (y0, a, b) in enumerate(hs):
+        for j, (y1, c, d) in enumerate(hs):
+            if 9 <= y1 - y0 <= 32 and abs(a - c) <= 2 and abs(b - d) <= 2 and free(a, y0, b, y1) and all(
+                    any(abs(v.pos - x) <= 2 and v.a <= y0 + 2 and v.b >= y1 - 2 for v in pg.vsegs) for x in (a, b)):
+                out.append((a, y0, b - a, y1 - y0, True))
+                used |= {i, j}
+    for i, (y, a, b) in enumerate(hs):
+        if i not in used and free(a, y - 1, b, y + 1):
+            out.append((a, y - 12, b - a, 12, False))
+    return out
+
+
 def _inside_word(w: _WordOut, s: "_Seg") -> bool:
     return s.out is not None and w in s.out.words
 
@@ -933,6 +952,7 @@ class _PdfLayout:
                 for s in segs:
                     page.lines[z].append(_line(s))
                     segs_by_zone[z].append(s)
+            page.spaces = _writing_spaces(p, [g.box for g in ruled])
             page.signatures = [(a, t, b - a, e - t) for a, t, b, e in p.signatures]
             self.cb_used = set()
             tables = []
@@ -952,6 +972,7 @@ class _PdfLayout:
             # paragraphs and roles
             body = self._paragraphs(self._units([s for s in segs_by_zone["body"] if id(s) not in taken], kv), p.gutters)
             paras = {"body": body}
+            self.beside = self._beside(segs_by_zone["body"], p.gutters)
             for z in ("head", "foot"):
                 paras[z] = self._paragraphs([_Unit([s]) for s in segs_by_zone[z]])
             for z in ("head", "foot"):
@@ -1058,6 +1079,7 @@ class _PdfLayout:
                     self.cb_used.add(id(cb))
             cells.append(cell)
         to = _TableOut(TableInfo(), cells, list(g.ys), True, True, lines)
+        to.free = True
         page.tables.append(to)
         inside = [s for s in segs if _inside(s, g.box)]
         form = any(BLANK.search(s.text) or any((m[2] - m[0]) > 20 for m in s.marks) for s in inside)
@@ -1174,6 +1196,18 @@ class _PdfLayout:
                 paras.append([u])
         return [([s for u in para for s in u.segs], para[0].key is not None) for para in paras]
 
+    def _beside(self, segs: list, gutters: list) -> set:
+        """LINEs of text size with another LINE on their row in the same text column: a bold value beside its label, or
+        a label beside its value, is no heading."""
+        out = set()
+        for a in segs:
+            for b in segs:
+                if a is not b and min(a.bottom, b.bottom) - max(a.top, b.top) > 0.5 * min(a.bottom - a.top, b.bottom - b.top):
+                    x0, x1 = min(a.x1, b.x1), max(a.x0, b.x0)
+                    if a.size < 1.15 * self.body_size and not any(x0 <= (g0 + g1) / 2 <= x1 and t <= a.base <= e + 1 for g0, g1, t, e in gutters):
+                        out.add(id(a))
+        return out
+
     def _para_recs(self, para: list, p: PdfPage, in_table: bool = False) -> list:
         text = " ".join(s.text for s in para).strip()
         lines = [s.out for s in para]
@@ -1205,9 +1239,13 @@ class _PdfLayout:
         framed = not big and any(_inside(first.words[0], f.box) for f in getattr(self, "frames", []))
         if not framed and (len(para) == 1 and 0 < len(words) <= 12 or wrapped) and text[-1:] not in ".:;," \
                 and (bold or big) \
-                and not CAPTION.match(text) and not _form_line(first) and not label_value and not figure:
+                and not CAPTION.match(text) and not _form_line(first) and not label_value and not figure \
+                and not (id(first) in self.beside and not _numbered(first)):
             # a numbered heading ("1. Executive Summary") is a section header, not a list item (4 of 4)
             if p.idx == 0 and not self.title_used and not self._body_seen:
+                # the name of a company over its paper: the title, set larger, comes below it
+                if first.top <= 0.14 * p.height and any(w.size >= first.size + 1.0 for w in p.words if first.bottom < w.top <= 0.45 * p.height):
+                    return [_Rec("HEADER", lines)]
                 self.title_used = True
                 return [_Rec("TITLE", lines)]
             return [_Rec("SECTION_HEADER", lines)]
@@ -1221,6 +1259,7 @@ class _PdfLayout:
         return [rec]
 
     _body_seen = False
+    beside: set = set()
 
     def _table_recs(self, t: dict) -> list:
         if not t["form"]:

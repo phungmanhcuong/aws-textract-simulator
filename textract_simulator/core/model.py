@@ -37,11 +37,12 @@ def _union(boxes) -> tuple:
 
 
 class _LineOut:
-    """marks: boxes of printed glyphs on the line that are not WORDs (bullets, "____" runs)."""
-    __slots__ = ("words", "id", "marks")
+    """marks: boxes of printed glyphs on the line that are not WORDs (bullets, "____" runs). style: how it is set (bold,
+    font, size), when the format knows it: a form tells its labels from its values by that."""
+    __slots__ = ("words", "id", "marks", "style")
 
     def __init__(self, words):
-        self.words, self.id, self.marks = words, None, []
+        self.words, self.id, self.marks, self.style = words, None, [], None
 
     def box(self):
         return _union((w.x, w.y, w.w, w.h) for w in self.words)
@@ -114,6 +115,7 @@ class _Page:
         self.tables: list = []
         self.sels: list = []        # checkboxes outside tables (returned with FORMS only)
         self.signatures: list = []  # (x, y, w, h) of handwritten signatures (returned with SIGNATURES)
+        self.spaces: list = []      # (x, y, w, h, boxed) of drawn lines and empty or filled boxes to write in
         self.fn_ids: list = []
         self.fn_seen: set = set()
         self.fn_h = 0.0

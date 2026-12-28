@@ -90,6 +90,52 @@ def _blank(key: list, lines: list, cell_of: dict, pg) -> tuple:
     return (x0, kb[1], max(x1 - x0, 6.0), kb[3] - kb[1])
 
 
+def _unmarked(pg, lines: list, cell_of: dict, used: set, headings: set) -> list:
+    """Labels without a colon: with a box or a drawn line to write in beside them, or with a value set in another style
+    ("Asset number" in grey, "HX-0207" in bold) when two or more such pairs stand under each other."""
+    data = {i for i, t in enumerate(pg.tables) if not getattr(t, "free", False) or getattr(t, "head_rows", None) or any(c.header for c in t.cells)}
+    ok = lambda l: id(l) not in headings and not any(id(w) in used for w in l.words) and not any(cell_of.get(id(w), (None,))[0] in data for w in l.words)
+    every = [(l, _box(l.words)) for l in lines]
+    some = [(l, b) for l, b in every if ok(l)]
+    text = lambda l: " ".join(w.text for w in l.words)
+    named = lambda l: len(l.words) <= 5 and text(l)[:1].isupper() and (text(l)[-1:] not in ".;,!" or
+                                                                               text(l).split()[-1].lower() in ("no.", "nos.", "ref.", "ext.", "tel.", "nr.", "etc.")) and not _MONEY.match(text(l).replace(" ", "")) \
+        and not any(ch.isdigit() for ch in text(l).split()[0])
+    out, loose = [], []
+    taken: set = set()
+    for l, b in some:
+        if not named(l) or l.style is None:
+            continue
+        mid = (b[1] + b[3]) / 2
+        after = sorted(((o, c) for o, c in every if o is not l and c[0] > b[2] - 1 and _same_row(b, c)), key=lambda q: q[1][0])
+        nxt = after[0] if after else None
+        space = min((s for s in pg.spaces if s[0] >= b[2] - 2 and s[0] - b[2] <= 0.25 * pg.pw and s[1] - 3 <= mid <= s[1] + s[3] + 3
+                     and (nxt is None or nxt[1][0] >= s[0] - 1)), key=lambda s: s[0], default=None)
+        if space:
+            x, y, w, h, boxed = space
+            inside = [o for o, c in some if o is not l and x - 1 <= c[0] and c[2] <= x + w + 1 and y - 2 <= (c[1] + c[3]) / 2 <= y + h + 1]
+            out.append(Field(list(l.words), [q for o in inside for q in o.words], blank=(x, b[1], w, b[3] - b[1])))
+            taken |= {id(o) for o in [l, *inside]}
+        elif nxt and ok(nxt[0]) and nxt[0].style and nxt[0].style != l.style and nxt[1][0] - b[2] <= 0.3 * pg.pw:
+            loose.append((l, b, *nxt))
+    for l, b, v, c in sorted(loose, key=lambda q: (round(q[1][1] / 4), q[1][0])):
+        if id(l) in taken or id(v) in taken:
+            continue
+        like = [q for q in loose if q[0].style == l.style and q[2].style == v.style and abs(q[1][0] - b[0]) <= 2
+                and (abs(q[3][0] - c[0]) <= 2 or abs(q[3][2] - c[2]) <= 2)]
+        across = [q for q in loose if q[0].style == l.style and q[2].style == v.style and q[0] is not l and _same_row(q[1], b)]
+        if len(like) < 2 or len(like) + len(across) < 3:
+            continue
+        value, last = list(v.words), c
+        for o, d in sorted(some, key=lambda q: q[1][1]):        # the lines a value runs on to
+            if 0 < d[1] - last[1] <= 1.7 * (last[3] - last[1]) and (abs(d[0] - c[0]) <= 2 or abs(d[2] - c[2]) <= 2) and o.style == v.style \
+                    and not any(_same_row(e, d) and abs(e[0] - b[0]) <= 2 for q, e in every if q is not o):
+                value, last = value + list(o.words), d
+        out.append(Field(list(l.words), value))
+        taken |= {id(l), id(v)}
+    return out
+
+
 def fields(pg) -> list:
     """The form fields of one page, in reading order."""
     lines = [l for z in ("head", "body", "foot") for l in pg.lines[z] if l.words]
@@ -134,6 +180,10 @@ def fields(pg) -> list:
             ws = [w for w in words if s.x + s.w - 1 <= w.x < stop and _same_row(sb, (w.x, w.y, w.x + w.w, w.y + w.h))]
             if ws and ws[0].x - (s.x + s.w) <= 3 * s.w and (best is None or ws[0].x < best[0].x):
                 best = ws
+        if home is not None and best is None:       # the box and its word fell into two cells of an unruled table
+            beside = [w for l in lines for w in l.words if s.x + s.w - 1 <= w.x < stop and _same_row(sb, (w.x, w.y, w.x + w.w, w.y + w.h))]
+            if beside and min(w.x for w in beside) - (s.x + s.w) <= 3 * s.w:
+                best = sorted(beside, key=lambda w: w.x)
         if not best or not free(best):
             continue
         if home is None:
@@ -228,6 +278,10 @@ def fields(pg) -> list:
             f.blank = _blank(key, lines, cell_of, pg)
         take(f)
 
+    for f in _unmarked(pg, lines, cell_of, used, headings):
+        if free(f.key + f.value):
+            take(f)
+
     # ---- table rows of a label cell and a value cell, without a colon
     for t in pg.tables:
         rows = {}
@@ -259,6 +313,11 @@ def fields(pg) -> list:
                 continue
             if len(full) < 2 or ri in heads or any(c.header for c in cells) or any(c.sels for c in cells):
                 continue
+            if grid and not (label_table and len(full) == 2):
+                for a, b in zip(cells[0::2], cells[1::2]):
+                    if a.words and b.words and free(a.words) and free(b.words):
+                        take(Field(list(a.words), list(b.words)))
+                continue
             a, b = full[-2], full[-1]
             if not (free(a.words) and free(b.words)) or len(a.words) > _MAX_KEY_WORDS:
                 continue
@@ -270,9 +329,5 @@ def fields(pg) -> list:
                 bool(_MONEY.match("".join(w.text for w in b.words)))
             if two_col or total:
                 take(Field(list(a.words), list(b.words)))
-            elif grid:
-                for a, b in zip(cells[0::2], cells[1::2]):
-                    if a.words and b.words and free(a.words) and free(b.words):
-                        take(Field(list(a.words), list(b.words)))
     out.sort(key=lambda f: (round(min(w.y for w in f.key) / 4), min(w.x for w in f.key)))
     return out
