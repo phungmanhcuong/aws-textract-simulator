@@ -38,11 +38,12 @@ def _union(boxes) -> tuple:
 
 class _LineOut:
     """marks: boxes of printed glyphs on the line that are not WORDs (bullets, "____" runs). style: how it is set (bold,
-    font, size), when the format knows it: a form tells its labels from its values by that."""
-    __slots__ = ("words", "id", "marks", "style")
+    font, size), when the format knows it: a form tells its labels from its values by that. turn: the word at which the style
+    of a line changes, once ("Phone 555-0176"), or 0."""
+    __slots__ = ("words", "id", "marks", "style", "turn")
 
     def __init__(self, words):
-        self.words, self.id, self.marks, self.style = words, None, [], None
+        self.words, self.id, self.marks, self.style, self.turn = words, None, [], None, 0
 
     def box(self):
         return _union((w.x, w.y, w.w, w.h) for w in self.words)

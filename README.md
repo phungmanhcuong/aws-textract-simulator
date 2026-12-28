@@ -31,7 +31,7 @@ unchanged. It reads the file on your computer: no AWS account, no network, no co
 | 🔌 **Your parser works unchanged** | `textractor` and `trp` read the output as they read a real response |
 | 🖼️ **Scans and photos** | PNG, JPEG, TIFF and scanned PDF pages are cleaned, straightened and read with a free OCR engine (`[ocr]` extra) |
 | ❓ **Questions and signatures** | `QUERIES` with aliases and pages, `SIGNATURES` drawn or scanned; a test can set any answer |
-| 🧾 **Invoices, IDs, loan papers** | `AnalyzeExpense`, `AnalyzeID`, `AnalyzeLending` with their jobs: 474 of 492 recorded fields the same as real Textract |
+| 🧾 **Invoices, IDs, loan papers** | `AnalyzeExpense`, `AnalyzeID`, `AnalyzeLending` with their jobs, by rules: weaker than real Textract on layouts they have not met ([how much](docs/limits.md#not-simulated)) |
 | 🧠 **Adapters and Insights** | projects, blueprints, jobs and their S3 files: 145 recorded calls answered as real Textract does |
 | ⚡ **Fast and free** | About 0.03 s per `.docx` and 0.1 to 0.3 s per PDF page, against 2.5 s and $0.015 per page |
 
@@ -121,13 +121,14 @@ order, how each box is drawn) was taken from real responses. Details: [how it wo
 <p align="center"><em>Agreement with real AnalyzeDocument output kept in this repository. Every measure, the boxes
 and what the numbers do not say: <a href="docs/accuracy.md">accuracy</a>.</em></p>
 
-Against ground truth that neither side produced ([benchmark](docs/benchmark.md), 15 rounds, two of them held out):
+Against ground truth that neither side produced ([benchmark](docs/benchmark.md), 17 rounds, four of them held out):
 
 | | Result |
 |---|---|
 | `.docx` simulator vs "convert to PDF, call Textract" | Table structure: the simulator got every table's shape right, Textract split or merged rows in 9 of 25 documents. Word positions: Textract is better (about 0.35 pt against 5 to 15 pt) |
 | PDF simulator vs real Textract, 25 held-out PDFs (round 12) | No structure measure clearly different (cells 95.0 vs 97.7%, table shapes 92 vs 94%, merged cells 100 vs 94.4%) |
 | Second held-out round (round 15: 21 new documents, form fields included) | `.docx` and HTML: tables clearly better than real Textract on the PDF (cell texts 99.3 vs 91.4% and 100 vs 92.3%), form fields equal (98.0 vs 98.0%, 95.1 vs 97.2%). PDF: tables not clearly different (97.4 vs 89.5% right shape); real Textract clearly better on list items (68.4 vs 100%), form fields (88.7 vs 98.2%) and headings (96.0 vs 100%), mostly on pages set in columns |
+| Last held-out round (round 17: 14 new PDFs by independent authors) | Words equal (99.7%), headings 93.6 vs 92.6%, list items 92.3 vs 92.3%, cells 87.3 vs 90.6%; real Textract clearly better on the table shape (83.5 vs 100%) and form fields (85.9 vs 99.8%). Improved since, not scored on new documents again |
 
 > [!NOTE]
 > `QUERIES` are answered by searching the page, not by a language model. `Confidence` is one value for all blocks unless you ask for

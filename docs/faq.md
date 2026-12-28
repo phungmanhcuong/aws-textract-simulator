@@ -15,8 +15,8 @@ in `analyze_document`.
 
 ## AnalyzeExpense, AnalyzeID, AnalyzeLending?
 
-Yes, with their jobs and output files. On the invented papers of `tools/recorder/papers.py` 474 of 492 fields are the same
-as real Textract's; [limits](limits.md) says what was not measured. `sim.field("TOTAL", "$5.00")` sets a field for a test.
+Yes, with their jobs and output files. They follow rules, where Textract uses trained models: [limits](limits.md) says how
+well they do on papers they have not met. `sim.field("TOTAL", "$5.00")` sets a field for a test.
 
 ## Does it work with aioboto3 / aiobotocore?
 

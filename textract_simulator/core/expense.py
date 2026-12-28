@@ -361,7 +361,7 @@ class Expense:
                 near: list = []                 # the words just before the amount, not what else stands on the row
                 for w in reversed(words[:-n]):
                     g = w["Geometry"]["BoundingBox"]
-                    if near and near[0]["Geometry"]["BoundingBox"]["Left"] - g["Left"] - g["Width"] > 1.1 * g["Height"]:
+                    if near and near[0]["Geometry"]["BoundingBox"]["Left"] - g["Left"] - g["Width"] > 3.5 * g["Width"] / max(1, len(w["Text"])):
                         break
                     near.insert(0, w)
                 pairs.insert(0, (Bit(near), Bit(words[-n:])))

@@ -279,6 +279,8 @@ def find(rules: list, fills: list, words: list, make_rows, gutters: list, taken:
             taken.append((xs[0], lines[0], xs[-1], lines[-1]))
             free = [w for w in free if not (xs[0] - 1 <= (w.x0 + w.x1) / 2 <= xs[-1] + 1 and lines[0] <= (w.top + w.bottom) / 2 <= lines[-1])]
             inside = [w for w in inside if w in free]
+            while i < len(gaps) and gaps[i][0] < lines[-1] - 1.0:       # rows that are in this table begin no other
+                i += 1
     return out
 
 

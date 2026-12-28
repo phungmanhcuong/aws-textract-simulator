@@ -3,7 +3,7 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.4.0] - unreleased
 
 ### Added
 - 170 calls recorded on real Textract (`tools/recorder`, `tests/fixtures/api/recorded`), replayed by
@@ -30,8 +30,12 @@ All notable changes to this project are documented here. The format follows
 - `benchmarks/scans`: scans of 17 qualities with known content, scored against real Textract.
 
 ### Improved
-- PDF reading is now better than real Textract on every content measure of the 176 benchmark PDFs: text columns whose
-  lines are not level, wrapped list items, headings over three lines, labels glued to their values, labels of checkboxes
+- PDF tables marked by horizontal lines only, or by one line under the header; headers in two rows; section rows; tables beside
+  text. Form fields without a colon: by a box or line to write in, or by another style. On 14 documents nobody had seen
+  ([round 17](benchmarks/docx_vs_pdf_textract/round17/HOLDOUT.md)): right table shape 68% -> 84% (real Textract 100%), cells
+  80% -> 87% (91%), form fields 83% -> 86% (100%); after that round was used for further work the same documents give 96%,
+  89% and 99%.
+- Text columns whose lines are not level, wrapped list items, headings over three lines, labels glued to their values, labels of checkboxes
   that stand below each other.
 
 ### Changed

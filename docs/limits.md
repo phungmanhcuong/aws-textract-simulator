@@ -20,6 +20,22 @@ What the simulator does not do, or does only approximately. Each item was measur
 | PDF without `pdfplumber` installed | `ImportError` that names the extra to install |
 | A file that does not parse | `UnsupportedDocumentException`; a job starts and ends `FAILED` with `INVALID_DOCUMENT_TYPE` (PDF), `INVALID_IMAGE_TYPE` (anything else) or `PASSWORD_PROTECTED_DOCUMENT`, all as recorded |
 
+## PDF: documents of a new kind
+
+The rules were written with the benchmark's documents. How much to expect on a document they have not met is measured
+by held-out rounds; the last one ([round 17](../benchmarks/docx_vs_pdf_textract/round17/HOLDOUT.md), 14 documents):
+
+| | simulator | real Textract |
+|---|---|---|
+| words | 99.7% | 99.7% |
+| table cells | 87.3% | 90.6% |
+| tables with the right rows and columns | 83.5% | 100% |
+| form fields with the right value | 85.9% | 99.8% |
+| headings found | 93.6% | 92.6% |
+| list items found | 92.3% | 92.3% |
+
+The code was improved with these documents afterwards; that version has not been scored on new ones.
+
 ## Not simulated
 
 | Feature | Status |
@@ -27,8 +43,8 @@ What the simulator does not do, or does only approximately. Each item was measur
 | `QUERIES` | answered by searching the page, not by a language model: a question that shares no word with the page gets no answer ([how well](../benchmarks/questions/README.md)); `sim.answer(question, text)` sets an answer |
 | `SIGNATURES` | drawn and scanned signatures; pasted pictures need the `[ocr]` extra. Written on 11 drawn pages, not on real handwriting |
 | `FORMS`: a heading paired with the paragraph below it, and pairs no rule predicts | not simulated (about 10% of the pairs real Textract returns); see [accuracy](accuracy.md) |
-| AnalyzeExpense | fields and line items by rules, compared with real answers for nine invoices and receipts in English; other layouts and languages were not measured. `sim.field(name, text)` sets a field |
-| AnalyzeID | US driver's licences, identity cards and passports, as on Textract; compared on four plain specimens, not on photographs of real cards |
+| AnalyzeExpense | fields and line items by rules, where Textract uses a trained model. Expect it to be weaker on a layout it has not met: on three sets of new papers, each scored before the simulator was changed for it, 60%, 70% and 72% of the fields were right (real Textract 95%, 91%, 94%) and 53%, 43% and 82% of the line item cells (100%, 98%, 98%). On the same 32 papers it now gives 98% and 99%. English papers only. `sim.field(name, text)` sets a field |
+| AnalyzeID | US driver's licences, identity cards and passports, as on Textract; compared on ten plain specimens, not on photographs of real cards |
 | AnalyzeLending | 35 kinds of page are told apart by their titles; eight were compared with real answers. W-2, payslip, bank statement and utility bill give Textract's field lists, the others their own labels as `OTHER` |
 | `.doc`, and other formats | not supported; see [adding a format](adding-a-format.md) |
 | Handwriting (`TextType: HANDWRITING`) | every WORD is `PRINTED` |
@@ -58,6 +74,8 @@ simulated low value does not point at a block Textract would doubt.
 
 ## HTML
 
+- Labels and values set in columns of a CSS grid are often not found as form fields: 60% of them on the six HTML documents of
+  round 17, against 98% on the documents before.
 The HTML simulator turns the page into a Word document in memory and lays that out like `.docx`. On the 35 HTML
 documents of the benchmark, against ground truth (real Textract on the PDF Chrome prints, in brackets):
 

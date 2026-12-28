@@ -209,6 +209,9 @@ def _line(seg: _Seg) -> _LineOut:
     out = _LineOut(words)
     out.marks = [(m[0], m[1], m[2] - m[0], m[3] - m[1]) for m in seg.marks]     # (x, y, w, h), as core expects
     out.style = (seg.bold, re.split(r"[-,]", seg.words[0].font)[0], round(seg.size), seg.words[0].tone)
+    kinds = [(w.bold, re.split(r"[-,]", w.font)[0], w.tone) for w in seg.words]
+    changes = [i for i in range(1, len(kinds)) if kinds[i] != kinds[i - 1]]
+    out.turn = changes[0] if len(changes) == 1 else 0
     seg.out = out
     return out
 
@@ -816,10 +819,22 @@ def _by_column(rows: list, gutters: list) -> list:
     return [c for c in (rest, [r for r in left if r], [r for r in right if r]) if c]
 
 
+def _combs(grids: list, pg: PdfPage) -> list:
+    """Rows of small empty squares, one letter each ("Sort code [ ][ ] [ ][ ] [ ][ ]"): one space to write in, not a table."""
+    small = [g for g in grids if len(g.ys) == 2 and all(b - a <= 26 for a, b in zip(g.xs, g.xs[1:])) and not any(_inside(w, g.box) for w in pg.words)]
+    out: list = []
+    for g in sorted(small, key=lambda g: (round(g.ys[0]), g.xs[0])):
+        if out and abs(out[-1][1] - g.ys[0]) < 1 and g.xs[0] - out[-1][0] - out[-1][2] <= 14:
+            out[-1][2] = g.xs[-1] - out[-1][0]
+        else:
+            out.append([g.xs[0], g.ys[0], g.xs[-1] - g.xs[0], g.ys[1] - g.ys[0], True])
+    return [tuple(c) for c in out]
+
+
 def _writing_spaces(pg: PdfPage, tables: list) -> list:
     """Where a form is to be filled in: drawn boxes one line high, and single lines ("Seal No. ______")."""
     out = []
-    hs = [h for h in _merge(pg.hsegs, True) if 30 <= h[2] - h[1] <= 0.7 * pg.width]
+    hs = [h for h in _merge(pg.hsegs, True) if 30 <= h[2] - h[1] <= 0.9 * pg.width]
     free = lambda x0, y0, x1, y1: not any(_overlap((x0, y0, x1, y1), t) for t in tables)
     used = set()
     for i, (y0, a, b) in enumerate(hs):
@@ -829,7 +844,7 @@ def _writing_spaces(pg: PdfPage, tables: list) -> list:
                 out.append((a, y0, b - a, y1 - y0, True))
                 used |= {i, j}
     for i, (y, a, b) in enumerate(hs):
-        if i not in used and free(a, y - 1, b, y + 1):
+        if i not in used and b - a <= 0.75 * pg.width and free(a, y - 1, b, y + 1):
             out.append((a, y - 12, b - a, 12, False))
     return out
 
@@ -940,6 +955,11 @@ class _PdfLayout:
     def run(self) -> list:
         for p in self.src:
             _column_breaks(p)
+            boxes = [s for s in _writing_spaces(p, []) if s[4]]         # what stands in a box is a LINE of its own
+            for row in _rows(p.words) if boxes else []:
+                for a, b in zip(row, row[1:]):
+                    if any(y <= b.cy <= y + h and a.x1 <= x + 1 and b.x0 >= x - 1 and b.x0 <= x + w for x, y, w, h, _ in boxes):
+                        b.brk = True
         repeats = self._zone_keys()
         self.letter_tops = self._letterhead()
         prev_grid = None
@@ -952,6 +972,8 @@ class _PdfLayout:
             frames = [g for g in ruled if len(g.xs) <= 2]
             self.frames = frames
             ruled = [g for g in ruled if len(g.xs) > 2]
+            combs = _combs(ruled, p)
+            ruled = [g for g in ruled if not any(c[0] - 1 <= g.xs[0] and g.xs[-1] <= c[0] + c[2] + 1 and abs(c[1] - g.ys[0]) < 1 for c in combs)]
             for g in ruled:
                 g.ys, g.regions = rules.split_rows(g.xs, g.ys, g.regions, p.words, _rows)
             ruled += [g for g in _fill_grids(p) if not any(_overlap(g.box, r.box) for r in ruled)]
@@ -975,7 +997,8 @@ class _PdfLayout:
                 for s in segs:
                     page.lines[z].append(_line(s))
                     segs_by_zone[z].append(s)
-            page.spaces = _writing_spaces(p, [g.box for g in ruled])
+            page.spaces = _writing_spaces(p, [g.box for g in ruled]) + combs
+            self.spaces = page.spaces
             page.signatures = [(a, t, b - a, e - t) for a, t, b, e in p.signatures]
             self.cb_used = set()
             tables = []
@@ -1266,7 +1289,9 @@ class _PdfLayout:
         if not framed and (len(para) == 1 and 0 < len(words) <= 12 or wrapped) and text[-1:] not in ".:;," \
                 and (bold or big) \
                 and not CAPTION.match(text) and not _form_line(first) and not label_value and not figure \
-                and not (id(first) in self.beside and not _numbered(first)):
+                and not (id(first) in self.beside and not _numbered(first)) \
+                and not (not big and any(0 <= x - first.x1 <= 0.25 * p.width and (y - 3 <= (first.top + first.bottom) / 2 <= y + h + 3 if box
+                                                                                  else -1 <= y + h - first.base <= 6) for x, y, _, h, box in self.spaces)):
             # a numbered heading ("1. Executive Summary") is a section header, not a list item (4 of 4)
             if p.idx == 0 and not self.title_used and not self._body_seen:
                 # the name of a company over its paper: the title, set larger, comes below it
@@ -1286,6 +1311,7 @@ class _PdfLayout:
 
     _body_seen = False
     beside: set = set()
+    spaces: list = []
 
     def _table_recs(self, t: dict) -> list:
         if not t["form"]:

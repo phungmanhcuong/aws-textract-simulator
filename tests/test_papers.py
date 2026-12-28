@@ -120,3 +120,26 @@ def test_a_test_sets_a_field(story, textract):
     got = {f["Type"]["Text"]: f["ValueDetection"]["Text"] for f in textract.analyze_expense(Document=data)["ExpenseDocuments"][0]["SummaryFields"]}
     with story.then("both are in the answer, the rest is as printed"):
         assert (got["TOTAL"], got["PO_NUMBER"], got["VENDOR_NAME"]) == ("$1,000,000.00", "PO-1", "Harbor Lane Bakery")
+
+
+UNSEEN = [REPO / "benchmarks/docx_vs_pdf_textract" / p for p in ("round16/papers", "round16/papers2", "round17/papers")]
+
+
+@pytest.mark.parametrize("folder", UNSEEN, ids=lambda p: f"{p.parent.name}-{p.name}")
+def test_papers_written_by_others_are_read_right(story, folder):
+    """32 invoices, receipts and identity papers by separate authors, against what is printed on them. (Each set was first scored
+    before the simulator had seen it: first_measured.txt.)"""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(f"score_{folder.parent.name}_{folder.name}", folder / "score_papers.py")
+    rules = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rules)
+    story.given(f"the {len(rules.NAMES)} papers of {folder.parent.name}/{folder.name} and their true content")
+    total = dict.fromkeys(("fields", "right", "cells", "cells_right"), 0)
+    with story.when("they are analysed"):
+        with Simulator():
+            client = boto3.client("textract", region_name="us-east-1", aws_access_key_id="t", aws_secret_access_key="t")
+            for name in rules.NAMES:
+                s = rules.score(rules.ask(client, name), json.loads((folder / "truth" / f"{name}.json").read_text()))
+                total = {k: v + s[k] for k, v in total.items()}
+    with story.then("at least 94% of the fields and 97% of the line item cells are right"):
+        assert total["right"] >= 0.94 * total["fields"] and total["cells_right"] >= 0.97 * total["cells"], total

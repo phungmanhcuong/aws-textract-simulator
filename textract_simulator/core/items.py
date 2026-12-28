@@ -156,6 +156,9 @@ def _below(rows: list, h: int, letter: float) -> list:
         kinds[n - 1] = "PRICE"
     for c in [c for c, k in kinds.items() if k == "PRICE"][:-1]:
         kinds[c] = "UNIT_PRICE" if "UNIT_PRICE" not in kinds.values() else "OTHER"
+    for c in range(n):                                  # "No." is a quantity ("Garment, No., Price") unless it numbers the rows
+        if kinds[c] == "QUANTITY" and re.fullmatch(r"no\.?", _flat(title[c]), re.I) and (c == 0 or list(kinds.values()).count("QUANTITY") > 1):
+            kinds[c] = "OTHER"
     if "QUANTITY" not in kinds.values() or "UNIT_PRICE" not in kinds.values():      # a column by another name, that multiplies to the amount
         plain = [c for c in range(n - 1) if kinds[c] in ("OTHER", "QUANTITY", "UNIT_PRICE") and figures(c)]
         for a in plain:

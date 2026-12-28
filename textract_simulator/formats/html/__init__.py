@@ -735,13 +735,17 @@ def _label_lists(root: _El):
     """Two or more rows one after another, each a flex or grid box with a short label and its value ("Landlord" beside "Juniper
     Court Holdings LLC", no colon): a list in two columns, laid out as a table without borders."""
     def row(e) -> Optional[tuple]:
-        if isinstance(e, str) or e.style.get("display", "") not in ("flex", "grid", "inline-flex"):
+        if isinstance(e, str) or e.tag in ("tr", "table", "ul", "ol", "label"):
             return None
         kids = [k for k in e.kids if not (isinstance(k, str) and not k.strip())]
         if len(kids) != 2 or any(isinstance(k, str) or k.tag in ("input", "img", "table") or any(x.tag == "input" for x in _iter(k)) for k in kids):
             return None
+        first = kids[0].style
+        if e.style.get("display", "") not in ("flex", "grid", "inline-flex") and not (
+                {"width", "min-width", "flex"} & set(first) or first.get("display") in ("inline-block", "table-cell")):
+            return None                             # two pieces of one sentence
         label, value = map(_plain_text, kids)
-        return tuple(kids) if value and 0 < len(label.split()) <= 5 and label[-1] not in ":.;,?" else None
+        return tuple(kids) if value and 0 < len(label.split()) <= 5 and label[-1] not in ".;,?" else None
 
     for el in [root, *_iter(root)]:
         out, run = [], []

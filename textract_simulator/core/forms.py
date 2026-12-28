@@ -96,15 +96,32 @@ def _unmarked(pg, lines: list, cell_of: dict, used: set, headings: set) -> list:
     data = {i for i, t in enumerate(pg.tables) if not getattr(t, "free", False) or getattr(t, "head_rows", None) or any(c.header for c in t.cells)}
     ok = lambda l: id(l) not in headings and not any(id(w) in used for w in l.words) and not any(cell_of.get(id(w), (None,))[0] in data for w in l.words)
     every = [(l, _box(l.words)) for l in lines]
-    some = [(l, b) for l, b in every if ok(l)]
+    hard = {i for i, t in enumerate(pg.tables) if not getattr(t, "free", False)}
+    lone = lambda l: id(l) not in headings and not any(id(w) in used or cell_of.get(id(w), (None,))[0] in hard for w in l.words)
+    some = [(l, b) for l, b in every if ok(l) or lone(l) and any(0 <= s[0] - b[2] + 2 <= 0.25 * pg.pw and s[1] - 3 <= (b[1] + b[3]) / 2 <= s[1] + s[3] + 3
+                                                                for s in pg.spaces)]
     text = lambda l: " ".join(w.text for w in l.words)
-    named = lambda l: len(l.words) <= 5 and text(l)[:1].isupper() and (text(l)[-1:] not in ".;,!" or
+    named = lambda l: len(l.words) <= 6 and (text(l)[:1].isupper() or text(l)[:1].isdigit() and "-" in text(l).split()[0]) and (text(l)[-1:] not in ".;,!" or
                                                                                text(l).split()[-1].lower() in ("no.", "nos.", "ref.", "ext.", "tel.", "nr.", "etc.")) and not _MONEY.match(text(l).replace(" ", "")) \
-        and not any(ch.isdigit() for ch in text(l).split()[0])
+        and any(ch.isalpha() for ch in text(l).split()[0])
     out, loose = [], []
     taken: set = set()
+    turns: dict = {}
+    for l, _ in some:                           # "Phone 555-0176" in one line: the label ends where the style changes
+        t = getattr(l, "turn", 0)
+        head = " ".join(w.text for w in l.words[:t])
+        if t and t <= 6 and head[:1].isupper() and head[-1:] not in ".:;,!" and not any(ch.isdigit() for ch in head.split()[0]):
+            turns[id(l)] = (l, t)
+    for l, t in turns.values():
+        key, value = list(l.words[:t]), list(l.words[t:])
+        kb, vb = _box(key), _box(value)
+        ruled = any(not s[4] and s[0] - 6 <= vb[0] and vb[2] <= s[0] + s[2] + 6 and -4 <= s[1] + s[3] - vb[3] <= 8 and s[0] >= kb[0] + 0.4 * (kb[2] - kb[0])
+                    for s in pg.spaces)
+        if ruled:
+            out.append(Field(key, value))
+            taken.add(id(l))
     for l, b in some:
-        if not named(l) or l.style is None:
+        if id(l) in taken or not named(l) or l.style is None:
             continue
         mid = (b[1] + b[3]) / 2
         after = sorted(((o, c) for o, c in every if o is not l and c[0] > b[2] - 1 and _same_row(b, c)), key=lambda q: q[1][0])
