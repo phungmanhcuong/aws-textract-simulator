@@ -31,6 +31,26 @@ def test_recorded_calls_get_the_recorded_answers(story, family):
         assert wrong == {}
 
 
+def _names(value, at="") -> set:
+    """Every field of an answer, as a path."""
+    if isinstance(value, dict):
+        return {f"{at}.{k}" for k in value if k != "ResponseMetadata"}.union(*(_names(v, f"{at}.{k}") for k, v in value.items() if k != "ResponseMetadata"))
+    return set().union(*(_names(v, at + "[]") for v in value)) if isinstance(value, list) else set()
+
+
+@pytest.mark.parametrize("family", ("papers", "documents", "signatures", "core"))
+def test_answers_have_exactly_the_fields_of_the_real_ones(story, family):
+    """No field is missing, and none is there that real Textract does not send."""
+    story.given(f"the whole answers recorded for {family!r}")
+    answers = run.simulate(family)
+    found_more = (".LineItemGroups[].LineItems[]",)        # line items the simulator finds in a table where Textract finds none
+    with story.then("the simulator's have the same fields"):
+        for f in sorted((run.RECORDED / family).glob("*.json")):
+            if (answers.get(f.stem) or {}).get("full"):
+                real, ours = _names(json.loads(f.read_text())), _names(answers[f.stem]["full"])
+                assert {n for n in real ^ ours if not any(m in n for m in found_more)} == set(), f.stem
+
+
 def test_the_files_written_to_s3_are_those_of_real_textract(story):
     """OutputConfig writes the same files, with the same fields, as real Textract."""
     story.given("the files a real job wrote to its output bucket, and one of them in full")

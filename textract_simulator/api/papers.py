@@ -26,7 +26,7 @@ class Papers:
     def _expense(self, data: bytes, response: str) -> dict:
         sheets = self._sheets(data, response)
         return {"DocumentMetadata": {"Pages": len(sheets)}, "ExpenseDocuments": [
-            expense.Expense(s, n, self._number(), self.fields).document(n) for n, s in enumerate(sheets, 1)]}
+            expense.Expense(s, n, self._number(), self.fields).document(n, first_page=n if response == "sync" else None) for n, s in enumerate(sheets, 1)]}
 
     def _op_AnalyzeExpense(self, p):
         return self._expense(self._one_page(self._load(p.get("Document") or {})), "sync")
@@ -36,7 +36,7 @@ class Papers:
         out = []
         for n, data in enumerate(documents, 1):
             sheet = self._sheets(data, "sync")[0]
-            blocks = _text_blocks(sheet)
+            blocks = expense.text_blocks(sheet, n - 1)
             out.append({"DocumentIndex": n, "IdentityDocumentFields": identity.fields(sheet, self._number(), self.fields), "Blocks": blocks})
         return {"IdentityDocuments": out, "DocumentMetadata": {"Pages": len(documents)}, "AnalyzeIDModelVersion": "1.0"}
 
@@ -80,12 +80,6 @@ class Papers:
                 pdf = _pages(job.result["data"], doc["Pages"])
                 if pdf:
                     self._put(job, f"splitDocuments/{g['Type']}/{g['Type']}_{doc['Index']}.pdf", pdf, "application/pdf")
-
-
-def _text_blocks(sheet: Sheet) -> list:
-    return expense.Expense(sheet, 1, 99.0).document(1)["Blocks"]
-
-
 def _pages(data: bytes, pages: list) -> bytes:
     """A PDF of some pages of a PDF, or of a picture ("" when that cannot be made)."""
     try:

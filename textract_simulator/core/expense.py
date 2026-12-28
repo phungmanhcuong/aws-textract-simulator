@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import uuid
+from typing import Optional
 
 from .queries import KINDS
 from .sheet import Bit, Sheet, geometry
@@ -35,6 +36,21 @@ PARTIES = [("RECEIVER_BILL_TO", r"^(bill(ed)?|invoice|sold)[ -]?to:?$"), ("RECEI
 AMOUNT = re.compile(r"^-?\(?(?:US|A|C)?[$\u20ac\u00a3\u20b9\u00a5]?\s?-?\d[\d,]*\.\d{2}\)?$")
 
 
+def text_blocks(sheet: Sheet, word_page: Optional[int]) -> list:
+    """The page, its lines and words, as invoices and identity papers carry them: without RotationAngle; in a one-call
+    answer only the words have a Page (word_page, which AnalyzeID counts from 0), in a job's answer (None) every block."""
+    some = [b for b in sheet.blocks if b["BlockType"] in ("PAGE", "LINE", "WORD")]
+    keep, out = {b["Id"] for b in some}, []
+    for b in some:
+        page = b.get("Page", 1) if word_page is None else word_page if b["BlockType"] == "WORD" else None
+        new = {k: v for k, v in b.items() if k != "Page"}
+        new["Geometry"] = {k: v for k, v in b["Geometry"].items() if k != "RotationAngle"}
+        if b["BlockType"] == "PAGE" and b.get("Relationships"):
+            new["Relationships"] = [{"Type": "CHILD", "Ids": [i for i in b["Relationships"][0]["Ids"] if i in keep]}]
+        out.append({**new, **({"Page": page} if page is not None else {})})
+    return out
+
+
 class Expense:
     """The fields of one page."""
 
@@ -63,7 +79,7 @@ class Expense:
         out["ValueDetection"] = self._found(value, text) if value.words or text else {"Text": "", "Confidence": self.conf}
         out["PageNumber"] = self.page
         if kind in WITH_CURRENCY and self.currency:
-            out["Currency"] = {"Code": self.currency, "Confidence": self.conf}
+            out["Currency"] = {"Code": self.currency}
         if group:
             out["GroupProperties"] = [{"Types": [group[0]], "Id": group[1]}]
         return out
@@ -285,7 +301,7 @@ class Expense:
                 self.add("INVOICE_RECEIPT_DATE", None, b.cut(0, len(m[1])))
                 have.add("INVOICE_RECEIPT_DATE")
 
-    def document(self, index: int, blocks: bool = True) -> dict:
+    def document(self, index: int, blocks: bool = True, first_page: Optional[int] = 1) -> dict:
         rank = {k: i for i, k in enumerate(ORDER)}
         summary = self.groups + sorted(self.fields, key=lambda f: rank.get(f["Type"]["Text"], 99))
         for f in summary:
@@ -303,11 +319,5 @@ class Expense:
             lines.append({"LineItemExpenseFields": fields})
         out = {"ExpenseIndex": index, "SummaryFields": summary, "LineItemGroups": [{"LineItemGroupIndex": 1, "LineItems": lines}]}
         if blocks:
-            out["Blocks"] = [b for b in self.s.blocks if b["BlockType"] in ("PAGE", "LINE", "WORD")]
-            page = next((b for b in out["Blocks"] if b["BlockType"] == "PAGE"), None)
-            if page and page.get("Relationships"):
-                keep = {b["Id"] for b in out["Blocks"]}
-                ids = [i for i in page["Relationships"][0]["Ids"] if i in keep]
-                page = {**page, "Relationships": [{"Type": "CHILD", "Ids": ids}]}
-                out["Blocks"][0] = page
+            out["Blocks"] = text_blocks(self.s, first_page)
         return out
