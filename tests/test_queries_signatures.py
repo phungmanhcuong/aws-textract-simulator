@@ -14,7 +14,7 @@ import boto3  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(REPO), str(REPO / "benchmarks/questions")]
-import score as questions_score  # noqa: E402
+import score_questions as questions_score  # noqa: E402
 
 from textract_simulator import Simulator, analyze_document, view  # noqa: E402
 from tools.recorder.documents import document  # noqa: E402
