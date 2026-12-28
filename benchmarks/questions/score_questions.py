@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Answers against the known ones: python benchmarks/questions/score.py dev|unseen [-v]"""
+"""Answers against the known ones: python benchmarks/questions/score_questions.py dev|unseen [-v]"""
 import json
 import re
 import sys
