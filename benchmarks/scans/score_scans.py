@@ -18,7 +18,7 @@ REPO = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(REPO), str(REPO / "benchmarks/docx_vs_pdf_textract")]
 import score as truth_score  # noqa: E402
 from qualities import QUALITIES, scan  # noqa: E402
-from sets import ROUNDS, SEED, SETS  # noqa: E402
+from sets import ROUNDS, SEED, scans  # noqa: E402
 
 KEYS = ["text_f1", "number_f1", "cell_f1", "table_shape", "header_rows", "heading_recall", "list_recall", "checkbox_state", "field_recall"]
 NAMES = ["words", "numbers", "cells", "tables", "headers", "headings", "lists", "boxes", "fields"]
@@ -57,7 +57,7 @@ def table(rows, who):
 
 
 def main(which, who="both", workers=6):
-    jobs = [(which, d, f, q, w) for w in (("real", "sim") if who == "both" else (who,)) for q in QUALITIES for d, f in SETS[which].items()]
+    jobs = [(which, d, f, q, w) for w in (("real", "sim") if who == "both" else (who,)) for d, f, q in scans(which, QUALITIES)]
     with cf.ProcessPoolExecutor(workers) as pool:
         return list(pool.map(one, jobs))
 

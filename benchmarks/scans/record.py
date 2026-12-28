@@ -16,7 +16,7 @@ sys.path[:0] = [str(HERE), str(REPO)]
 import boto3  # noqa: E402
 from botocore.config import Config  # noqa: E402
 from qualities import QUALITIES, scan  # noqa: E402
-from sets import ROUNDS, SEED, SETS  # noqa: E402
+from sets import ROUNDS, SEED, scans  # noqa: E402
 
 from tools.recorder.run import price, spend  # noqa: E402
 
@@ -50,7 +50,7 @@ def one(client, which, doc, forms, quality):
 if __name__ == "__main__":
     which = sys.argv[1]
     client = boto3.client("textract", region_name="us-east-1", config=Config(retries={"max_attempts": 1}, max_pool_connections=8))
-    jobs = [(d, f, q) for d, f in SETS[which].items() for q in QUALITIES]
+    jobs = scans(which, QUALITIES)
     with cf.ThreadPoolExecutor(6) as pool:
         list(pool.map(lambda j: one(client, which, *j), jobs))
     print(len(list((HERE / "real" / which).glob("*.gz"))), "of", len(jobs), "recorded")

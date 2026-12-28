@@ -177,7 +177,7 @@ def _crop(grey: np.ndarray, q: np.ndarray, pad: float = 0.0):
 
 
 # ------------------------------------------------------------------------------------------- rulings, shading, boxes
-def _runs(mask: np.ndarray, dark: np.ndarray, horizontal: bool, scale: float) -> list:
+def _runs(mask: np.ndarray, dark: np.ndarray, horizontal: bool, scale: float, least: float) -> list:
     """Straight pieces of a line mask as (position, start, end) in pixels. A ruling is inked all along and has paper
     beside it; the strokes of a word that happen to line up do not."""
     n, _, stats, centre = cv2.connectedComponentsWithStats(mask, connectivity=8)
@@ -186,7 +186,7 @@ def _runs(mask: np.ndarray, dark: np.ndarray, horizontal: bool, scale: float) ->
     for i in range(1, n):
         x, y, w, h, area = stats[i]
         thick, long = (h, w) if horizontal else (w, h)
-        if area > 3.4 * scale * long or thick > 3.4 * scale + 0.025 * long:         # a long line may lean a little
+        if long < 0.8 * least * scale or area > 4.6 * scale * long or thick > 4.6 * scale + 0.025 * long:         # a long line may lean a little
             continue
         if horizontal:
             line = dark[y:y + h, x:x + w].max(0)
@@ -214,13 +214,63 @@ def rulings(grey: np.ndarray, scale: float) -> tuple:
         lines = cv2.morphologyEx(cv2.dilate(dark, near), cv2.MORPH_CLOSE, bridge)
         lines = cv2.morphologyEx(lines, cv2.MORPH_OPEN, np.ones((1, n) if horizontal else (n, 1), np.uint8))
         # a line is thin: drop what is filled
-        thick = cv2.morphologyEx(lines, cv2.MORPH_OPEN, np.ones((int(3.4 * scale) + 2,) * 2, np.uint8))
+        thick = cv2.morphologyEx(lines, cv2.MORPH_OPEN, np.ones((int(4.6 * scale) + 2,) * 2, np.uint8))
         lines = cv2.subtract(lines, cv2.dilate(thick, np.ones((3, 3), np.uint8)))
-        runs = _runs(lines, dark, horizontal, scale)
+        runs = _runs(lines, dark, horizontal, scale, least)
         for *_, (x, y, w, h) in runs:
             used[y:y + h, x:x + w] = 1
         out.append([r[:3] for r in runs])
     return out[0], out[1], used
+
+
+def _extend(runs: list, across: list, grey: np.ndarray, horizontal: bool, scale: float) -> list:
+    """Pieces of one faint rule joined and lengthened over the stretch in which the table's other rules lie."""
+    out: list = []
+
+    def printed(at: float, a: int, b: int) -> float:
+        """How much of a stretch is darker than what lies beside it, however faint the rule is."""
+        i, d = int(round(at)), int(1.6 * scale) + 3
+        cut = lambda j: grey[max(0, j - 2):j + 3, a:b] if horizontal else grey[a:b, max(0, j - 2):j + 3].T
+        line, sides = cut(i), [c for c in (cut(i - d), cut(i + d)) if c.shape[0] >= 3]
+        if not line.size or not sides:
+            return 0.0
+        return float((line.min(0) < np.min([c.min(0) for c in sides], axis=0).astype(int) - 9).mean())
+
+    for at, a, b in sorted(runs, key=lambda r: (round(r[0] / (2.2 * scale)), r[1])):
+        old = next((r for r in out if abs(r[0] - at) <= 2.2 * scale and a <= r[2] + 40 * scale
+                    and (a <= r[2] + 4 * scale or printed(at, r[2], a) >= 0.65)), None)
+        if old:
+            weight = (old[2] - old[1], b - a)
+            old[0] = (old[0] * weight[0] + at * weight[1]) / max(sum(weight), 1)
+            old[1], old[2] = min(old[1], a), max(old[2], b)
+        else:
+            out.append([at, a, b])
+    size = grey.shape[1] if horizontal else grey.shape[0]
+    step = int(6 * scale)
+    for r in out:
+        crossing = [x for x, a, b in across if a - 4 * scale <= r[0] <= b + 4 * scale]
+        if len(crossing) < 2:
+            continue
+        lo, hi = max(0, int(min(crossing))), min(size, int(max(crossing)))
+        while r[1] - step >= lo - step and r[1] > lo and printed(r[0], max(lo, r[1] - step), r[1]) >= 0.6:
+            r[1] = max(lo, r[1] - step)
+        while r[2] < hi and printed(r[0], r[2], min(hi, r[2] + step)) >= 0.6:
+            r[2] = min(hi, r[2] + step)
+    return [(r[0], r[1], r[2]) for r in out]
+
+
+def closing_rules(hs: list, vs: list, scale: float) -> list:
+    """Three or more vertical rules that end at one height without a horizontal one there: it was lost."""
+    out = []
+    for end in (1, 2):
+        for _, *v in sorted(vs):
+            y = v[end - 1]
+            same = [o for o in vs if abs(o[end] - y) <= 2.5 * scale]
+            a, b = min(o[0] for o in same), max(o[0] for o in same)
+            if len(same) >= 3 and b - a > 60 * scale and not any(abs(h[0] - y) <= 5 * scale and min(h[2], b) - max(h[1], a) > 0.2 * (b - a)
+                                                                for h in hs + out):
+                out.append((float(y), int(a), int(b)))
+    return out
 
 
 def lost_rules(hs: list, vs: list, lines: list) -> list:
@@ -247,7 +297,7 @@ def lost_rules(hs: list, vs: list, lines: list) -> list:
             if rows and base - rows[-1][0] < 0.6 * size:
                 continue
             hit = sum(any(abs(v - base) < 0.5 * s for v, s in c) for c in columns)
-            if hit >= max(2, 0.7 * len(columns)):
+            if hit >= max(2, 0.7 * sum(bool(c) for c in columns)):
                 rows.append((base, size))
         gaps = [(p, q) for p, q in zip(rows, rows[1:]) if q[0] - p[0] >= 1.55 * q[1]]
         if len(rows) >= 2 and len(gaps) == len(rows) - 1:       # lines of one cell stand closer
@@ -261,7 +311,7 @@ def dark_bands(grey: np.ndarray, scale: float) -> tuple:
     dark = (grey < 150).astype(np.uint8)
     k = int(7 * scale) | 1
     # a line of print covers a third of its place, a dark ground with light print on it two thirds and more
-    mask = (cv2.boxFilter(dark.astype(np.float32), -1, (2 * k + 1, k)) > 0.6).astype(np.uint8)
+    mask = (cv2.boxFilter(dark.astype(np.float32), -1, (2 * k + 1, k)) > 0.52).astype(np.uint8)
     mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((3, int(8 * scale)), np.uint8))
     n, _, stats, _ = cv2.connectedComponentsWithStats(mask)
     out, bands = grey, []
@@ -272,7 +322,7 @@ def dark_bands(grey: np.ndarray, scale: float) -> tuple:
         rows = dark[max(0, y - k):y + h + k, x + w // 8:x + w - w // 8].mean(1) > 0.5
         top, end = _around(rows, y + h // 2 - max(0, y - k))
         top, end = top + max(0, y - k), end + max(0, y - k)
-        if not 7 * scale <= end - top <= 60 * scale:
+        if not 9.5 * scale <= end - top <= 60 * scale:
             continue
         cols = dark[top:end, max(0, x - 2 * k):x + w + 2 * k].mean(0) > 0.4
         cols = cv2.morphologyEx(cols.astype(np.uint8)[None], cv2.MORPH_CLOSE, np.ones((1, int(4 * scale)), np.uint8))[0] > 0
@@ -282,13 +332,13 @@ def dark_bands(grey: np.ndarray, scale: float) -> tuple:
         if right - left < 18 * scale or float(np.mean(part < 150)) < 0.55:
             continue
         # the ground goes on around the print; bold print alone has paper there
-        rim = max(1, int(0.5 * scale))
+        rim = max(1, int(1.1 * scale))
         frame = (part[rim:2 * rim + 1], part[-2 * rim - 1:-rim], part[:, rim:2 * rim + 1], part[:, -2 * rim - 1:-rim])
-        if min(float(np.mean(f < 150)) for f in frame) < 0.85:
+        ground = float(np.median(part))
+        if min(float(np.mean(np.abs(f.astype(np.float32) - ground) < 32)) for f in frame) < 0.72:
             continue
         if out is grey:
             out = grey.copy()
-        ground = float(np.median(part))
         light = max(float(np.percentile(part, 99.5)) - ground, 40)
         out[top:end, left:right] = 255 - np.clip((part.astype(np.float32) - ground) / light * 255, 0, 255)
         bands.append((left, top, right, end))
@@ -565,10 +615,13 @@ def read_picture(grey: np.ndarray, dpi: float, idx: int = 0) -> tuple:
         ws = _words(r, q, c.grey, k, used, squares)
         if ws:
             size, base = _size(ws)
-            size = min(size, 0.85 * float(np.linalg.norm(q[3] - q[0]) + np.linalg.norm(q[2] - q[1])) / 2)
+            size = min(size, 1.2 * float(np.linalg.norm(q[3] - q[0]) + np.linalg.norm(q[2] - q[1])) / 2)
             lines.append((ws, size, base, _weight(c.grey, ws, size)))
-    lines = _same_sizes(lines)
+    lines = _same_sizes(_steady(lines))
     heavy = _heavy(c.grey, lines)
+    vs = _extend(vs, hs, c.grey, False, k)
+    hs = _extend(hs, vs, c.grey, True, k)
+    hs += closing_rules(hs, vs, k)
     hs += lost_rules(hs, vs, lines)
     for (ws, size, base, _), bolds in zip(lines, heavy):
         for (text, x0, x1, _, _, _), bold in zip(ws, bolds):
@@ -583,6 +636,10 @@ def read_picture(grey: np.ndarray, dpi: float, idx: int = 0) -> tuple:
             x0, y0, x1, y1 = dot
             pg.words.append(PdfWord("\u2022", x0 / k, x1 / k, (base - 0.93 * size) / k, (base + 0.22 * size) / k, base / k, size / k,
                                     "Helvetica", False, False))
+    # the edge of a stain beside a rule is no second rule
+    vs = [v for v in vs if not any(o is not v and abs(o[0] - v[0]) < 6 * k and o[2] - o[1] > 2 * (v[2] - v[1])
+                                   and o[1] <= v[1] + 3 * k and o[2] >= v[2] - 3 * k for o in vs)]
+    pg.words = _own_script(pg.words)
     pg.hsegs = [Seg(True, p / k, a / k, b / k) for p, a, b in hs]
     pg.vsegs = [Seg(False, p / k, a / k, b / k) for p, a, b in vs]
     pg.fills = [Fill(a / k, t / k, b / k, e / k, (level,)) for a, t, b, e, level in shading(c.grey, k)]
@@ -595,6 +652,12 @@ def read_picture(grey: np.ndarray, dpi: float, idx: int = 0) -> tuple:
 SURE = 0.985         # a line read with a lower certainty is read again
 
 
+def _own_script(words: list) -> list:
+    """Without the odd Chinese character the engine sees in a stain on a page of Latin print."""
+    odd = lambda w: any(ord(ch) >= 0x2E80 and not 0xFB00 <= ord(ch) <= 0xFB06 for ch in w.text)
+    return words if sum(map(odd, words)) > 0.1 * len(words) else [w for w in words if not odd(w)]
+
+
 _DOTS = "\u2022\u00b7\u25cf\u2219\u30fb\uff65"
 
 
@@ -604,18 +667,18 @@ def _bullet(grey: np.ndarray, used: np.ndarray, words: list, size: float, base: 
         return None
     x1 = int(words[0][1] - 0.18 * size)
     x0, y0, y1 = max(0, int(x1 - 2.6 * size)), int(base - 0.85 * size), int(base + 0.05 * size)
-    part = (grey[y0:y1, x0:x1] < 170) & (used[y0:y1, x0:x1] == 0)
+    part = (grey[y0:y1, x0:x1] < 215) & (used[y0:y1, x0:x1] == 0)
     if part.size == 0:
         return None
     n, _, stats, _ = cv2.connectedComponentsWithStats(part.astype(np.uint8), connectivity=8)
     # what is left of a vertical rule between two columns is no mark
-    marks = [q for q in stats[1:] if q[4] >= 0.008 * size * size and not (q[3] >= 0.8 * (y1 - y0) and q[2] <= 0.2 * size)]
+    marks = [q for q in stats[1:] if q[4] >= max(4, 0.005 * size * size) and not (q[3] >= 0.8 * (y1 - y0) and q[2] <= 0.2 * size)]
     if len(marks) != 1:                 # nothing there, or a word
         return None
     x, y, w, h, area = marks[0]
     middle = base - (y0 + y + h / 2)
-    if 0.12 * size <= max(w, h) <= 0.5 * size and max(w, h) <= 1.45 * min(w, h) and 0.14 * size <= middle <= 0.6 * size \
-            and area >= 0.55 * w * h and x > 0:
+    if 0.1 * size <= max(w, h) <= 0.5 * size and max(w, h) <= max(1.45 * min(w, h), min(w, h) + 1.1) and 0.14 * size <= middle <= 0.6 * size \
+            and area >= 0.45 * w * h and x > 0:
         return x0 + x, y0 + y, x0 + x + w, y0 + y + h
     return None
 
@@ -647,11 +710,39 @@ def _heavy(grey: np.ndarray, lines: list) -> list:
             # a word counts double, its neighbours once, so that one badly measured word does not stand out
             near = [(sure[j][0], sure[j][1] * (2.5 if j == i else 1.0)) for j in (i - 1, i, i + 1) if 0 <= j < len(ws) and sure[j]]
             bolds.append(bool(near) and sum(r * n for r, n in near) / sum(n for _, n in near) > 1.2)
+        # a heading is bold from end to end: over a whole line less is enough to tell
+        told = [r for r in sure if r]
+        if sum(n for _, n in told) >= 8 and min(r for r, _ in told) > 1.04 and sum(r * n for r, n in told) / sum(n for _, n in told) > 1.13:
+            bolds = [True] * len(ws)
         # a lone number is bold when its strokes say so clearly
         if not any(sure) and vs and 0 < max(vs) < 1:
             bolds = [statistics.median(vs) > 1.42 * plain] * len(ws)
         out.append(bolds)
     return out
+
+
+def _steady(lines: list) -> list:
+    """Dirt and blur change the height of a line's letters more than its length: a size that does not go with the
+    width of the text is taken from the width."""
+    ratios = []
+    for ws, size, _, _ in lines:
+        units = sum(sum(_widths(w[0])) - 0.12 for w in ws)
+        ratios.append(size / (sum(w[2] - w[1] for w in ws) / units) if units > 1.5 else None)
+    known = sorted((r, sum(len(w[0]) for w in ws)) for r, (ws, *_) in zip(ratios, lines) if r)
+    if len(known) < 5:
+        return lines
+    def at(share: float) -> float:
+        run = 0
+        for r, n in known:
+            run += n
+            if run >= share * sum(n for _, n in known):
+                return r
+        return known[-1][0]
+    usual = at(0.5)
+    # on a good scan heights can be trusted, and bold print is wider than plain
+    far = 0.16 if at(0.85) - at(0.15) < 0.1 * usual else 0.08
+    return [(ws, size * usual / r if r and not 1 - far <= r / usual <= 1 + far else size, base, weight)
+            for (ws, size, base, weight), r in zip(lines, ratios)]
 
 
 def _same_sizes(lines: list) -> list:

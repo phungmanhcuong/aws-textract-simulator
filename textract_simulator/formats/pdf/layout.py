@@ -1140,14 +1140,14 @@ class _PdfLayout:
                         best = para
                     continue
                 s, ls = u.segs[0], last.segs[0]
-                if abs(s.size - ls.size) > 0.6 or s.bold != ls.bold or s.bullet or _numbered(s):
+                if abs(s.size - ls.size) > max(0.6, 0.085 * ls.size) or s.bold != ls.bold or s.bullet or _numbered(s):
                     continue
                 if min(s.x1, ls.x1) - max(s.x0, ls.x0) <= 0:
                     continue
                 head = para[0].segs[0]
                 start = _text_start(head)
                 # a line under the text of a list item, to the right of its bullet or number, belongs to the item
-                hanging = start - head.x0 >= 0.5 * head.size and abs(s.x0 - start) <= 1.5
+                hanging = start - head.x0 >= 0.5 * head.size and abs(s.x0 - start) <= 2.5
                 # after a full stop a line under the bullet itself, not under the item's text, is a new paragraph
                 if head.bullet and not hanging and start - s.x0 >= 0.5 * head.size and ls.text.rstrip().endswith("."):
                     continue
