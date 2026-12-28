@@ -1,0 +1,341 @@
+{
+ "document": "u17b_property_tax_assessment.pdf",
+ "headings": [
+  {
+   "text": "Notice of Property Tax Assessment",
+   "level": 0
+  },
+  {
+   "text": "Assessed value",
+   "level": 1
+  },
+  {
+   "text": "Exemptions on file",
+   "level": 1
+  },
+  {
+   "text": "Estimated tax by jurisdiction",
+   "level": 1
+  },
+  {
+   "text": "If you disagree with the value",
+   "level": 1
+  },
+  {
+   "text": "What the Board can consider",
+   "level": 1
+  },
+  {
+   "text": "Request for Appeal",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Fill in the appeal request below or ask the Assessor for Form AP-2.",
+   "label": "1."
+  },
+  {
+   "text": "Attach evidence such as a recent appraisal, photographs or sales of similar homes nearby.",
+   "label": "2."
+  },
+  {
+   "text": "Deliver the request to the Board of Review by 4:30 p.m. on the appeal deadline. A postmark is not enough.",
+   "label": "3."
+  },
+  {
+   "text": "The Board will send you a hearing date at least 14 days ahead.",
+   "label": "4."
+  },
+  {
+   "text": "Errors in the description of the land or buildings",
+   "label": null
+  },
+  {
+   "text": "Damage or defects that lower the market value",
+   "label": null
+  },
+  {
+   "text": "Unequal treatment compared with similar properties",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Description",
+     "2025",
+     "2026",
+     "Change"
+    ],
+    [
+     "Land",
+     "$61,500",
+     "$66,000",
+     "$4,500"
+    ],
+    [
+     "Dwelling",
+     "$214,300",
+     "$229,800",
+     "$15,500"
+    ],
+    [
+     "Garage and outbuildings",
+     "$12,700",
+     "$12,700",
+     "$0"
+    ],
+    [
+     "Total market value",
+     "$288,500",
+     "$308,500",
+     "$20,000"
+    ],
+    [
+     "Assessed value (60%)",
+     "$173,100",
+     "$185,100",
+     "$12,000"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Taxing jurisdiction",
+     "2025 rate",
+     "2026 rate",
+     "Estimated tax"
+    ],
+    [
+     "Wenatuck County general fund",
+     "4.1200",
+     "3.9850",
+     "638.00"
+    ],
+    [
+     "Harlan Bluff Consolidated Schools",
+     "8.7450",
+     "8.9100",
+     "1,426.49"
+    ],
+    [
+     "City of Harlan Bluff",
+     "3.2600",
+     "3.2600",
+     "521.93"
+    ],
+    [
+     "Library district",
+     "0.4875",
+     "0.5100",
+     "81.65"
+    ],
+    [
+     "Fire and rescue district 3",
+     "1.1050",
+     "1.1425",
+     "182.91"
+    ],
+    [
+     "Total",
+     "17.7175",
+     "17.8075",
+     "2,850.98"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Parcel number:",
+   "value": "14-0732-118-006",
+   "kind": "text"
+  },
+  {
+   "key": "Notice date:",
+   "value": "April 3, 2026",
+   "kind": "text"
+  },
+  {
+   "key": "Tax year:",
+   "value": "2026",
+   "kind": "text"
+  },
+  {
+   "key": "Property class:",
+   "value": "Residential, single family",
+   "kind": "text"
+  },
+  {
+   "key": "Lot size:",
+   "value": "0.31 acres",
+   "kind": "text"
+  },
+  {
+   "key": "Appeal deadline:",
+   "value": "May 18, 2026",
+   "kind": "text"
+  },
+  {
+   "key": "Property location:",
+   "value": "1806 Cottonwood Bend",
+   "kind": "text"
+  },
+  {
+   "key": "Homestead",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Senior citizen",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Disabled veteran",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Agricultural use",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Parcel number:",
+   "value": "14-0732-118-006",
+   "kind": "text"
+  },
+  {
+   "key": "Tax year:",
+   "value": "2026",
+   "kind": "text"
+  },
+  {
+   "key": "Owner's name:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Mailing address:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Daytime phone:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Email:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Your opinion of market value: $",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Value is too high",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Property description is wrong",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Exemption was denied",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Value is not uniform",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Property was damaged",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Other",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Signature of owner:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank"
+  }
+ ]
+}

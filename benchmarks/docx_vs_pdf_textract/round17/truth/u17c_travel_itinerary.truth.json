@@ -1,0 +1,323 @@
+{
+ "document": "u17c_travel_itinerary.html",
+ "headings": [
+  {
+   "text": "Northern Portugal by Rail and River",
+   "level": 0
+  },
+  {
+   "text": "Day 1 - Friday, May 14: Arrival in Porto",
+   "level": 1
+  },
+  {
+   "text": "Day 2 - Saturday, May 15: Porto at your own pace",
+   "level": 1
+  },
+  {
+   "text": "Day 3 - Sunday, May 16: Train to the Douro valley",
+   "level": 1
+  },
+  {
+   "text": "Day 4 - Monday, May 17: On the river",
+   "level": 1
+  },
+  {
+   "text": "Day 5 - Tuesday, May 18: Guimaraes and Braga",
+   "level": 1
+  },
+  {
+   "text": "Day 6 - Wednesday, May 19: Coast or market",
+   "level": 1
+  },
+  {
+   "text": "Day 7 - Thursday, May 20: Flight home",
+   "level": 1
+  },
+  {
+   "text": "Before you leave",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Check that both passports are valid until at least November 20, 2027.",
+   "label": null
+  },
+  {
+   "text": "Print the train tickets or save them on your phone; there is no signal in parts of the valley.",
+   "label": null
+  },
+  {
+   "text": "Tell us about food allergies by April 30 so that we can inform the hosts.",
+   "label": null
+  },
+  {
+   "text": "Carry some cash in small notes for taxis, buses and tips.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Time",
+     "What",
+     "Where",
+     "Status"
+    ],
+    [
+     "11:35",
+     "Land at Porto airport",
+     "Terminal arrivals level",
+     "Own ticket"
+    ],
+    [
+     "12:30",
+     "Private transfer to the hotel",
+     "Casa do Miradouro Azul, room with river view",
+     "Included"
+    ],
+    [
+     "16:00",
+     "Walk through the old quarter with a local guide, about two hours",
+     "Meet in the hotel lobby",
+     "Included"
+    ],
+    [
+     "19:30",
+     "Dinner, table for two",
+     "Taberna da Lanterna",
+     "Reserved"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Time",
+     "What",
+     "Where",
+     "Status"
+    ],
+    [
+     "10:00",
+     "Tile workshop: paint two tiles, which are fired and posted to you",
+     "Oficina Pedra e Cal",
+     "Included"
+    ],
+    [
+     "15:00",
+     "Cellar visit and tasting of four ports",
+     "Adega Velha Fontela",
+     "Included"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Time",
+     "What",
+     "Where",
+     "Status"
+    ],
+    [
+     "09:10",
+     "Taxi to the station",
+     "Hotel front door",
+     "Pay driver"
+    ],
+    [
+     "09:55",
+     "Regional train, second class, seats not numbered",
+     "Platform is shown 20 minutes before",
+     "Included"
+    ],
+    [
+     "12:20",
+     "Arrive; host collects you by car",
+     "Pinhao station",
+     "Included"
+    ],
+    [
+     "13:00",
+     "Lunch on the terrace",
+     "Quinta da Serra Mansa",
+     "Included"
+    ],
+    [
+     "17:30",
+     "Vineyard walk, easy, 3 km",
+     "Quinta da Serra Mansa",
+     "Included"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Time",
+     "What",
+     "Where",
+     "Status"
+    ],
+    [
+     "10:30",
+     "Wooden boat, two hours, shared with up to ten guests",
+     "Pinhao quay",
+     "Included"
+    ],
+    [
+     "13:15",
+     "Picnic basket from the quinta",
+     "On board or at the quay",
+     "Included"
+    ],
+    [
+     "20:00",
+     "Four-course dinner with matched wines",
+     "Quinta da Serra Mansa",
+     "Included"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Time",
+     "What",
+     "Where",
+     "Status"
+    ],
+    [
+     "08:45",
+     "Leave the valley with luggage",
+     "Quinta courtyard",
+     "Included"
+    ],
+    [
+     "11:00",
+     "Castle and palace, entry tickets in your wallet",
+     "Guimaraes, upper town",
+     "Included"
+    ],
+    [
+     "13:30",
+     "Lunch stop",
+     "Cafe Tres Oliveiras",
+     "Pay locally"
+    ],
+    [
+     "15:30",
+     "Hilltop sanctuary and gardens",
+     "Braga",
+     "Free entry"
+    ],
+    [
+     "18:00",
+     "Check in for two nights",
+     "Hotel Largo das Tilias, Braga",
+     "Included"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Time",
+     "What",
+     "Where",
+     "Status"
+    ],
+    [
+     "10:00",
+     "Option A: beach town by local bus, 50 minutes each way",
+     "Bus stop opposite the hotel",
+     "Pay driver"
+    ],
+    [
+     "10:00",
+     "Option B: weekly market and cooking class",
+     "Braga market hall",
+     "$45 per person"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Time",
+     "What",
+     "Where",
+     "Status"
+    ],
+    [
+     "07:15",
+     "Private transfer to Porto airport, 55 minutes",
+     "Hotel front door",
+     "Included"
+    ],
+    [
+     "10:40",
+     "Flight departs; bag drop closes at 09:40",
+     "Terminal departures level",
+     "Own ticket"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": [
+  {
+   "key": "Booking reference",
+   "value": "LJ-40718",
+   "kind": "text"
+  },
+  {
+   "key": "Travelers",
+   "value": "Odette and Karl Brennigan",
+   "kind": "text"
+  },
+  {
+   "key": "Departure",
+   "value": "May 14, 2027",
+   "kind": "text"
+  },
+  {
+   "key": "Return",
+   "value": "May 20, 2027",
+   "kind": "text"
+  },
+  {
+   "key": "Trip designer",
+   "value": "Tamsin Okoro-Vale",
+   "kind": "text"
+  },
+  {
+   "key": "24-hour help line",
+   "value": "+1 555 0142",
+   "kind": "text"
+  }
+ ]
+}

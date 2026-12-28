@@ -1,0 +1,16 @@
+{
+ "u17a_discharge_summary": "reportlab",
+ "u17a_energy_audit_q3": "reportlab",
+ "u17a_exam_timetable": "reportlab",
+ "u17a_union_membership_form": "reportlab",
+ "u17b_community_newsletter": "pymupdf",
+ "u17b_property_tax_assessment": "pymupdf",
+ "u17b_stock_count_sheet": "pymupdf",
+ "u17b_tool_hire_agreement": "pymupdf",
+ "u17c_grant_progress_report": "chrome",
+ "u17c_job_safety_analysis": "chrome",
+ "u17c_payroll_summary": "chrome",
+ "u17c_travel_itinerary": "chrome",
+ "u17c_volunteer_application": "chrome",
+ "u17c_wine_price_list": "chrome"
+}

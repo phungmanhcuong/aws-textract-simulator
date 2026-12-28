@@ -1,0 +1,192 @@
+{
+ "document": "u17b_community_newsletter.pdf",
+ "headings": [
+  {
+   "text": "The Thornby Green Messenger",
+   "level": 0
+  },
+  {
+   "text": "Hall roof is finished at last",
+   "level": 1
+  },
+  {
+   "text": "Winter diary",
+   "level": 1
+  },
+  {
+   "text": "From the vicarage",
+   "level": 1
+  },
+  {
+   "text": "Warm room opens again",
+   "level": 1
+  },
+  {
+   "text": "Allotment news",
+   "level": 1
+  },
+  {
+   "text": "Speed watch needs you",
+   "level": 1
+  },
+  {
+   "text": "Library van",
+   "level": 1
+  },
+  {
+   "text": "Thank you, Winifred",
+   "level": 1
+  },
+  {
+   "text": "Parish council in brief",
+   "level": 1
+  },
+  {
+   "text": "Leek and potato soup",
+   "level": 1
+  },
+  {
+   "text": "Junior football",
+   "level": 1
+  },
+  {
+   "text": "Footpath closed by the mill",
+   "level": 1
+  },
+  {
+   "text": "Lost and found",
+   "level": 1
+  },
+  {
+   "text": "Contacts",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "tea, coffee and soup;",
+   "label": null
+  },
+  {
+   "text": "newspapers, jigsaws and a shelf of books to borrow;",
+   "label": null
+  },
+  {
+   "text": "help with forms and online accounts on the first Tuesday of the month;",
+   "label": null
+  },
+  {
+   "text": "a quiet table for homework after two o'clock.",
+   "label": null
+  },
+  {
+   "text": "repair the bench beside the duck pond before Easter;",
+   "label": "1."
+  },
+  {
+   "text": "keep the parish charge at the same level for a second year;",
+   "label": "2."
+  },
+  {
+   "text": "ask the county for a lower speed limit in Mill Lane;",
+   "label": "3."
+  },
+  {
+   "text": "plant twenty native trees along the playing field.",
+   "label": "4."
+  },
+  {
+   "text": "4 large leeks, washed and sliced;",
+   "label": null
+  },
+  {
+   "text": "500 g of floury potatoes, peeled and diced;",
+   "label": null
+  },
+  {
+   "text": "1 litre of vegetable stock;",
+   "label": null
+  },
+  {
+   "text": "a knob of butter and a splash of cream.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Event",
+     "Time"
+    ],
+    [
+     "5 December",
+     "Craft and cake market",
+     "10:00"
+    ],
+    [
+     "12 December",
+     "Children's film afternoon",
+     "14:30"
+    ],
+    [
+     "19 December",
+     "Carols on the green",
+     "18:00"
+    ],
+    [
+     "9 January",
+     "New Year walk from the church gate",
+     "11:00"
+    ],
+    [
+     "23 January",
+     "Quiz supper",
+     "19:00"
+    ],
+    [
+     "6 February",
+     "Seed swap",
+     "10:30"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": [
+  {
+   "key": "Editor:",
+   "value": "Philippa Crundale",
+   "kind": "text"
+  },
+  {
+   "key": "Hall bookings:",
+   "value": "01632 960 238",
+   "kind": "text"
+  },
+  {
+   "key": "Church office:",
+   "value": "01632 960 271",
+   "kind": "text"
+  },
+  {
+   "key": "Email:",
+   "value": "messenger@thornbygreen.example",
+   "kind": "text"
+  },
+  {
+   "key": "Next issue:",
+   "value": "1 March 2027",
+   "kind": "text"
+  },
+  {
+   "key": "Copy deadline:",
+   "value": "12 February 2027",
+   "kind": "text"
+  }
+ ]
+}

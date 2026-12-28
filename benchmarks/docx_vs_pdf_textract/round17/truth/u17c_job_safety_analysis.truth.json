@@ -1,0 +1,603 @@
+{
+ "document": "u17c_job_safety_analysis.html",
+ "headings": [
+  {
+   "text": "Job Safety Analysis",
+   "level": 0
+  },
+  {
+   "text": "Personal protective equipment required",
+   "level": 1
+  },
+  {
+   "text": "Steps, hazards and controls",
+   "level": 1
+  },
+  {
+   "text": "What the rating means",
+   "level": 1
+  },
+  {
+   "text": "Stop work and review this analysis if",
+   "level": 1
+  },
+  {
+   "text": "Crew sign-on",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "the weather changes or lightning is seen;",
+   "label": "1)"
+  },
+  {
+   "text": "a person joins or leaves the crew;",
+   "label": "2)"
+  },
+  {
+   "text": "the job cannot be done in the order shown above.",
+   "label": "3)"
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 2,
+   "cells": [
+    [
+     "No.",
+     "Job step",
+     "Hazard",
+     "Risk before controls",
+     null,
+     null,
+     "Controls",
+     "Risk after controls",
+     null,
+     null,
+     "Responsible"
+    ],
+    [
+     null,
+     null,
+     null,
+     "L",
+     "C",
+     "Rating",
+     null,
+     "L",
+     "C",
+     "Rating",
+     null
+    ],
+    [
+     "1",
+     "Set up the work area",
+     "Vehicles and pedestrians in the loading bay",
+     "3",
+     "4",
+     "12 High",
+     "Close the bay with barriers and signs. Agree delivery times with the bakery manager.",
+     "1",
+     "4",
+     "4 Low",
+     "Supervisor"
+    ],
+    [
+     "2",
+     "Isolate the fan",
+     "Electric shock from live parts",
+     "3",
+     "5",
+     "15 High",
+     "Switch off at board DB-2, lock and tag. Test for dead before touching any terminal.",
+     "1",
+     "5",
+     "5 Low",
+     "Electrician"
+    ],
+    [
+     null,
+     null,
+     "Unexpected start from the building control system",
+     "2",
+     "4",
+     "8 Medium",
+     "Set the fan to manual in the control system and tell the control room.",
+     "1",
+     "4",
+     "4 Low",
+     null
+    ],
+    [
+     "3",
+     "Climb to the roof",
+     "Fall from ladder",
+     "3",
+     "4",
+     "12 High",
+     "Use the fixed ladder with cage. Three points of contact. Raise tools by rope, never carry them.",
+     "1",
+     "4",
+     "4 Low",
+     "All crew"
+    ],
+    [
+     null,
+     null,
+     "Fall from roof edge or through skylight",
+     "3",
+     "5",
+     "15 High",
+     "Harness clipped to the anchor line within 2 m of the edge. Mesh covers over both skylights.",
+     "1",
+     "5",
+     "5 Low",
+     null
+    ],
+    [
+     "4",
+     "Remove the old fan",
+     "Strain from lifting; unit weighs 64 kg",
+     "4",
+     "3",
+     "12 High",
+     "Use the crane truck. No manual lift above 20 kg per person.",
+     "2",
+     "2",
+     "4 Low",
+     "Mechanical fitter"
+    ],
+    [
+     null,
+     null,
+     "Cuts from sheet metal edges",
+     "3",
+     "2",
+     "6 Medium",
+     "Cut-resistant gloves, level C or better. File sharp edges.",
+     "1",
+     "2",
+     "2 Low",
+     null
+    ],
+    [
+     null,
+     null,
+     "Grease and flour dust in the duct",
+     "3",
+     "3",
+     "9 Medium",
+     "Scrape and bag the residue before unbolting. No grinding or naked flame on the roof.",
+     "1",
+     "3",
+     "3 Low",
+     null
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     0,
+     2,
+     2,
+     1
+    ],
+    [
+     0,
+     3,
+     1,
+     3
+    ],
+    [
+     0,
+     6,
+     2,
+     1
+    ],
+    [
+     0,
+     7,
+     1,
+     3
+    ],
+    [
+     0,
+     10,
+     2,
+     1
+    ],
+    [
+     3,
+     0,
+     2,
+     1
+    ],
+    [
+     3,
+     1,
+     2,
+     1
+    ],
+    [
+     3,
+     10,
+     2,
+     1
+    ],
+    [
+     5,
+     0,
+     2,
+     1
+    ],
+    [
+     5,
+     1,
+     2,
+     1
+    ],
+    [
+     5,
+     10,
+     2,
+     1
+    ],
+    [
+     7,
+     0,
+     3,
+     1
+    ],
+    [
+     7,
+     1,
+     3,
+     1
+    ],
+    [
+     7,
+     10,
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 2,
+   "cells": [
+    [
+     "No.",
+     "Job step",
+     "Hazard",
+     "Risk before controls",
+     null,
+     null,
+     "Controls",
+     "Risk after controls",
+     null,
+     null,
+     "Responsible"
+    ],
+    [
+     null,
+     null,
+     null,
+     "L",
+     "C",
+     "Rating",
+     null,
+     "L",
+     "C",
+     "Rating",
+     null
+    ],
+    [
+     "5",
+     "Lift the new fan into place",
+     "Load falls or swings",
+     "2",
+     "5",
+     "10 Medium",
+     "Licensed operator and dogman. Check slings and tags. Nobody under the load. Stop if wind is above 30 km/h.",
+     "1",
+     "5",
+     "5 Low",
+     "Crane operator"
+    ],
+    [
+     "6",
+     "Fix, connect and test",
+     "Contact with moving blades",
+     "2",
+     "4",
+     "8 Medium",
+     "Fit the guard before power is restored. Everyone stands clear for the first start.",
+     "1",
+     "4",
+     "4 Low",
+     "Electrician"
+    ],
+    [
+     null,
+     null,
+     "Wrong direction of rotation",
+     "3",
+     "2",
+     "6 Medium",
+     "Bump test first, then a ten-minute run with a current reading.",
+     "1",
+     "2",
+     "2 Low",
+     null
+    ],
+    [
+     "7",
+     "Clean up and hand over",
+     "Objects left on the roof fall or block drains",
+     "3",
+     "3",
+     "9 Medium",
+     "Count tools against the list. Remove all scrap. Take photographs of the finished work.",
+     "1",
+     "3",
+     "3 Low",
+     "Supervisor"
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     0,
+     2,
+     2,
+     1
+    ],
+    [
+     0,
+     3,
+     1,
+     3
+    ],
+    [
+     0,
+     6,
+     2,
+     1
+    ],
+    [
+     0,
+     7,
+     1,
+     3
+    ],
+    [
+     0,
+     10,
+     2,
+     1
+    ],
+    [
+     3,
+     0,
+     2,
+     1
+    ],
+    [
+     3,
+     1,
+     2,
+     1
+    ],
+    [
+     3,
+     10,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Rating",
+     "Level",
+     "Action"
+    ],
+    [
+     "12 to 25",
+     "High",
+     "Do not start. Add controls and ask the safety manager."
+    ],
+    [
+     "6 to 10",
+     "Medium",
+     "Start only with the supervisor on site."
+    ],
+    [
+     "1 to 5",
+     "Low",
+     "Go ahead and keep watching for change."
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Name",
+     "Trade",
+     "Signature",
+     "Date and time"
+    ],
+    [
+     "Noel Haverstock",
+     "Supervisor",
+     "",
+     ""
+    ],
+    [
+     "Priya Dunnavant",
+     "Electrician",
+     "",
+     ""
+    ],
+    [
+     "Lachlan Moretz",
+     "Mechanical fitter",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Task:",
+   "value": "Replace roof-mounted exhaust fan EF-4",
+   "kind": "text"
+  },
+  {
+   "key": "JSA no.:",
+   "value": "JSA-0338",
+   "kind": "text"
+  },
+  {
+   "key": "Date:",
+   "value": "16 March 2027",
+   "kind": "text"
+  },
+  {
+   "key": "Site:",
+   "value": "Wandilla Bakery, 9 Kiln Street, Tarrawonga",
+   "kind": "text"
+  },
+  {
+   "key": "Supervisor:",
+   "value": "Noel Haverstock",
+   "kind": "text"
+  },
+  {
+   "key": "Permit no.:",
+   "value": "RW-1172",
+   "kind": "text"
+  },
+  {
+   "key": "Hard hat",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Safety glasses",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Gloves",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Safety boots",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Hearing protection",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Fall arrest harness",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Respirator",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Sun protection",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  }
+ ]
+}

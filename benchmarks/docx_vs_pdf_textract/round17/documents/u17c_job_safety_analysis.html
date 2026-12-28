@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><title>Job Safety Analysis</title>
+<style>
+*{box-sizing:border-box} html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0} table{border-collapse:collapse;width:100%} tr{break-inside:avoid} .newpage{break-before:page}
+h1,h2,h3,h4{break-after:avoid} th{text-align:left}
+@counter-style alphap{system:extends lower-alpha;suffix:") "} @counter-style decp{system:extends decimal;suffix:") "}
+ol.dec{list-style:decimal} ol.alpha{list-style:alphap} ol.decp{list-style:decp}
+
+@page{size:A4 landscape;margin:12mm 12mm 14mm;
+ @bottom-left{content:"JSA-0338 rev 2 - uncontrolled when printed";font:7.5pt Arial}
+ @bottom-right{content:"Page " counter(page) " of " counter(pages);font:7.5pt Arial}}
+body{font:8.8pt/1.3 Arial,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;background:#f5b400;padding:5pt 8pt}
+.top h1{font-size:15pt;margin:0}.top div{font-weight:bold}
+h2{font-size:10.5pt;margin:9pt 0 4pt}
+.fs{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3pt 18pt;margin:7pt 0}.k{font-weight:bold;margin-right:5pt}
+.cbs{display:flex;flex-wrap:wrap;gap:4pt 17pt;margin-bottom:7pt}.cb input{width:9.5pt;height:9.5pt;margin:0 2pt 0 0;vertical-align:-1.5pt}
+th,td{border:.75pt solid #000;padding:3.2pt 4.5pt;vertical-align:top}
+.js th{background:#333;color:#fff;border-color:#888;text-align:center;vertical-align:middle;font-size:8.4pt}
+.js .c0,.js .n{text-align:center}.H{background:#f4a59a}.M{background:#fbe39a}.L{background:#cfe8c5}
+.key{width:62%}.key th,.so th{background:#e4e4e4}.so td{height:20pt;vertical-align:middle}
+p{margin:4pt 0 6pt}ol{margin:3pt 0 6pt;padding-left:18pt}li{margin:2pt 0}
+</style></head>
+<body>
+<div class="top">
+<h1>Job Safety Analysis</h1>
+<div>Brindabarra Mechanical Services Pty Ltd</div></div>
+<div class="fs">
+<div class="f "><span class="k">Task:</span><span class="v">Replace roof-mounted exhaust fan EF-4</span></div>
+<div class="f "><span class="k">JSA no.:</span><span class="v">JSA-0338</span></div>
+<div class="f "><span class="k">Date:</span><span class="v">16 March 2027</span></div>
+<div class="f "><span class="k">Site:</span><span class="v">Wandilla Bakery, 9 Kiln Street, Tarrawonga</span></div>
+<div class="f "><span class="k">Supervisor:</span><span class="v">Noel Haverstock</span></div>
+<div class="f "><span class="k">Permit no.:</span><span class="v">RW-1172</span></div>
+</div>
+<h2>Personal protective equipment required</h2>
+<div class="cbs">
+<label class="cb "><input type="checkbox" checked> Hard hat</label>
+<label class="cb "><input type="checkbox" checked> Safety glasses</label>
+<label class="cb "><input type="checkbox" checked> Gloves</label>
+<label class="cb "><input type="checkbox" checked> Safety boots</label>
+<label class="cb "><input type="checkbox"> Hearing protection</label>
+<label class="cb "><input type="checkbox" checked> Fall arrest harness</label>
+<label class="cb "><input type="checkbox"> Respirator</label>
+<label class="cb "><input type="checkbox" checked> Sun protection</label>
+</div>
+<h2>Steps, hazards and controls</h2>
+<table class="js">
+<colgroup><col style="width:4%"><col style="width:12%"><col style="width:18%"><col style="width:3.5%"><col style="width:3.5%"><col style="width:8%"><col style="width:27.5%"><col style="width:3.5%"><col style="width:3.5%"><col style="width:7%"><col style="width:9.5%"></colgroup>
+<thead><tr>
+<th rowspan="2" class="c0">No.</th>
+<th rowspan="2" class="c1">Job step</th>
+<th rowspan="2" class="c2">Hazard</th>
+<th colspan="3" class="c3">Risk before controls</th>
+<th rowspan="2" class="c6">Controls</th>
+<th colspan="3" class="c7">Risk after controls</th>
+<th rowspan="2" class="c10">Responsible</th>
+</tr>
+<tr>
+<th class="c3">L</th>
+<th class="c4">C</th>
+<th class="c5">Rating</th>
+<th class="c7">L</th>
+<th class="c8">C</th>
+<th class="c9">Rating</th>
+</tr></thead>
+<tbody><tr>
+<td class="c0">1</td>
+<td class="c1">Set up the work area</td>
+<td class="c2">Vehicles and pedestrians in the loading bay</td>
+<td class="n c3">3</td>
+<td class="n c4">4</td>
+<td class="n H c5">12 High</td>
+<td class="c6">Close the bay with barriers and signs. Agree delivery times with the bakery manager.</td>
+<td class="n c7">1</td>
+<td class="n c8">4</td>
+<td class="n L c9">4 Low</td>
+<td class="c10">Supervisor</td>
+</tr>
+<tr>
+<td rowspan="2" class="c0">2</td>
+<td rowspan="2" class="c1">Isolate the fan</td>
+<td class="c2">Electric shock from live parts</td>
+<td class="n c3">3</td>
+<td class="n c4">5</td>
+<td class="n H c5">15 High</td>
+<td class="c6">Switch off at board DB-2, lock and tag. Test for dead before touching any terminal.</td>
+<td class="n c7">1</td>
+<td class="n c8">5</td>
+<td class="n L c9">5 Low</td>
+<td rowspan="2" class="c10">Electrician</td>
+</tr>
+<tr>
+<td class="c2">Unexpected start from the building control system</td>
+<td class="n c3">2</td>
+<td class="n c4">4</td>
+<td class="n M c5">8 Medium</td>
+<td class="c6">Set the fan to manual in the control system and tell the control room.</td>
+<td class="n c7">1</td>
+<td class="n c8">4</td>
+<td class="n L c9">4 Low</td>
+</tr>
+<tr>
+<td rowspan="2" class="c0">3</td>
+<td rowspan="2" class="c1">Climb to the roof</td>
+<td class="c2">Fall from ladder</td>
+<td class="n c3">3</td>
+<td class="n c4">4</td>
+<td class="n H c5">12 High</td>
+<td class="c6">Use the fixed ladder with cage. Three points of contact. Raise tools by rope, never carry them.</td>
+<td class="n c7">1</td>
+<td class="n c8">4</td>
+<td class="n L c9">4 Low</td>
+<td rowspan="2" class="c10">All crew</td>
+</tr>
+<tr>
+<td class="c2">Fall from roof edge or through skylight</td>
+<td class="n c3">3</td>
+<td class="n c4">5</td>
+<td class="n H c5">15 High</td>
+<td class="c6">Harness clipped to the anchor line within 2 m of the edge. Mesh covers over both skylights.</td>
+<td class="n c7">1</td>
+<td class="n c8">5</td>
+<td class="n L c9">5 Low</td>
+</tr>
+<tr>
+<td rowspan="3" class="c0">4</td>
+<td rowspan="3" class="c1">Remove the old fan</td>
+<td class="c2">Strain from lifting; unit weighs 64 kg</td>
+<td class="n c3">4</td>
+<td class="n c4">3</td>
+<td class="n H c5">12 High</td>
+<td class="c6">Use the crane truck. No manual lift above 20 kg per person.</td>
+<td class="n c7">2</td>
+<td class="n c8">2</td>
+<td class="n L c9">4 Low</td>
+<td rowspan="3" class="c10">Mechanical fitter</td>
+</tr>
+<tr>
+<td class="c2">Cuts from sheet metal edges</td>
+<td class="n c3">3</td>
+<td class="n c4">2</td>
+<td class="n M c5">6 Medium</td>
+<td class="c6">Cut-resistant gloves, level C or better. File sharp edges.</td>
+<td class="n c7">1</td>
+<td class="n c8">2</td>
+<td class="n L c9">2 Low</td>
+</tr>
+<tr>
+<td class="c2">Grease and flour dust in the duct</td>
+<td class="n c3">3</td>
+<td class="n c4">3</td>
+<td class="n M c5">9 Medium</td>
+<td class="c6">Scrape and bag the residue before unbolting. No grinding or naked flame on the roof.</td>
+<td class="n c7">1</td>
+<td class="n c8">3</td>
+<td class="n L c9">3 Low</td>
+</tr>
+</tbody></table>
+<table class="js newpage">
+<colgroup><col style="width:4%"><col style="width:12%"><col style="width:18%"><col style="width:3.5%"><col style="width:3.5%"><col style="width:8%"><col style="width:27.5%"><col style="width:3.5%"><col style="width:3.5%"><col style="width:7%"><col style="width:9.5%"></colgroup>
+<thead><tr>
+<th rowspan="2" class="c0">No.</th>
+<th rowspan="2" class="c1">Job step</th>
+<th rowspan="2" class="c2">Hazard</th>
+<th colspan="3" class="c3">Risk before controls</th>
+<th rowspan="2" class="c6">Controls</th>
+<th colspan="3" class="c7">Risk after controls</th>
+<th rowspan="2" class="c10">Responsible</th>
+</tr>
+<tr>
+<th class="c3">L</th>
+<th class="c4">C</th>
+<th class="c5">Rating</th>
+<th class="c7">L</th>
+<th class="c8">C</th>
+<th class="c9">Rating</th>
+</tr></thead>
+<tbody><tr>
+<td class="c0">5</td>
+<td class="c1">Lift the new fan into place</td>
+<td class="c2">Load falls or swings</td>
+<td class="n c3">2</td>
+<td class="n c4">5</td>
+<td class="n M c5">10 Medium</td>
+<td class="c6">Licensed operator and dogman. Check slings and tags. Nobody under the load. Stop if wind is above 30 km/h.</td>
+<td class="n c7">1</td>
+<td class="n c8">5</td>
+<td class="n L c9">5 Low</td>
+<td class="c10">Crane operator</td>
+</tr>
+<tr>
+<td rowspan="2" class="c0">6</td>
+<td rowspan="2" class="c1">Fix, connect and test</td>
+<td class="c2">Contact with moving blades</td>
+<td class="n c3">2</td>
+<td class="n c4">4</td>
+<td class="n M c5">8 Medium</td>
+<td class="c6">Fit the guard before power is restored. Everyone stands clear for the first start.</td>
+<td class="n c7">1</td>
+<td class="n c8">4</td>
+<td class="n L c9">4 Low</td>
+<td rowspan="2" class="c10">Electrician</td>
+</tr>
+<tr>
+<td class="c2">Wrong direction of rotation</td>
+<td class="n c3">3</td>
+<td class="n c4">2</td>
+<td class="n M c5">6 Medium</td>
+<td class="c6">Bump test first, then a ten-minute run with a current reading.</td>
+<td class="n c7">1</td>
+<td class="n c8">2</td>
+<td class="n L c9">2 Low</td>
+</tr>
+<tr>
+<td class="c0">7</td>
+<td class="c1">Clean up and hand over</td>
+<td class="c2">Objects left on the roof fall or block drains</td>
+<td class="n c3">3</td>
+<td class="n c4">3</td>
+<td class="n M c5">9 Medium</td>
+<td class="c6">Count tools against the list. Remove all scrap. Take photographs of the finished work.</td>
+<td class="n c7">1</td>
+<td class="n c8">3</td>
+<td class="n L c9">3 Low</td>
+<td class="c10">Supervisor</td>
+</tr>
+</tbody></table>
+<p class="">L = likelihood (1 rare to 5 almost certain). C = consequence (1 first aid to 5 fatal). Rating = L x C.</p>
+<h2>What the rating means</h2>
+<table class="key">
+<colgroup><col style="width:16%"><col style="width:14%"><col style="width:70%"></colgroup>
+<thead><tr>
+<th class="c0">Rating</th>
+<th class="c1">Level</th>
+<th class="c2">Action</th>
+</tr></thead>
+<tbody><tr>
+<td class="H c0">12 to 25</td>
+<td class="c1">High</td>
+<td class="c2">Do not start. Add controls and ask the safety manager.</td>
+</tr>
+<tr>
+<td class="M c0">6 to 10</td>
+<td class="c1">Medium</td>
+<td class="c2">Start only with the supervisor on site.</td>
+</tr>
+<tr>
+<td class="L c0">1 to 5</td>
+<td class="c1">Low</td>
+<td class="c2">Go ahead and keep watching for change.</td>
+</tr>
+</tbody></table>
+<h2>Stop work and review this analysis if</h2>
+<ol class="decp" start="1">
+<li>the weather changes or lightning is seen;
+</li>
+<li>a person joins or leaves the crew;
+</li>
+<li>the job cannot be done in the order shown above.
+</li>
+</ol>
+<h2>Crew sign-on</h2>
+<p class="">I have read this analysis, I understand the controls and I have had the chance to ask questions.</p>
+<table class="so">
+<colgroup><col style="width:27%"><col style="width:21%"><col style="width:31%"><col style="width:21%"></colgroup>
+<thead><tr>
+<th class="c0">Name</th>
+<th class="c1">Trade</th>
+<th class="c2">Signature</th>
+<th class="c3">Date and time</th>
+</tr></thead>
+<tbody><tr>
+<td class="c0">Noel Haverstock</td>
+<td class="c1">Supervisor</td>
+<td class="c2"></td>
+<td class="c3"></td>
+</tr>
+<tr>
+<td class="c0">Priya Dunnavant</td>
+<td class="c1">Electrician</td>
+<td class="c2"></td>
+<td class="c3"></td>
+</tr>
+<tr>
+<td class="c0">Lachlan Moretz</td>
+<td class="c1">Mechanical fitter</td>
+<td class="c2"></td>
+<td class="c3"></td>
+</tr>
+<tr>
+<td class="c0"></td>
+<td class="c1"></td>
+<td class="c2"></td>
+<td class="c3"></td>
+</tr>
+</tbody></table>
+</body></html>

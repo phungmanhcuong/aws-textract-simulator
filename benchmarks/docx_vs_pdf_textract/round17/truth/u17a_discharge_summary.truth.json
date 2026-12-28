@@ -1,0 +1,321 @@
+{
+ "document": "u17a_discharge_summary.pdf",
+ "headings": [
+  {
+   "text": "Hospital Discharge Summary",
+   "level": 0
+  },
+  {
+   "text": "Diagnoses",
+   "level": 1
+  },
+  {
+   "text": "Reason for admission",
+   "level": 1
+  },
+  {
+   "text": "Hospital course",
+   "level": 1
+  },
+  {
+   "text": "Key results",
+   "level": 1
+  },
+  {
+   "text": "Medicines on discharge",
+   "level": 1
+  },
+  {
+   "text": "Allergies and adverse reactions",
+   "level": 1
+  },
+  {
+   "text": "Actions for the GP",
+   "level": 1
+  },
+  {
+   "text": "Hospital follow-up",
+   "level": 1
+  },
+  {
+   "text": "Information given to the patient",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Community-acquired pneumonia, right lower lobe",
+   "label": "1."
+  },
+  {
+   "text": "Acute kidney injury, stage 1, resolved before discharge",
+   "label": "2."
+  },
+  {
+   "text": "Type 2 diabetes mellitus (known)",
+   "label": "3."
+  },
+  {
+   "text": "Repeat urea and electrolytes in the week of 16 November and restart ramipril if creatinine is below 90.",
+   "label": null
+  },
+  {
+   "text": "Review diabetes control; HbA1c has risen since the last clinic letter.",
+   "label": null
+  },
+  {
+   "text": "Offer pneumococcal vaccination once fully recovered.",
+   "label": null
+  },
+  {
+   "text": "Repeat chest X-ray in six weeks. The appointment will be posted to the patient.",
+   "label": null
+  },
+  {
+   "text": "Respiratory clinic with Dr Hallworth on 6 January 2027 at 10:20, Outpatients Suite C.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Test",
+     "On admission",
+     "At discharge",
+     "Reference range"
+    ],
+    [
+     "C-reactive protein (mg/L)",
+     "214",
+     "31",
+     "0 - 5"
+    ],
+    [
+     "White cell count (10^9/L)",
+     "17.8",
+     "8.9",
+     "4.0 - 11.0"
+    ],
+    [
+     "Creatinine (umol/L)",
+     "148",
+     "82",
+     "45 - 84"
+    ],
+    [
+     "Potassium (mmol/L)",
+     "5.2",
+     "4.4",
+     "3.5 - 5.3"
+    ],
+    [
+     "HbA1c (mmol/mol)",
+     "61",
+     "",
+     "20 - 41"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Medicine",
+     "Dose",
+     "Route",
+     "Frequency",
+     "Status",
+     "Comments"
+    ],
+    [
+     "Doxycycline",
+     "100 mg",
+     "Oral",
+     "Once daily",
+     "New",
+     "Last dose 12 November. Take with a full glass of water."
+    ],
+    [
+     "Metformin",
+     "500 mg",
+     "Oral",
+     "Twice daily",
+     "Unchanged",
+     ""
+    ],
+    [
+     "Atorvastatin",
+     "20 mg",
+     "Oral",
+     "At night",
+     "Restarted",
+     "Withheld while taking clarithromycin."
+    ],
+    [
+     "Amlodipine",
+     "5 mg",
+     "Oral",
+     "Once daily",
+     "Unchanged",
+     ""
+    ],
+    [
+     "Ramipril",
+     "5 mg",
+     "Oral",
+     "Once daily",
+     "Stopped",
+     "GP to restart after repeat kidney function test."
+    ],
+    [
+     "Paracetamol",
+     "1 g",
+     "Oral",
+     "Up to four times daily",
+     "New",
+     "When needed for chest wall pain. 7 days supplied."
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Patient:",
+   "value": "Dorothea M. Illingham",
+   "kind": "text"
+  },
+  {
+   "key": "Admitted:",
+   "value": "3 November 2026",
+   "kind": "text"
+  },
+  {
+   "key": "Date of birth:",
+   "value": "14 March 1951",
+   "kind": "text"
+  },
+  {
+   "key": "Discharged:",
+   "value": "9 November 2026",
+   "kind": "text"
+  },
+  {
+   "key": "Hospital No:",
+   "value": "MGH 440217",
+   "kind": "text"
+  },
+  {
+   "key": "Admission type:",
+   "value": "Emergency",
+   "kind": "text"
+  },
+  {
+   "key": "Address:",
+   "value": "8 Tansy Court, Marrowdale MX2 5LP",
+   "kind": "text"
+  },
+  {
+   "key": "Consultant:",
+   "value": "Dr Imogen Hallworth",
+   "kind": "text"
+  },
+  {
+   "key": "Usual GP:",
+   "value": "Dr P. Osterley, Quarry Lane Surgery",
+   "kind": "text"
+  },
+  {
+   "key": "Discharged to:",
+   "value": "Own home",
+   "kind": "text"
+  },
+  {
+   "key": "Medicines explained",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Pneumonia leaflet provided",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Copy of this summary given",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Fit note issued",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Smoking cessation advice",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Carer informed of discharge",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Completed by:",
+   "value": "Dr Callum Renshaw",
+   "kind": "text"
+  },
+  {
+   "key": "Grade:",
+   "value": "Foundation Year 2",
+   "kind": "text"
+  },
+  {
+   "key": "Signature:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date:",
+   "value": "9 November 2026",
+   "kind": "text"
+  }
+ ]
+}

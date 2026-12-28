@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en-US"><head><meta charset="utf-8"><title>Payroll Summary by Department</title>
+<style>
+*{box-sizing:border-box} html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0} table{border-collapse:collapse;width:100%} tr{break-inside:avoid} .newpage{break-before:page}
+h1,h2,h3,h4{break-after:avoid} th{text-align:left}
+@counter-style alphap{system:extends lower-alpha;suffix:") "} @counter-style decp{system:extends decimal;suffix:") "}
+ol.dec{list-style:decimal} ol.alpha{list-style:alphap} ol.decp{list-style:decp}
+
+@page{size:11in 8.5in;margin:0.6in 0.5in 0.65in;
+ @top-left{content:"Merrowfield Linen Service, Inc.";font:8pt Arial;color:#333}
+ @top-right{content:"CONFIDENTIAL - Payroll";font:bold 8pt Arial;color:#333}
+ @bottom-left{content:"Report PR-210  Run 2027-07";font:7.5pt Arial}
+ @bottom-center{content:"Page " counter(page) " of " counter(pages);font:7.5pt Arial}}
+body{font:8.5pt/1.25 Arial,sans-serif}
+h1{font-size:15pt;margin:2pt 0 6pt}h2{font-size:10.5pt;margin:14pt 0 4pt}
+.fs{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;border-top:1pt solid #000;padding:5pt 0;margin-bottom:5pt}
+.k{font-weight:bold;margin-right:6pt}
+.pay th{background:#2b3a55;color:#fff;border:.5pt solid #7c879b;padding:3pt 4pt;font-size:8pt;text-align:center}
+.pay td{border:.5pt solid #b5bbc6;padding:2.6pt 4pt;text-align:right;white-space:nowrap}
+.pay td.c0,.pay td.c1{text-align:left}
+.pay td.dep{background:#dfe4ee;font-weight:bold}.pay td.sub{font-weight:bold;border-top:1pt solid #000;background:#f4f5f8}
+.pay td.tot{font-weight:bold;background:#c9d1e0;border-top:1.5pt solid #000}
+.two{display:flex;gap:40pt;align-items:flex-start}.two>div{flex:1}
+.sm th{border-bottom:1pt solid #000;padding:3pt 4pt}.sm td{padding:3pt 4pt;border-bottom:.5pt solid #ccc}
+.sm .c1,.sm .c2,.sm .c3{text-align:right}.sm .tot{font-weight:bold;border-top:1pt solid #000;border-bottom:none}
+.sig{display:grid;grid-template-columns:2fr 1fr;gap:16pt 30pt;margin-top:20pt;width:75%}
+.sig .f{display:flex}.sig .v{flex:1;border-bottom:.75pt solid #000}
+.note{font-size:7.5pt;color:#444;margin-top:12pt}
+</style></head>
+<body>
+<h1>Payroll Summary by Department</h1>
+<div class="fs">
+<div class="f "><span class="k">Pay period:</span><span class="v">03/22/2027 - 04/04/2027</span></div>
+<div class="f "><span class="k">Pay date:</span><span class="v">04/09/2027</span></div>
+<div class="f "><span class="k">Frequency:</span><span class="v">Biweekly</span></div>
+<div class="f "><span class="k">Prepared by:</span><span class="v">D. Quillfeather</span></div>
+</div>
+<table class="pay">
+<colgroup><col style="width:6%"><col style="width:17%"><col style="width:6%"><col style="width:6.5%"><col style="width:8.5%"><col style="width:7.5%"><col style="width:9%"><col style="width:8.5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:7%"><col style="width:9%"></colgroup>
+<thead><tr>
+<th rowspan="2" class="c0">Emp. no.</th>
+<th rowspan="2" class="c1">Employee</th>
+<th colspan="2" class="c2">Hours</th>
+<th colspan="3" class="c4">Earnings</th>
+<th colspan="4" class="c7">Deductions</th>
+<th rowspan="2" class="c11">Net pay</th>
+</tr>
+<tr>
+<th class="c2">Regular</th>
+<th class="c3">Overtime</th>
+<th class="c4">Regular</th>
+<th class="c5">Overtime</th>
+<th class="c6">Gross</th>
+<th class="c7">Federal tax</th>
+<th class="c8">State tax</th>
+<th class="c9">FICA</th>
+<th class="c10">Health</th>
+</tr></thead>
+<tbody><tr>
+<td colspan="12" class="dep c0">100 Receiving and Sorting</td>
+</tr>
+<tr>
+<td class="c0">1012</td>
+<td class="c1">Abernath, Lucille</td>
+<td class="c2">80.00</td>
+<td class="c3">4.50</td>
+<td class="c4">1,540.00</td>
+<td class="c5">129.94</td>
+<td class="c6">1,669.94</td>
+<td class="c7">156.97</td>
+<td class="c8">70.97</td>
+<td class="c9">127.75</td>
+<td class="c10">61.50</td>
+<td class="c11">1,252.75</td>
+</tr>
+<tr>
+<td class="c0">1027</td>
+<td class="c1">Castellan, Hugo</td>
+<td class="c2">80.00</td>
+<td class="c3">0.00</td>
+<td class="c4">1,480.00</td>
+<td class="c5">0.00</td>
+<td class="c6">1,480.00</td>
+<td class="c7">139.12</td>
+<td class="c8">62.90</td>
+<td class="c9">113.22</td>
+<td class="c10">61.50</td>
+<td class="c11">1,103.26</td>
+</tr>
+<tr>
+<td class="c0">1031</td>
+<td class="c1">Dravec, Milan</td>
+<td class="c2">72.00</td>
+<td class="c3">0.00</td>
+<td class="c4">1,332.00</td>
+<td class="c5">0.00</td>
+<td class="c6">1,332.00</td>
+<td class="c7">125.21</td>
+<td class="c8">56.61</td>
+<td class="c9">101.90</td>
+<td class="c10">61.50</td>
+<td class="c11">986.78</td>
+</tr>
+<tr>
+<td class="c0">1058</td>
+<td class="c1">Oyelar, Funmi</td>
+<td class="c2">80.00</td>
+<td class="c3">7.00</td>
+<td class="c4">1,580.00</td>
+<td class="c5">207.38</td>
+<td class="c6">1,787.38</td>
+<td class="c7">168.01</td>
+<td class="c8">75.96</td>
+<td class="c9">136.73</td>
+<td class="c10">61.50</td>
+<td class="c11">1,345.18</td>
+</tr>
+<tr>
+<td class="c0">1066</td>
+<td class="c1">Prewitt, Shane</td>
+<td class="c2">64.00</td>
+<td class="c3">0.00</td>
+<td class="c4">1,152.00</td>
+<td class="c5">0.00</td>
+<td class="c6">1,152.00</td>
+<td class="c7">108.29</td>
+<td class="c8">48.96</td>
+<td class="c9">88.13</td>
+<td class="c10">61.50</td>
+<td class="c11">845.12</td>
+</tr>
+<tr>
+<td colspan="2" class="sub c0">Subtotal 100 (5 employees)</td>
+<td class="sub c2">376.00</td>
+<td class="sub c3">11.50</td>
+<td class="sub c4">7,084.00</td>
+<td class="sub c5">337.32</td>
+<td class="sub c6">7,421.32</td>
+<td class="sub c7">697.60</td>
+<td class="sub c8">315.40</td>
+<td class="sub c9">567.73</td>
+<td class="sub c10">307.50</td>
+<td class="sub c11">5,533.09</td>
+</tr>
+<tr>
+<td colspan="12" class="dep c0">200 Wash Floor</td>
+</tr>
+<tr>
+<td class="c0">1009</td>
+<td class="c1">Barrowclough, Ines</td>
+<td class="c2">80.00</td>
+<td class="c3">10.00</td>
+<td class="c4">1,792.00</td>
+<td class="c5">336.00</td>
+<td class="c6">2,128.00</td>
+<td class="c7">200.03</td>
+<td class="c8">90.44</td>
+<td class="c9">162.79</td>
+<td class="c10">61.50</td>
+<td class="c11">1,613.24</td>
+</tr>
+<tr>
+<td class="c0">1018</td>
+<td class="c1">Fenwright, Tobias</td>
+<td class="c2">80.00</td>
+<td class="c3">6.25</td>
+<td class="c4">1,728.00</td>
+<td class="c5">202.50</td>
+<td class="c6">1,930.50</td>
+<td class="c7">181.47</td>
+<td class="c8">82.05</td>
+<td class="c9">147.68</td>
+<td class="c10">61.50</td>
+<td class="c11">1,457.80</td>
+</tr>
+<tr>
+<td class="c0">1040</td>
+<td class="c1">Haldorsen, Greta</td>
+<td class="c2">80.00</td>
+<td class="c3">0.00</td>
+<td class="c4">1,728.00</td>
+<td class="c5">0.00</td>
+<td class="c6">1,728.00</td>
+<td class="c7">162.43</td>
+<td class="c8">73.44</td>
+<td class="c9">132.19</td>
+<td class="c10">61.50</td>
+<td class="c11">1,298.44</td>
+</tr>
+<tr>
+<td class="c0">1044</td>
+<td class="c1">Imanov, Rustam</td>
+<td class="c2">80.00</td>
+<td class="c3">12.00</td>
+<td class="c4">1,676.00</td>
+<td class="c5">377.10</td>
+<td class="c6">2,053.10</td>
+<td class="c7">192.99</td>
+<td class="c8">87.26</td>
+<td class="c9">157.06</td>
+<td class="c10">61.50</td>
+<td class="c11">1,554.29</td>
+</tr>
+<tr>
+<td class="c0">1071</td>
+<td class="c1">Kettleby, Joan</td>
+<td class="c2">40.00</td>
+<td class="c3">0.00</td>
+<td class="c4">820.00</td>
+<td class="c5">0.00</td>
+<td class="c6">820.00</td>
+<td class="c7">77.08</td>
+<td class="c8">34.85</td>
+<td class="c9">62.73</td>
+<td class="c10">0.00</td>
+<td class="c11">645.34</td>
+</tr>
+<tr>
+<td class="c0">1079</td>
+<td class="c1">Lindqvarn, Peder</td>
+<td class="c2">80.00</td>
+<td class="c3">3.00</td>
+<td class="c4">1,640.00</td>
+<td class="c5">92.25</td>
+<td class="c6">1,732.25</td>
+<td class="c7">162.83</td>
+<td class="c8">73.62</td>
+<td class="c9">132.52</td>
+<td class="c10">61.50</td>
+<td class="c11">1,301.78</td>
+</tr>
+<tr>
+<td colspan="2" class="sub c0">Subtotal 200 (6 employees)</td>
+<td class="sub c2">440.00</td>
+<td class="sub c3">31.25</td>
+<td class="sub c4">9,384.00</td>
+<td class="sub c5">1,007.85</td>
+<td class="sub c6">10,391.85</td>
+<td class="sub c7">976.83</td>
+<td class="sub c8">441.66</td>
+<td class="sub c9">794.97</td>
+<td class="sub c10">307.50</td>
+<td class="sub c11">7,870.89</td>
+</tr>
+<tr>
+<td colspan="12" class="dep c0">300 Finishing and Folding</td>
+</tr>
+<tr>
+<td class="c0">1015</td>
+<td class="c1">Marchetto, Bianca</td>
+<td class="c2">80.00</td>
+<td class="c3">0.00</td>
+<td class="c4">1,512.00</td>
+<td class="c5">0.00</td>
+<td class="c6">1,512.00</td>
+<td class="c7">142.13</td>
+<td class="c8">64.26</td>
+<td class="c9">115.67</td>
+<td class="c10">61.50</td>
+<td class="c11">1,128.44</td>
+</tr>
+<tr>
+<td class="c0">1022</td>
+<td class="c1">Nakagiri, Emi</td>
+<td class="c2">80.00</td>
+<td class="c3">2.00</td>
+<td class="c4">1,512.00</td>
+<td class="c5">56.70</td>
+<td class="c6">1,568.70</td>
+<td class="c7">147.46</td>
+<td class="c8">66.67</td>
+<td class="c9">120.01</td>
+<td class="c10">61.50</td>
+<td class="c11">1,173.06</td>
+</tr>
+<tr>
+<td class="c0">1036</td>
+<td class="c1">Ostrova, Vera</td>
+<td class="c2">76.00</td>
+<td class="c3">0.00</td>
+<td class="c4">1,417.40</td>
+<td class="c5">0.00</td>
+<td class="c6">1,417.40</td>
+<td class="c7">133.24</td>
+<td class="c8">60.24</td>
+<td class="c9">108.43</td>
+<td class="c10">61.50</td>
+<td class="c11">1,053.99</td>
+</tr>
+<tr>
+<td class="c0">1052</td>
+<td class="c1">Pellingham, Ruth</td>
+<td class="c2">80.00</td>
+<td class="c3">5.50</td>
+<td class="c4">1,528.00</td>
+<td class="c5">157.58</td>
+<td class="c6">1,685.58</td>
+<td class="c7">158.44</td>
+<td class="c8">71.64</td>
+<td class="c9">128.95</td>
+<td class="c10">61.50</td>
+<td class="c11">1,265.05</td>
+</tr>
+<tr>
+<td class="c0">1083</td>
+<td class="c1">Quade, Darnell</td>
+<td class="c2">80.00</td>
+<td class="c3">0.00</td>
+<td class="c4">1,440.00</td>
+<td class="c5">0.00</td>
+<td class="c6">1,440.00</td>
+<td class="c7">135.36</td>
+<td class="c8">61.20</td>
+<td class="c9">110.16</td>
+<td class="c10">61.50</td>
+<td class="c11">1,071.78</td>
+</tr>
+<tr>
+<td colspan="2" class="sub c0">Subtotal 300 (5 employees)</td>
+<td class="sub c2">396.00</td>
+<td class="sub c3">7.50</td>
+<td class="sub c4">7,409.40</td>
+<td class="sub c5">214.28</td>
+<td class="sub c6">7,623.68</td>
+<td class="sub c7">716.63</td>
+<td class="sub c8">324.01</td>
+<td class="sub c9">583.22</td>
+<td class="sub c10">307.50</td>
+<td class="sub c11">5,692.32</td>
+</tr>
+</tbody></table>
+<table class="pay newpage">
+<colgroup><col style="width:6%"><col style="width:17%"><col style="width:6%"><col style="width:6.5%"><col style="width:8.5%"><col style="width:7.5%"><col style="width:9%"><col style="width:8.5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:7%"><col style="width:9%"></colgroup>
+<thead><tr>
+<th rowspan="2" class="c0">Emp. no.</th>
+<th rowspan="2" class="c1">Employee</th>
+<th colspan="2" class="c2">Hours</th>
+<th colspan="3" class="c4">Earnings</th>
+<th colspan="4" class="c7">Deductions</th>
+<th rowspan="2" class="c11">Net pay</th>
+</tr>
+<tr>
+<th class="c2">Regular</th>
+<th class="c3">Overtime</th>
+<th class="c4">Regular</th>
+<th class="c5">Overtime</th>
+<th class="c6">Gross</th>
+<th class="c7">Federal tax</th>
+<th class="c8">State tax</th>
+<th class="c9">FICA</th>
+<th class="c10">Health</th>
+</tr></thead>
+<tbody><tr>
+<td colspan="12" class="dep c0">400 Delivery</td>
+</tr>
+<tr>
+<td class="c0">1005</td>
+<td class="c1">Rosmarin, Eli</td>
+<td class="c2">80.00</td>
+<td class="c3">8.00</td>
+<td class="c4">1,848.00</td>
+<td class="c5">277.20</td>
+<td class="c6">2,125.20</td>
+<td class="c7">199.77</td>
+<td class="c8">90.32</td>
+<td class="c9">162.58</td>
+<td class="c10">61.50</td>
+<td class="c11">1,611.03</td>
+</tr>
+<tr>
+<td class="c0">1025</td>
+<td class="c1">Sandoval-Reyes, Marta</td>
+<td class="c2">80.00</td>
+<td class="c3">9.75</td>
+<td class="c4">1,848.00</td>
+<td class="c5">337.84</td>
+<td class="c6">2,185.84</td>
+<td class="c7">205.47</td>
+<td class="c8">92.90</td>
+<td class="c9">167.22</td>
+<td class="c10">61.50</td>
+<td class="c11">1,658.75</td>
+</tr>
+<tr>
+<td class="c0">1047</td>
+<td class="c1">Thackeray, Owen</td>
+<td class="c2">80.00</td>
+<td class="c3">0.00</td>
+<td class="c4">1,780.00</td>
+<td class="c5">0.00</td>
+<td class="c6">1,780.00</td>
+<td class="c7">167.32</td>
+<td class="c8">75.65</td>
+<td class="c9">136.17</td>
+<td class="c10">61.50</td>
+<td class="c11">1,339.36</td>
+</tr>
+<tr>
+<td class="c0">1062</td>
+<td class="c1">Umberfield, Carl</td>
+<td class="c2">72.00</td>
+<td class="c3">0.00</td>
+<td class="c4">1,602.00</td>
+<td class="c5">0.00</td>
+<td class="c6">1,602.00</td>
+<td class="c7">150.59</td>
+<td class="c8">68.09</td>
+<td class="c9">122.55</td>
+<td class="c10">61.50</td>
+<td class="c11">1,199.27</td>
+</tr>
+<tr>
+<td colspan="2" class="sub c0">Subtotal 400 (4 employees)</td>
+<td class="sub c2">312.00</td>
+<td class="sub c3">17.75</td>
+<td class="sub c4">7,078.00</td>
+<td class="sub c5">615.04</td>
+<td class="sub c6">7,693.04</td>
+<td class="sub c7">723.15</td>
+<td class="sub c8">326.96</td>
+<td class="sub c9">588.52</td>
+<td class="sub c10">246.00</td>
+<td class="sub c11">5,808.41</td>
+</tr>
+<tr>
+<td colspan="12" class="dep c0">500 Office</td>
+</tr>
+<tr>
+<td class="c0">1001</td>
+<td class="c1">Vanterpool, Nadine</td>
+<td class="c2">80.00</td>
+<td class="c3">0.00</td>
+<td class="c4">2,700.00</td>
+<td class="c5">0.00</td>
+<td class="c6">2,700.00</td>
+<td class="c7">253.80</td>
+<td class="c8">114.75</td>
+<td class="c9">206.55</td>
+<td class="c10">61.50</td>
+<td class="c11">2,063.40</td>
+</tr>
+<tr>
+<td class="c0">1003</td>
+<td class="c1">Quillfeather, Dora</td>
+<td class="c2">80.00</td>
+<td class="c3">0.00</td>
+<td class="c4">2,368.00</td>
+<td class="c5">0.00</td>
+<td class="c6">2,368.00</td>
+<td class="c7">222.59</td>
+<td class="c8">100.64</td>
+<td class="c9">181.15</td>
+<td class="c10">61.50</td>
+<td class="c11">1,802.12</td>
+</tr>
+<tr>
+<td class="c0">1090</td>
+<td class="c1">Yarborne, Felix</td>
+<td class="c2">48.00</td>
+<td class="c3">0.00</td>
+<td class="c4">1,017.60</td>
+<td class="c5">0.00</td>
+<td class="c6">1,017.60</td>
+<td class="c7">95.65</td>
+<td class="c8">43.25</td>
+<td class="c9">77.85</td>
+<td class="c10">0.00</td>
+<td class="c11">800.85</td>
+</tr>
+<tr>
+<td colspan="2" class="sub c0">Subtotal 500 (3 employees)</td>
+<td class="sub c2">208.00</td>
+<td class="sub c3">0.00</td>
+<td class="sub c4">6,085.60</td>
+<td class="sub c5">0.00</td>
+<td class="sub c6">6,085.60</td>
+<td class="sub c7">572.04</td>
+<td class="sub c8">258.64</td>
+<td class="sub c9">465.55</td>
+<td class="sub c10">123.00</td>
+<td class="sub c11">4,666.37</td>
+</tr>
+<tr>
+<td colspan="2" class="tot c0">Report total (23 employees)</td>
+<td class="tot c2">1,732.00</td>
+<td class="tot c3">68.00</td>
+<td class="tot c4">37,041.00</td>
+<td class="tot c5">2,174.49</td>
+<td class="tot c6">39,215.49</td>
+<td class="tot c7">3,686.25</td>
+<td class="tot c8">1,666.67</td>
+<td class="tot c9">2,999.99</td>
+<td class="tot c10">1,291.50</td>
+<td class="tot c11">29,571.08</td>
+</tr>
+</tbody></table>
+<div class="two"><div>
+<h2>Gross pay by department</h2>
+<table class="sm">
+<colgroup><col style="width:46%"><col style="width:18%"><col style="width:22%"><col style="width:14%"></colgroup>
+<thead><tr>
+<th class="c0">Department</th>
+<th class="c1">Employees</th>
+<th class="c2">Gross pay</th>
+<th class="c3">Share</th>
+</tr></thead>
+<tbody><tr>
+<td class="c0">100 Receiving and Sorting</td>
+<td class="c1">5</td>
+<td class="c2">7,421.32</td>
+<td class="c3">18.9%</td>
+</tr>
+<tr>
+<td class="c0">200 Wash Floor</td>
+<td class="c1">6</td>
+<td class="c2">10,391.85</td>
+<td class="c3">26.5%</td>
+</tr>
+<tr>
+<td class="c0">300 Finishing and Folding</td>
+<td class="c1">5</td>
+<td class="c2">7,623.68</td>
+<td class="c3">19.4%</td>
+</tr>
+<tr>
+<td class="c0">400 Delivery</td>
+<td class="c1">4</td>
+<td class="c2">7,693.04</td>
+<td class="c3">19.6%</td>
+</tr>
+<tr>
+<td class="c0">500 Office</td>
+<td class="c1">3</td>
+<td class="c2">6,085.60</td>
+<td class="c3">15.5%</td>
+</tr>
+<tr>
+<td class="tot c0">Total</td>
+<td class="tot c1">23</td>
+<td class="tot c2">39,215.49</td>
+<td class="tot c3">100.0%</td>
+</tr>
+</tbody></table>
+</div><div>
+<h2>Employer cost for this run</h2>
+<table class="sm">
+<colgroup><col style="width:70%"><col style="width:30%"></colgroup>
+<thead><tr>
+<th class="c0">Item</th>
+<th class="c1">Amount</th>
+</tr></thead>
+<tbody><tr>
+<td class="c0">Gross wages</td>
+<td class="c1">39,215.49</td>
+</tr>
+<tr>
+<td class="c0">Employer FICA (7.65%)</td>
+<td class="c1">2,999.98</td>
+</tr>
+<tr>
+<td class="c0">State unemployment (1.9%)</td>
+<td class="c1">745.09</td>
+</tr>
+<tr>
+<td class="c0">Health plan, employer share</td>
+<td class="c1">2,982.00</td>
+</tr>
+<tr>
+<td class="c0">Workers compensation (2.4%)</td>
+<td class="c1">941.17</td>
+</tr>
+<tr>
+<td class="tot c0">Total employer cost</td>
+<td class="tot c1">46,883.73</td>
+</tr>
+</tbody></table>
+</div></div><div class="sig">
+<div class="f "><span class="k">Approved by:</span><span class="v blank">&nbsp;</span></div>
+<div class="f "><span class="k">Date:</span><span class="v blank">&nbsp;</span></div>
+<div class="f "><span class="k">Released to bank by:</span><span class="v blank">&nbsp;</span></div>
+<div class="f "><span class="k">Date:</span><span class="v blank">&nbsp;</span></div>
+</div>
+<p class="note">Overtime is paid at 1.5 times the base rate for hours over 40 in a work week. Employees with fewer than 60 regular hours in the period are not enrolled in the health plan.</p>
+</body></html>
