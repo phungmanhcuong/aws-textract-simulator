@@ -1,0 +1,68 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "FOOTHILLS FASTENER & RIGGING LTD.",
+  "VENDOR_ADDRESS": "4410 - 88 Avenue SE\nPinecrest Flats, AB T0T 0T0",
+  "VENDOR_PHONE": "403-555-0139",
+  "INVOICE_RECEIPT_ID": "INV074429",
+  "INVOICE_RECEIPT_DATE": "2026-10-14",
+  "RECEIVER_NAME": "Riverbend Scaffold Rentals Inc.",
+  "RECEIVER_ADDRESS": "Box 318\nPinecrest Flats, AB T0T 0T3",
+  "PO_NUMBER": "RSR-5521",
+  "PAYMENT_TERMS": "Net 30 Days",
+  "DUE_DATE": "2026-11-13",
+  "SUBTOTAL": "1,933.10",
+  "TAX": "96.66",
+  "TOTAL": "$2,029.76"
+ },
+ "items": [
+  {
+   "ITEM": "Hex bolt 5/8-11 x 3 in, zinc, grade 8",
+   "QUANTITY": "400",
+   "UNIT_PRICE": "0.87",
+   "PRICE": "348.00"
+  },
+  {
+   "ITEM": "Hex nut 5/8-11, zinc",
+   "QUANTITY": "400",
+   "UNIT_PRICE": "0.21",
+   "PRICE": "84.00"
+  },
+  {
+   "ITEM": "Flat washer 5/8, zinc, box of 100",
+   "QUANTITY": "8",
+   "UNIT_PRICE": "14.60",
+   "PRICE": "116.80"
+  },
+  {
+   "ITEM": "Wire rope sling 3/8 in x 10 ft, eye and eye,\nwith test certificate",
+   "QUANTITY": "12",
+   "UNIT_PRICE": "46.25",
+   "PRICE": "555.00"
+  },
+  {
+   "ITEM": "Screw pin anchor shackle 1/2 in, 2 ton",
+   "QUANTITY": "24",
+   "UNIT_PRICE": "9.95",
+   "PRICE": "238.80"
+  },
+  {
+   "ITEM": "Ratchet tie-down 2 in x 27 ft, flat hook",
+   "QUANTITY": "16",
+   "UNIT_PRICE": "23.40",
+   "PRICE": "374.40"
+  },
+  {
+   "ITEM": "Rigger glove, split leather, size L",
+   "QUANTITY": "2",
+   "UNIT_PRICE": "71.00",
+   "PRICE": "142.00"
+  },
+  {
+   "ITEM": "Cotton duck tape 3 in x 60 yd, black",
+   "QUANTITY": "6",
+   "UNIT_PRICE": "12.35",
+   "PRICE": "74.10"
+  }
+ ]
+}

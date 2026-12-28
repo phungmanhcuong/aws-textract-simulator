@@ -1,0 +1,47 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "Pinwheel & Thread",
+  "INVOICE_RECEIPT_ID": "PT-3390-7718",
+  "INVOICE_RECEIPT_DATE": "Nov 27, 2026",
+  "RECEIVER_NAME": "Jocasta Wimberley",
+  "RECEIVER_ADDRESS": "52 Signal Hill Drive\nEast Mossford, ME 04099\nUnited States",
+  "SUBTOTAL": "$102.25",
+  "TAX": "$5.62",
+  "TOTAL": "$114.82",
+  "VENDOR_ADDRESS": "300 Bobbin Works Way, Haverling, OR 97099",
+  "VENDOR_PHONE": "503-555-0181"
+ },
+ "items": [
+  {
+   "ITEM": "Linen apron, slate blue, one size",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "$38.00",
+   "PRICE": "$38.00"
+  },
+  {
+   "ITEM": "Cotton sashiko thread, 40 m skein, set of six\ncolors",
+   "QUANTITY": "2",
+   "UNIT_PRICE": "$16.50",
+   "PRICE": "$33.00"
+  },
+  {
+   "ITEM": "Brass thimble, medium",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "$7.25",
+   "PRICE": "$7.25"
+  },
+  {
+   "ITEM": "Quilting pattern: Harbor Lights (printed)",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "$12.00",
+   "PRICE": "$12.00"
+  },
+  {
+   "ITEM": "Wool felt sheets, 20 x 30 cm, forest",
+   "QUANTITY": "5",
+   "UNIT_PRICE": "$2.40",
+   "PRICE": "$12.00"
+  }
+ ]
+}

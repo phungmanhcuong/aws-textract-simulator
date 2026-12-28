@@ -1,0 +1,55 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "Hartnagel & Dromey",
+  "VENDOR_ADDRESS": "14 Lantern Court, Smithfield, Dublin 7",
+  "VENDOR_PHONE": "(01) 555 0142",
+  "RECEIVER_NAME": "Ms Orlaith Penhallow",
+  "RECEIVER_ADDRESS": "The Old Creamery\nBallytrust\nCo. Kildare",
+  "INVOICE_RECEIPT_ID": "FN 2026/0388",
+  "INVOICE_RECEIPT_DATE": "19 November 2026",
+  "SUBTOTAL": "3,249.25",
+  "TAX": "546.65",
+  "TOTAL": "€3,795.90",
+  "AMOUNT_DUE": "€2,795.90",
+  "PAYMENT_TERMS": "Payable within 21 days of the date of this fee note"
+ },
+ "items": [
+  {
+   "ITEM": "Taking your instructions, opening correspondence with the\nvendor's solicitors and review of the contract for sale",
+   "QUANTITY": "2.50",
+   "UNIT_PRICE": "280.00",
+   "PRICE": "700.00"
+  },
+  {
+   "ITEM": "Examining title, raising requisitions and considering the\nreplies; advising you by letter of 6 October 2026",
+   "QUANTITY": "4.25",
+   "UNIT_PRICE": "280.00",
+   "PRICE": "1,190.00"
+  },
+  {
+   "ITEM": "Drafting the deed of transfer and the loan documents",
+   "QUANTITY": "1.75",
+   "UNIT_PRICE": "165.00",
+   "PRICE": "288.75"
+  },
+  {
+   "ITEM": "Attending at completion and registering the transfer",
+   "QUANTITY": "1.20",
+   "UNIT_PRICE": "165.00",
+   "PRICE": "198.00"
+  },
+  {
+   "ITEM": "Land registration fee",
+   "PRICE": "700.00"
+  },
+  {
+   "ITEM": "Law searchers",
+   "PRICE": "148.50"
+  },
+  {
+   "ITEM": "Commissioner's fees on two declarations",
+   "PRICE": "24.00"
+  }
+ ]
+}

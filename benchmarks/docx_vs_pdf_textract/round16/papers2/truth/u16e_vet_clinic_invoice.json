@@ -1,0 +1,54 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "Kowhai Valley Veterinary Clinic",
+  "VENDOR_ADDRESS": "209 Station Road, Te Awanui 9999",
+  "VENDOR_PHONE": "03 555 0127",
+  "INVOICE_RECEIPT_ID": "KV-61204",
+  "INVOICE_RECEIPT_DATE": "12 Aug 2026",
+  "DUE_DATE": "26 Aug 2026",
+  "RECEIVER_NAME": "Tobias Merriweather",
+  "RECEIVER_ADDRESS": "RD 2, 1460 Saddleback Road\nTe Awanui 9999",
+  "SUBTOTAL": "$532.84",
+  "TAX": "$79.93",
+  "TOTAL": "$612.77",
+  "AMOUNT_DUE": "$312.77"
+ },
+ "items": [
+  {
+   "ITEM": "Consultation, lame right foreleg",
+   "QUANTITY": "1",
+   "PRICE": "62.00"
+  },
+  {
+   "ITEM": "X-ray, two views, with sedation",
+   "QUANTITY": "1",
+   "PRICE": "214.50"
+  },
+  {
+   "ITEM": "Anti-inflammatory tablets 100 mg",
+   "QUANTITY": "14",
+   "PRICE": "38.64"
+  },
+  {
+   "ITEM": "Re-check and change of dressing",
+   "QUANTITY": "1",
+   "PRICE": "35.00"
+  },
+  {
+   "ITEM": "Annual health check and vaccination",
+   "QUANTITY": "1",
+   "PRICE": "78.00"
+  },
+  {
+   "ITEM": "Flea and worm spot-on, cat 2.5 to 7.5 kg,\npack of three",
+   "QUANTITY": "1",
+   "PRICE": "46.90"
+  },
+  {
+   "ITEM": "Dental diet, 1.5 kg bag",
+   "QUANTITY": "2",
+   "PRICE": "57.80"
+  }
+ ]
+}

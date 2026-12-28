@@ -1,0 +1,18 @@
+{
+ "kind": "id",
+ "fields": {
+  "STATE_NAME": "Washington",
+  "DOCUMENT_NUMBER": "SPEC0417W22",
+  "LAST_NAME": "Brambleworth",
+  "FIRST_NAME": "Osgood",
+  "MIDDLE_NAME": "Lysander",
+  "SUFFIX": "Jr",
+  "DATE_OF_BIRTH": "09/14/1962",
+  "DATE_OF_ISSUE": "02/06/2025",
+  "EXPIRATION_DATE": "09/14/2030",
+  "ADDRESS": "7031 Nowhere Creek Ave NE",
+  "CITY_IN_ADDRESS": "Ellensburg",
+  "STATE_IN_ADDRESS": "WA",
+  "ZIP_CODE_IN_ADDRESS": "98999"
+ }
+}
