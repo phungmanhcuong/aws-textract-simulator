@@ -38,7 +38,7 @@ unchanged. It reads the file on your computer: no AWS account, no network, no co
 ## Installation
 
 ```bash
-pip install "aws-textract-simulator[pdf,ocr,boto3] @ git+https://github.com/phungmanhcuong/aws-textract-simulator@v0.3.2"
+pip install "aws-textract-simulator[pdf,ocr,boto3] @ git+https://github.com/phungmanhcuong/aws-textract-simulator@v0.4.0"
 ```
 
 Python 3.10+. `.docx` needs only `python-docx`; the `pdf` extra adds `pdfplumber`, the `ocr` extra a free OCR engine
