@@ -10,8 +10,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Optional
 
-TEXTRACT_NATIVE = (".png", ".jpg", ".jpeg", ".tif", ".tiff")
-
 
 class UnsupportedFormatError(ValueError):
     """The document's format has no simulator (an image, which Textract reads natively), or a PDF page has no text
@@ -55,21 +53,18 @@ def detect_format(data: bytes, filename: Optional[str] = None) -> FormatSimulato
     """The simulator for a document, from its file name if given, else from its bytes."""
     if filename:
         ext = Path(filename).suffix.lower()
-        if ext in TEXTRACT_NATIVE:
-            raise UnsupportedFormatError(f"{ext} is read natively by Amazon Textract: send it to Textract")
         if ext in _BY_EXT:
             return _BY_EXT[ext]
     for sim in _BY_NAME.values():
         if sim.sniff is not None and sim.sniff(data):
             return sim
-    if data[:4] in (b"\x89PNG", b"II*\x00", b"MM\x00*") or data[:3] == b"\xff\xd8\xff":
-        raise UnsupportedFormatError("this is a PNG/JPEG/TIFF image, which Amazon Textract reads natively")
     raise UnsupportedFormatError(f"unrecognised document format; registered: {sorted(_BY_NAME)}")
 
 
 def _register_builtin() -> None:
     from .formats import docx as _docx
     from .formats import html as _html
+    from .formats import image as _image
     from .formats import pdf as _pdf
     register_format(FormatSimulator(
         _docx.NAME, _docx.EXTENSIONS, _docx.simulate, _docx.sniff,
@@ -77,6 +72,9 @@ def _register_builtin() -> None:
     register_format(FormatSimulator(
         _pdf.NAME, _pdf.EXTENSIONS, _pdf.simulate, _pdf.sniff,
         "PDFs with a text layer, compared with real AnalyzeDocument output of the same PDF (needs pdfplumber)"))
+    register_format(FormatSimulator(
+        _image.NAME, _image.EXTENSIONS, _image.simulate, _image.sniff,
+        "scans of 17 qualities, compared with their known content and with real AnalyzeDocument output (needs the [ocr] extra)"))
     register_format(FormatSimulator(
         _html.NAME, _html.EXTENSIONS, _html.simulate, _html.sniff,
         "HTML documents, compared with real AnalyzeDocument output of the PDF Chrome prints from them"))

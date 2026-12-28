@@ -41,6 +41,23 @@ def _png(page, box: Optional[tuple] = None) -> bytes:
     return buf.getvalue()
 
 
+def _picture(data: bytes, index: int) -> tuple:
+    """(the page as a picture, dots per inch), at the resolution of the scan it holds (100 to 300 dpi)."""
+    import pypdfium2
+    doc = pypdfium2.PdfDocument(data)
+    try:
+        page = doc[index]
+        sizes = [0.0]
+        for obj in page.get_objects(filter=[pypdfium2.raw.FPDF_PAGEOBJ_IMAGE]):
+            x0, _, x1, _ = obj.get_bounds()
+            if x1 - x0 > 0.3 * page.get_width():
+                sizes.append(obj.get_px_size()[0] / (x1 - x0) * 72)
+        dpi = min(300.0, max(sizes)) or 200.0
+        return page.render(scale=dpi / 72).to_pil(), dpi
+    finally:
+        doc.close()
+
+
 def _first_page_blocks(resp: dict) -> list:
     out, started = [], False
     for b in resp.get("Blocks") or []:
@@ -77,6 +94,7 @@ def _splice(resp: dict, ocr: dict, mode: str) -> dict:
 def simulate(data: bytes, feats: set, response: str, confidence: float,
              ocr_images: Optional[Callable[[bytes], dict]] = None) -> dict:
     """Textract-shaped response for the PDF bytes (feats: subset of {"LAYOUT", "TABLES"})."""
+    from .. import image
     from .layout import _PdfLayout, ocr_lines
     from .reader import read_page
 
@@ -91,11 +109,15 @@ def simulate(data: bytes, feats: set, response: str, confidence: float,
         finally:
             fium.close()
         scans = [pg.idx for pg in src if not pg.words and not pg.checkboxes and pg.has_graphics]
+        places: list = [None] * len(src)
         if scans and ocr_images is None:
-            raise UnsupportedFormatError(
-                f"page(s) {', '.join(str(i + 1) for i in scans)} have no text layer (scanned?): pass ocr_images "
-                "(for example a Textract call on the page image) or send the PDF to Textract")
-        for i in scans:
+            if not image.available():
+                raise UnsupportedFormatError(
+                    f"page(s) {', '.join(str(i + 1) for i in scans)} have no text layer (scanned?): {image.INSTALL}, or send "
+                    "the PDF to Textract")
+            for i in scans:
+                src[i], places[i] = image.scan_page(*_picture(data, i), i)
+        for i in scans if ocr_images is not None else ():
             ocr[i] = ocr_images(_png(pdf.pages[i])) or {}
         if ocr_images is not None:
             for pg in src:
@@ -114,5 +136,5 @@ def simulate(data: bytes, feats: set, response: str, confidence: float,
                 if r.kind == "FIGURE" and r.box and abs(r.box[0] - box[0]) < 1 and abs(r.box[1] - box[1]) < 1:
                     r.lines = outs
     seed = hashlib.sha256(data + ",".join(sorted(feats)).encode() + response.encode()).digest()
-    resp = _emit(pages, feats, response, float(confidence), seed)
+    resp = image.placed(_emit(pages, feats, response, float(confidence), seed), places)
     return _splice(resp, ocr, response) if ocr else resp
