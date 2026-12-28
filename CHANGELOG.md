@@ -5,6 +5,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- 170 calls recorded on real Textract (`tools/recorder`, `tests/fixtures/api/recorded`), replayed by
+  `tests/test_recorded.py`: limits, broken and locked files, queries, adapters, tokens, S3 output, paging.
+- `OutputConfig`: results are written to S3, with the names and fields of real result files.
+- `Simulator(sns=, kms=, job_limit=, retries=, clock=)`: completion messages published to SNS, keys checked, a limit of open
+  jobs, the client's own retries, and a clock (a JobId ends after 7 days).
+- Every parameter is checked against the lengths, patterns and values of the API description.
+
+### Changed
+- Answers that the recordings showed to be wrong: `Bytes` together with `S3Object` is accepted; an unreadable document
+  fails the job with `INVALID_IMAGE_TYPE`, `INVALID_DOCUMENT_TYPE` or `PASSWORD_PROTECTED_DOCUMENT`; an empty
+  `DocumentLocation` has its own message; an unknown adapter is `AccessDeniedException`.
+- The operations moved from `hook.py` to `textract_simulator/api/`.
+
 ## [0.3.2] - 2026-12-23
 
 ### Fixed

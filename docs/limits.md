@@ -8,10 +8,14 @@ What the simulator does not do, or does only approximately. Each item was measur
 |---|---|
 | Operations | `AnalyzeDocument`, `DetectDocumentText`, `Start`/`GetDocumentAnalysis`, `Start`/`GetDocumentTextDetection`; others raise `NotSimulated` |
 | Formats | `.docx`, HTML and PDF with a text layer; images and scanned pages need `ocr_images`; `strict=True` refuses all but PDF, as Textract refuses `.docx` |
-| Jobs | finish after `in_progress` polls; the message for a `NotificationChannel` is kept in `sim.notifications`, no topic is called; `KMSKeyId` is accepted without effect; `OutputConfig` and `AdaptersConfig` raise `NotSimulated` |
-| Throttling, limits | none unless a test asks (`fail_next`); document size and page limits are not checked |
+| Jobs | finish after `in_progress` polls, or at once with `in_progress=0` (use that when your code waits for a message and never polls); a JobId ends after 7 days of `sim.clock` |
+| Messages | kept in `sim.notifications`; with `sns=` a boto3 SNS client they are published to the topic. The `RoleArn` is not checked |
+| `OutputConfig`, `KMSKeyId` | result files are written with the S3 client, named and formed as real ones; a key is checked only with `kms=` a boto3 KMS client |
+| Size limits | 10 MB, one page and 9,000 points for synchronous calls, 500 MB and 3,000 pages for jobs. The message for more than 3,000 pages and the error for more than 500 MB were not recorded |
+| Throttling | none unless a test asks (`fail_next`, `job_limit`). A failure reaches your code at once; `retries=True` sends it through the client's own retries first |
+| `HumanLoopConfig` | always answered as an unknown flow definition |
 | PDF without `pdfplumber` installed | `ImportError` that names the extra to install |
-| A file that does not parse, or an error in your `ocr_images` function | `UnsupportedDocumentException` (Textract's answer for unsupported formats; the answer for corrupt files was not recorded) |
+| A file that does not parse | `UnsupportedDocumentException`; a job starts and ends `FAILED` with `INVALID_DOCUMENT_TYPE` (PDF), `INVALID_IMAGE_TYPE` (anything else) or `PASSWORD_PROTECTED_DOCUMENT`, all as recorded |
 
 ## Not simulated
 

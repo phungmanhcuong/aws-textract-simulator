@@ -19,7 +19,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=7", "mockkit @ git+https://github.com/phungmanhcuong/mockkit@v0.8.0", "boto3>=1.36", "amazon-textract-textractor>=1.7", "amazon-textract-response-parser>=1.0", "pandas", "tabulate"]
+test = ["pytest>=7", "mockkit @ git+https://github.com/phungmanhcuong/mockkit@v0.8.0", "boto3>=1.42", "reportlab>=4", "pypdf>=5", "Pillow>=10", "amazon-textract-textractor>=1.7", "amazon-textract-response-parser>=1.0", "pandas", "tabulate"]
 pdf = ["pdfplumber>=0.11"]
 boto3 = ["boto3>=1.36"]
 tools = ["pymupdf>=1.23"]

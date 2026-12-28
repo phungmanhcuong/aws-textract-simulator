@@ -1,0 +1,1879 @@
+{
+ "detect_one": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19
+  }
+ },
+ "detect_two": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "detect_blank": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1
+  }
+ },
+ "detect_docx": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "detect_garbage": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "detect_empty": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "detect_pdf_header_only": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "detect_pdf_cut": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "detect_pdf_locked": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "detect_pdf_owner_locked": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19
+  }
+ },
+ "detect_pdf_10mb": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19
+  }
+ },
+ "detect_pdf_10mb_plus": {
+  "expected": "DocumentTooLargeException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "detect_pdf_40in": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19
+  }
+ },
+ "detect_pdf_41in": {
+  "expected": "BadDocumentException",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19
+  }
+ },
+ "detect_pdf_126in": {
+  "expected": "BadDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "detect_png": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 2,
+   "WORD": 6
+  }
+ },
+ "detect_jpeg": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 2,
+   "WORD": 6
+  }
+ },
+ "detect_tiff": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 2,
+   "WORD": 6
+  }
+ },
+ "detect_tiff_two": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "detect_gif": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "detect_bmp": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "detect_png_blank": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1
+  }
+ },
+ "detect_png_tiny": {
+  "expected": "BadDocumentException",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1
+  }
+ },
+ "detect_png_49px": {
+  "expected": "BadDocumentException",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1
+  }
+ },
+ "detect_png_10000": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1
+  }
+ },
+ "detect_png_10001": {
+  "expected": "BadDocumentException",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1
+  }
+ },
+ "detect_png_cut": {
+  "expected": "BadDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "detect_s3_two": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "detect_s3_pdf_10mb_plus": {
+  "expected": "DocumentTooLargeException",
+  "ok": false,
+  "code": "DocumentTooLargeException",
+  "message": "S3 object size 10485761 is more than the maximum limit 10485760",
+  "status": 400
+ },
+ "detect_s3_garbage": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "detect_s3_pdf_locked": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "detect_s3_png_cut": {
+  "expected": "BadDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "detect_s3_docx": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "analyze_garbage": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "analyze_pdf_locked": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "analyze_pdf_10mb_plus": {
+  "expected": "DocumentTooLargeException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "analyze_empty": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "analyze_png_tiny": {
+  "expected": "BadDocumentException",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1
+  }
+ },
+ "document_neither": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Requested document should either contain bytes or s3 object.",
+  "status": 400
+ },
+ "document_both": {
+  "expected": "InvalidParameterException",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19,
+   "TABLE": 1,
+   "CELL": 9
+  }
+ },
+ "s3_empty": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Requested document should either contain bytes or s3 object.",
+  "status": 400
+ },
+ "s3_no_name": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Requested document should either contain bytes or s3 object.",
+  "status": 400
+ },
+ "s3_no_bucket": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Requested document should either contain bytes or s3 object.",
+  "status": 400
+ },
+ "s3_no_such_bucket": {
+  "expected": "InvalidS3ObjectException",
+  "ok": false,
+  "code": "InvalidS3ObjectException",
+  "message": "Unable to get object metadata from S3. Check object key, region and/or access permissions.",
+  "status": 400
+ },
+ "s3_bad_bucket_name": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "s3_no_such_key": {
+  "expected": "InvalidS3ObjectException",
+  "ok": false,
+  "code": "InvalidS3ObjectException",
+  "message": "Unable to get object metadata from S3. Check object key, region and/or access permissions.",
+  "status": 400
+ },
+ "s3_bad_version": {
+  "expected": "InvalidS3ObjectException",
+  "ok": false,
+  "code": "InvalidS3ObjectException",
+  "message": "Unable to get object metadata from S3. Check object key, region and/or access permissions.",
+  "status": 400
+ },
+ "s3_ok": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19
+  }
+ },
+ "features_empty": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "features_unknown": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "features_lower": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "features_twice": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19,
+   "TABLE": 1,
+   "CELL": 9
+  }
+ },
+ "features_signatures_only": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19
+  }
+ },
+ "features_layout_only": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19,
+   "LAYOUT_TITLE": 1,
+   "LAYOUT_TEXT": 2,
+   "LAYOUT_TABLE": 1
+  }
+ },
+ "features_forms_only": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19,
+   "KEY_VALUE_SET": 8
+  }
+ },
+ "features_and_bad_document": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "features_and_missing_object": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "human_loop_unknown": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "HumanLoop doesn’t support images supplied as raw bytes. Use an image that is stored in an S3 bucket and try your request again.",
+  "status": 400
+ },
+ "queries_no_config": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "QueriesConfig must be used with QUERIES FeatureType.",
+  "status": 400
+ },
+ "queries_no_feature": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "QueriesConfig must be used with QUERIES FeatureType.",
+  "status": 400
+ },
+ "queries_ok": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19,
+   "QUERY": 1,
+   "QUERY_RESULT": 1
+  }
+ },
+ "queries_none": {
+  "expected": "ParamValidationError",
+  "ok": false,
+  "code": "ParamValidationError",
+  "message": "Parameter validation failed:\nInvalid length for parameter QueriesConfig.Queries, value: 0, valid min length: 1"
+ },
+ "queries_empty_text": {
+  "expected": "ParamValidationError",
+  "ok": false,
+  "code": "ParamValidationError",
+  "message": "Parameter validation failed:\nInvalid length for parameter QueriesConfig.Queries[0].Text, value: 0, valid min length: 1"
+ },
+ "queries_text_200": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19,
+   "QUERY": 1,
+   "QUERY_RESULT": 1
+  }
+ },
+ "queries_text_201": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "queries_text_not_latin": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "queries_alias_ok": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19,
+   "QUERY": 1,
+   "QUERY_RESULT": 1
+  }
+ },
+ "queries_alias_201": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "queries_same_text_twice": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Duplicated Query text is detected. Query text is case-insensitive and initial/trailing whitespaces will be ignored.",
+  "status": 400
+ },
+ "queries_same_alias_twice": {
+  "expected": "InvalidParameterException",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19,
+   "QUERY": 2,
+   "QUERY_RESULT": 2
+  }
+ },
+ "queries_fifteen": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19,
+   "QUERY": 15,
+   "QUERY_RESULT": 15
+  }
+ },
+ "queries_sixteen": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Number of queries exceeds limit.",
+  "status": 400
+ },
+ "queries_pages_one": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19,
+   "QUERY": 1,
+   "QUERY_RESULT": 1
+  }
+ },
+ "queries_pages_star": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19,
+   "QUERY": 1,
+   "QUERY_RESULT": 1
+  }
+ },
+ "queries_pages_two": {
+  "expected": "ok",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Invalid page string in Pages is detected. Pages is optional for Sync API and is defaulted to 1. Refer to Amazon Textract Documentation for usage: https://docs.aws.amazon.com/textract/index.html.",
+  "status": 400
+ },
+ "queries_pages_range": {
+  "expected": "ok",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Invalid page string in Pages is detected. Pages is optional for Sync API and is defaulted to 1. Refer to Amazon Textract Documentation for usage: https://docs.aws.amazon.com/textract/index.html.",
+  "status": 400
+ },
+ "queries_pages_range_star": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19,
+   "QUERY": 1,
+   "QUERY_RESULT": 1
+  }
+ },
+ "queries_pages_zero": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Invalid page string in Pages is detected. Pages is optional for Sync API and is defaulted to 1. Refer to Amazon Textract Documentation for usage: https://docs.aws.amazon.com/textract/index.html.",
+  "status": 400
+ },
+ "queries_pages_word": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "queries_pages_backwards": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Invalid page string in Pages is detected. Pages is optional for Sync API and is defaulted to 1. Refer to Amazon Textract Documentation for usage: https://docs.aws.amazon.com/textract/index.html.",
+  "status": 400
+ },
+ "queries_pages_star_and_one": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Invalid page string in Pages is detected. Acceptable Pages string formats: \"*\" for all pages in document; or single page format (ex: \"2\") and/or page interval format (ex: \"1-5\"). Page numbers must be > 0 and <= 3000. Refer to Amazon Textract Documentation for usage: https://docs.aws.amazon.com/textract/index.html.",
+  "status": 400
+ },
+ "queries_pages_twice": {
+  "expected": "InvalidParameterException",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19,
+   "QUERY": 1,
+   "QUERY_RESULT": 1
+  }
+ },
+ "queries_pages_empty": {
+  "expected": "ParamValidationError",
+  "ok": false,
+  "code": "ParamValidationError",
+  "message": "Parameter validation failed:\nInvalid length for parameter QueriesConfig.Queries[0].Pages, value: 0, valid min length: 1"
+ },
+ "adapters_unknown": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "AccessDeniedException",
+  "message": "Not authorized to use the adapter version or adapter version does not exist.",
+  "status": 400
+ },
+ "adapters_without_queries": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "AccessDeniedException",
+  "message": "Not authorized to use the adapter version or adapter version does not exist.",
+  "status": 400
+ },
+ "adapters_short_id": {
+  "expected": "ParamValidationError",
+  "ok": false,
+  "code": "ParamValidationError",
+  "message": "Parameter validation failed:\nInvalid length for parameter AdaptersConfig.Adapters[0].AdapterId, value: 3, valid min length: 12"
+ },
+ "job_one": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "job_one_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19
+  }
+ },
+ "job_two": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "job_two_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 2
+  },
+  "blocks": {
+   "PAGE": 2,
+   "LINE": 24,
+   "WORD": 38
+  }
+ },
+ "job_blank": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "job_blank_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1
+  }
+ },
+ "job_docx": {
+  "expected": "UnsupportedDocumentException",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "job_docx_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DetectDocumentTextModelVersion",
+   "JobStatus",
+   "StatusMessage"
+  ],
+  "status": "FAILED",
+  "message": "INVALID_IMAGE_TYPE"
+ },
+ "job_garbage": {
+  "expected": "UnsupportedDocumentException",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "job_garbage_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DetectDocumentTextModelVersion",
+   "JobStatus",
+   "StatusMessage"
+  ],
+  "status": "FAILED",
+  "message": "INVALID_IMAGE_TYPE"
+ },
+ "job_empty": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "BadDocumentException",
+  "message": "The document is empty",
+  "status": 400
+ },
+ "job_pdf_header_only": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "job_pdf_header_only_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DetectDocumentTextModelVersion",
+   "JobStatus",
+   "StatusMessage"
+  ],
+  "status": "FAILED",
+  "message": "INVALID_DOCUMENT_TYPE"
+ },
+ "job_pdf_cut": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "job_pdf_cut_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DetectDocumentTextModelVersion",
+   "JobStatus",
+   "StatusMessage"
+  ],
+  "status": "FAILED",
+  "message": "INVALID_DOCUMENT_TYPE"
+ },
+ "job_pdf_locked": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "job_pdf_locked_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DetectDocumentTextModelVersion",
+   "JobStatus",
+   "StatusMessage"
+  ],
+  "status": "FAILED",
+  "message": "PASSWORD_PROTECTED_DOCUMENT"
+ },
+ "job_pdf_owner_locked": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "job_pdf_owner_locked_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19
+  }
+ },
+ "job_pdf_10mb_plus": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "job_pdf_10mb_plus_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19
+  }
+ },
+ "job_pdf_41in": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "job_pdf_41in_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19
+  }
+ },
+ "job_pdf_126in": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "job_pdf_126in_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DetectDocumentTextModelVersion",
+   "JobStatus",
+   "StatusMessage"
+  ],
+  "status": "FAILED",
+  "message": "INVALID_DOCUMENT_TYPE"
+ },
+ "job_png": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "job_png_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 2,
+   "WORD": 6
+  }
+ },
+ "job_tiff_two": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "job_tiff_two_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 2
+  },
+  "blocks": {
+   "PAGE": 2,
+   "LINE": 4,
+   "WORD": 12
+  }
+ },
+ "job_gif": {
+  "expected": "UnsupportedDocumentException",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "job_gif_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DetectDocumentTextModelVersion",
+   "JobStatus",
+   "StatusMessage"
+  ],
+  "status": "FAILED",
+  "message": "INVALID_IMAGE_TYPE"
+ },
+ "job_png_tiny": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "job_png_tiny_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1
+  }
+ },
+ "job_png_10001": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "job_png_10001_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1
+  }
+ },
+ "job_png_cut": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "job_png_cut_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DetectDocumentTextModelVersion",
+   "JobStatus",
+   "StatusMessage"
+  ],
+  "status": "FAILED",
+  "message": "INVALID_IMAGE_TYPE"
+ },
+ "job_s3_no_such_key": {
+  "expected": "InvalidS3ObjectException",
+  "ok": false,
+  "code": "InvalidS3ObjectException",
+  "message": "Unable to get object metadata from S3. Check object key, region and/or access permissions.",
+  "status": 400
+ },
+ "job_s3_no_bucket": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Document Location parameter must contain valid bucket/name values",
+  "status": 400
+ },
+ "job_s3_empty": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Document Location parameter must contain valid bucket/name values",
+  "status": 400
+ },
+ "job_location_empty": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Document Location parameter must contain valid bucket/name values",
+  "status": 400
+ },
+ "start_tag_64": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "start_tag_65": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "start_tag_bad": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "start_token_64": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "start_token_65": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "start_token_bad": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "start_token": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "start_token_again": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "start_token_other_tag": {
+  "expected": "IdempotentParameterMismatchException",
+  "ok": false,
+  "code": "IdempotentParameterMismatchException",
+  "message": "Request has invalid Client token",
+  "status": 400
+ },
+ "start_token_other_operation": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "start_kms_without_output": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidKMSKeyException",
+  "message": "Amazon Textract is unable to access the S3 object using KMS key specified in the request.",
+  "status": 400
+ },
+ "start_kms_bad_pattern": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "start_kms_unknown": {
+  "expected": "InvalidKMSKeyException",
+  "ok": false,
+  "code": "InvalidKMSKeyException",
+  "message": "Amazon Textract is unable to access the S3 object using KMS key specified in the request.",
+  "status": 400
+ },
+ "start_output_no_such_bucket": {
+  "expected": "InvalidS3ObjectException",
+  "ok": false,
+  "code": "InvalidS3ObjectException",
+  "message": "Amazon Textract is unable to access the S3 object or the KMS key if specified in the request.",
+  "status": 400
+ },
+ "start_output_bad_bucket_name": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "start_output_bad_prefix": {
+  "expected": "InvalidParameterException",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "start_output_slash_prefix": {
+  "expected": "InvalidParameterException",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "start_output": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "start_output_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19
+  }
+ },
+ "start_output_no_prefix": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "start_output_no_prefix_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19
+  }
+ },
+ "start_output_long": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "start_output_long_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 2
+  },
+  "blocks": {
+   "PAGE": 2,
+   "LINE": 24,
+   "WORD": 38,
+   "LAYOUT_TITLE": 2,
+   "LAYOUT_TEXT": 4,
+   "LAYOUT_TABLE": 2
+  }
+ },
+ "start_channel_unknown": {
+  "expected": "InvalidParameterException",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "start_channel_bad_arn": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "get_bad_pattern": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "get_unknown": {
+  "expected": "InvalidJobIdException",
+  "ok": false,
+  "code": "InvalidJobIdException",
+  "message": "Request has invalid Job Id",
+  "status": 400
+ },
+ "get_short_unknown": {
+  "expected": "InvalidJobIdException",
+  "ok": false,
+  "code": "InvalidJobIdException",
+  "message": "Request has invalid Job Id",
+  "status": 400
+ },
+ "get_65": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "get_other_operation": {
+  "expected": "InvalidJobIdException",
+  "ok": false,
+  "code": "InvalidJobIdException",
+  "message": "Request has invalid Job Id",
+  "status": 400
+ },
+ "get_first": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus",
+   "NextToken"
+  ],
+  "status": "SUCCEEDED",
+  "next": true,
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 2
+  }
+ },
+ "get_second": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus",
+   "NextToken"
+  ],
+  "status": "SUCCEEDED",
+  "next": true,
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "LINE": 3
+  }
+ },
+ "get_second_again": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus",
+   "NextToken"
+  ],
+  "status": "SUCCEEDED",
+  "next": true,
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "LINE": 3
+  }
+ },
+ "get_second_other_size": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus",
+   "NextToken"
+  ],
+  "status": "SUCCEEDED",
+  "next": true,
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "LINE": 5
+  }
+ },
+ "get_over_1000": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19
+  }
+ },
+ "get_bad_token": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Invalid Pagination Token In Request",
+  "status": 400
+ },
+ "get_token_other_job": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Invalid Pagination Token In Request",
+  "status": 400
+ },
+ "document_both_differ": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19
+  }
+ },
+ "document_both_missing_key": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blocks",
+   "DetectDocumentTextModelVersion",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19
+  }
+ },
+ "human_loop_unknown_s3": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "The referenced FlowDefinition 'none' does not exist or you do not have access to it.",
+  "status": 400
+ },
+ "human_loop_bad_name": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "queries_and_bad_document": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Duplicated Query text is detected. Query text is case-insensitive and initial/trailing whitespaces will be ignored.",
+  "status": 400
+ },
+ "features_queries_and_empty": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Requested document should either contain bytes or s3 object.",
+  "status": 400
+ },
+ "start_token_other_document": {
+  "expected": "IdempotentParameterMismatchException",
+  "ok": false,
+  "code": "IdempotentParameterMismatchException",
+  "message": "Request has invalid Client token",
+  "status": 400
+ },
+ "start_bad_document_and_output": {
+  "expected": "InvalidS3ObjectException",
+  "ok": false,
+  "code": "InvalidS3ObjectException",
+  "message": "Amazon Textract is unable to access the S3 object or the KMS key if specified in the request.",
+  "status": 400
+ },
+ "start_missing_document_and_output": {
+  "expected": "InvalidS3ObjectException",
+  "ok": false,
+  "code": "InvalidS3ObjectException",
+  "message": "Amazon Textract is unable to access the S3 object or the KMS key if specified in the request.",
+  "status": 400
+ },
+ "_output_files": {
+  "/a/0000000000000000000000000000000000000000000000000000000000000000/.s3_access_check": {
+   "type": "application/octet-stream",
+   "encryption": "AES256",
+   "top": "16 bytes"
+  },
+  "/a/0000000000000000000000000000000000000000000000000000000000000000/1": {
+   "type": "application/type",
+   "encryption": "AES256",
+   "top": [
+    "Blocks",
+    "DetectDocumentTextModelVersion",
+    "DocumentMetadata",
+    "JobStatus",
+    "NextToken",
+    "StatusMessage",
+    "Warnings"
+   ]
+  },
+  "a///0000000000000000000000000000000000000000000000000000000000000000/.s3_access_check": {
+   "type": "application/octet-stream",
+   "encryption": "AES256",
+   "top": "16 bytes"
+  },
+  "a///0000000000000000000000000000000000000000000000000000000000000000/1": {
+   "type": "application/type",
+   "encryption": "AES256",
+   "top": [
+    "Blocks",
+    "DetectDocumentTextModelVersion",
+    "DocumentMetadata",
+    "JobStatus",
+    "NextToken",
+    "StatusMessage",
+    "Warnings"
+   ]
+  },
+  "out/analysis//0000000000000000000000000000000000000000000000000000000000000000/.s3_access_check": {
+   "type": "application/octet-stream",
+   "encryption": "AES256",
+   "top": "16 bytes"
+  },
+  "out/analysis//0000000000000000000000000000000000000000000000000000000000000000/1": {
+   "type": "application/type",
+   "encryption": "AES256",
+   "top": [
+    "AnalyzeDocumentModelVersion",
+    "Blocks",
+    "DocumentMetadata",
+    "JobStatus",
+    "NextToken",
+    "StatusMessage",
+    "Warnings"
+   ]
+  },
+  "out/text/0000000000000000000000000000000000000000000000000000000000000000/.s3_access_check": {
+   "type": "application/octet-stream",
+   "encryption": "AES256",
+   "top": "16 bytes"
+  },
+  "out/text/0000000000000000000000000000000000000000000000000000000000000000/1": {
+   "type": "application/type",
+   "encryption": "AES256",
+   "top": [
+    "Blocks",
+    "DetectDocumentTextModelVersion",
+    "DocumentMetadata",
+    "JobStatus",
+    "NextToken",
+    "StatusMessage",
+    "Warnings"
+   ]
+  },
+  "textract_output/0000000000000000000000000000000000000000000000000000000000000000/.s3_access_check": {
+   "type": "application/octet-stream",
+   "encryption": "AES256",
+   "top": "16 bytes"
+  },
+  "textract_output/0000000000000000000000000000000000000000000000000000000000000000/1": {
+   "type": "application/type",
+   "encryption": "AES256",
+   "top": [
+    "Blocks",
+    "DetectDocumentTextModelVersion",
+    "DocumentMetadata",
+    "JobStatus",
+    "NextToken",
+    "StatusMessage",
+    "Warnings"
+   ]
+  }
+ }
+}

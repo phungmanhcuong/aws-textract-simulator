@@ -20,6 +20,26 @@ column counts the real cases seen.
 | Field names and their order per block type | 18,088 of 18,088 simulated blocks (sync and async) have a field sequence seen in the real responses |
 | `AnalyzeDocumentModelVersion` is `"1.0"`; WORD has `TextType: "PRINTED"`; PAGE has no `Confidence` | all responses |
 
+## Requests, errors and jobs
+
+Recorded on 2026-12-28 in us-east-1 with `tools/recorder` (170 calls, `tests/fixtures/api/recorded/core.json`). Every
+expectation was written down before the first run; 34 of them were wrong. What the documentation does not say, or says
+differently:
+
+| Real behaviour | Case |
+|---|---|
+| `Bytes` and `S3Object` in one call: accepted, the bytes are read | `document_both_differ` |
+| A `.docx`, a GIF or a broken file is accepted by `Start...`; the job then ends `FAILED` with `INVALID_IMAGE_TYPE`, a broken PDF with `INVALID_DOCUMENT_TYPE`, a locked one with `PASSWORD_PROTECTED_DOCUMENT` | `job_*_result` |
+| More than 10 MB as bytes is `InvalidParameterException`; the same file from S3 is `DocumentTooLargeException` | `detect_pdf_10mb_plus`, `detect_s3_pdf_10mb_plus` |
+| A PDF page of 41 inches and a PNG 10,001 pixels wide are read (documented limits: 40 inches, 10,000 pixels); a page of 126 inches is refused | `detect_pdf_41in`, `detect_png_10001`, `detect_pdf_126in` |
+| A PNG of 10 x 10 pixels gives an empty page, no error | `detect_png_tiny` |
+| `KMSKeyId` is checked even without `OutputConfig` | `start_kms_without_output` |
+| A `NotificationChannel` that does not exist is accepted at the start | `start_channel_unknown` |
+| `OutputConfig` writes `<prefix>/<JobId>/.s3_access_check` (16 bytes) and `1`, `2`, ...; without a prefix the folder is `textract_output`; slashes in the prefix are kept as they are | `_output_files` |
+| A result file holds every field of the API in alphabetical order, `null` where a block has none, and two fields boto3 does not know (`Hint`, `PageClassification`) | `core/output_file.json` |
+| The same alias for two queries, and the same page twice, are accepted | `queries_same_alias_twice`, `queries_pages_twice` |
+| An unknown adapter is `AccessDeniedException` | `adapters_unknown` |
+
 ## Reading the text
 
 | Real behaviour | Evidence |
