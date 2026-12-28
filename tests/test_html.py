@@ -23,7 +23,8 @@ pytestmark = feature("HTML documents")
 
 DOCS = [(rd, h) for rd in score.rounds() for h in sorted((rd / "documents").glob("*.html"))]
 # measured on the 35 HTML documents of rounds 4-14 (the simulator was developed on them); floors just under the values
-MIN = {"text_f1": 0.99, "cell_f1": 0.99, "tables_found": 1.0, "table_shape": 1.0, "merge_recall": 1.0,
+# cells: a list of labels and values counts as a table here, as real Textract returns it; the ground truth calls it none
+MIN = {"text_f1": 0.99, "cell_f1": 0.98, "tables_found": 1.0, "table_shape": 1.0, "merge_recall": 1.0,
        "header_rows": 1.0, "checkbox_state": 1.0, "heading_recall": 1.0, "heading_precision": 0.92, "list_recall": 1.0,
        "page_count": 0.82, "field_recall": 0.98}
 

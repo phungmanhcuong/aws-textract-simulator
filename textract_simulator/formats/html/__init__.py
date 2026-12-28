@@ -718,12 +718,63 @@ def simulate(data: bytes, feats: set, response: str, confidence: float,
     rules, page = _rules("\n".join(dom.css))
     body = next((e for e in _iter(dom.root) if e.tag == "body"), dom.root)
     _compute(body, rules, {"_size": 16.0, "font-family": "Times New Roman"})
+    _label_lists(body)
     doc = _Builder(body, page).doc
     buf = io.BytesIO()
     doc.save(buf)
     out = docx_simulate(buf.getvalue(), feats, response, confidence, ocr_images)
     # ids depend on the source bytes, not on the intermediate document (python-docx writes the current time into it)
     return _reseed(out, hashlib.sha256(data + ",".join(sorted(feats)).encode() + response.encode()).digest())
+
+
+def _plain_text(el) -> str:
+    return el if isinstance(el, str) else " ".join("".join(map(_plain_text, el.kids)).split())
+
+
+def _label_lists(root: _El):
+    """Two or more rows one after another, each a flex or grid box with a short label and its value ("Landlord" beside "Juniper
+    Court Holdings LLC", no colon): a list in two columns, laid out as a table without borders."""
+    def row(e) -> Optional[tuple]:
+        if isinstance(e, str) or e.style.get("display", "") not in ("flex", "grid", "inline-flex"):
+            return None
+        kids = [k for k in e.kids if not (isinstance(k, str) and not k.strip())]
+        if len(kids) != 2 or any(isinstance(k, str) or k.tag in ("input", "img", "table") or any(x.tag == "input" for x in _iter(k)) for k in kids):
+            return None
+        label, value = map(_plain_text, kids)
+        return tuple(kids) if value and 0 < len(label.split()) <= 5 and label[-1] not in ":.;,?" else None
+
+    for el in [root, *_iter(root)]:
+        out, run = [], []
+
+        def close():
+            if len(run) >= 2:
+                table = _El("table", parent=el)
+                table.style = {k: v for k, v in run[0][0].style.items() if k in _INHERIT or k[0] == "_"}
+                for e, pair in run:
+                    tr = _El("tr", parent=table)
+                    tr.style = dict(table.style)
+                    for k in pair:
+                        td = _El("td", parent=tr)
+                        td.style = {a: b for a, b in k.style.items() if a in _INHERIT or a[0] == "_"}
+                        td.kids = [k]
+                        k.parent = td
+                        tr.kids.append(td)
+                    table.kids.append(tr)
+                out.append(table)
+            else:
+                out.extend(e for e, _ in run)
+            run.clear()
+        for k in el.kids:
+            pair = row(k)
+            if pair:
+                run.append((k, pair))
+            elif isinstance(k, str) and not k.strip() and run:
+                continue
+            else:
+                close()
+                out.append(k)
+        close()
+        el.kids = out
 
 
 def _iter(el: _El):

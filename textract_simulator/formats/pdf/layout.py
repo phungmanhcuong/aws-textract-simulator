@@ -343,6 +343,13 @@ def _grids(pg: PdfPage) -> list:
     """Tables drawn with rulings: connected horizontal and vertical lines give the grid; a missing edge between two
     grid units merges them into one cell."""
     hs, vs = _merge(pg.hsegs, True), _merge(pg.vsegs, False)
+    # a shaded header has no line of its own above or below it: its edges are lines of the grid when the grid's vertical
+    # lines reach them
+    for a, b, top, bottom in rules.bands(pg.fills):
+        same = [h for h in hs if abs(h[1] - a) <= 3 and abs(h[2] - b) <= 3]
+        if len(same) >= 2 and sum(v[1] <= top + 2 and v[2] >= bottom - 2 and a - 3 <= v[0] <= b + 3 for v in vs) >= 3:
+            first = min(h[0] for h in same)
+            hs += [[y, a, b] for y in (top, bottom) if y < first - 6 and all(abs(y - h[0]) > 6 for h in hs if h[1] < b and h[2] > a)]
     # one vertical line down the whole page is the rule between two text columns, not a table's border: it would join
     # heading rules and a table it passes through into one grid
     tall = [v for v in vs if v[2] - v[1] >= 0.9 * pg.height]
@@ -613,7 +620,9 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
 
         def section(s) -> bool:
             # a bold one-LINE row at the first column ("Fasteners") between rows of the table: a merged section row
-            return s.bold and abs(s.x0 - cols[0][0]) <= 4.0 and len(s.words) <= 6 and not s.bullet
+            # (a larger one, or one with a rule right under it, is the heading of the next part of the page)
+            return s.bold and abs(s.x0 - cols[0][0]) <= 4.0 and len(s.words) <= 6 and not s.bullet and s.size <= 1.08 * max(w.size for w in block[-1][0]) \
+                and not (s.size > 1.02 * max(w.size for w in block[-1][0]) and any(0 <= h.pos - s.base <= 0.8 * s.size and h.b - h.a >= 0.5 * pg.width for h in pg.hsegs))
 
         def fits(r_a, r_b) -> bool:
             gap = min(w.base for w in r_b) - max(w.base for w in r_a)
@@ -794,6 +803,19 @@ def _aligned_grids(rows: list, pg: PdfPage, taken: list) -> list:
     return grids
 
 
+def _by_column(rows: list, gutters: list) -> list:
+    """The rows of a page in two text columns, column by column: no table reaches over the gutter between them."""
+    tall = [g for g in gutters if rows and g[3] - g[2] >= 0.5 * (max(w.bottom for w in rows[-1]) - min(w.top for w in rows[0]))]
+    if len(tall) != 1:
+        return [rows]
+    x0, x1, top, bottom = tall[0]
+    level = [r for r in rows if top - 1 <= r[0].base <= bottom + 1]
+    rest = [r for r in rows if not (top - 1 <= r[0].base <= bottom + 1)]
+    left = [[w for w in r if w.x1 <= (x0 + x1) / 2 + 2] for r in level]
+    right = [[w for w in r if w.x1 > (x0 + x1) / 2 + 2] for r in level]
+    return [c for c in (rest, [r for r in left if r], [r for r in right if r]) if c]
+
+
 def _writing_spaces(pg: PdfPage, tables: list) -> list:
     """Where a form is to be filled in: drawn boxes one line high, and single lines ("Seal No. ______")."""
     out = []
@@ -943,7 +965,8 @@ class _PdfLayout:
             free = []
             for k in [None] + list(range(len(frames))):
                 part = [[w for w in row if in_frame(w) == k] for row in body_rows]
-                free += _aligned_grids([r for r in part if r], p, ruled + free)
+                for column in _by_column([r for r in part if r], p.gutters):
+                    free += _aligned_grids(column, p, ruled + free)
             # LINEs outside ruled tables, by zone (a borderless table's text is also running text for LAYOUT)
             segs_by_zone = {"head": [], "body": [], "foot": []}
             for row in _rows(rest):
@@ -1200,12 +1223,15 @@ class _PdfLayout:
         """LINEs of text size with another LINE on their row in the same text column: a bold value beside its label, or
         a label beside its value, is no heading."""
         out = set()
-        for a in segs:
-            for b in segs:
-                if a is not b and min(a.bottom, b.bottom) - max(a.top, b.top) > 0.5 * min(a.bottom - a.top, b.bottom - b.top):
-                    x0, x1 = min(a.x1, b.x1), max(a.x0, b.x0)
-                    if a.size < 1.15 * self.body_size and not any(x0 <= (g0 + g1) / 2 <= x1 and t <= a.base <= e + 1 for g0, g1, t, e in gutters):
-                        out.add(id(a))
+        flat = [(s, s.bold, s.top, s.bottom, s.x0, s.x1) for s in segs]
+        for a, bold, top, bottom, x0, x1 in flat:
+            if not bold or a.size >= 1.15 * self.body_size:
+                continue
+            for _, other, t, b, c, d in flat:
+                if not other and min(bottom, b) - max(top, t) > 0.5 * min(bottom - top, b - t) and not any(
+                        min(x1, d) <= (g0 + g1) / 2 <= max(x0, c) and u <= a.base <= e + 1 for g0, g1, u, e in gutters):
+                    out.add(id(a))
+                    break
         return out
 
     def _para_recs(self, para: list, p: PdfPage, in_table: bool = False) -> list:

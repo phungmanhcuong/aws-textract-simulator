@@ -6,7 +6,7 @@ import collections
 import statistics
 
 
-def _stacks(rules: list, bands: list) -> list:
+def _stacks(rules: list, fills: list) -> list:
     """Rules (y, x0, x1) with the same ends, top to bottom; a shaded band of that width counts with its two edges."""
     groups: list = []
     for y, a, b in sorted(rules, key=lambda r: r[0]):
@@ -16,14 +16,14 @@ def _stacks(rules: list, bands: list) -> list:
         elif y - g[-1][0] > 3.0:
             g.append((y, a, b))
     for g in groups:
-        for a, b, top, bottom in _bands(bands):
+        for a, b, top, bottom in bands(fills):
             if abs(a - g[0][1]) <= 3.0 and abs(b - g[0][2]) <= 3.0:
                 g += [(y, g[0][1], g[0][2]) for y in (top, bottom) if all(abs(y - o[0]) > 3.0 for o in g)]
         g.sort()
     return groups
 
 
-def _bands(fills: list) -> list:
+def bands(fills: list) -> list:
     """Filled boxes side by side on one height (the cells of a shaded header) as one band: (x0, x1, top, bottom)."""
     out: list = []
     for f in sorted((f for f in fills if getattr(f, "tinted", True)), key=lambda f: (round(f.top), f.x0)):
@@ -113,10 +113,10 @@ def _same_columns(gaps: list, i: int, j: int, x0: float, x1: float) -> int:
     return j
 
 
-def find(rules: list, bands: list, words: list, make_rows, gutters: list, taken: list, boxes: list = ()) -> list:
+def find(rules: list, fills: list, words: list, make_rows, gutters: list, taken: list, boxes: list = ()) -> list:
     """[(xs, ys, regions)] of the tables; `make_rows` groups words into visual rows, `taken` are boxes that are tables already."""
     out = []
-    for g in _stacks(rules, bands):
+    for g in _stacks(rules, fills):
         x0, x1 = g[0][1], g[0][2]
         ys = [y for y, _, _ in g]
         free = [w for w in words if not any(b[0] - 1 <= (w.x0 + w.x1) / 2 <= b[2] + 1 and b[1] - 1 <= (w.top + w.bottom) / 2 <= b[3] + 1 for b in taken)]
@@ -209,6 +209,9 @@ def find(rules: list, bands: list, words: list, make_rows, gutters: list, taken:
             if fill < 0.6 and not all(w.bold for w in table[0]):
                 continue                        # a signature block or a form with lines to write on
             pieces = [p for r in everything for p in _runs(r)]
+            across = sum(any(p[0].x0 < x - 2 and p[-1].x1 > x + 2 for x in xs[1:-1]) for p in pieces)
+            if across >= 0.2 * len(pieces) and across >= 3:
+                continue                        # a frame around text that stands in no columns
             ticked = sum(any(0 <= p[0].x0 - c.x1 <= 2.0 * p[0].size and c.top - 2 <= (p[0].top + p[0].bottom) / 2 <= c.bottom + 2 for c in boxes) for p in pieces)
             if ticked >= 0.8 * len(pieces):
                 continue                        # checkbox options in columns

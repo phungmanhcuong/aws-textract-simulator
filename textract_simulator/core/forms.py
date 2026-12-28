@@ -48,7 +48,7 @@ def _label_end(words: list):
         t = w.text
         if len(t) > 1 and t.endswith(":") and not t[:-1].replace(".", "").isdigit():
             # a label starts with a capital or a digit; "settlement without delay:" is the end of a sentence
-            return i if not words[0].text[:1].islower() else None
+            return i if not words[0].text[:1].islower() or any(ch.isupper() for ch in words[0].text) else None
     return None
 
 
