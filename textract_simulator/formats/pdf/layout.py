@@ -14,6 +14,7 @@ from typing import Optional
 from ...core.fonts import _checkbox, _Font, _ink
 from ...core.model import TableInfo, _CellOut, _LineOut, _Page, _Rec, _SelOut, _TableOut, _WordOut
 from ...core.ocr import reading_kind
+from . import rules
 from .reader import BULLETS, WEAK_BULLETS, PdfPage, PdfWord
 
 GAP = 1.8           # a gap wider than this many font sizes starts a new LINE (as in the .docx layout)
@@ -910,7 +911,11 @@ class _PdfLayout:
             frames = [g for g in ruled if len(g.xs) <= 2]
             self.frames = frames
             ruled = [g for g in ruled if len(g.xs) > 2]
+            for g in ruled:
+                g.ys, g.regions = rules.split_rows(g.xs, g.ys, g.regions, p.words, _rows)
             ruled += [g for g in _fill_grids(p) if not any(_overlap(g.box, r.box) for r in ruled)]
+            ruled += [_Grid(xs, ys, regions, p.idx) for xs, ys, regions in rules.find(
+                _merge(p.hsegs, True), p.fills, p.words, _rows, p.gutters, [g.box for g in ruled], p.checkboxes)]
             ruled += _band_grids(p, ruled)
             rest = [w for w in p.words if not any(_inside(w, g.box) for g in ruled)]
             body_rows = [row for row in _rows(rest) if self._row_zone(_segments(row), p, repeats) == "body"]
