@@ -1,0 +1,66 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "Skelbrook Lane Motors",
+  "VENDOR_ADDRESS": "Unit 6, Skelbrook Lane Trading Estate\nNetherwick\nNW99 4QX",
+  "VENDOR_PHONE": "01632 960 418",
+  "RECEIVER_NAME": "Mr Desmond Arkwell",
+  "RECEIVER_ADDRESS": "27 Tannery Row\nNetherwick\nNW99 2HB",
+  "INVOICE_RECEIPT_ID": "SLM-20817",
+  "INVOICE_RECEIPT_DATE": "03/12/2026",
+  "SUBTOTAL": "£355.95",
+  "TAX": "£71.19",
+  "TOTAL": "£427.14",
+  "PAYMENT_TERMS": "Payment on collection of vehicle"
+ },
+ "items": [
+  {
+   "QUANTITY": "1",
+   "ITEM": "Front brake disc, vented (pair)",
+   "UNIT_PRICE": "68.40",
+   "PRICE": "68.40"
+  },
+  {
+   "QUANTITY": "1",
+   "ITEM": "Front brake pad set",
+   "UNIT_PRICE": "34.95",
+   "PRICE": "34.95"
+  },
+  {
+   "QUANTITY": "4",
+   "ITEM": "Engine oil 5W-30, litre",
+   "UNIT_PRICE": "9.75",
+   "PRICE": "39.00"
+  },
+  {
+   "QUANTITY": "1",
+   "ITEM": "Oil filter",
+   "UNIT_PRICE": "8.60",
+   "PRICE": "8.60"
+  },
+  {
+   "QUANTITY": "2",
+   "ITEM": "Wiper blade, 600 mm",
+   "UNIT_PRICE": "11.25",
+   "PRICE": "22.50"
+  },
+  {
+   "QUANTITY": "1",
+   "ITEM": "Brake cleaner and sundries",
+   "UNIT_PRICE": "4.50",
+   "PRICE": "4.50"
+  },
+  {
+   "QUANTITY": "1.5",
+   "ITEM": "Fit front discs and pads, road test (hours)",
+   "UNIT_PRICE": "62.00",
+   "PRICE": "93.00"
+  },
+  {
+   "QUANTITY": "1",
+   "ITEM": "Interim service as per schedule",
+   "UNIT_PRICE": "85.00",
+   "PRICE": "85.00"
+  }
+ ]
+}

@@ -1,0 +1,346 @@
+{
+ "document": "u16c_apartment_lease_summary.html",
+ "headings": [
+  {
+   "text": "Residential Lease Summary",
+   "level": 0
+  },
+  {
+   "text": "Parties and Premises",
+   "level": 1
+  },
+  {
+   "text": "Term",
+   "level": 1
+  },
+  {
+   "text": "Rent and Deposits",
+   "level": 1
+  },
+  {
+   "text": "Utilities and Services",
+   "level": 1
+  },
+  {
+   "text": "Rules in Brief",
+   "level": 1
+  },
+  {
+   "text": "Repairs and Access",
+   "level": 1
+  },
+  {
+   "text": "Documents Received by the Tenants",
+   "level": 1
+  },
+  {
+   "text": "Acknowledgment",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "One cat is allowed. Other animals need written consent from the managing agent.",
+   "label": null
+  },
+  {
+   "text": "Smoking is not permitted in the apartment, on the balcony or in shared halls.",
+   "label": null
+  },
+  {
+   "text": "Quiet hours run from 10:00 p.m. to 7:00 a.m.",
+   "label": null
+  },
+  {
+   "text": "Tenants may hang pictures but may not paint walls or change locks without consent.",
+   "label": null
+  },
+  {
+   "text": "Subletting, including short stays booked online, is not allowed.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Period",
+     "Monthly rent",
+     "Rent for the period"
+    ],
+    [
+     "February 1, 2027 to January 31, 2028",
+     "$1,845.00",
+     "$22,140.00"
+    ],
+    [
+     "February 1, 2028 to January 31, 2029",
+     "$1,900.00",
+     "$22,800.00"
+    ],
+    [
+     "Total",
+     "",
+     "$44,940.00"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Landlord",
+   "value": "Juniper Court Holdings LLC",
+   "kind": "text"
+  },
+  {
+   "key": "Managing agent",
+   "value": "Dovetail Property Services",
+   "kind": "text"
+  },
+  {
+   "key": "Tenants",
+   "value": "Marguerite Okonjo-Bell and Stellan Bell",
+   "kind": "text"
+  },
+  {
+   "key": "Premises",
+   "value": "Apartment 3C, 1180 Juniper Court, East Hallowell",
+   "kind": "text"
+  },
+  {
+   "key": "Description",
+   "value": "Two bedrooms, one bathroom, third floor, about 870 square feet",
+   "kind": "text"
+  },
+  {
+   "key": "Occupants",
+   "value": "Two adults and one child",
+   "kind": "text"
+  },
+  {
+   "key": "Start date",
+   "value": "February 1, 2027",
+   "kind": "text"
+  },
+  {
+   "key": "End date",
+   "value": "January 31, 2029",
+   "kind": "text"
+  },
+  {
+   "key": "Move-in time",
+   "value": "After 10:00 a.m.",
+   "kind": "text"
+  },
+  {
+   "key": "Renewal",
+   "value": "Month to month unless either party gives notice",
+   "kind": "text"
+  },
+  {
+   "key": "Notice to vacate",
+   "value": "60 days in writing",
+   "kind": "text"
+  },
+  {
+   "key": "Monthly rent",
+   "value": "$1,845.00 in the first year",
+   "kind": "text"
+  },
+  {
+   "key": "Due date",
+   "value": "First day of each month",
+   "kind": "text"
+  },
+  {
+   "key": "Late charge",
+   "value": "$75.00 if unpaid after the fifth day",
+   "kind": "text"
+  },
+  {
+   "key": "Security deposit",
+   "value": "$1,845.00",
+   "kind": "text"
+  },
+  {
+   "key": "Pet deposit",
+   "value": "$300.00",
+   "kind": "text"
+  },
+  {
+   "key": "Parking space",
+   "value": "No. 27, included in the rent",
+   "kind": "text"
+  },
+  {
+   "key": "Water and sewer",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Trash collection",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Electricity",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Natural gas",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Heating",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Internet",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Repairs line",
+   "value": "(555) 555-0119",
+   "kind": "text"
+  },
+  {
+   "key": "After hours",
+   "value": "(555) 555-0120",
+   "kind": "text"
+  },
+  {
+   "key": "Email",
+   "value": "repairs@dovetailproperty.example",
+   "kind": "text"
+  },
+  {
+   "key": "Signed lease",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "House rules",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Move-in checklist",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Parking permit",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Lead paint notice",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Two sets of keys",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Tenant:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Tenant:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "For the landlord:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank"
+  }
+ ]
+}

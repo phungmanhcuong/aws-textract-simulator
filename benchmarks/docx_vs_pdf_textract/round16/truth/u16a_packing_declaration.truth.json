@@ -1,0 +1,573 @@
+{
+ "document": "u16a_packing_declaration.pdf",
+ "headings": [
+  {
+   "text": "PACKING DECLARATION",
+   "level": 0
+  },
+  {
+   "text": "SECTION A - PARTIES AND TRANSPORT",
+   "level": 1
+  },
+  {
+   "text": "SECTION B - GOODS DECLARED",
+   "level": 1
+  },
+  {
+   "text": "SECTION C - PACKING MATERIAL",
+   "level": 1
+  },
+  {
+   "text": "SECTION D - DOCUMENTS ENCLOSED",
+   "level": 1
+  },
+  {
+   "text": "SECTION E - SPECIAL HANDLING",
+   "level": 1
+  },
+  {
+   "text": "SECTION F - DECLARATION",
+   "level": 1
+  },
+  {
+   "text": "FOR CUSTOMS USE ONLY",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Has straw, peat, hay or used fruit cartons been used as packing?",
+   "label": "1."
+  },
+  {
+   "text": "Has solid timber, such as crates or pallets, been used?",
+   "label": "2."
+  },
+  {
+   "text": "If timber was used, is it treated and marked to the ISPM 15 standard?",
+   "label": "3."
+  },
+  {
+   "text": "Were the goods packed at more than one address?",
+   "label": "4."
+  },
+  {
+   "text": "the particulars given on this form are true and complete;",
+   "label": "(a)"
+  },
+  {
+   "text": "the container was clean and free of soil, plant material and pests when it was packed, and it was closed and sealed in my presence;",
+   "label": "(b)"
+  },
+  {
+   "text": "I will tell the forwarder at once if any of these particulars change before the vessel sails.",
+   "label": "(c)"
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Marks and Nos.",
+     "Package",
+     "Description of goods",
+     "Tariff code",
+     "Qty",
+     "Gross kg",
+     "Net kg"
+    ],
+    [
+     "1-14",
+     "Carton",
+     "Glazed stoneware dinner plates, 27 cm, packed 12 per carton",
+     "6912.00",
+     "14",
+     "302.4",
+     "268.8"
+    ],
+    [
+     "15-32",
+     "Carton",
+     "Stoneware soup bowls, 16 cm",
+     "6912.00",
+     "18",
+     "324.0",
+     "279.0"
+    ],
+    [
+     "33-40",
+     "Crate",
+     "Terracotta garden planters, large",
+     "6914.90",
+     "8",
+     "508.0",
+     "440.0"
+    ],
+    [
+     "41-46",
+     "Carton",
+     "Porcelain teapots with lids, individually wrapped in paper",
+     "6911.10",
+     "6",
+     "81.6",
+     "63.0"
+    ],
+    [
+     "47-48",
+     "Pallet",
+     "Printed catalogues, no commercial value",
+     "4911.10",
+     "2",
+     "96.0",
+     "84.0"
+    ],
+    [
+     "Total packages and weight",
+     null,
+     null,
+     null,
+     "48",
+     "1,312.0",
+     "1,134.8"
+    ]
+   ],
+   "merges": [
+    [
+     6,
+     0,
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Document",
+     "Enclosed",
+     "Copies",
+     "Reference"
+    ],
+    [
+     "Commercial invoice",
+     "",
+     "3",
+     "DCW-90412"
+    ],
+    [
+     "Packing list",
+     "",
+     "3",
+     "DCW-90412-P"
+    ],
+    [
+     "Certificate of origin",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Fumigation certificate",
+     "",
+     "1",
+     "FC-3387"
+    ],
+    [
+     "Insurance certificate",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Shipper",
+   "value": "Dunmere Ceramics Works Inc.",
+   "kind": "text"
+  },
+  {
+   "key": "Declaration No.",
+   "value": "HQ-2026-07731",
+   "kind": "text"
+  },
+  {
+   "key": "Shipper address",
+   "value": "410 Kilnhouse Lane, Port Ellery, WA 98198",
+   "kind": "text"
+  },
+  {
+   "key": "Date of issue",
+   "value": "19 NOV 2026",
+   "kind": "text"
+  },
+  {
+   "key": "Consignee",
+   "value": "Van der Loew Tafelgoed B.V.",
+   "kind": "text"
+  },
+  {
+   "key": "Vessel / voyage",
+   "value": "MV Solvana Reach / 118W",
+   "kind": "text"
+  },
+  {
+   "key": "Consignee address",
+   "value": "Havenkade 212, 3099 ZX Oosterdam",
+   "kind": "text"
+  },
+  {
+   "key": "Port of loading",
+   "value": "Port Ellery",
+   "kind": "text"
+  },
+  {
+   "key": "Notify party",
+   "value": "Same as consignee",
+   "kind": "text"
+  },
+  {
+   "key": "Port of discharge",
+   "value": "Oosterdam",
+   "kind": "text"
+  },
+  {
+   "key": "Container No.",
+   "value": "HQFU 402871 6",
+   "kind": "text"
+  },
+  {
+   "key": "Bill of lading No.",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Seal No.",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Customs entry No.",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Sea",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Air",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Road",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Rail",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Full container",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Part container",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Loose cargo",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Yes",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "No",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Yes",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "No",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Yes",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "No",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Yes",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "No",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Keep dry",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Fragile",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Do not stack",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Temperature controlled",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Dangerous goods",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Oversize",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Other instructions",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Name",
+   "value": "Corwin Aldanto",
+   "kind": "text"
+  },
+  {
+   "key": "Position",
+   "value": "Export Supervisor",
+   "kind": "text"
+  },
+  {
+   "key": "Signature",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Place",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Company stamp",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Released",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Held for inspection",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Refused",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Officer No.",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Time",
+   "value": "",
+   "kind": "blank"
+  }
+ ]
+}

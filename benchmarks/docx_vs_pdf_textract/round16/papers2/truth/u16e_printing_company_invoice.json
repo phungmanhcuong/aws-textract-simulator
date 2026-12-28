@@ -1,0 +1,110 @@
+{
+ "kind": "expense",
+ "summary": {
+  "RECEIVER_NAME": "Stichting Museum Havenlaan",
+  "RECEIVER_ADDRESS": "Havenlaan 212\n9999 XB Oosterveen\nThe Netherlands",
+  "INVOICE_RECEIPT_ID": "26-04471",
+  "INVOICE_RECEIPT_DATE": "30-10-2026",
+  "DUE_DATE": "29-11-2026",
+  "PO_NUMBER": "MH-2026-118",
+  "PAYMENT_TERMS": "30 days net",
+  "SUBTOTAL": "6.426,40",
+  "TAX": "1.349,54",
+  "TOTAL": "€ 7.775,94",
+  "VENDOR_NAME": "Drukkerij Van Elderhorst B.V.",
+  "VENDOR_ADDRESS": "Inktweg 41, 9999 ZD Oosterveen",
+  "VENDOR_PHONE": "0999 555 014"
+ },
+ "items": [
+  {
+   "ITEM": "File check and imposition",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "65,00",
+   "PRICE": "65,00"
+  },
+  {
+   "ITEM": "Colour proof, contract quality",
+   "QUANTITY": "6",
+   "UNIT_PRICE": "18,50",
+   "PRICE": "111,00"
+  },
+  {
+   "ITEM": "Exhibition guide, 48 pages, 4/4",
+   "QUANTITY": "2.500",
+   "UNIT_PRICE": "0,985",
+   "PRICE": "2.462,50"
+  },
+  {
+   "ITEM": "Cover 350 g, matt laminated",
+   "QUANTITY": "2.500",
+   "UNIT_PRICE": "0,214",
+   "PRICE": "535,00"
+  },
+  {
+   "ITEM": "Perfect binding, PUR glue",
+   "QUANTITY": "2.500",
+   "UNIT_PRICE": "0,162",
+   "PRICE": "405,00"
+  },
+  {
+   "ITEM": "Floor plan leaflet, 135 g, folded",
+   "QUANTITY": "8.000",
+   "UNIT_PRICE": "0,047",
+   "PRICE": "376,00"
+  },
+  {
+   "ITEM": "Invitation card, 250 g uncoated",
+   "QUANTITY": "1.200",
+   "UNIT_PRICE": "0,118",
+   "PRICE": "141,60"
+  },
+  {
+   "ITEM": "Envelope C6 white, printed 1/0",
+   "QUANTITY": "1.200",
+   "UNIT_PRICE": "0,096",
+   "PRICE": "115,20"
+  },
+  {
+   "ITEM": "Wall panel, 5 mm foam board",
+   "QUANTITY": "14",
+   "UNIT_PRICE": "72,50",
+   "PRICE": "1.015,00"
+  },
+  {
+   "ITEM": "Vinyl lettering, white, applied",
+   "QUANTITY": "22",
+   "UNIT_PRICE": "14,75",
+   "PRICE": "324,50"
+  },
+  {
+   "ITEM": "Facade banner, hemmed, eyelets",
+   "QUANTITY": "2",
+   "UNIT_PRICE": "186,00",
+   "PRICE": "372,00"
+  },
+  {
+   "ITEM": "Object labels, self-adhesive",
+   "QUANTITY": "180",
+   "UNIT_PRICE": "0,42",
+   "PRICE": "75,60"
+  },
+  {
+   "ITEM": "Poster 170 g silk",
+   "QUANTITY": "150",
+   "UNIT_PRICE": "1,86",
+   "PRICE": "279,00"
+  },
+  {
+   "ITEM": "Shrink wrapping per 25 pieces",
+   "QUANTITY": "100",
+   "UNIT_PRICE": "0,55",
+   "PRICE": "55,00"
+  },
+  {
+   "ITEM": "Pallet delivery, tail lift",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "94,00",
+   "PRICE": "94,00"
+  }
+ ]
+}

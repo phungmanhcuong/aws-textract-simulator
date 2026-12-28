@@ -1,0 +1,644 @@
+{
+ "expense_one": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DocumentMetadata",
+   "ExpenseDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "expense_two": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "expense_blank": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DocumentMetadata",
+   "ExpenseDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "expense_garbage": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "expense_empty": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "expense_pdf_locked": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "expense_png": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DocumentMetadata",
+   "ExpenseDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "expense_pdf_10mb_plus": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "expense_neither": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Requested document should either contain bytes or s3 object.",
+  "status": 400
+ },
+ "expense_missing_key": {
+  "expected": "InvalidS3ObjectException",
+  "ok": false,
+  "code": "InvalidS3ObjectException",
+  "message": "Unable to get object metadata from S3. Check object key, region and/or access permissions.",
+  "status": 400
+ },
+ "id_one": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeIDModelVersion",
+   "DocumentMetadata",
+   "IdentityDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "id_two": {
+  "expected": "ok",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "id_blank": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeIDModelVersion",
+   "DocumentMetadata",
+   "IdentityDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "id_garbage": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "id_empty": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "id_png": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeIDModelVersion",
+   "DocumentMetadata",
+   "IdentityDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "id_none": {
+  "expected": "ParamValidationError",
+  "ok": false,
+  "code": "ParamValidationError",
+  "message": "Parameter validation failed:\nInvalid length for parameter DocumentPages, value: 0, valid min length: 1"
+ },
+ "id_two_pages": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeIDModelVersion",
+   "DocumentMetadata",
+   "IdentityDocuments"
+  ],
+  "meta": {
+   "Pages": 2
+  }
+ },
+ "id_three_pages": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "id_neither": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Requested document should either contain bytes or s3 object.",
+  "status": 400
+ },
+ "id_second_bad": {
+  "expected": "UnsupportedDocumentException",
+  "ok": false,
+  "code": "UnsupportedDocumentException",
+  "message": "Request has unsupported document format",
+  "status": 400
+ },
+ "id_missing_key": {
+  "expected": "InvalidS3ObjectException",
+  "ok": false,
+  "code": "InvalidS3ObjectException",
+  "message": "Unable to get object metadata from S3. Check object key, region and/or access permissions.",
+  "status": 400
+ },
+ "expense_job_two": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "expense_job_two_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeExpenseModelVersion",
+   "DocumentMetadata",
+   "ExpenseDocuments",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 2
+  }
+ },
+ "expense_job_blank": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "expense_job_blank_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeExpenseModelVersion",
+   "DocumentMetadata",
+   "ExpenseDocuments",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "expense_job_garbage": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "expense_job_garbage_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeExpenseModelVersion",
+   "JobStatus",
+   "StatusMessage"
+  ],
+  "status": "FAILED",
+  "message": "INVALID_IMAGE_TYPE"
+ },
+ "expense_job_pdf_locked": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "expense_job_pdf_locked_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeExpenseModelVersion",
+   "JobStatus",
+   "StatusMessage"
+  ],
+  "status": "FAILED",
+  "message": "PASSWORD_PROTECTED_DOCUMENT"
+ },
+ "expense_job_empty": {
+  "expected": "BadDocumentException",
+  "ok": false,
+  "code": "BadDocumentException",
+  "message": "The document is empty",
+  "status": 400
+ },
+ "expense_job_missing": {
+  "expected": "InvalidS3ObjectException",
+  "ok": false,
+  "code": "InvalidS3ObjectException",
+  "message": "Unable to get object metadata from S3. Check object key, region and/or access permissions.",
+  "status": 400
+ },
+ "expense_job_unknown_id": {
+  "expected": "InvalidJobIdException",
+  "ok": false,
+  "code": "InvalidJobIdException",
+  "message": "Request has invalid Job Id",
+  "status": 400
+ },
+ "expense_job_first_of_one": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeExpenseModelVersion",
+   "DocumentMetadata",
+   "ExpenseDocuments",
+   "JobStatus",
+   "NextToken"
+  ],
+  "status": "SUCCEEDED",
+  "next": true,
+  "meta": {
+   "Pages": 2
+  }
+ },
+ "expense_job_second_of_one": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeExpenseModelVersion",
+   "DocumentMetadata",
+   "ExpenseDocuments",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 2
+  }
+ },
+ "expense_job_over_limit": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeExpenseModelVersion",
+   "DocumentMetadata",
+   "ExpenseDocuments",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 2
+  }
+ },
+ "expense_job_bad_token": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Invalid Pagination Token In Request",
+  "status": 400
+ },
+ "expense_job_as_text_job": {
+  "expected": "InvalidJobIdException",
+  "ok": false,
+  "code": "InvalidJobIdException",
+  "message": "Request has invalid Job Id",
+  "status": 400
+ },
+ "expense_job_output": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "expense_job_output_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeExpenseModelVersion",
+   "DocumentMetadata",
+   "ExpenseDocuments",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 2
+  }
+ },
+ "lending_job_two": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "lending_job_two_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeLendingModelVersion",
+   "DocumentMetadata",
+   "JobStatus",
+   "Results"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 2
+  }
+ },
+ "lending_job_two_summary": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeLendingModelVersion",
+   "DocumentMetadata",
+   "JobStatus",
+   "Summary"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 2
+  }
+ },
+ "lending_job_blank": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "lending_job_blank_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeLendingModelVersion",
+   "DocumentMetadata",
+   "JobStatus",
+   "Results"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "lending_job_blank_summary": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeLendingModelVersion",
+   "DocumentMetadata",
+   "JobStatus",
+   "Summary"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "lending_job_garbage": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "lending_job_garbage_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeLendingModelVersion",
+   "JobStatus",
+   "StatusMessage"
+  ],
+  "status": "FAILED",
+  "message": "INVALID_IMAGE_TYPE"
+ },
+ "lending_job_garbage_summary": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeLendingModelVersion",
+   "JobStatus",
+   "StatusMessage"
+  ],
+  "status": "FAILED",
+  "message": "INVALID_IMAGE_TYPE"
+ },
+ "lending_job_pdf_locked": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "lending_job_pdf_locked_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeLendingModelVersion",
+   "JobStatus",
+   "StatusMessage"
+  ],
+  "status": "FAILED",
+  "message": "PASSWORD_PROTECTED_DOCUMENT"
+ },
+ "lending_job_pdf_locked_summary": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeLendingModelVersion",
+   "JobStatus",
+   "StatusMessage"
+  ],
+  "status": "FAILED",
+  "message": "PASSWORD_PROTECTED_DOCUMENT"
+ },
+ "lending_job_empty": {
+  "expected": "BadDocumentException",
+  "ok": false,
+  "code": "BadDocumentException",
+  "message": "The document is empty",
+  "status": 400
+ },
+ "lending_job_missing": {
+  "expected": "InvalidS3ObjectException",
+  "ok": false,
+  "code": "InvalidS3ObjectException",
+  "message": "Unable to get object metadata from S3. Check object key, region and/or access permissions.",
+  "status": 400
+ },
+ "lending_job_unknown_id": {
+  "expected": "InvalidJobIdException",
+  "ok": false,
+  "code": "InvalidJobIdException",
+  "message": "Request has invalid Job Id",
+  "status": 400
+ },
+ "lending_job_first_of_one": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeLendingModelVersion",
+   "DocumentMetadata",
+   "JobStatus",
+   "NextToken",
+   "Results"
+  ],
+  "status": "SUCCEEDED",
+  "next": true,
+  "meta": {
+   "Pages": 2
+  }
+ },
+ "lending_job_second_of_one": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeLendingModelVersion",
+   "DocumentMetadata",
+   "JobStatus",
+   "Results"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 2
+  }
+ },
+ "lending_job_over_limit": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeLendingModelVersion",
+   "DocumentMetadata",
+   "JobStatus",
+   "Results"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 2
+  }
+ },
+ "lending_job_bad_token": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Invalid Pagination Token In Request",
+  "status": 400
+ },
+ "lending_job_as_text_job": {
+  "expected": "InvalidJobIdException",
+  "ok": false,
+  "code": "InvalidJobIdException",
+  "message": "Request has invalid Job Id",
+  "status": 400
+ },
+ "lending_job_output": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "lending_job_output_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeLendingModelVersion",
+   "DocumentMetadata",
+   "JobStatus",
+   "Results"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 2
+  }
+ },
+ "lending_summary_unknown_id": {
+  "expected": "InvalidJobIdException",
+  "ok": false,
+  "code": "InvalidJobIdException",
+  "message": "Request has invalid Job Id",
+  "status": 400
+ },
+ "lending_expense_id": {
+  "expected": "InvalidJobIdException",
+  "ok": false,
+  "code": "InvalidJobIdException",
+  "message": "Request has invalid Job Id",
+  "status": 400
+ },
+ "_output_files": {
+  "expense_job/0000000000000000000000000000000000000000000000000000000000000000/.s3_access_check": {
+   "type": "application/octet-stream",
+   "size": 16,
+   "start": "¶£NXq½"
+  },
+  "expense_job/0000000000000000000000000000000000000000000000000000000000000000/1": {
+   "type": "application/type",
+   "size": "larger",
+   "start": "{\"Analyz"
+  },
+  "lending_job/0000000000000000000000000000000000000000000000000000000000000000/.s3_access_check": {
+   "type": "application/octet-stream",
+   "size": 16,
+   "start": "¿~`F"
+  },
+  "lending_job/0000000000000000000000000000000000000000000000000000000000000000/detailedResponse/1": {
+   "type": "application/type",
+   "size": "larger",
+   "start": "{\"Analyz"
+  },
+  "lending_job/0000000000000000000000000000000000000000000000000000000000000000/splitDocuments/UNCLASSIFIED/UNCLASSIFIED_1.pdf": {
+   "type": "application/pdf",
+   "size": "larger",
+   "start": "%PDF-1.7"
+  },
+  "lending_job/0000000000000000000000000000000000000000000000000000000000000000/splitDocuments/UNCLASSIFIED/UNCLASSIFIED_2.pdf": {
+   "type": "application/pdf",
+   "size": "larger",
+   "start": "%PDF-1.7"
+  },
+  "lending_job/0000000000000000000000000000000000000000000000000000000000000000/summaryResponse/1": {
+   "type": "application/type",
+   "size": "larger",
+   "start": "{\"Analyz"
+  }
+ }
+}

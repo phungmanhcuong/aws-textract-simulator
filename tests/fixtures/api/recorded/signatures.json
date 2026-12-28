@@ -1,0 +1,282 @@
+{
+ "signed_strokes": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 9,
+   "WORD": 60,
+   "SIGNATURE": 2
+  }
+ },
+ "signed_one_missing": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 8,
+   "WORD": 59,
+   "SIGNATURE": 1
+  }
+ },
+ "signed_blue": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 8,
+   "WORD": 59,
+   "SIGNATURE": 2
+  }
+ },
+ "signed_pictures": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 9,
+   "WORD": 60,
+   "SIGNATURE": 2
+  }
+ },
+ "signed_letter": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 6,
+   "WORD": 27,
+   "SIGNATURE": 1
+  }
+ },
+ "signed_chart": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 2,
+   "WORD": 12
+  }
+ },
+ "signed_unsigned": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 8,
+   "WORD": 59
+  }
+ },
+ "signed_strokes_scan": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 10,
+   "WORD": 61,
+   "SIGNATURE": 2
+  }
+ },
+ "signed_pictures_fax": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 9,
+   "WORD": 60,
+   "SIGNATURE": 2
+  }
+ },
+ "signed_letter_photo": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 6,
+   "WORD": 27,
+   "SIGNATURE": 1
+  }
+ },
+ "signed_unsigned_scan": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 9,
+   "WORD": 77
+  }
+ },
+ "queries_two_pages": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "queries_two_pages_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 2
+  },
+  "blocks": {
+   "PAGE": 2,
+   "LINE": 24,
+   "WORD": 38,
+   "QUERY": 4,
+   "QUERY_RESULT": 3
+  }
+ },
+ "queries_all_features": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata"
+  ],
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19,
+   "TABLE": 1,
+   "CELL": 9,
+   "KEY_VALUE_SET": 8,
+   "QUERY": 2,
+   "QUERY_RESULT": 2,
+   "LAYOUT_TITLE": 1,
+   "LAYOUT_TEXT": 2,
+   "LAYOUT_TABLE": 1
+  }
+ },
+ "queries_30_job": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "queries_31_job": {
+  "expected": "InvalidParameterException",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "queries_pages_out_of_range_job": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "queries_pages_out_of_range_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "JobStatus",
+   "StatusMessage"
+  ],
+  "status": "FAILED",
+  "message": "INVALID_REQUEST_PARAMETER"
+ }
+}

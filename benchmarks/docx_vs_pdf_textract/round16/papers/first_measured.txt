@@ -1,0 +1,10 @@
+paper                       fields right: simulator, real     line item cells right: simulator, real
+u16d_colorado_driver_license 14  14 of  15                   0   0 of   0
+u16d_designer_invoice         2   9 of   9                  16  16 of  16
+u16d_hardware_till_receipt    7   8 of   8                  12  18 of  18
+u16d_hotel_folio              6  11 of  11                   8  16 of  16
+u16d_michigan_id_card         9  10 of  13                   0   0 of   0
+u16d_plumber_invoice          7  13 of  13                   4  24 of  24
+u16d_restaurant_receipt       9   9 of   9                  18  18 of  18
+u16d_wholesale_eur_invoice    1  12 of  13                   8  32 of  32
+{"simulator": {"fields": 91, "right": 55, "cells": 124, "cells_right": 66}, "real": {"fields": 91, "right": 86, "cells": 124, "cells_right": 124}}

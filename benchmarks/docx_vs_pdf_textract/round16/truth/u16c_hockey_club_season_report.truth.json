@@ -1,0 +1,471 @@
+{
+ "document": "u16c_hockey_club_season_report.html",
+ "headings": [
+  {
+   "text": "Season Report 2025/26",
+   "level": 0
+  },
+  {
+   "text": "The season in short",
+   "level": 1
+  },
+  {
+   "text": "Coaching and training",
+   "level": 1
+  },
+  {
+   "text": "Record by competition",
+   "level": 1
+  },
+  {
+   "text": "Match results",
+   "level": 1
+  },
+  {
+   "text": "Goal scorers",
+   "level": 1
+  },
+  {
+   "text": "Awards",
+   "level": 1
+  },
+  {
+   "text": "Club matters",
+   "level": 1
+  },
+  {
+   "text": "Membership",
+   "level": 2
+  },
+  {
+   "text": "Money",
+   "level": 2
+  },
+  {
+   "text": "Volunteers",
+   "level": 2
+  },
+  {
+   "text": "Plans for 2026/27",
+   "level": 1
+  },
+  {
+   "text": "Dates for the diary",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Player of the year: Philippa Garrow",
+   "label": null
+  },
+  {
+   "text": "Players' player: Ruth Adeyinka",
+   "label": null
+  },
+  {
+   "text": "Most improved: Jess Ormandy",
+   "label": null
+  },
+  {
+   "text": "Young player: Clemmie Voss",
+   "label": null
+  },
+  {
+   "text": "Service to the club: Harold Pym, for thirty years as groundsman",
+   "label": null
+  },
+  {
+   "text": "Enter a third women's team in the local league.",
+   "label": "1."
+  },
+  {
+   "text": "Replace the floodlight timers before October.",
+   "label": "2."
+  },
+  {
+   "text": "Hold pre-season training from 10 August, with a trial match on 29 August.",
+   "label": "3."
+  },
+  {
+   "text": "Ask members to vote on a small rise in the annual subscription, from £120 to £128.",
+   "label": "4."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Competition",
+     "Played",
+     "Won",
+     "Drawn",
+     "Lost",
+     "For",
+     "Against"
+    ],
+    [
+     "League",
+     "20",
+     "12",
+     "4",
+     "4",
+     "49",
+     "23"
+    ],
+    [
+     "County Cup",
+     "4",
+     "3",
+     "0",
+     "1",
+     "11",
+     "6"
+    ],
+    [
+     "Friendly",
+     "3",
+     "0",
+     "1",
+     "2",
+     "6",
+     "9"
+    ],
+    [
+     "All matches",
+     "27",
+     "15",
+     "5",
+     "7",
+     "66",
+     "38"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "First team results, our score first",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Opponent",
+     "Venue",
+     "Competition",
+     "Score",
+     "Result"
+    ],
+    [
+     "6 Sep 2025",
+     "Millbrook Park",
+     "Home",
+     "Friendly",
+     "3-3",
+     "Drawn"
+    ],
+    [
+     "13 Sep 2025",
+     "Eastry Ladies",
+     "Away",
+     "Friendly",
+     "1-2",
+     "Lost"
+    ],
+    [
+     "20 Sep 2025",
+     "Cressing Heath",
+     "Home",
+     "League",
+     "4-1",
+     "Won"
+    ],
+    [
+     "27 Sep 2025",
+     "Ravensholt",
+     "Away",
+     "League",
+     "2-2",
+     "Drawn"
+    ],
+    [
+     "4 Oct 2025",
+     "Old Lydians",
+     "Home",
+     "League",
+     "3-0",
+     "Won"
+    ],
+    [
+     "11 Oct 2025",
+     "Port Fennick",
+     "Away",
+     "League",
+     "0-1",
+     "Lost"
+    ],
+    [
+     "18 Oct 2025",
+     "Great Tilling",
+     "Home",
+     "County Cup",
+     "5-2",
+     "Won"
+    ],
+    [
+     "25 Oct 2025",
+     "Amberley Mill",
+     "Home",
+     "League",
+     "2-1",
+     "Won"
+    ],
+    [
+     "1 Nov 2025",
+     "Stowe Green",
+     "Away",
+     "League",
+     "1-3",
+     "Lost"
+    ],
+    [
+     "8 Nov 2025",
+     "Hatherwick",
+     "Home",
+     "League",
+     "2-2",
+     "Drawn"
+    ],
+    [
+     "15 Nov 2025",
+     "Kingsmere",
+     "Away",
+     "County Cup",
+     "3-1",
+     "Won"
+    ],
+    [
+     "22 Nov 2025",
+     "Marlstone",
+     "Away",
+     "League",
+     "4-2",
+     "Won"
+    ],
+    [
+     "29 Nov 2025",
+     "Burnt Ash",
+     "Home",
+     "League",
+     "6-0",
+     "Won"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Opponent",
+     "Venue",
+     "Competition",
+     "Score",
+     "Result"
+    ],
+    [
+     "6 Dec 2025",
+     "Nether Combe",
+     "Away",
+     "League",
+     "1-1",
+     "Drawn"
+    ],
+    [
+     "13 Dec 2025",
+     "Millbrook Park",
+     "Away",
+     "Friendly",
+     "2-4",
+     "Lost"
+    ],
+    [
+     "17 Jan 2026",
+     "Cressing Heath",
+     "Away",
+     "League",
+     "2-0",
+     "Won"
+    ],
+    [
+     "24 Jan 2026",
+     "Ravensholt",
+     "Home",
+     "League",
+     "1-2",
+     "Lost"
+    ],
+    [
+     "31 Jan 2026",
+     "Wexcombe United",
+     "Home",
+     "County Cup",
+     "2-1",
+     "Won"
+    ],
+    [
+     "7 Feb 2026",
+     "Old Lydians",
+     "Away",
+     "League",
+     "3-1",
+     "Won"
+    ],
+    [
+     "14 Feb 2026",
+     "Port Fennick",
+     "Home",
+     "League",
+     "2-0",
+     "Won"
+    ],
+    [
+     "21 Feb 2026",
+     "Amberley Mill",
+     "Away",
+     "League",
+     "1-1",
+     "Drawn"
+    ],
+    [
+     "28 Feb 2026",
+     "Stowe Green",
+     "Home",
+     "League",
+     "3-2",
+     "Won"
+    ],
+    [
+     "7 Mar 2026",
+     "Hatherwick",
+     "Away",
+     "League",
+     "0-2",
+     "Lost"
+    ],
+    [
+     "14 Mar 2026",
+     "Dunmarsh",
+     "Away",
+     "County Cup",
+     "1-2",
+     "Lost"
+    ],
+    [
+     "21 Mar 2026",
+     "Marlstone",
+     "Home",
+     "League",
+     "5-1",
+     "Won"
+    ],
+    [
+     "28 Mar 2026",
+     "Burnt Ash",
+     "Away",
+     "League",
+     "4-0",
+     "Won"
+    ],
+    [
+     "11 Apr 2026",
+     "Nether Combe",
+     "Home",
+     "League",
+     "3-1",
+     "Won"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Player",
+     "Matches",
+     "Goals"
+    ],
+    [
+     "Philippa Garrow",
+     "27",
+     "19"
+    ],
+    [
+     "Naomi Teale",
+     "25",
+     "13"
+    ],
+    [
+     "Jess Ormandy",
+     "22",
+     "9"
+    ],
+    [
+     "Freya Lindqvist",
+     "26",
+     "7"
+    ],
+    [
+     "Other players",
+     "",
+     "18"
+    ],
+    [
+     "Total",
+     "",
+     "66"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Event",
+     "Date",
+     "Place"
+    ],
+    [
+     "Annual meeting",
+     "19 May 2026, 19:30",
+     "The pavilion, Mill Road"
+    ],
+    [
+     "Summer mixed tournament",
+     "20 June 2026, 10:00",
+     "Mill Road pitches 1 and 2"
+    ],
+    [
+     "Quiz night and auction",
+     "4 July 2026, 19:00",
+     "Thornbeck Village Hall"
+    ],
+    [
+     "Pre-season training starts",
+     "10 August 2026, 18:30",
+     "Mill Road pitch 1"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": []
+}

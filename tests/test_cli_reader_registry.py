@@ -111,7 +111,7 @@ def test_cli_number_confidence(story, capsys):
 
 @pytest.mark.parametrize("args, message", [
     (["--confidence", "high"], "could not convert string to float"),
-    (["--features", "QUERIES"], "unsupported feature types: ['QUERIES']"),
+    (["--features", "QUERIES"], "queries must be given together with"),
 ])
 def test_cli_bad_values_exit_2_with_a_message(story, args, message, capsys):
     """A wrong value gives a message instead of a traceback."""
@@ -123,14 +123,14 @@ def test_cli_bad_values_exit_2_with_a_message(story, args, message, capsys):
         assert captured.err.startswith("textract-simulator: ") and message in captured.err
 
 
-def test_cli_unsupported_format_exits_2(story, tmp_path, capsys):
-    """An image is refused: Textract itself reads images."""
+def test_cli_unsupported_format_exits_2(story, tmp_path, capsys, no_ocr):
+    """An image is refused without the OCR extra, and the message says what to install."""
     story.given("a PNG file")
     picture = tmp_path / "scan.png"
     picture.write_bytes(b"\x89PNG\r\n\x1a\n")
     with story.then("the command ends with 2 and says so"):
         assert main([str(picture)]) == 2
-        assert "read natively by Amazon Textract" in capsys.readouterr().err
+        assert "aws-textract-simulator[ocr]" in capsys.readouterr().err
 
 
 def test_python_dash_m_runs_the_command_line(story, monkeypatch, capsys):
@@ -274,19 +274,17 @@ def test_get_format_unknown_name_lists_the_registered_ones(story):
 
 
 @pytest.mark.parametrize("magic", [b"\x89PNG\r\n\x1a\n", b"II*\x00....", b"MM\x00*....", b"\xff\xd8\xff\xe0JFIF"])
-def test_detect_format_refuses_images_by_their_first_bytes(story, magic):
-    """Images are for Textract, not for the simulator."""
-    with story.then(f"bytes that start with {magic!r} are refused"):
-        with pytest.raises(UnsupportedFormatError, match="PNG/JPEG/TIFF image"):
-            detect_format(magic)
+def test_detect_format_knows_images_by_their_first_bytes(story, magic):
+    """PNG, TIFF and JPEG are recognised without a name."""
+    with story.then(f"bytes that start with {magic!r} are an image"):
+        assert detect_format(magic).name == "image"
 
 
 @pytest.mark.parametrize("name", ["scan.png", "photo.JPG", "photo.jpeg", "fax.tif", "fax.TIFF"])
-def test_detect_format_refuses_image_file_names_whatever_the_bytes(story, name):
-    """The name of an image is enough to refuse it."""
-    with story.then(f"{name} is refused, although it holds a Word document"):
-        with pytest.raises(UnsupportedFormatError, match="read natively by Amazon Textract"):
-            detect_format(INVOICE.read_bytes(), name)
+def test_detect_format_knows_images_by_their_names(story, name):
+    """The name of an image is enough to know it."""
+    with story.then(f"{name} is an image"):
+        assert detect_format(INVOICE.read_bytes(), name).name == "image"
 
 
 def test_detect_format_uses_the_name_then_the_bytes(story):

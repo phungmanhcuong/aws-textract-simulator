@@ -1,0 +1,1 @@
+{"job_id": "963dddf2-8761-4751-8aa7-b41b133832f8", "job_status": "PROCESSED", "output_metadata": [{"asset_id": 0, "asset_input_path": {"s3_bucket": "simtest-bucket", "s3_key": "docs/blank"}, "segment_metadata": [{"custom_path": "s3://simtest-bucket/insights/963dddf2-8761-4751-8aa7-b41b133832f8/0/custom/0/result.json", "custom_status": "MATCH"}]}]}

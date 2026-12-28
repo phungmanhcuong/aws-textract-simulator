@@ -1,0 +1,574 @@
+{
+ "document": "u17c_volunteer_application.html",
+ "headings": [
+  {
+   "text": "Volunteer Application",
+   "level": 0
+  },
+  {
+   "text": "1. About you",
+   "level": 1
+  },
+  {
+   "text": "2. Your experience",
+   "level": 1
+  },
+  {
+   "text": "3. How you would like to help",
+   "level": 1
+  },
+  {
+   "text": "4. When you are available",
+   "level": 1
+  },
+  {
+   "text": "5. References",
+   "level": 1
+  },
+  {
+   "text": "6. Shelter rules",
+   "level": 1
+  },
+  {
+   "text": "7. Agreement and release",
+   "level": 1
+  },
+  {
+   "text": "For office use only",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Sign in and out at the front desk on every visit.",
+   "label": "1."
+  },
+  {
+   "text": "Wear closed shoes and the shelter apron at all times.",
+   "label": "2."
+  },
+  {
+   "text": "Do not open a kennel with a red card. Only staff may handle those animals.",
+   "label": "3."
+  },
+  {
+   "text": "Report any bite or scratch to the shift leader at once, however small.",
+   "label": "4."
+  },
+  {
+   "text": "Do not post pictures of animals that are held in a legal case.",
+   "label": "5."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Day",
+     "Morning 8-12",
+     "Afternoon 12-4",
+     "Evening 4-7"
+    ],
+    [
+     "Monday",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Tuesday",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Wednesday",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Thursday",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Friday",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Saturday",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Sunday",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Name",
+     "Relationship",
+     "Phone",
+     "Years known"
+    ],
+    [
+     "Marguerite Dowd",
+     "Former manager",
+     "555-0119",
+     "6"
+    ],
+    [
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Full name",
+   "value": "Rosalind Achterberg",
+   "kind": "text"
+  },
+  {
+   "key": "Date of birth",
+   "value": "08/19/1994",
+   "kind": "text"
+  },
+  {
+   "key": "Street address",
+   "value": "1406 Tannery Row, Apt 2",
+   "kind": "text"
+  },
+  {
+   "key": "City",
+   "value": "Dunmere",
+   "kind": "text"
+  },
+  {
+   "key": "State",
+   "value": "VT",
+   "kind": "text"
+  },
+  {
+   "key": "ZIP",
+   "value": "05000",
+   "kind": "text"
+  },
+  {
+   "key": "Phone",
+   "value": "555-0176",
+   "kind": "text"
+  },
+  {
+   "key": "Email",
+   "value": "r.achterberg@mail.example",
+   "kind": "text"
+  },
+  {
+   "key": "Emergency contact",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Contact phone",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Yes",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "No",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Large dogs",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Small dogs",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Cats and kittens",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Rabbits",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Birds",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Reptiles",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Allergies or health limits",
+   "value": "None",
+   "kind": "text"
+  },
+  {
+   "key": "Languages other than English",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Dog walking",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Cat socializing",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Cleaning kennels",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Front desk",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Adoption events",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Foster care",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Driving and transport",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Photography",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Fundraising",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "I have read and accept the shelter rules and the release above.",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "You may use photographs of me in shelter news and social media.",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Signature",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Parent or guardian (if under 18)",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Received by",
+   "value": "P. Lindgate",
+   "kind": "text"
+  },
+  {
+   "key": "Date received",
+   "value": "02/11/2027",
+   "kind": "text"
+  },
+  {
+   "key": "Interview date",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Badge no.",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Approved",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Waiting list",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Declined",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  }
+ ]
+}

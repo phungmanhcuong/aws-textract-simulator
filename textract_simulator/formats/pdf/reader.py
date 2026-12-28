@@ -8,6 +8,8 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import Optional
 
+from ...core.signatures import H, W, joined, like_a_signature
+
 CHECK_GLYPHS = {"☐": False, "☑": True, "☒": True}
 # bullet glyphs of list labels; Word's PDFs print Symbol-font bullets as private-use U+F0B7 / U+F0A7
 BULLETS = frozenset("•▪●◦‣⁃∙■□‧")
@@ -30,6 +32,7 @@ class PdfWord:
     font: str           # font name without the subset prefix, e.g. "Calibri-Bold"
     bold: bool
     italic: bool
+    tone: tuple = ()    # its colour, rounded
     brk: bool = False   # starts a new LINE: the gap before it crosses a column gutter
 
     @property
@@ -87,6 +90,7 @@ class PdfPage:
     images: list = field(default_factory=list)      # (x0, top, x1, bottom)
     checkboxes: list = field(default_factory=list)
     has_graphics: bool = False
+    signatures: list = field(default_factory=list)  # (x0, x1, top, bottom) boxes of handwritten signatures
     gutters: list = field(default_factory=list)     # (x0, x1) strips between text columns (set by the layout)
 
 
@@ -124,7 +128,33 @@ def _word(chars: list) -> Optional[PdfWord]:
     return PdfWord(text, min(c["x0"] for c in chars), max(c["x1"] for c in chars), min(c["top"] for c in chars),
                    max(c["bottom"] for c in chars), _baseline(body[0]), size, font,
                    sum(_is_bold(_font_name(c["fontname"])) for c in body) * 2 > len(body),
-                   sum(_is_italic(_font_name(c["fontname"])) for c in body) * 2 > len(body))
+                   sum(_is_italic(_font_name(c["fontname"])) for c in body) * 2 > len(body), _tone(body[0].get("non_stroking_color")))
+
+
+def _tone(colour) -> tuple:
+    """A colour in steps of a tenth, () for black."""
+    vals = colour if isinstance(colour, (list, tuple)) else [colour]
+    vals = tuple(round(v, 1) for v in vals if isinstance(v, (int, float)))
+    return () if not vals or len(vals) < 4 and max(vals) < 0.15 or len(vals) == 4 and vals[3] > 0.85 else vals
+
+
+def _split_glued(chars: list) -> list:
+    """The words in a run of characters that pdfplumber took for one: a PDF that places every piece of text itself may
+    leave the space out ("Full Name:" in bold, then "Catherine" 2.6 pt further). A gap counts as a space when it is
+    wider than a fifth of the font size and clearly wider than the other gaps of the run (letter-spaced headings have
+    even gaps), or a seventh where the font changes."""
+    if len(chars) < 2:
+        return [chars]
+    gaps = [b["x0"] - a["x1"] for a, b in zip(chars, chars[1:])]
+    usual = max(0.0, statistics.median(gaps)) if len(gaps) > 2 else 0.0
+    out = [[chars[0]]]
+    for gap, a, b in zip(gaps, chars, chars[1:]):
+        size = max(a["size"], b["size"])
+        enough = 0.14 if a["fontname"] != b["fontname"] else 0.2
+        if gap > enough * size and gap > 2.5 * usual + 0.02 * size:
+            out.append([])
+        out[-1].append(b)
+    return out
 
 
 # glyph codes pdfminer cannot map to Unicode in a standard (not embedded) font: ReportLab writes "•" as code 127 of
@@ -187,19 +217,14 @@ def read_page(page, idx: int, pdfium_page=None) -> PdfPage:
         run: list = []
         for c in chars:
             if c["text"] in CHECK_GLYPHS:
-                if run:
-                    wd = _word(run)
-                    if wd:
-                        pg.words.append(wd)
-                    run = []
+                pg.words += [wd for part in _split_glued(run) if (wd := _word(part))] if run else []
+                run = []
                 pg.checkboxes.append(Checkbox(c["x0"], c["top"], c["x1"], c["bottom"], CHECK_GLYPHS[c["text"]],
                                               _baseline(c), c["size"], _font_name(c["fontname"])))
             else:
                 run.append(c)
         if run:
-            wd = _word(run)
-            if wd:
-                pg.words.append(wd)
+            pg.words += [wd for part in _split_glued(run) if (wd := _word(part))]
     rects, diagonals, rounded, dots = list(page.rects), [], [], []
     # general paths (PyMuPDF and other producers draw boxes as m/l/h paths, Chrome rounds its checkboxes): an
     # axis-aligned closed four-corner path is a rectangle, other axis-aligned pieces are rulings; a small closed
@@ -276,9 +301,31 @@ def read_page(page, idx: int, pdfium_page=None) -> PdfPage:
                    min(cb.bottom, k.bottom) - max(cb.top, k.top) > 0.5 * (cb.bottom - cb.top) for k in kept):
             kept.append(cb)
     pg.checkboxes = list(reversed(kept))
+    drawn = [c for c in page.curves if not c.get("fill") and like_a_signature([(p[0], p[1]) for p in c["pts"]])]
+    pg.signatures = joined([(c["x0"], c["top"], c["x1"], c["bottom"]) for c in drawn] + _signed_pictures(page))
     pg.images = [(im["x0"], im["top"], im["x1"], im["bottom"]) for im in page.images]
     pg.has_graphics = pg.has_graphics or bool(pg.images or pg.fills or pg.hsegs or pg.vsegs or page.rects)
     return pg
+
+
+def _signed_pictures(page) -> list:
+    """Boxes of the ink of small pictures that hold a scanned or drawn signature (needs OpenCV, the [ocr] extra)."""
+    small = [im for im in page.images if W[0] <= im["x1"] - im["x0"] <= W[1] * 1.3 and H[0] <= im["bottom"] - im["top"] <= H[1] * 1.3
+             and im["x1"] - im["x0"] > im["bottom"] - im["top"]]
+    if not small:
+        return []
+    try:
+        import numpy as np
+
+        from ..image.strokes import scribbles
+    except ImportError:
+        return []
+    out = []
+    for im in small:
+        pic = page.crop((max(0, im["x0"]), max(0, im["top"]), min(page.width, im["x1"]), min(page.height, im["bottom"]))) \
+            .to_image(resolution=200).original.convert("L")
+        out += [(im["x0"] + a, im["top"] + b, im["x0"] + c, im["top"] + d) for a, b, c, d in scribbles(np.asarray(pic), 200 / 72)]
+    return out
 
 
 def _path_pieces(c: dict) -> list:

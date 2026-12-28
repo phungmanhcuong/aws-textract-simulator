@@ -23,7 +23,7 @@ from .registry import (
     supported_formats,
 )
 
-__version__ = "0.3.2"
+__version__ = "0.4.0"
 __all__ = ["analyze_document", "detect_document_text", "analyze_docx", "paginate", "register_format",
            "supported_formats", "FormatSimulator", "UnsupportedFormatError", "FEATURE_TYPES", "Simulator", "view"]
 
@@ -38,7 +38,7 @@ def __getattr__(name):
         return view
     raise AttributeError(name)
 
-FEATURE_TYPES = ("LAYOUT", "TABLES", "FORMS")
+FEATURE_TYPES = ("LAYOUT", "TABLES", "FORMS", "QUERIES", "SIGNATURES")
 DEFAULT_FEATURE_TYPES = ("LAYOUT", "TABLES")
 
 
@@ -53,11 +53,11 @@ def _read(document, filename: Optional[str]):
 
 def analyze_document(document, feature_types=DEFAULT_FEATURE_TYPES, response: str = "async", confidence=99.0,
                      ocr_images: Optional[Callable[[bytes], dict]] = None, filename: Optional[str] = None,
-                     format: Optional[str] = None) -> dict:
-    """Textract-shaped response for a .docx or PDF document (images are refused: send them to Textract).
+                     format: Optional[str] = None, queries=None, answers: Optional[dict] = None) -> dict:
+    """Textract-shaped response for a PDF, a picture (with the [ocr] extra), a .docx or an HTML document.
 
     document       path, bytes or binary file object
-    feature_types  any of "LAYOUT", "TABLES" (as boto3 FeatureTypes); empty gives the DetectDocumentText shape
+    feature_types  any of "LAYOUT", "TABLES", "FORMS", "QUERIES", "SIGNATURES" (as boto3 FeatureTypes); empty gives the DetectDocumentText shape
     response       "async": like GetDocumentAnalysis (JobStatus, Page on every block), all pages in one dict
                    (paginate() splits it into 1,000-block pages); "sync": like AnalyzeDocument (no Page field)
     confidence     the value of every Confidence field (0-100), or "realistic": a value per block drawn from the
@@ -69,21 +69,33 @@ def analyze_document(document, feature_types=DEFAULT_FEATURE_TYPES, response: st
                    rendered at 200 dpi and that page of the returned response is used as it is (without the
                    function a PDF with such pages raises UnsupportedFormatError)
     filename       name used to pick the format when `document` is bytes or a file object
+    queries        the questions of QUERIES: texts, or {"Text", "Alias", "Pages"} as in boto3
+    answers        {question: answer} to give instead of looking for one on the page (None: no answer)
     format         force a format by name ("docx", "pdf") instead of detecting it
     """
     feats = {f.upper() for f in (feature_types or ())}
     unknown = feats - set(FEATURE_TYPES)
     if unknown:
         raise ValueError(f"unsupported feature types: {sorted(unknown)} (supported: {', '.join(FEATURE_TYPES)})")
+    if ("QUERIES" in feats) != bool(queries):
+        raise ValueError("queries must be given together with the feature type QUERIES")
     if response not in ("async", "sync"):
         raise ValueError('response must be "async" or "sync"')
     data, name = _read(document, filename)
     sim = get_format(format) if format else detect_format(data, name)
+    value = 99.03125 if confidence == "realistic" else float(confidence)    # a placeholder no real response is likely to hold
+    out = sim.simulate(data, feats - {"QUERIES"}, response, value, ocr_images)
     if confidence == "realistic":
         from .core.confidence import realistic
-        placeholder = 99.03125      # a float32 value no real response is likely to hold for a whole page
-        return realistic(sim.simulate(data, feats, response, placeholder, ocr_images), placeholder)
-    return sim.simulate(data, feats, response, float(confidence), ocr_images)
+        out = realistic(out, value)
+    if queries:
+        from .core.queries import add_answers, as_queries, norm
+        known = sim.simulate(data, {"TABLES", "FORMS", "LAYOUT"}, response, value, ocr_images)
+        add_answers(out, known, as_queries(queries), 99.0 if confidence == "realistic" else value,
+                    {norm(q): a for q, a in (answers or {}).items()})
+        if "DetectDocumentTextModelVersion" in out:         # QUERIES alone is still AnalyzeDocument
+            out["AnalyzeDocumentModelVersion"] = out.pop("DetectDocumentTextModelVersion")
+    return out
 
 
 def detect_document_text(document, response: str = "async", **kwargs) -> dict:

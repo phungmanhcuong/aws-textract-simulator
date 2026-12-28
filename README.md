@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center"><em>Amazon Textract-shaped JSON for .docx and PDF, without OCR, checked against real Textract output.</em></p>
+<p align="center"><em>Amazon Textract on your own computer: the same API and JSON for PDF, scans, .docx and HTML, checked against real Textract.</em></p>
 
 <p align="center">
   <a href="https://github.com/phungmanhcuong/aws-textract-simulator/actions/workflows/tests.yml"><img src="https://github.com/phungmanhcuong/aws-textract-simulator/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
@@ -18,7 +18,7 @@
 
 aws-textract-simulator returns the JSON that Amazon Textract's **AnalyzeDocument / GetDocumentAnalysis** (FeatureTypes
 `LAYOUT`, `TABLES` and `FORMS`) would return for a document, so code written for Textract responses takes the document
-unchanged. It reads the file itself: no OCR, no AWS account, no network.
+unchanged. It reads the file on your computer: no AWS account, no network, no cost per page.
 
 ## Highlights
 
@@ -29,16 +29,20 @@ unchanged. It reads the file itself: no OCR, no AWS account, no network.
 | 🧱 **The real response shape** | Sync and async shapes, block order, field order, 1,000-block pages, float32 geometry |
 | ✅ **Measured against real Textract** | Real responses for 145 PDFs (278 pages) are in the repository; tests fail if agreement drops |
 | 🔌 **Your parser works unchanged** | `textractor` and `trp` read the output as they read a real response |
-| 🖼️ **Scans stay possible** | Pages without a text layer go to an OCR function you pass, for example a real Textract call |
+| 🖼️ **Scans and photos** | PNG, JPEG, TIFF and scanned PDF pages are cleaned, straightened and read with a free OCR engine (`[ocr]` extra) |
+| ❓ **Questions and signatures** | `QUERIES` with aliases and pages, `SIGNATURES` drawn or scanned; a test can set any answer |
+| 🧾 **Invoices, IDs, loan papers** | `AnalyzeExpense`, `AnalyzeID`, `AnalyzeLending` with their jobs, by rules: weaker than real Textract on layouts they have not met ([how much](docs/limits.md#not-simulated)) |
+| 🧠 **Adapters and Insights** | projects, blueprints, jobs and their S3 files: 145 recorded calls answered as real Textract does |
 | ⚡ **Fast and free** | About 0.03 s per `.docx` and 0.1 to 0.3 s per PDF page, against 2.5 s and $0.015 per page |
 
 ## Installation
 
 ```bash
-pip install "aws-textract-simulator[pdf,boto3] @ git+https://github.com/phungmanhcuong/aws-textract-simulator@v0.3.2"
+pip install "aws-textract-simulator[pdf,ocr,boto3] @ git+https://github.com/phungmanhcuong/aws-textract-simulator@v0.4.0"
 ```
 
-Python 3.10+. `.docx` needs only `python-docx`; the `pdf` extra adds `pdfplumber`.
+Python 3.10+. `.docx` needs only `python-docx`; the `pdf` extra adds `pdfplumber`, the `ocr` extra a free OCR engine
+(RapidOCR, about 30 MB of models, nothing is sent anywhere).
 
 ## A 30-second example
 
@@ -83,7 +87,7 @@ textract-simulator contract.docx -o contract.json [--response sync] [--features 
 ```
 
 > [!TIP]
-> One function can route every format: `.docx` and PDF to the simulator, images to real Textract. See
+> One function can route every format: some to the simulator, others to real Textract. See
 > [getting started](docs/getting-started.md#6-route-every-format-through-one-function).
 
 ## How it works
@@ -93,11 +97,11 @@ flowchart LR
     H["HTML"] --> HD["build a Word document"] --> DL
     D[".docx"] --> DL["lay out like Word"]
     P["PDF"] --> PL["read text layer<br/>infer structure"]
-    P -. "scanned page" .-> O(["your OCR function"])
+    I["scan, photo"] --> C["clean, straighten,<br/>read with OCR"] --> PL
+    P -. "scanned page" .-> C
     DL --> M[("page model")]
     PL --> M
     M --> E["emit with the conventions<br/>of real Textract output"]
-    O -.-> E
     E --> J["Textract-shaped JSON"]
 ```
 
@@ -117,16 +121,17 @@ order, how each box is drawn) was taken from real responses. Details: [how it wo
 <p align="center"><em>Agreement with real AnalyzeDocument output kept in this repository. Every measure, the boxes
 and what the numbers do not say: <a href="docs/accuracy.md">accuracy</a>.</em></p>
 
-Against ground truth that neither side produced ([benchmark](docs/benchmark.md), 15 rounds, two of them held out):
+Against ground truth that neither side produced ([benchmark](docs/benchmark.md), 17 rounds, four of them held out):
 
 | | Result |
 |---|---|
 | `.docx` simulator vs "convert to PDF, call Textract" | Table structure: the simulator got every table's shape right, Textract split or merged rows in 9 of 25 documents. Word positions: Textract is better (about 0.35 pt against 5 to 15 pt) |
 | PDF simulator vs real Textract, 25 held-out PDFs (round 12) | No structure measure clearly different (cells 95.0 vs 97.7%, table shapes 92 vs 94%, merged cells 100 vs 94.4%) |
 | Second held-out round (round 15: 21 new documents, form fields included) | `.docx` and HTML: tables clearly better than real Textract on the PDF (cell texts 99.3 vs 91.4% and 100 vs 92.3%), form fields equal (98.0 vs 98.0%, 95.1 vs 97.2%). PDF: tables not clearly different (97.4 vs 89.5% right shape); real Textract clearly better on list items (68.4 vs 100%), form fields (88.7 vs 98.2%) and headings (96.0 vs 100%), mostly on pages set in columns |
+| Last held-out round (round 17: 14 new PDFs by independent authors) | Words equal (99.7%), headings 93.6 vs 92.6%, list items 92.3 vs 92.3%, cells 87.3 vs 90.6%; real Textract clearly better on the table shape (83.5 vs 100%) and form fields (85.9 vs 99.8%). Improved since, not scored on new documents again |
 
 > [!NOTE]
-> Not simulated: `QUERIES` and `SIGNATURES`. `Confidence` is one value for all blocks unless you ask for
+> `QUERIES` are answered by searching the page, not by a language model. `Confidence` is one value for all blocks unless you ask for
 > `confidence="realistic"`. Fonts other than Calibri, Cambria, Arial, Times New Roman and Aptos use unmeasured
 > metrics. HTML positions are approximate. The full list is in [limits](docs/limits.md).
 
@@ -137,7 +142,7 @@ Against ground truth that neither side produced ([benchmark](docs/benchmark.md),
 | `.docx` (Word 2007+) | supported | 10 documents / 27 pages against real Textract output of Word's PDF export |
 | `.pdf` | supported (`[pdf]` extra) | 145 PDFs / 278 pages from Word, Pages, Chrome, ReportLab and PyMuPDF against real Textract output of the same PDFs |
 | `.html` | supported: text and structure; positions are approximate | 35 HTML documents against ground truth and real Textract output of Chrome's PDF ([limits](docs/limits.md#html)) |
-| `.png` `.jpg` `.tiff` | refused | images: call Textract |
+| `.png` `.jpg` `.tiff`, scanned PDF | supported (`[ocr]` extra) | 136 scans of 17 qualities to write it, 68 unseen ones to test it, against known content and real Textract ([scans](benchmarks/scans/README.md)) |
 | others | not yet | a format is listed only after the same validation: [adding a format](docs/adding-a-format.md) |
 
 ## Documentation

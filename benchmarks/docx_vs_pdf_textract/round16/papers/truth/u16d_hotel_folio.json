@@ -1,0 +1,50 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "Larkhaven Harbor Hotel",
+  "VENDOR_ADDRESS": "500 Breakwater Drive, Portland, ME 04101",
+  "VENDOR_PHONE": "207-555-0135",
+  "RECEIVER_NAME": "Mr. Leopold Vanterpool",
+  "RECEIVER_ADDRESS": "29 Juniper Court\nBurlington, VT 05401",
+  "INVOICE_RECEIPT_ID": "F-663108",
+  "INVOICE_RECEIPT_DATE": "15-Aug-2026",
+  "SUBTOTAL": "$867.15",
+  "TAX": "$60.93",
+  "TOTAL": "$928.08",
+  "AMOUNT_DUE": "$528.08"
+ },
+ "items": [
+  {
+   "ITEM": "Room charge, king harbor view",
+   "PRICE": "219.00"
+  },
+  {
+   "ITEM": "Overnight parking",
+   "PRICE": "24.00"
+  },
+  {
+   "ITEM": "Room charge, king harbor view",
+   "PRICE": "219.00"
+  },
+  {
+   "ITEM": "Dinner, Lantern Room",
+   "PRICE": "86.40"
+  },
+  {
+   "ITEM": "Overnight parking",
+   "PRICE": "24.00"
+  },
+  {
+   "ITEM": "Room charge, king harbor view",
+   "PRICE": "239.00"
+  },
+  {
+   "ITEM": "Laundry service",
+   "PRICE": "31.75"
+  },
+  {
+   "ITEM": "Overnight parking",
+   "PRICE": "24.00"
+  }
+ ]
+}

@@ -6,21 +6,46 @@ What the simulator does not do, or does only approximately. Each item was measur
 
 | Topic | Here |
 |---|---|
-| Operations | `AnalyzeDocument`, `DetectDocumentText`, `Start`/`GetDocumentAnalysis`, `Start`/`GetDocumentTextDetection`; others raise `NotSimulated` |
-| Formats | `.docx`, HTML and PDF with a text layer; images and scanned pages need `ocr_images`; `strict=True` refuses all but PDF, as Textract refuses `.docx` |
-| Jobs | finish after `in_progress` polls; the message for a `NotificationChannel` is kept in `sim.notifications`, no topic is called; `KMSKeyId` is accepted without effect; `OutputConfig` and `AdaptersConfig` raise `NotSimulated` |
-| Throttling, limits | none unless a test asks (`fail_next`); document size and page limits are not checked |
+| Operations | all 38 of boto3. An operation a newer boto3 adds raises `NotSimulated` until it is written |
+| Adapters | made, listed, tagged, versioned, deleted as on Textract. Nothing is trained: a version with a readable manifest becomes `ACTIVE` with made-up evaluation figures, and does not change answers (use `sim.answer`) |
+| Insights | projects, blueprints, jobs and their files in S3, compared with 12 recorded result files. Values are looked up by rules, where AWS asks a language model: 62 of 63 recorded values are the same (the other one Textract cut off), but all on four papers. Summaries begin with `[simulated]` unless a test sets them; figures get no caption; bold text and links are not marked; documents in a packet are split by their page numbers |
+| Sensitive data in Insights | found by form: addresses, email, phone, bank, card and social security numbers, names with a label. Names in running text are missed |
+| Formats | `.docx`, HTML, PDF, PNG, JPEG and TIFF; pictures and scanned pages need the `[ocr]` extra or `ocr_images`; `strict=True` refuses `.docx` and HTML, as Textract refuses `.docx` |
+| Jobs | finish after `in_progress` polls, or at once with `in_progress=0` (use that when your code waits for a message and never polls); a JobId ends after 7 days of `sim.clock` |
+| Messages | kept in `sim.notifications`; with `sns=` a boto3 SNS client they are published to the topic. The `RoleArn` is not checked |
+| `OutputConfig`, `KMSKeyId` | result files are written with the S3 client, named and formed as real ones; a key is checked only with `kms=` a boto3 KMS client |
+| Size limits | 10 MB, one page and 9,000 points for synchronous calls, 500 MB and 3,000 pages for jobs. The message for more than 3,000 pages and the error for more than 500 MB were not recorded |
+| Throttling | none unless a test asks (`fail_next`, `job_limit`). A failure reaches your code at once; `retries=True` sends it through the client's own retries first |
+| `HumanLoopConfig` | always answered as an unknown flow definition |
 | PDF without `pdfplumber` installed | `ImportError` that names the extra to install |
-| A file that does not parse, or an error in your `ocr_images` function | `UnsupportedDocumentException` (Textract's answer for unsupported formats; the answer for corrupt files was not recorded) |
+| A file that does not parse | `UnsupportedDocumentException`; a job starts and ends `FAILED` with `INVALID_DOCUMENT_TYPE` (PDF), `INVALID_IMAGE_TYPE` (anything else) or `PASSWORD_PROTECTED_DOCUMENT`, all as recorded |
+
+## PDF: documents of a new kind
+
+The rules were written with the benchmark's documents. How much to expect on a document they have not met is measured
+by held-out rounds; the last one ([round 17](../benchmarks/docx_vs_pdf_textract/round17/HOLDOUT.md), 14 documents):
+
+| | simulator | real Textract |
+|---|---|---|
+| words | 99.7% | 99.7% |
+| table cells | 87.3% | 90.6% |
+| tables with the right rows and columns | 83.5% | 100% |
+| form fields with the right value | 85.9% | 99.8% |
+| headings found | 93.6% | 92.6% |
+| list items found | 92.3% | 92.3% |
+
+The code was improved with these documents afterwards; that version has not been scored on new ones.
 
 ## Not simulated
 
 | Feature | Status |
 |---|---|
-| `QUERIES`, `SIGNATURES` feature types | not simulated: `NotSimulated` through boto3, `ValueError` from `analyze_document` |
+| `QUERIES` | answered by searching the page, not by a language model: a question that shares no word with the page gets no answer ([how well](../benchmarks/questions/README.md)); `sim.answer(question, text)` sets an answer |
+| `SIGNATURES` | drawn and scanned signatures; pasted pictures need the `[ocr]` extra. Written on 11 drawn pages, not on real handwriting |
 | `FORMS`: a heading paired with the paragraph below it, and pairs no rule predicts | not simulated (about 10% of the pairs real Textract returns); see [accuracy](accuracy.md) |
-| AnalyzeExpense, AnalyzeID, lending APIs | not simulated |
-| Images (PNG, JPEG, TIFF) | refused: Textract reads them natively |
+| AnalyzeExpense | fields and line items by rules, where Textract uses a trained model. Expect it to be weaker on a layout it has not met: on three sets of new papers, each scored before the simulator was changed for it, 60%, 70% and 72% of the fields were right (real Textract 95%, 91%, 94%) and 53%, 43% and 82% of the line item cells (100%, 98%, 98%). On the same 32 papers it now gives 98% and 99%. English papers only. `sim.field(name, text)` sets a field |
+| AnalyzeID | US driver's licences, identity cards and passports, as on Textract; compared on ten plain specimens, not on photographs of real cards |
+| AnalyzeLending | 35 kinds of page are told apart by their titles; eight were compared with real answers. W-2, payslip, bank statement and utility bill give Textract's field lists, the others their own labels as `OTHER` |
 | `.doc`, and other formats | not supported; see [adding a format](adding-a-format.md) |
 | Handwriting (`TextType: HANDWRITING`) | every WORD is `PRINTED` |
 
@@ -49,6 +74,8 @@ simulated low value does not point at a block Textract would doubt.
 
 ## HTML
 
+- Labels and values set in columns of a CSS grid are often not found as form fields: 60% of them on the six HTML documents of
+  round 17, against 98% on the documents before.
 The HTML simulator turns the page into a Word document in memory and lays that out like `.docx`. On the 35 HTML
 documents of the benchmark, against ground truth (real Textract on the PDF Chrome prints, in brackets):
 
@@ -89,6 +116,17 @@ Tested on PDFs from Word for Mac and Apple Pages (Quartz), Chrome (Skia), Report
 - An OCR'd PDF is read as its invisible text layer.
 - Rotated and vertical text are not handled.
 - Borderless tables, headings and page headers are inferred from the layout and can differ from Textract's model.
+
+## Scans and photos
+
+Read with the `[ocr]` extra, in two to four seconds per page. On 68 unseen scans ([benchmark](../benchmarks/scans/README.md)):
+
+- As good as or better than real Textract: words, table cells, tables, headings; far better on pages with print showing
+  through from the back, folds and stains.
+- Behind real Textract: form fields, lists, header rows, and small print on very bad scans.
+- Handwriting is not read reliably. Latin script is what was measured.
+- The engine's built-in model is used alone unless the larger one has been fetched (`textract-simulator --get-ocr-model`).
+- A picture does not say how large the page is; its shorter side is taken as 8.5 inches.
 
 ## Decisions of Textract's model
 

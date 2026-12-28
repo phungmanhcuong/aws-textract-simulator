@@ -1,0 +1,42 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "WATTLE STREET PHARMACY",
+  "VENDOR_ADDRESS": "Shop 3, 161 Wattle Street\nMerringal SA 5999",
+  "VENDOR_PHONE": "(08) 5550 0137",
+  "INVOICE_RECEIPT_ID": "2-118463",
+  "INVOICE_RECEIPT_DATE": "21/10/2026",
+  "TOTAL": "$62.83",
+  "TAX": "$2.25"
+ },
+ "items": [
+  {
+   "ITEM": "PARACETAMOL 500MG 20S",
+   "QUANTITY": "2",
+   "UNIT_PRICE": "$3.95",
+   "PRICE": "$7.90"
+  },
+  {
+   "ITEM": "SALINE NASAL SPRAY 30ML",
+   "PRICE": "$8.49"
+  },
+  {
+   "ITEM": "TOOTHBRUSH SOFT *",
+   "QUANTITY": "3",
+   "UNIT_PRICE": "$4.25",
+   "PRICE": "$12.75"
+  },
+  {
+   "ITEM": "HAND CREAM OAT 75ML *",
+   "PRICE": "$11.95"
+  },
+  {
+   "ITEM": "SUNSCREEN SPF50 110ML",
+   "PRICE": "$15.99"
+  },
+  {
+   "ITEM": "ADHESIVE STRIPS 40S",
+   "PRICE": "$5.75"
+  }
+ ]
+}

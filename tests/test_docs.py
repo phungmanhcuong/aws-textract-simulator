@@ -93,11 +93,10 @@ def test_limits_page_matches_the_refusals(story):
     """What the limits page calls missing is refused."""
     story.given("an invoice and an image")
     from textract_simulator import UnsupportedFormatError, analyze_document
-    with story.then("queries and signatures are refused"):
-        for name in ("QUERIES", "SIGNATURES"):
-            with pytest.raises(ValueError):
-                analyze_document(ROOT / "examples" / "invoice.docx", [name])
-    with story.then("the image is refused"):
+    with story.then("QUERIES without a question is refused"):
+        with pytest.raises(ValueError):
+            analyze_document(ROOT / "examples" / "invoice.docx", ["QUERIES"])
+    with story.then("a damaged image is refused"):
         with pytest.raises(UnsupportedFormatError):
             analyze_document(b"\x89PNG\r\n\x1a\n", filename="scan.png")
 
@@ -146,3 +145,11 @@ def test_every_python_block_runs(story, page, tmp_path, monkeypatch):
                 assert run.returncode == 0, f"{page} block {i}:\n{run.stdout[-1500:]}"
                 continue
             exec(compile(code, f"{page}#block{i}", "exec"), shared)
+
+
+def test_no_document_shows_a_folder_of_somebodys_computer(story):
+    """Generated pages must not hold absolute paths of the computer that made them."""
+    pages = [p for p in ROOT.rglob("*.md") if not {".git", ".venv", "node_modules"} & set(p.parts)]
+    story.given(f"the {len(pages)} documents of the repository")
+    with story.then("none has a path into a home or temporary folder"):
+        assert [str(p.relative_to(ROOT)) for p in pages if re.search(r"/(?:Users|home)/\w+/|/private/tmp|/var/folders", p.read_text(encoding="utf-8"))] == []

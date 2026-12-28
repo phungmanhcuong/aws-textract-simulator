@@ -1,0 +1,14 @@
+paper                       fields right: simulator, real     line item cells right: simulator, real
+u16e_canadian_supplier_gst   11  11 of  13                   8  32 of  32
+u16e_caterer_invoice         13  13 of  13                   6  24 of  24
+u16e_electricity_bill         4  12 of  12                  14  15 of  18
+u16e_garage_bill_gbp          8  11 of  11                  31  32 of  32
+u16e_georgia_driver_licence  14  15 of  16                   0   0 of   0
+u16e_law_fee_note             7  10 of  12                  10  22 of  22
+u16e_online_order_receipt     6   8 of  10                  20  20 of  20
+u16e_pharmacy_till_receipt    7   7 of   7                   0  15 of  16
+u16e_printing_company_invoice  4   9 of  13                   0  60 of  60
+u16e_taxi_receipt             6   8 of   8                   6   5 of   6
+u16e_vet_clinic_invoice       7  11 of  12                  12  21 of  21
+u16e_washington_identification_card 11  13 of  13                   0   0 of   0
+{"simulator": {"fields": 140, "right": 98, "cells": 251, "cells_right": 107}, "real": {"fields": 140, "right": 128, "cells": 251, "cells_right": 246}}

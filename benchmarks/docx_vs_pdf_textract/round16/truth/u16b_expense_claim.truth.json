@@ -1,0 +1,373 @@
+{
+ "document": "u16b_expense_claim.pdf",
+ "headings": [
+  {
+   "text": "Employee Expense Claim",
+   "level": 0
+  },
+  {
+   "text": "1. Your details",
+   "level": 1
+  },
+  {
+   "text": "2. Expenses",
+   "level": 1
+  },
+  {
+   "text": "3. Mileage in your own car",
+   "level": 1
+  },
+  {
+   "text": "4. How we should pay you",
+   "level": 1
+  },
+  {
+   "text": "5. Declaration and approval",
+   "level": 1
+  },
+  {
+   "text": "For finance use only",
+   "level": 1
+  }
+ ],
+ "list_items": [],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 2,
+   "cells": [
+    [
+     "Date",
+     "Description",
+     "Type",
+     "Amount (£)",
+     null,
+     null,
+     "Receipt"
+    ],
+    [
+     null,
+     null,
+     null,
+     "Net",
+     "VAT",
+     "Gross",
+     null
+    ],
+    [
+     "05/10",
+     "Train to Wexcombe, site survey",
+     "Travel",
+     "41.00",
+     "0.00",
+     "41.00",
+     ""
+    ],
+    [
+     "05/10",
+     "Lunch, Wexcombe",
+     "Meals",
+     "9.58",
+     "1.92",
+     "11.50",
+     ""
+    ],
+    [
+     "12/10",
+     "Hotel, one night, Harrow Bay library job",
+     "Lodging",
+     "74.17",
+     "14.83",
+     "89.00",
+     ""
+    ],
+    [
+     "13/10",
+     "Parking, Harrow Bay",
+     "Travel",
+     "6.67",
+     "1.33",
+     "8.00",
+     ""
+    ],
+    [
+     "20/10",
+     "Drill bits and wall plugs bought on site because the van stock had run out",
+     "Materials",
+     "23.25",
+     "4.65",
+     "27.90",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Total",
+     null,
+     null,
+     "154.67",
+     "22.73",
+     "177.40",
+     ""
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     0,
+     2,
+     2,
+     1
+    ],
+    [
+     0,
+     3,
+     1,
+     3
+    ],
+    [
+     0,
+     6,
+     2,
+     1
+    ],
+    [
+     10,
+     0,
+     1,
+     3
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Name",
+   "value": "Lena Achterberg",
+   "kind": "text"
+  },
+  {
+   "key": "Employee No",
+   "value": "20466",
+   "kind": "text"
+  },
+  {
+   "key": "Department",
+   "value": "Installations",
+   "kind": "text"
+  },
+  {
+   "key": "Claim month",
+   "value": "October 2026",
+   "kind": "text"
+  },
+  {
+   "key": "Line manager",
+   "value": "Rupert Osei",
+   "kind": "text"
+  },
+  {
+   "key": "Cost centre",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Email",
+   "value": "l.achterberg@mossgate.example",
+   "kind": "text"
+  },
+  {
+   "key": "Phone ext.",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Miles driven:",
+   "value": "64",
+   "kind": "text"
+  },
+  {
+   "key": "Rate per mile:",
+   "value": "£0.45",
+   "kind": "text"
+  },
+  {
+   "key": "Mileage claimed:",
+   "value": "£28.80",
+   "kind": "text"
+  },
+  {
+   "key": "Advance received:",
+   "value": "£50.00",
+   "kind": "text"
+  },
+  {
+   "key": "Amount to be paid:",
+   "value": "£156.20",
+   "kind": "text"
+  },
+  {
+   "key": "With my next salary",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Bank transfer",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Petty cash (under £30)",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Employee signature",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Manager signature",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Receipts checked",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "VAT reclaimed",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Voucher No:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Paid on:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Paid by:",
+   "value": "",
+   "kind": "blank"
+  }
+ ]
+}

@@ -1,0 +1,331 @@
+{
+ "document": "u16a_council_agenda_minutes.pdf",
+ "headings": [
+  {
+   "text": "Regular Council Meeting: Agenda and Extract of Minutes",
+   "level": 0
+  },
+  {
+   "text": "AGENDA",
+   "level": 1
+  },
+  {
+   "text": "EXTRACT OF MINUTES",
+   "level": 1
+  },
+  {
+   "text": "4.1 Zoning Bylaw Amendment 26-14",
+   "level": 2
+  },
+  {
+   "text": "5.1 Public Works Committee",
+   "level": 2
+  },
+  {
+   "text": "5.2 Finance Committee",
+   "level": 2
+  },
+  {
+   "text": "6. New Business",
+   "level": 2
+  },
+  {
+   "text": "Recorded vote on Item 4.1",
+   "level": 2
+  },
+  {
+   "text": "7. Adjournment",
+   "level": 2
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Call to Order",
+   "label": "1."
+  },
+  {
+   "text": "Adoption of the Agenda",
+   "label": "2."
+  },
+  {
+   "text": "Minutes of Previous Meetings",
+   "label": "3."
+  },
+  {
+   "text": "Regular meeting of October 26, 2026",
+   "label": "3.1"
+  },
+  {
+   "text": "Special budget meeting of November 2, 2026",
+   "label": "3.2"
+  },
+  {
+   "text": "Public Hearings",
+   "label": "4."
+  },
+  {
+   "text": "Zoning Bylaw Amendment 26-14, 300 block of Cooper Street",
+   "label": "4.1"
+  },
+  {
+   "text": "Report of the planning officer",
+   "label": "(a)"
+  },
+  {
+   "text": "Written submissions",
+   "label": "(b)"
+  },
+  {
+   "text": "Speakers from the public",
+   "label": "(c)"
+  },
+  {
+   "text": "Heritage designation of the Old Ropewalk",
+   "label": "4.2"
+  },
+  {
+   "text": "Reports of Committees",
+   "label": "5."
+  },
+  {
+   "text": "Public Works Committee",
+   "label": "5.1"
+  },
+  {
+   "text": "Contract award for the Mill Bridge deck repair",
+   "label": "(a)"
+  },
+  {
+   "text": "Winter road maintenance plan",
+   "label": "(b)"
+  },
+  {
+   "text": "Finance Committee, third quarter statement",
+   "label": "5.2"
+  },
+  {
+   "text": "New Business",
+   "label": "6."
+  },
+  {
+   "text": "Adjournment",
+   "label": "7."
+  },
+  {
+   "text": "that at least 24 off-street parking spaces be provided, of which:",
+   "label": "(a)"
+  },
+  {
+   "text": "two are accessible spaces next to the main entrance; and",
+   "label": "(i)"
+  },
+  {
+   "text": "four have wiring for vehicle charging;",
+   "label": "(ii)"
+  },
+  {
+   "text": "that deliveries take place only between 7:00 a.m. and 8:00 p.m.; and",
+   "label": "(b)"
+  },
+  {
+   "text": "that a landscape plan be filed before a building permit is issued.",
+   "label": "(c)"
+  },
+  {
+   "text": "Councillor Montrose asked for a report on the condition of the public dock. The Town Manager will report on December 14, 2026.",
+   "label": "6.1"
+  },
+  {
+   "text": "Councillor Adair gave notice of a motion to extend library hours on Saturdays from January 2027.",
+   "label": "6.2"
+  },
+  {
+   "text": "The clerk reminded members that:",
+   "label": "6.3"
+  },
+  {
+   "text": "declarations of interest are due by November 30, 2026; and",
+   "label": "(a)"
+  },
+  {
+   "text": "the next regular meeting starts one hour early, at 5:30 p.m.",
+   "label": "(b)"
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Bidder",
+     "Base bid",
+     "Alternate 1",
+     "Total"
+    ],
+    [
+     "Stonecroft Bridgeworks Ltd.",
+     "$378,450.00",
+     "$21,900.00",
+     "$400,350.00"
+    ],
+    [
+     "Ravensby Civil Inc.",
+     "$391,200.00",
+     "$18,750.00",
+     "$409,950.00"
+    ],
+    [
+     "Tidewell and Sons",
+     "$425,000.00",
+     "$24,300.00",
+     "$449,300.00"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Revenue",
+     "Budget ($)",
+     "Actual ($)",
+     "Variance ($)"
+    ],
+    [
+     "Property tax",
+     "1,840,000",
+     "1,838,215",
+     "(1,785)"
+    ],
+    [
+     "Permits and fees",
+     "96,500",
+     "121,340",
+     "24,840"
+    ],
+    [
+     "Provincial grants",
+     "310,000",
+     "310,000",
+     "0"
+    ],
+    [
+     "Interest",
+     "14,200",
+     "16,905",
+     "2,705"
+    ],
+    [
+     "Total revenue",
+     "2,260,700",
+     "2,286,460",
+     "25,760"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Member",
+     "For",
+     "Against"
+    ],
+    [
+     "Mayor Castellane",
+     "X",
+     ""
+    ],
+    [
+     "Councillor Adair",
+     "",
+     "X"
+    ],
+    [
+     "Councillor Brandvold",
+     "X",
+     ""
+    ],
+    [
+     "Councillor Iyer",
+     "X",
+     ""
+    ],
+    [
+     "Councillor Montrose",
+     "",
+     "X"
+    ],
+    [
+     "Councillor Pell",
+     "X",
+     ""
+    ],
+    [
+     "Councillor Quist",
+     "X",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": [
+  {
+   "key": "Date:",
+   "value": "Monday, November 9, 2026",
+   "kind": "text"
+  },
+  {
+   "key": "Time:",
+   "value": "6:30 p.m.",
+   "kind": "text"
+  },
+  {
+   "key": "Place:",
+   "value": "Council Chamber, Second Floor, Town Hall",
+   "kind": "text"
+  },
+  {
+   "key": "Presiding:",
+   "value": "Mayor Lorna Castellane",
+   "kind": "text"
+  },
+  {
+   "key": "Members present:",
+   "value": "Mayor Castellane; Councillors Adair, Brandvold, Iyer, Montrose, Pell and Quist",
+   "kind": "text"
+  },
+  {
+   "key": "Absent with notice:",
+   "value": "None",
+   "kind": "text"
+  },
+  {
+   "key": "Staff present:",
+   "value": "Edwin Harcastle, Town Manager; Sunniva Bright, Town Clerk",
+   "kind": "text"
+  },
+  {
+   "key": "Mayor:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Town Clerk:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date approved:",
+   "value": "",
+   "kind": "blank"
+  }
+ ]
+}

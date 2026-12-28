@@ -1,0 +1,47 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "Tallgrass Valley Electric Cooperative",
+  "VENDOR_ADDRESS": "PO Box 7710, Fennimore Junction, KS 67099",
+  "VENDOR_PHONE": "620-555-0173",
+  "RECEIVER_NAME": "BERNADETTE KOWALCHUK",
+  "RECEIVER_ADDRESS": "2280 COTTONWOOD SECTION RD\nFENNIMORE JUNCTION KS 67099",
+  "INVOICE_RECEIPT_ID": "0926114835",
+  "INVOICE_RECEIPT_DATE": "Sep 28, 2026",
+  "AMOUNT_DUE": "$143.60",
+  "DUE_DATE": "Oct 19, 2026",
+  "SUBTOTAL": "$114.31",
+  "TAX": "$7.43",
+  "TOTAL": "$121.74"
+ },
+ "items": [
+  {
+   "ITEM": "Basic service charge",
+   "PRICE": "$18.50"
+  },
+  {
+   "ITEM": "Energy charge, first 500 kWh",
+   "QUANTITY": "500 kWh",
+   "UNIT_PRICE": "$0.0984",
+   "PRICE": "$49.20"
+  },
+  {
+   "ITEM": "Energy charge, above 500 kWh",
+   "QUANTITY": "242 kWh",
+   "UNIT_PRICE": "$0.1127",
+   "PRICE": "$27.27"
+  },
+  {
+   "ITEM": "Power cost adjustment",
+   "QUANTITY": "742 kWh",
+   "UNIT_PRICE": "$0.0136",
+   "PRICE": "$10.09"
+  },
+  {
+   "ITEM": "Yard light rental",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "$9.25",
+   "PRICE": "$9.25"
+  }
+ ]
+}

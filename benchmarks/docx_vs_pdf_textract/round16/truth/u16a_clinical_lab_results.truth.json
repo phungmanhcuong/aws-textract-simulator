@@ -1,0 +1,395 @@
+{
+ "document": "u16a_clinical_lab_results.pdf",
+ "headings": [
+  {
+   "text": "Laboratory Results Report",
+   "level": 0
+  },
+  {
+   "text": "Hematology and Chemistry",
+   "level": 1
+  },
+  {
+   "text": "Urine Culture",
+   "level": 1
+  },
+  {
+   "text": "Interpretive Comments",
+   "level": 1
+  },
+  {
+   "text": "Tests Pending",
+   "level": 1
+  },
+  {
+   "text": "Review",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Hemoglobin and hematocrit are slightly low with a normal cell volume. Ferritin and reticulocyte count may be useful if the finding persists.",
+   "label": null
+  },
+  {
+   "text": "Fasting glucose is in the range associated with impaired fasting glucose. Hemoglobin A1c is suggested.",
+   "label": null
+  },
+  {
+   "text": "ALT is mildly raised. Repeat in six to eight weeks and review current medicines and alcohol intake.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Test",
+     "Result",
+     "Flag",
+     "Units",
+     "Reference range"
+    ],
+    [
+     "COMPLETE BLOOD COUNT",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "White blood cells",
+     "6.8",
+     "",
+     "10^3/uL",
+     "4.0 - 11.0"
+    ],
+    [
+     "Red blood cells",
+     "4.12",
+     "",
+     "10^6/uL",
+     "3.80 - 5.20"
+    ],
+    [
+     "Hemoglobin",
+     "11.4",
+     "L",
+     "g/dL",
+     "11.7 - 15.5"
+    ],
+    [
+     "Hematocrit",
+     "34.6",
+     "L",
+     "%",
+     "35.0 - 45.0"
+    ],
+    [
+     "Mean corpuscular volume",
+     "84.0",
+     "",
+     "fL",
+     "80.0 - 100.0"
+    ],
+    [
+     "Platelet count",
+     "268",
+     "",
+     "10^3/uL",
+     "150 - 400"
+    ],
+    [
+     "COMPREHENSIVE METABOLIC PANEL",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Glucose, fasting",
+     "118",
+     "H",
+     "mg/dL",
+     "70 - 99"
+    ],
+    [
+     "Urea nitrogen",
+     "17",
+     "",
+     "mg/dL",
+     "7 - 25"
+    ],
+    [
+     "Creatinine",
+     "0.88",
+     "",
+     "mg/dL",
+     "0.50 - 1.05"
+    ],
+    [
+     "Sodium",
+     "139",
+     "",
+     "mmol/L",
+     "135 - 146"
+    ],
+    [
+     "Potassium",
+     "4.3",
+     "",
+     "mmol/L",
+     "3.5 - 5.3"
+    ],
+    [
+     "Calcium",
+     "9.4",
+     "",
+     "mg/dL",
+     "8.6 - 10.4"
+    ],
+    [
+     "Alanine aminotransferase (ALT)",
+     "41",
+     "H",
+     "U/L",
+     "6 - 29"
+    ],
+    [
+     "Albumin",
+     "4.2",
+     "",
+     "g/dL",
+     "3.6 - 5.1"
+    ],
+    [
+     "LIPID PANEL",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Cholesterol, total",
+     "214",
+     "H",
+     "mg/dL",
+     "Less than 200"
+    ],
+    [
+     "HDL cholesterol",
+     "52",
+     "",
+     "mg/dL",
+     "Greater than 49"
+    ],
+    [
+     "Triglycerides",
+     "145",
+     "",
+     "mg/dL",
+     "Less than 150"
+    ],
+    [
+     "LDL cholesterol, calculated",
+     "133",
+     "H",
+     "mg/dL",
+     "Less than 100"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     1,
+     5
+    ],
+    [
+     8,
+     0,
+     1,
+     5
+    ],
+    [
+     17,
+     0,
+     1,
+     5
+    ]
+   ]
+  },
+  {
+   "caption": "Table 1. Antibiotic susceptibility",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Antibiotic",
+     "MIC (ug/mL)",
+     "Interpretation"
+    ],
+    [
+     "Ampicillin",
+     ">=32",
+     "Resistant"
+    ],
+    [
+     "Cefazolin",
+     "<=4",
+     "Susceptible"
+    ],
+    [
+     "Ceftriaxone",
+     "<=1",
+     "Susceptible"
+    ],
+    [
+     "Ciprofloxacin",
+     "0.5",
+     "Intermediate"
+    ],
+    [
+     "Nitrofurantoin",
+     "<=16",
+     "Susceptible"
+    ],
+    [
+     "Trimethoprim/sulfamethoxazole",
+     "<=20",
+     "Susceptible"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Test",
+     "Specimen",
+     "Expected",
+     "Method"
+    ],
+    [
+     "25-hydroxy vitamin D",
+     "Serum",
+     "10/16/2026",
+     "Liquid chromatography, tandem mass spectrometry"
+    ],
+    [
+     "Thyroid stimulating hormone",
+     "Serum",
+     "10/15/2026",
+     "Chemiluminescent immunoassay"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": [
+  {
+   "key": "Patient:",
+   "value": "Marguerite Oakhurst",
+   "kind": "text"
+  },
+  {
+   "key": "Report No:",
+   "value": "BD-26-118407",
+   "kind": "text"
+  },
+  {
+   "key": "Date of birth:",
+   "value": "03/22/1971",
+   "kind": "text"
+  },
+  {
+   "key": "Collected:",
+   "value": "10/13/2026 08:15",
+   "kind": "text"
+  },
+  {
+   "key": "Sex:",
+   "value": "Female",
+   "kind": "text"
+  },
+  {
+   "key": "Received:",
+   "value": "10/13/2026 11:02",
+   "kind": "text"
+  },
+  {
+   "key": "Patient ID:",
+   "value": "OAK-55102",
+   "kind": "text"
+  },
+  {
+   "key": "Reported:",
+   "value": "10/14/2026 16:40",
+   "kind": "text"
+  },
+  {
+   "key": "Ordered by:",
+   "value": "Dr. Tobias Renner, Fenwick Family Practice",
+   "kind": "text"
+  },
+  {
+   "key": "Specimen:",
+   "value": "Whole blood, serum, urine",
+   "kind": "text"
+  },
+  {
+   "key": "Fasting:",
+   "value": "Yes, 11 hours",
+   "kind": "text"
+  },
+  {
+   "key": "Status:",
+   "value": "Final",
+   "kind": "text"
+  },
+  {
+   "key": "Source:",
+   "value": "Clean catch midstream",
+   "kind": "text"
+  },
+  {
+   "key": "Colony count:",
+   "value": "Over 100,000 CFU/mL",
+   "kind": "text"
+  },
+  {
+   "key": "Organism:",
+   "value": "Escherichia coli",
+   "kind": "text"
+  },
+  {
+   "key": "Culture status:",
+   "value": "Final, 48 hours",
+   "kind": "text"
+  },
+  {
+   "key": "Verified by:",
+   "value": "Priya Lindqvist, MLS",
+   "kind": "text"
+  },
+  {
+   "key": "Released by:",
+   "value": "Dr. Helena Strand",
+   "kind": "text"
+  },
+  {
+   "key": "Reviewed by provider:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank"
+  }
+ ]
+}

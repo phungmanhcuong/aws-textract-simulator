@@ -1,0 +1,27 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "ROSEWATER CAB CO.",
+  "VENDOR_ADDRESS": "88 Depot Street, Calloway Bay, WA 98099",
+  "VENDOR_PHONE": "360-555-0164",
+  "INVOICE_RECEIPT_ID": "004817",
+  "INVOICE_RECEIPT_DATE": "11/08/2026",
+  "SUBTOTAL": "$35.90",
+  "GRATUITY": "$7.00",
+  "TOTAL": "$42.90"
+ },
+ "items": [
+  {
+   "ITEM": "Metered fare",
+   "PRICE": "$31.40"
+  },
+  {
+   "ITEM": "Airport fee",
+   "PRICE": "$3.50"
+  },
+  {
+   "ITEM": "Extra passenger",
+   "PRICE": "$1.00"
+  }
+ ]
+}

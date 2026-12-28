@@ -1,0 +1,49 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "Wattlebird Energy",
+  "VENDOR_ADDRESS": "Level 3, 40 Jetty Parade\nPort Ellery SA 5999",
+  "RECEIVER_NAME": "Mr Desmond Akerley",
+  "RECEIVER_ADDRESS": "8 Banksia Close\nPort Ellery SA 5998",
+  "INVOICE_RECEIPT_ID": "300918274",
+  "INVOICE_RECEIPT_DATE": "6 Nov 2026",
+  "SUBTOTAL": "$500.94",
+  "TAX": "$50.09",
+  "TOTAL": "$551.03",
+  "AMOUNT_DUE": "$551.03",
+  "DUE_DATE": "27 Nov 2026",
+  "VENDOR_PHONE": "1300 555 019"
+ },
+ "items": [
+  {
+   "ITEM": "Daily supply charge",
+   "QUANTITY": "92 days",
+   "UNIT_PRICE": "$1.0450",
+   "PRICE": "$96.14"
+  },
+  {
+   "ITEM": "Peak usage\n3 pm to 9 pm every day",
+   "QUANTITY": "418 kWh",
+   "UNIT_PRICE": "$0.4620",
+   "PRICE": "$193.12"
+  },
+  {
+   "ITEM": "Off-peak usage",
+   "QUANTITY": "705 kWh",
+   "UNIT_PRICE": "$0.2715",
+   "PRICE": "$191.41"
+  },
+  {
+   "ITEM": "Controlled load\nHot water, separately metered",
+   "QUANTITY": "266 kWh",
+   "UNIT_PRICE": "$0.1980",
+   "PRICE": "$52.67"
+  },
+  {
+   "ITEM": "Solar feed-in credit",
+   "QUANTITY": "540 kWh",
+   "UNIT_PRICE": "-$0.0600",
+   "PRICE": "-$32.40"
+  }
+ ]
+}

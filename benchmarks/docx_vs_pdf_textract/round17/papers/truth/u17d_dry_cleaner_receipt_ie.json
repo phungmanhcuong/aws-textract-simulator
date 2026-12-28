@@ -1,0 +1,35 @@
+{
+ "kind": "expense",
+ "summary": {
+  "INVOICE_RECEIPT_ID": "A 2093",
+  "RECEIVER_NAME": "Orla Brannock",
+  "INVOICE_RECEIPT_DATE": "05 Dec 2026",
+  "TOTAL": "€105.50",
+  "TAX": "€12.55",
+  "VENDOR_NAME": "Swanbridge Dry Cleaners",
+  "VENDOR_ADDRESS": "3 Weir Street, Ballycorrin",
+  "VENDOR_PHONE": "(020) 915 0162"
+ },
+ "items": [
+  {
+   "ITEM": "Suit, two piece",
+   "QUANTITY": "1",
+   "PRICE": "16.50"
+  },
+  {
+   "ITEM": "Shirt, washed\nand pressed",
+   "QUANTITY": "5",
+   "PRICE": "16.00"
+  },
+  {
+   "ITEM": "Wool overcoat",
+   "QUANTITY": "1",
+   "PRICE": "18.00"
+  },
+  {
+   "ITEM": "Curtains, lined,\nper pair",
+   "QUANTITY": "2",
+   "PRICE": "55.00"
+  }
+ ]
+}

@@ -23,14 +23,14 @@ the two is *right* against ground truth, see the [benchmark](benchmark.md).
 | Measure | `.docx` | PDF |
 |---|---|---|
 | WORD texts, in order | 98.2% | 98.7% |
-| LINE texts identical | 96.3% | 97.2% |
-| Layout class of each real LAYOUT block | 94.7% | 90.2% |
-| Tables: rows and columns | 77.8% | 88.4% |
-| Tables: structured / semi-structured | 83.3% | 93.7% |
-| Tables: title | 83.3% | 71.8% |
-| Tables: footer | 77.8% | 88.4% |
-| Table cells: text | 84.2% | 95.9% |
-| Table cells: entity types | 96.6% | 95.8% |
+| LINE texts identical | 96.3% | 97.4% |
+| Layout class of each real LAYOUT block | 94.7% | 91.6% |
+| Tables: rows and columns | 77.8% | 88.7% |
+| Tables: structured / semi-structured | 83.3% | 94.0% |
+| Tables: title | 83.3% | 72.2% |
+| Tables: footer | 77.8% | 89.1% |
+| Table cells: text | 84.2% | 96.0% |
+| Table cells: entity types | 96.6% | 95.9% |
 | Checkboxes: found, with status | 100.0% | 100.0% |
 
 ## Boxes
@@ -39,10 +39,10 @@ Share of matched blocks whose box has an intersection over union (IoU) of at lea
 
 | Block | `.docx` | PDF |
 |---|---|---|
-| WORD | 85.6% | 98.6% |
-| LINE | 86.5% | 99.6% |
-| CELL | 85.2% | 98.0% |
-| Layout blocks | 91.8% | 95.5% |
+| WORD | 85.6% | 98.7% |
+| LINE | 86.5% | 99.7% |
+| CELL | 85.2% | 98.9% |
+| Layout blocks | 91.8% | 96.2% |
 | Checkbox | 86.4% | 99.2% |
 
 Mean WORD box error for `.docx` (6,607 matched words, points on a 612 x 792 page): left 1.85, top 0.64, width 0.40, height 0.18.

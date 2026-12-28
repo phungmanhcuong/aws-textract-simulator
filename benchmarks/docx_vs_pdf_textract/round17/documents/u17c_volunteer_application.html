@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en-US"><head><meta charset="utf-8"><title>Volunteer Application</title>
+<style>
+*{box-sizing:border-box} html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0} table{border-collapse:collapse;width:100%} tr{break-inside:avoid} .newpage{break-before:page}
+h1,h2,h3,h4{break-after:avoid} th{text-align:left}
+@counter-style alphap{system:extends lower-alpha;suffix:") "} @counter-style decp{system:extends decimal;suffix:") "}
+ol.dec{list-style:decimal} ol.alpha{list-style:alphap} ol.decp{list-style:decp}
+
+@page{size:Letter;margin:0.65in 0.75in 0.7in;
+ @bottom-left{content:"Form V-3 (rev. 01/2027)";font:7pt Verdana;color:#555}
+ @bottom-right{content:"Page " counter(page) " of " counter(pages);font:7pt Verdana;color:#555}}
+body{font:8.8pt/1.4 Verdana,sans-serif}
+.lh{text-align:center;font-size:8pt;color:#444}.lh b{display:block;font-size:11pt;color:#7a3b12}
+h1{font-size:16pt;text-align:center;margin:8pt 0 6pt}
+h2{font-size:9.5pt;background:#7a3b12;color:#fff;padding:3pt 6pt;margin:13pt 0 7pt}
+p{margin:4pt 0 6pt}
+.g{display:grid;grid-template-columns:repeat(6,1fr);gap:8pt 14pt}.f{display:flex;gap:5pt;grid-column:span 3;align-items:flex-end}
+.f.w2{grid-column:span 2}.f.w6{grid-column:span 6}.f.w4{grid-column:span 4}
+.k{white-space:nowrap}.v{flex:1;border-bottom:.75pt solid #333;padding-left:3pt;font-family:"Courier New",monospace;font-size:10pt}
+.cbs{display:grid;grid-template-columns:repeat(3,1fr);gap:4pt 10pt;margin:2pt 0 6pt}.row{display:flex;gap:22pt;margin:2pt 0 7pt}
+.cb input,td input{width:10pt;height:10pt;margin:0 3pt 0 0;vertical-align:-1.5pt}
+th,td{border:.75pt solid #777;padding:4pt 6pt}th{background:#f1e6de;font-size:8.3pt}
+.av{width:82%}.av td{text-align:center;padding:2.2pt 6pt}.av td.c0{text-align:left}.av td input{margin:0}
+.ref td{height:21pt;font-family:"Courier New",monospace;font-size:9.5pt}
+ol{margin:3pt 0;padding-left:20pt}li{margin:3pt 0}
+.cols{column-count:2;column-gap:22pt;font-size:7.6pt;line-height:1.4}.cols p{margin:0 0 5pt}
+.off{border:1pt solid #333;padding:0 9pt 9pt;margin-top:16pt}.off h2{background:none;color:#000;padding:0;margin:7pt 0}
+h2{break-after:avoid}.nb{break-inside:avoid}
+</style></head>
+<body>
+<div class="lh"><b>Copper Hollow Animal Shelter</b>77 Millrace Lane, Dunmere, VT 05000 - volunteers@copperhollow.example</div>
+<h1>Volunteer Application</h1>
+<p class="">Please print clearly. Volunteers must be 16 or older. Return both pages to the front desk or by email.</p>
+<h2>1. About you</h2>
+<div class="g">
+<div class="f w4"><span class="k">Full name</span><span class="v">Rosalind Achterberg</span></div>
+<div class="f w2"><span class="k">Date of birth</span><span class="v">08/19/1994</span></div>
+<div class="f w6"><span class="k">Street address</span><span class="v">1406 Tannery Row, Apt 2</span></div>
+<div class="f w2"><span class="k">City</span><span class="v">Dunmere</span></div>
+<div class="f w2"><span class="k">State</span><span class="v">VT</span></div>
+<div class="f w2"><span class="k">ZIP</span><span class="v">05000</span></div>
+<div class="f "><span class="k">Phone</span><span class="v">555-0176</span></div>
+<div class="f "><span class="k">Email</span><span class="v">r.achterberg@mail.example</span></div>
+<div class="f "><span class="k">Emergency contact</span><span class="v blank">&nbsp;</span></div>
+<div class="f "><span class="k">Contact phone</span><span class="v blank">&nbsp;</span></div>
+</div>
+<h2>2. Your experience</h2>
+<p class="">Have you volunteered at an animal shelter before?</p>
+<div class="row">
+<label class="cb "><input type="checkbox"> Yes</label>
+<label class="cb "><input type="checkbox" checked> No</label>
+</div>
+<p class="">Animals you are comfortable with (check all that apply):</p>
+<div class="cbs">
+<label class="cb "><input type="checkbox"> Large dogs</label>
+<label class="cb "><input type="checkbox" checked> Small dogs</label>
+<label class="cb "><input type="checkbox" checked> Cats and kittens</label>
+<label class="cb "><input type="checkbox" checked> Rabbits</label>
+<label class="cb "><input type="checkbox"> Birds</label>
+<label class="cb "><input type="checkbox"> Reptiles</label>
+</div>
+<div class="g">
+<div class="f w6"><span class="k">Allergies or health limits</span><span class="v">None</span></div>
+<div class="f w6"><span class="k">Languages other than English</span><span class="v blank">&nbsp;</span></div>
+</div>
+<h2>3. How you would like to help</h2>
+<div class="cbs">
+<label class="cb "><input type="checkbox"> Dog walking</label>
+<label class="cb "><input type="checkbox" checked> Cat socializing</label>
+<label class="cb "><input type="checkbox"> Cleaning kennels</label>
+<label class="cb "><input type="checkbox"> Front desk</label>
+<label class="cb "><input type="checkbox" checked> Adoption events</label>
+<label class="cb "><input type="checkbox"> Foster care</label>
+<label class="cb "><input type="checkbox"> Driving and transport</label>
+<label class="cb "><input type="checkbox" checked> Photography</label>
+<label class="cb "><input type="checkbox"> Fundraising</label>
+</div>
+<h2>4. When you are available</h2>
+<p class="">Mark every shift you could usually cover. We ask for at least two shifts a month.</p>
+<table class="av">
+<colgroup><col style="width:31%"><col style="width:23%"><col style="width:23%"><col style="width:23%"></colgroup>
+<thead><tr>
+<th class="c0">Day</th>
+<th class="c1">Morning 8-12</th>
+<th class="c2">Afternoon 12-4</th>
+<th class="c3">Evening 4-7</th>
+</tr></thead>
+<tbody><tr>
+<td class="c0">Monday</td>
+<td class="c1"><input type="checkbox"></td>
+<td class="c2"><input type="checkbox"></td>
+<td class="c3"><input type="checkbox"></td>
+</tr>
+<tr>
+<td class="c0">Tuesday</td>
+<td class="c1"><input type="checkbox"></td>
+<td class="c2"><input type="checkbox"></td>
+<td class="c3"><input type="checkbox" checked></td>
+</tr>
+<tr>
+<td class="c0">Wednesday</td>
+<td class="c1"><input type="checkbox"></td>
+<td class="c2"><input type="checkbox"></td>
+<td class="c3"><input type="checkbox"></td>
+</tr>
+<tr>
+<td class="c0">Thursday</td>
+<td class="c1"><input type="checkbox"></td>
+<td class="c2"><input type="checkbox"></td>
+<td class="c3"><input type="checkbox" checked></td>
+</tr>
+<tr>
+<td class="c0">Friday</td>
+<td class="c1"><input type="checkbox"></td>
+<td class="c2"><input type="checkbox"></td>
+<td class="c3"><input type="checkbox"></td>
+</tr>
+<tr>
+<td class="c0">Saturday</td>
+<td class="c1"><input type="checkbox" checked></td>
+<td class="c2"><input type="checkbox" checked></td>
+<td class="c3"><input type="checkbox"></td>
+</tr>
+<tr>
+<td class="c0">Sunday</td>
+<td class="c1"><input type="checkbox"></td>
+<td class="c2"><input type="checkbox"></td>
+<td class="c3"><input type="checkbox"></td>
+</tr>
+</tbody></table>
+<div class="newpage"></div>
+<h2>5. References</h2>
+<p class="">Give two people who have known you for at least one year. Do not list family members.</p>
+<table class="ref">
+<colgroup><col style="width:36%"><col style="width:28%"><col style="width:22%"><col style="width:14%"></colgroup>
+<thead><tr>
+<th class="c0">Name</th>
+<th class="c1">Relationship</th>
+<th class="c2">Phone</th>
+<th class="c3">Years known</th>
+</tr></thead>
+<tbody><tr>
+<td class="c0">Marguerite Dowd</td>
+<td class="c1">Former manager</td>
+<td class="c2">555-0119</td>
+<td class="c3">6</td>
+</tr>
+<tr>
+<td class="c0"></td>
+<td class="c1"></td>
+<td class="c2"></td>
+<td class="c3"></td>
+</tr>
+</tbody></table>
+<h2>6. Shelter rules</h2>
+<ol class="dec" start="1">
+<li>Sign in and out at the front desk on every visit.
+</li>
+<li>Wear closed shoes and the shelter apron at all times.
+</li>
+<li>Do not open a kennel with a red card. Only staff may handle those animals.
+</li>
+<li>Report any bite or scratch to the shift leader at once, however small.
+</li>
+<li>Do not post pictures of animals that are held in a legal case.
+</li>
+</ol>
+<h2>7. Agreement and release</h2>
+<div class="cols">
+<p class="">I understand that working with animals carries risk, including bites, scratches, falls and allergic reactions. I accept this risk and agree to follow the instructions of shelter staff.</p>
+<p class="">I agree that Copper Hollow Animal Shelter may give or arrange first aid if I am hurt, and that my own health insurance pays for further treatment.</p>
+<p class="">I understand that volunteers are not employees and receive no wage or benefits. Either side may end this arrangement at any time and without giving a reason.</p>
+<p class="">The shelter keeps this form for three years after my last shift. It does not share my details with anyone outside the shelter except where the law requires it.</p>
+</div>
+<div style="margin-top:8pt">
+<label class="cb "><input type="checkbox" checked> I have read and accept the shelter rules and the release above.</label>
+</div><div style="margin-top:4pt">
+<label class="cb "><input type="checkbox"> You may use photographs of me in shelter news and social media.</label>
+</div><div class="g" style="margin-top:22pt;row-gap:20pt">
+<div class="f w4"><span class="k">Signature</span><span class="v blank">&nbsp;</span></div>
+<div class="f w2"><span class="k">Date</span><span class="v blank">&nbsp;</span></div>
+<div class="f w4"><span class="k">Parent or guardian (if under 18)</span><span class="v blank">&nbsp;</span></div>
+<div class="f w2"><span class="k">Date</span><span class="v blank">&nbsp;</span></div>
+</div>
+<div class="off nb">
+<h2>For office use only</h2>
+<div class="g" style="margin-bottom:9pt">
+<div class="f "><span class="k">Received by</span><span class="v">P. Lindgate</span></div>
+<div class="f "><span class="k">Date received</span><span class="v">02/11/2027</span></div>
+<div class="f "><span class="k">Interview date</span><span class="v blank">&nbsp;</span></div>
+<div class="f "><span class="k">Badge no.</span><span class="v blank">&nbsp;</span></div>
+</div><div class="row" style="margin-bottom:0">
+<label class="cb "><input type="checkbox"> Approved</label>
+<label class="cb "><input type="checkbox"> Waiting list</label>
+<label class="cb "><input type="checkbox"> Declined</label>
+</div></div>
+</body></html>

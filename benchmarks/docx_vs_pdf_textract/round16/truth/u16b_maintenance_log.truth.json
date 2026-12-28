@@ -1,0 +1,236 @@
+{
+ "document": "u16b_maintenance_log.pdf",
+ "headings": [
+  {
+   "text": "Equipment Maintenance Log",
+   "level": 0
+  },
+  {
+   "text": "Work carried out, January to September 2026",
+   "level": 1
+  },
+  {
+   "text": "Service planned",
+   "level": 1
+  },
+  {
+   "text": "Notes for the next shift",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "The spare hot water pump is now in use. A new spare is on order and is due in week 42.",
+   "label": null
+  },
+  {
+   "text": "Do not tighten the plate pack below 408 mm. The minimum is stamped on the frame.",
+   "label": null
+  },
+  {
+   "text": "Isolate steam valve SV-11 and lock it off before opening the frame. The key is held in the control room, and the permit must be signed by the shift engineer.",
+   "label": null
+  },
+  {
+   "text": "Enter every job in this log on the same day, even when no parts are used.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Work order",
+     "Description of work",
+     "Parts used",
+     "Hours",
+     "Technician",
+     "Cost (EUR)"
+    ],
+    [
+     "08/01/2026",
+     "WO-4410",
+     "Monthly check. Tightened frame bolts to 85 Nm.",
+     "None",
+     "1.5",
+     "P. Lindqvist",
+     "0.00"
+    ],
+    [
+     "05/02/2026",
+     "WO-4467",
+     "Replaced inlet gasket set after weeping seen at plates 14 to 17.",
+     "Gasket set GS-207 (1)",
+     "4.0",
+     "P. Lindqvist",
+     "318.40"
+    ],
+    [
+     "06/03/2026",
+     "WO-4521",
+     "Monthly check. No faults.",
+     "None",
+     "1.0",
+     "A. Moreau",
+     "0.00"
+    ],
+    [
+     "02/04/2026",
+     "WO-4588",
+     "Chemical clean of product side; flow rate back to 11,800 l/h.",
+     "Descaler 20 l (2)",
+     "6.5",
+     "A. Moreau",
+     "142.00"
+    ],
+    [
+     "07/05/2026",
+     "WO-4630",
+     "Temperature probe TT-3 reading 1.8 °C high. Probe changed and calibrated.",
+     "Pt100 probe (1), cable gland (1)",
+     "2.5",
+     "S. Okoro",
+     "96.75"
+    ],
+    [
+     "04/06/2026",
+     "WO-4702",
+     "Monthly check. Drip tray cleaned.",
+     "None",
+     "1.0",
+     "P. Lindqvist",
+     "0.00"
+    ],
+    [
+     "23/06/2026",
+     "WO-4739",
+     "Emergency call: hot water pump tripped. Motor bearing seized; pump swapped with spare.",
+     "Pump HWP-2 (1), coupling (1)",
+     "5.0",
+     "S. Okoro",
+     "1,284.10"
+    ],
+    [
+     "09/07/2026",
+     "WO-4771",
+     "Monthly check. Pump alignment confirmed.",
+     "None",
+     "1.5",
+     "S. Okoro",
+     "0.00"
+    ],
+    [
+     "06/08/2026",
+     "WO-4826",
+     "Annual pressure test at 10 bar for 30 minutes. Passed.",
+     "Test plugs (4)",
+     "3.0",
+     "A. Moreau",
+     "38.60"
+    ],
+    [
+     "03/09/2026",
+     "WO-4880",
+     "Replaced two cracked plates and refitted the pack to 412 mm.",
+     "Plate P-31 (2), gasket (2)",
+     "7.5",
+     "P. Lindqvist",
+     "604.00"
+    ],
+    [
+     "Total",
+     "",
+     "",
+     "",
+     "33.5",
+     "",
+     "2,483.85"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Due",
+     "Task",
+     "Interval",
+     "Assigned to"
+    ],
+    [
+     "01/10/2026",
+     "Monthly check",
+     "1 month",
+     "A. Moreau"
+    ],
+    [
+     "15/10/2026",
+     "Chemical clean, product and service sides",
+     "6 months",
+     "S. Okoro"
+    ],
+    [
+     "05/11/2026",
+     "Calibrate probes TT-1 to TT-4",
+     "12 months",
+     "S. Okoro"
+    ],
+    [
+     "14/01/2027",
+     "Full gasket change",
+     "24 months",
+     "P. Lindqvist"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": [
+  {
+   "key": "Equipment",
+   "value": "Plate heat exchanger, line 2",
+   "kind": "text"
+  },
+  {
+   "key": "Asset number",
+   "value": "HX-0207",
+   "kind": "text"
+  },
+  {
+   "key": "Installed",
+   "value": "March 2019",
+   "kind": "text"
+  },
+  {
+   "key": "Manufacturer",
+   "value": "Orrin Thermal",
+   "kind": "text"
+  },
+  {
+   "key": "Serial number",
+   "value": "OT-55-81934",
+   "kind": "text"
+  },
+  {
+   "key": "Location",
+   "value": "Pasteuriser hall",
+   "kind": "text"
+  },
+  {
+   "key": "Checked by",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date",
+   "value": "",
+   "kind": "blank"
+  }
+ ]
+}

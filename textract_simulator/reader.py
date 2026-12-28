@@ -32,6 +32,8 @@ class View:
     tables: list = field(default_factory=list)     # each a list of rows, each a list of cell texts (merged cells repeat)
     forms: dict = field(default_factory=dict)      # key text -> value text (FORMS; a repeated key keeps the last)
     form_pairs: list = field(default_factory=list) # every (key text, value text), repeated keys included
+    answers: dict = field(default_factory=dict)    # QUERIES: question, or its alias -> answer ("" when there is none)
+    signatures: list = field(default_factory=list) # SIGNATURES: bounding box of each
     pages: int = 0
 
     def text(self) -> str:
@@ -74,4 +76,9 @@ def view(response) -> View:
         pair = (_text(key, by_id), " ".join(_text(x, by_id) for x in values))
         v.form_pairs.append(pair)
         v.forms[pair[0]] = pair[1]
+    for q in (b for b in blocks if b["BlockType"] == "QUERY"):
+        text = " ".join(a.get("Text", "") for a in _children(q, by_id, "ANSWER"))
+        for name in filter(None, (q["Query"]["Text"], q["Query"].get("Alias"))):
+            v.answers[name] = v.answers.get(name) or text       # asked on several pages: the first answer
+    v.signatures = [b["Geometry"]["BoundingBox"] for b in blocks if b["BlockType"] == "SIGNATURE"]
     return v

@@ -7,13 +7,16 @@ So that code written for Textract can take Word files in tests (and in productio
 
 ## Can it read images or scanned pages?
 
-No OCR here. Pass `ocr_images=...` (a function that sends the picture to real Textract, or returns a fixture) to
+Yes, with the `[ocr]` extra: the picture is cleaned, straightened and read on your computer with RapidOCR
+([how well](../benchmarks/scans/README.md)). For bad scans fetch the larger model once with
+`textract-simulator --get-ocr-model`. Or pass `ocr_images=...` (a function that sends the picture to real Textract, or returns a fixture) to
 `analyze_document` or to `Simulator`; without it an image raises `NotSimulated` in the hook and `UnsupportedFormatError`
 in `analyze_document`.
 
-## QUERIES, SIGNATURES, AnalyzeExpense, AnalyzeID?
+## AnalyzeExpense, AnalyzeID, AnalyzeLending?
 
-Not simulated: the hook raises `NotSimulated` for them ([limits](limits.md)).
+Yes, with their jobs and output files. They follow rules, where Textract uses trained models: [limits](limits.md) says how
+well they do on papers they have not met. `sim.field("TOTAL", "$5.00")` sets a field for a test.
 
 ## Does it work with aioboto3 / aiobotocore?
 

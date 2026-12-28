@@ -366,6 +366,10 @@ def _emit(pages: list, feats: set, mode: str, conf: float, seed: bytes) -> dict:
             kv = _form_blocks(pg, ids, conf, G, fin)
             out += kv
             children += [b["Id"] for b in kv]
+        if "SIGNATURES" in feats:
+            signed = [fin({"BlockType": "SIGNATURE", "Confidence": conf, "Geometry": G(*b), "Id": ids()}) for b in pg.signatures]
+            out += signed
+            children += [b["Id"] for b in signed]
         if "LAYOUT" in feats:
             recs = [r for z in ("head", "body", "foot") for r in pg.recs[z] if r.lines or r.kind == "FIGURE"]
             for r in recs:

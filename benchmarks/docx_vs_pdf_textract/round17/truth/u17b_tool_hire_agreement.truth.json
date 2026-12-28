@@ -1,0 +1,402 @@
+{
+ "document": "u17b_tool_hire_agreement.pdf",
+ "headings": [
+  {
+   "text": "Tool Hire Agreement",
+   "level": 0
+  },
+  {
+   "text": "Hirer",
+   "level": 1
+  },
+  {
+   "text": "Hire period",
+   "level": 1
+  },
+  {
+   "text": "Equipment",
+   "level": 1
+  },
+  {
+   "text": "Options and checks",
+   "level": 1
+  },
+  {
+   "text": "Condition on collection",
+   "level": 1
+  },
+  {
+   "text": "Agreement",
+   "level": 1
+  },
+  {
+   "text": "Terms of hire",
+   "level": 1
+  },
+  {
+   "text": "1. Period of hire",
+   "level": 2
+  },
+  {
+   "text": "2. Care of the equipment",
+   "level": 2
+  },
+  {
+   "text": "3. Payment",
+   "level": 2
+  },
+  {
+   "text": "4. Loss and damage",
+   "level": 2
+  },
+  {
+   "text": "5. Our responsibility",
+   "level": 2
+  },
+  {
+   "text": "6. Ending the hire early",
+   "level": 2
+  },
+  {
+   "text": "Return record",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "The hire starts when the equipment leaves our yard and ends when it is back in our yard and we have given a receipt.",
+   "label": "a)"
+  },
+  {
+   "text": "Equipment returned after the due time is charged at the full daily rate for each day or part of a day.",
+   "label": "b)"
+  },
+  {
+   "text": "You must use the equipment only for the work it was made for, and only as the safety sheet describes.",
+   "label": "a)"
+  },
+  {
+   "text": "You must not repair, alter or lend the equipment. Tell us at once if it stops working, and stop using it.",
+   "label": "b)"
+  },
+  {
+   "text": "You must keep it locked away or attended at all times.",
+   "label": "c)"
+  },
+  {
+   "text": "Hire charges and the deposit are due before collection.",
+   "label": "a)"
+  },
+  {
+   "text": "We return the deposit within three working days, less any charge for cleaning, loss or damage.",
+   "label": "b)"
+  },
+  {
+   "text": "Without the damage waiver you pay the full cost of repair or replacement.",
+   "label": "a)"
+  },
+  {
+   "text": "With the damage waiver you pay the first £75.00 of each accidental damage claim. The waiver does not cover theft, misuse or missing accessories.",
+   "label": "b)"
+  },
+  {
+   "text": "We test every item before it goes out. If an item fails through no fault of yours, we will exchange it or refund the unused days.",
+   "label": "a)"
+  },
+  {
+   "text": "We are not liable for lost profit or delay to your work. Nothing in these terms limits liability for death or injury caused by our negligence.",
+   "label": "b)"
+  },
+  {
+   "text": "You may return equipment early, but hires of less than one day are charged as one day.",
+   "label": "a)"
+  },
+  {
+   "text": "We may collect the equipment without notice if you break these terms.",
+   "label": "b)"
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Code",
+     "Description",
+     "Qty",
+     "Rate per day",
+     "Days charged",
+     "Amount"
+    ],
+    [
+     "BR-207",
+     "Heavy breaker, 110 V, with two points and one chisel",
+     "1",
+     "24.00",
+     "3",
+     "72.00"
+    ],
+    [
+     "TR-044",
+     "Site transformer, 3 kVA",
+     "1",
+     "6.50",
+     "3",
+     "19.50"
+    ],
+    [
+     "MX-131",
+     "Concrete mixer, electric, 130 litre",
+     "1",
+     "18.00",
+     "3",
+     "54.00"
+    ],
+    [
+     "WB-300",
+     "Builder's wheelbarrow",
+     "2",
+     "3.25",
+     "3",
+     "19.50"
+    ],
+    [
+     "LV-018",
+     "Rotary laser level with tripod and staff",
+     "1",
+     "21.00",
+     "3",
+     "63.00"
+    ],
+    [
+     "Hire charge",
+     null,
+     null,
+     null,
+     null,
+     "228.00"
+    ],
+    [
+     "Damage waiver",
+     null,
+     null,
+     null,
+     null,
+     "25.00"
+    ],
+    [
+     "VAT at 20%",
+     null,
+     null,
+     null,
+     null,
+     "50.60"
+    ],
+    [
+     "Total payable",
+     null,
+     null,
+     null,
+     null,
+     "£303.60"
+    ]
+   ],
+   "merges": [
+    [
+     6,
+     0,
+     1,
+     5
+    ],
+    [
+     7,
+     0,
+     1,
+     5
+    ],
+    [
+     8,
+     0,
+     1,
+     5
+    ],
+    [
+     9,
+     0,
+     1,
+     5
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "drawn"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Agreement no.",
+   "value": "H-20618",
+   "kind": "text"
+  },
+  {
+   "key": "Name",
+   "value": "Ambrose Tillotson",
+   "kind": "text"
+  },
+  {
+   "key": "Company",
+   "value": "Tillotson Garden Walls",
+   "kind": "text"
+  },
+  {
+   "key": "Address",
+   "value": "19 Kiln Terrace",
+   "kind": "text"
+  },
+  {
+   "key": "Town",
+   "value": "Eskmouth EK4 1RN",
+   "kind": "text"
+  },
+  {
+   "key": "Phone",
+   "value": "01632 960 855",
+   "kind": "text"
+  },
+  {
+   "key": "ID seen",
+   "value": "Driving licence",
+   "kind": "text"
+  },
+  {
+   "key": "Collected",
+   "value": "Mon 7 December 2026, 08:15",
+   "kind": "text"
+  },
+  {
+   "key": "Due back",
+   "value": "Fri 11 December 2026, 17:00",
+   "kind": "text"
+  },
+  {
+   "key": "Length",
+   "value": "5 days",
+   "kind": "text"
+  },
+  {
+   "key": "Site",
+   "value": "Rear of 2 Chantry Walk",
+   "kind": "text"
+  },
+  {
+   "key": "Order ref.",
+   "value": "TGW-119",
+   "kind": "text"
+  },
+  {
+   "key": "Issued by",
+   "value": "Marguerite Eastoe",
+   "kind": "text"
+  },
+  {
+   "key": "Damage waiver accepted",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Delivery and collection by us",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Safety sheets handed over",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Operation shown to hirer",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Fuel supplied",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Electrical test in date",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Hirer's signature",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "For Copperline",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Returned on",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Checked by",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Extra charges",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Deposit back",
+   "value": "",
+   "kind": "blank"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "The Copper Heron",
+  "VENDOR_ADDRESS": "77 Millrace Street, Savannah, GA 31401",
+  "VENDOR_PHONE": "(912) 555-0179",
+  "INVOICE_RECEIPT_ID": "5526",
+  "INVOICE_RECEIPT_DATE": "Nov 14, 2026",
+  "SUBTOTAL": "123.75",
+  "TAX": "8.66",
+  "GRATUITY": "25.00",
+  "TOTAL": "$157.41"
+ },
+ "items": [
+  {
+   "ITEM": "Crab cakes",
+   "QUANTITY": "1",
+   "PRICE": "16.50"
+  },
+  {
+   "ITEM": "Iced tea",
+   "QUANTITY": "3",
+   "PRICE": "11.25"
+  },
+  {
+   "ITEM": "Shrimp and grits",
+   "QUANTITY": "2",
+   "PRICE": "48.00"
+  },
+  {
+   "ITEM": "Roast chicken",
+   "QUANTITY": "1",
+   "PRICE": "22.00"
+  },
+  {
+   "ITEM": "Collard greens",
+   "QUANTITY": "1",
+   "PRICE": "7.50"
+  },
+  {
+   "ITEM": "Peach cobbler",
+   "QUANTITY": "2",
+   "PRICE": "18.50"
+  }
+ ]
+}

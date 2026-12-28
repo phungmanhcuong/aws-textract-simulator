@@ -1,0 +1,494 @@
+{
+ "document": "u17a_union_membership_form.pdf",
+ "headings": [
+  {
+   "text": "Application for Membership",
+   "level": 0
+  },
+  {
+   "text": "1. Your details",
+   "level": 1
+  },
+  {
+   "text": "2. Your work",
+   "level": 1
+  },
+  {
+   "text": "3. Subscription rate",
+   "level": 1
+  },
+  {
+   "text": "4. How you will pay",
+   "level": 1
+  },
+  {
+   "text": "5. Previous union membership",
+   "level": 1
+  },
+  {
+   "text": "6. Getting involved",
+   "level": 1
+  },
+  {
+   "text": "7. Data protection",
+   "level": 1
+  },
+  {
+   "text": "8. Declaration",
+   "level": 1
+  },
+  {
+   "text": "For branch use only",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "I apply to join the union and agree to keep to its rule book;",
+   "label": "(a)"
+  },
+  {
+   "text": "the pay band I have ticked is correct, and I will tell the union if it changes;",
+   "label": "(b)"
+  },
+  {
+   "text": "I allow my employer to take the subscription from my pay and to send it to the union, if I chose that method.",
+   "label": "(c)"
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Band",
+     "Basic yearly pay",
+     "Monthly",
+     "Weekly",
+     "Tick one"
+    ],
+    [
+     "A",
+     "Up to 14,999",
+     "7.40",
+     "1.71",
+     ""
+    ],
+    [
+     "B",
+     "15,000 to 24,999",
+     "11.85",
+     "2.73",
+     ""
+    ],
+    [
+     "C",
+     "25,000 to 34,999",
+     "15.20",
+     "3.51",
+     ""
+    ],
+    [
+     "D",
+     "35,000 and above",
+     "18.60",
+     "4.29",
+     ""
+    ],
+    [
+     "S",
+     "Apprentice or student",
+     "2.00",
+     "0.46",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "drawn"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Title",
+   "value": "MS",
+   "kind": "text"
+  },
+  {
+   "key": "First name(s)",
+   "value": "ROSALIND JANE",
+   "kind": "text"
+  },
+  {
+   "key": "Surname",
+   "value": "TREVANNICK",
+   "kind": "text"
+  },
+  {
+   "key": "Address",
+   "value": "27 COOPERAGE ROW, PORT ELLERY",
+   "kind": "text"
+  },
+  {
+   "key": "Postcode",
+   "value": "PE3 4KD",
+   "kind": "text"
+  },
+  {
+   "key": "Date of birth",
+   "value": "22/08/1989",
+   "kind": "text"
+  },
+  {
+   "key": "Mobile",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Email",
+   "value": "R.TREVANNICK@POSTBOX.EXAMPLE",
+   "kind": "text"
+  },
+  {
+   "key": "Employer",
+   "value": "ELLERY BONDED WAREHOUSING",
+   "kind": "text"
+  },
+  {
+   "key": "Payroll no.",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Place of work",
+   "value": "NORTH QUAY DEPOT",
+   "kind": "text"
+  },
+  {
+   "key": "Start date",
+   "value": "06/2024",
+   "kind": "text"
+  },
+  {
+   "key": "Job title",
+   "value": "FORKLIFT OPERATOR",
+   "kind": "text"
+  },
+  {
+   "key": "Full time",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Part time",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Zero hours",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Agency",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Days",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Nights",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Rotating",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Deduction from pay",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Direct debit",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Yearly by cheque",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Account holder",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Sort code",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Account number",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Yes",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "No",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Name of union",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Year left",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Workplace representative",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Health and safety representative",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Learning representative",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Branch committee",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Equality officer",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Young members' network",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Email newsletter",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Text messages",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Post",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Phone calls",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Signature",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Branch:",
+   "value": "Port Ellery No. 2",
+   "kind": "text"
+  },
+  {
+   "key": "Branch code:",
+   "value": "0417",
+   "kind": "text"
+  },
+  {
+   "key": "Membership no.:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date received:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Secretary:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Card issued",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "The Copper Ladle",
+  "VENDOR_ADDRESS": "615 Old Mill Plaza, Suite C, Piedra Alta, NM 87099",
+  "VENDOR_PHONE": "505-555-0126",
+  "INVOICE_RECEIPT_ID": "1093",
+  "INVOICE_RECEIPT_DATE": "October 5, 2026",
+  "DUE_DATE": "October 24, 2026",
+  "RECEIVER_NAME": "Marisol Etcheverry-Lund",
+  "RECEIVER_ADDRESS": "77 Acequia Bend\nPiedra Alta, NM 87099",
+  "SUBTOTAL": "$2,419.50",
+  "TAX": "$172.52",
+  "GRATUITY": "$391.96",
+  "TOTAL": "$2,827.03",
+  "AMOUNT_DUE": "$2,077.03"
+ },
+ "items": [
+  {
+   "ITEM": "Green chile and corn chowder",
+   "QUANTITY": "60",
+   "UNIT_PRICE": "$4.75",
+   "PRICE": "$285.00"
+  },
+  {
+   "ITEM": "Slow-braised short rib with roasted roots\nand red wine gravy",
+   "QUANTITY": "57",
+   "UNIT_PRICE": "$21.50",
+   "PRICE": "$1,225.50"
+  },
+  {
+   "ITEM": "Stuffed poblano, black beans, lime rice (vegan)",
+   "QUANTITY": "3",
+   "UNIT_PRICE": "$17.00",
+   "PRICE": "$51.00"
+  },
+  {
+   "ITEM": "Biscochito and poached pear",
+   "QUANTITY": "60",
+   "UNIT_PRICE": "$5.25",
+   "PRICE": "$315.00"
+  },
+  {
+   "ITEM": "Coffee and tea station",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "$95.00",
+   "PRICE": "$95.00"
+  },
+  {
+   "ITEM": "Servers, four hours each",
+   "QUANTITY": "4",
+   "UNIT_PRICE": "$112.00",
+   "PRICE": "$448.00"
+  }
+ ]
+}

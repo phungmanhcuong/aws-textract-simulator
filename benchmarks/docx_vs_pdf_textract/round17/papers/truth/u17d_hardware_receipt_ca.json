@@ -1,0 +1,39 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "Tamarack Tools & Paint Supply",
+  "VENDOR_ADDRESS": "1175 Lakeshore Rd W\nPine Narrows ON P0X 0X0",
+  "VENDOR_PHONE": "705-555-0118",
+  "INVOICE_RECEIPT_ID": "0093-22817",
+  "INVOICE_RECEIPT_DATE": "2026-11-14",
+  "SUBTOTAL": "199.90",
+  "TAX": "25.99",
+  "TOTAL": "$225.89"
+ },
+ "items": [
+  {
+   "ITEM": "DECK SCREWS #8 X 2-1/2 IN\nGREEN, BOX OF 100",
+   "QUANTITY": "3",
+   "UNIT_PRICE": "14.49",
+   "PRICE": "43.47"
+  },
+  {
+   "ITEM": "EXT. SEMI-GLOSS PAINT 3.7 L\nTINTED: HARBOUR MIST",
+   "QUANTITY": "2",
+   "UNIT_PRICE": "58.99",
+   "PRICE": "117.98"
+  },
+  {
+   "ITEM": "ANGLED SASH BRUSH 2.5 IN",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "11.29",
+   "PRICE": "11.29"
+  },
+  {
+   "ITEM": "PAINTERS TAPE 36 MM",
+   "QUANTITY": "4",
+   "UNIT_PRICE": "6.79",
+   "PRICE": "27.16"
+  }
+ ]
+}

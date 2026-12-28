@@ -1,0 +1,42 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "Isolde Farrant",
+  "INVOICE_RECEIPT_ID": "IF-0092",
+  "INVOICE_RECEIPT_DATE": "September 18, 2026",
+  "DUE_DATE": "October 2, 2026",
+  "RECEIVER_NAME": "Pebble & Thyme Bakery",
+  "RECEIVER_ADDRESS": "64 Cobbler Street\nAsheville, NC 28801",
+  "VENDOR_ADDRESS": "1305 Wrenfield Avenue\nStudio 3\nKnoxville, TN 37917",
+  "VENDOR_PHONE": "865-555-0118",
+  "TOTAL": "$3,621.50"
+ },
+ "items": [
+  {
+   "ITEM": "Logo redraw and colour variations",
+   "QUANTITY": "14",
+   "UNIT_PRICE": "$85.00",
+   "PRICE": "$1,190.00"
+  },
+  {
+   "ITEM": "Menu board layouts, spring and fall",
+   "QUANTITY": "9.5",
+   "UNIT_PRICE": "$85.00",
+   "PRICE": "$807.50"
+  },
+  {
+   "ITEM": "Paper bag and box artwork",
+   "QUANTITY": "11",
+   "UNIT_PRICE": "$85.00",
+   "PRICE": "$935.00"
+  },
+  {
+   "ITEM": "Shop window illustration",
+   "PRICE": "$640.00"
+  },
+  {
+   "ITEM": "Font licence, passed on at cost",
+   "PRICE": "$49.00"
+  }
+ ]
+}

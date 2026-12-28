@@ -1,0 +1,611 @@
+{
+ "document": "u16b_vehicle_inspection.pdf",
+ "headings": [
+  {
+   "text": "Daily Vehicle Inspection Checklist",
+   "level": 0
+  },
+  {
+   "text": "Items checked",
+   "level": 1
+  },
+  {
+   "text": "Defects reported",
+   "level": 1
+  },
+  {
+   "text": "Result of inspection",
+   "level": 1
+  },
+  {
+   "text": "Driver statement",
+   "level": 1
+  },
+  {
+   "text": "Workshop review",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Left wiper blade split along 6 in. Replacement blade fitted from yard stock at 05:55.",
+   "label": "1."
+  },
+  {
+   "text": "Right rear outer tire low. Inflated and checked again after 20 minutes with no loss of pressure. Workshop to inspect the valve at the next service.",
+   "label": "2."
+  },
+  {
+   "text": "Small chip in the lower corner of the windshield, outside the wiped area. No action today.",
+   "label": "3."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Item",
+     "OK",
+     "Defect",
+     "N/A",
+     "Remarks"
+    ],
+    [
+     "Engine compartment",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Oil, coolant and washer fluid levels",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Belts and hoses",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Battery and cable connections",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Cab",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Seat belts and seat mounting",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Horn and wipers",
+     "",
+     "",
+     "",
+     "Left wiper blade split"
+    ],
+    [
+     "Mirrors and windshield",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Warning triangles and extinguisher",
+     "",
+     "",
+     "",
+     "Extinguisher tag to 03/2027"
+    ],
+    [
+     "Exterior",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Headlights, turn signals and brake lights",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Tires: tread depth and pressure",
+     "",
+     "",
+     "",
+     "Right rear outer at 82 psi, inflated to 100 psi"
+    ],
+    [
+     "Wheel nuts and rims",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Lift gate",
+     "",
+     "",
+     "",
+     "Not fitted"
+    ],
+    [
+     "Brakes and coupling",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "Air pressure build-up and leakage",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Parking brake",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Fifth wheel and locking jaws",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "Trailer air lines and cable",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     1,
+     5
+    ],
+    [
+     5,
+     0,
+     1,
+     5
+    ],
+    [
+     10,
+     0,
+     1,
+     5
+    ],
+    [
+     15,
+     0,
+     1,
+     5
+    ]
+   ]
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "widget"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Unit No.:",
+   "value": "T-218",
+   "kind": "text"
+  },
+  {
+   "key": "Date:",
+   "value": "14 October 2026",
+   "kind": "text"
+  },
+  {
+   "key": "Odometer:",
+   "value": "184,302 mi",
+   "kind": "text"
+  },
+  {
+   "key": "Plate:",
+   "value": "EM 40771",
+   "kind": "text"
+  },
+  {
+   "key": "Start time:",
+   "value": "05:40",
+   "kind": "text"
+  },
+  {
+   "key": "Trailer No.:",
+   "value": "R-0935",
+   "kind": "text"
+  },
+  {
+   "key": "Driver:",
+   "value": "Callum Reyes",
+   "kind": "text"
+  },
+  {
+   "key": "Depot:",
+   "value": "Eastmere North",
+   "kind": "text"
+  },
+  {
+   "key": "Fuel level:",
+   "value": "3/4",
+   "kind": "text"
+  },
+  {
+   "key": "Pre-trip",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Post-trip",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Roadside",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "After repair",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Vehicle is safe to operate",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Vehicle is safe to operate after the repairs listed above",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Vehicle is out of service",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Driver signature:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Yes",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "No",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Work order No.:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Parts ordered:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Mechanic name:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Signature:",
+   "value": "",
+   "kind": "blank"
+  }
+ ]
+}

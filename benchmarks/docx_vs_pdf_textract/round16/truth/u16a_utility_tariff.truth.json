@@ -1,0 +1,457 @@
+{
+ "document": "u16a_utility_tariff.pdf",
+ "headings": [
+  {
+   "text": "Annual Tariff Sheet 2027",
+   "level": 0
+  },
+  {
+   "text": "Electricity",
+   "level": 1
+  },
+  {
+   "text": "Example bill, tariff E1, 300 kWh in January",
+   "level": 2
+  },
+  {
+   "text": "Water and wastewater",
+   "level": 1
+  },
+  {
+   "text": "Service fees",
+   "level": 1
+  },
+  {
+   "text": "Conditions",
+   "level": 1
+  },
+  {
+   "text": "Contact",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Bills are sent every quarter and are due within 21 days.",
+   "label": "1)"
+  },
+  {
+   "text": "A change of tariff is possible once in twelve months and starts on the first day of the next month.",
+   "label": "2)"
+  },
+  {
+   "text": "The meter test fee is refunded if the error is greater than 3 percent.",
+   "label": "3)"
+  },
+  {
+   "text": "A social discount of 15 percent on standing charges applies to:",
+   "label": "4)"
+  },
+  {
+   "text": "households with a valid care certificate",
+   "label": null
+  },
+  {
+   "text": "customers aged 75 or over who live alone",
+   "label": null
+  },
+  {
+   "text": "Prices may change during the year only by decision of the Regional Utilities Board.",
+   "label": "5)"
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 3,
+   "cells": [
+    [
+     "Tariff",
+     "Customer class",
+     "Standing charge (€/month)",
+     "Energy price (€/kWh)",
+     null,
+     null,
+     null,
+     "Demand charge (€/kW)",
+     null
+    ],
+    [
+     null,
+     null,
+     null,
+     "Winter (Nov - Mar)",
+     null,
+     "Summer (Apr - Oct)",
+     null,
+     "Winter",
+     "Summer"
+    ],
+    [
+     null,
+     null,
+     null,
+     "Peak",
+     "Off-peak",
+     "Peak",
+     "Off-peak",
+     null,
+     null
+    ],
+    [
+     "E1",
+     "Household, single rate",
+     "9.80",
+     "0.2140",
+     null,
+     "0.1985",
+     null,
+     "-",
+     "-"
+    ],
+    [
+     "E2",
+     "Household, day and night",
+     "11.25",
+     "0.2465",
+     "0.1520",
+     "0.2210",
+     "0.1390",
+     "-",
+     "-"
+    ],
+    [
+     "E3",
+     "Household with heat pump",
+     "11.25",
+     "0.2280",
+     "0.1375",
+     "0.2095",
+     "0.1290",
+     "-",
+     "-"
+    ],
+    [
+     "E4",
+     "Small business up to 50 kW",
+     "18.60",
+     "0.2315",
+     "0.1640",
+     "0.2120",
+     "0.1505",
+     "4.10",
+     "2.85"
+    ],
+    [
+     "E5",
+     "Business 51 to 500 kW",
+     "64.00",
+     "0.1890",
+     "0.1310",
+     "0.1745",
+     "0.1225",
+     "7.95",
+     "5.60"
+    ],
+    [
+     "E6",
+     "Industry above 500 kW, medium voltage",
+     "215.00",
+     "0.1605",
+     "0.1140",
+     "0.1490",
+     "0.1075",
+     "9.40",
+     "6.75"
+    ],
+    [
+     "E7",
+     "Street lighting, unmetered",
+     "3.50",
+     "0.1720",
+     null,
+     "0.1580",
+     null,
+     "-",
+     "-"
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     3,
+     1
+    ],
+    [
+     0,
+     1,
+     3,
+     1
+    ],
+    [
+     0,
+     2,
+     3,
+     1
+    ],
+    [
+     0,
+     3,
+     1,
+     4
+    ],
+    [
+     0,
+     7,
+     1,
+     2
+    ],
+    [
+     1,
+     3,
+     1,
+     2
+    ],
+    [
+     1,
+     5,
+     1,
+     2
+    ],
+    [
+     1,
+     7,
+     2,
+     1
+    ],
+    [
+     1,
+     8,
+     2,
+     1
+    ],
+    [
+     3,
+     3,
+     1,
+     2
+    ],
+    [
+     3,
+     5,
+     1,
+     2
+    ],
+    [
+     9,
+     3,
+     1,
+     2
+    ],
+    [
+     9,
+     5,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Item",
+     "Quantity",
+     "Price (€)",
+     "Amount (€)"
+    ],
+    [
+     "Standing charge",
+     "1 month",
+     "9.80",
+     "9.80"
+    ],
+    [
+     "Energy, single rate",
+     "300 kWh",
+     "0.2140",
+     "64.20"
+    ],
+    [
+     "Sales tax 20%",
+     "",
+     "",
+     "14.80"
+    ],
+    [
+     "Total to pay",
+     "",
+     "",
+     "88.80"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 2,
+   "cells": [
+    [
+     "Meter size (mm)",
+     "Fixed charge (€/quarter)",
+     null,
+     "Volume price (€/m³)",
+     null,
+     null
+    ],
+    [
+     null,
+     "Water",
+     "Wastewater",
+     "First 30 m³",
+     "31 to 100 m³",
+     "Above 100 m³"
+    ],
+    [
+     "15",
+     "14.20",
+     "17.90",
+     "1.38",
+     "1.72",
+     "2.15"
+    ],
+    [
+     "20",
+     "19.60",
+     "24.75",
+     "1.38",
+     "1.72",
+     "2.15"
+    ],
+    [
+     "25",
+     "31.40",
+     "39.10",
+     "1.38",
+     "1.72",
+     "2.15"
+    ],
+    [
+     "40",
+     "68.00",
+     "84.50",
+     "1.31",
+     "1.64",
+     "2.02"
+    ],
+    [
+     "50 and above",
+     "112.50",
+     "140.00",
+     "1.31",
+     "1.64",
+     "2.02"
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     2
+    ],
+    [
+     0,
+     3,
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Service",
+     "Fee (€)"
+    ],
+    [
+     "New connection, standard, up to 10 m",
+     "640.00"
+    ],
+    [
+     "Each further metre of trench",
+     "48.00"
+    ],
+    [
+     "Meter test at the customer's request",
+     "55.00"
+    ],
+    [
+     "Reconnection, working hours",
+     "35.00"
+    ],
+    [
+     "Reconnection, evenings and weekends",
+     "90.00"
+    ],
+    [
+     "Paper bill by post",
+     "1.50"
+    ],
+    [
+     "Second payment reminder",
+     "6.00"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": [
+  {
+   "key": "Valid from:",
+   "value": "1 January 2027",
+   "kind": "text"
+  },
+  {
+   "key": "Tariff code:",
+   "value": "QWP-T27",
+   "kind": "text"
+  },
+  {
+   "key": "Approved by:",
+   "value": "Regional Utilities Board",
+   "kind": "text"
+  },
+  {
+   "key": "Decision:",
+   "value": "RUB 26/0418",
+   "kind": "text"
+  },
+  {
+   "key": "Customer desk:",
+   "value": "555 0177, Monday to Friday, 8 am to 6 pm",
+   "kind": "text"
+  },
+  {
+   "key": "Faults, day and night:",
+   "value": "555 0199",
+   "kind": "text"
+  },
+  {
+   "key": "Email:",
+   "value": "tariffs@quillmere.example",
+   "kind": "text"
+  }
+ ]
+}

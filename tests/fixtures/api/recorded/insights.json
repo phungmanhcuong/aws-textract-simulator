@@ -1,0 +1,856 @@
+{
+ "bp": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "BlueprintArn"
+  ]
+ },
+ "bp_same_token": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "BlueprintArn"
+  ]
+ },
+ "bp_token_other": {
+  "expected": "ConflictException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The same ClientRequestToken was used with different request parameters.",
+  "status": 400
+ },
+ "bp_same_name": {
+  "expected": "ConflictException",
+  "ok": false,
+  "code": "ConflictException",
+  "message": "A blueprint with the same name already exists.",
+  "status": 400
+ },
+ "bp_small": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "BlueprintArn"
+  ]
+ },
+ "bp_bad_name": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "bp_not_json": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The provided blueprint schema is not valid. Blueprint has invalid schema\n1 Blueprint schema is not a valid json object",
+  "status": 400
+ },
+ "bp_no_properties": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The provided blueprint schema is not valid. Blueprint has invalid schema\n1 JSON schema incompatible with Textract Blueprint schema",
+  "status": 400
+ },
+ "bp_empty_properties": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The provided blueprint schema is not valid. Blueprint has invalid schema\n1 JSON schema incompatible with Textract Blueprint schema",
+  "status": 400
+ },
+ "bp_unknown_key": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The provided blueprint schema is not valid. Blueprint has invalid schema\n1 JSON schema incompatible with Textract Blueprint schema",
+  "status": 400
+ },
+ "bp_bad_type": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The provided blueprint schema is not valid. Blueprint has invalid schema\n1 Field has unallowed type. Allowed types are [string, number, array, boolean]",
+  "status": 400
+ },
+ "bp_bad_inference": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The provided blueprint schema is not valid. Blueprint has invalid schema\n1 JSON schema incompatible with Textract Blueprint schema",
+  "status": 400
+ },
+ "bp_inline_object": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The provided blueprint schema is not valid. Blueprint has invalid schema\n1 Field has unallowed type. Allowed types are [string, number, array, boolean]",
+  "status": 400
+ },
+ "bp_unknown_ref": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The provided blueprint schema is not valid. Blueprint has invalid schema\n1 Blueprint Schema is not valid json schema",
+  "status": 400
+ },
+ "bp_slash_name": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The provided blueprint schema is not valid. Blueprint has invalid schema\n1 Value for schema custom type name OR field name failed to satisfy constaint: Member must be 1-60 characters long and contain only letters, numbers and common special characters",
+  "status": 400
+ },
+ "bp_long_field_name": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The provided blueprint schema is not valid. Blueprint has invalid schema\n1 Value for schema custom type name OR field name failed to satisfy constaint: Member must be 1-60 characters long and contain only letters, numbers and common special characters",
+  "status": 400
+ },
+ "bp_long_description": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The provided blueprint schema is not valid. Blueprint has invalid schema\n1 Value at property's 'description' failed to satisfy constaint: Member must be 1-600 characters long and contain only letters, numbers and common special characters",
+  "status": 400
+ },
+ "bp_long_class": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The provided blueprint schema is not valid. Blueprint has invalid schema\n1 Value at schema's 'class' failed to satisfy constaint: Member must be 1-60 characters long and contain only letters, numbers and common special characters",
+  "status": 400
+ },
+ "bp_101_fields": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The provided blueprint schema is not valid. Blueprint has invalid schema\n1 JSON schema incompatible with Textract Blueprint schema",
+  "status": 400
+ },
+ "bp_get": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "BlueprintArn",
+   "BlueprintName",
+   "CreationTime",
+   "LastModifiedTime",
+   "Schema"
+  ]
+ },
+ "bp_get_unknown": {
+  "expected": "ResourceNotFoundException",
+  "ok": false,
+  "code": "ResourceNotFoundException",
+  "message": "The requested blueprint was not found.",
+  "status": 400
+ },
+ "bp_get_public": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "BlueprintArn",
+   "BlueprintName",
+   "CreationTime",
+   "LastModifiedTime",
+   "Schema"
+  ]
+ },
+ "bp_get_unknown_version": {
+  "expected": "ResourceNotFoundException",
+  "ok": false,
+  "code": "ResourceNotFoundException",
+  "message": "The requested blueprint was not found.",
+  "status": 400
+ },
+ "bp_update": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "BlueprintArn"
+  ]
+ },
+ "bp_update_bad": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The provided blueprint schema is not valid. Blueprint has invalid schema\n1 JSON schema incompatible with Textract Blueprint schema",
+  "status": 400
+ },
+ "bp_update_public": {
+  "expected": "AccessDeniedException",
+  "ok": false,
+  "code": "AccessDeniedException",
+  "message": "User: 123456789012 is not authorized to perform: textract:UpdateBlueprint on service-owned resource: arn:aws:textract:us-east-1:aws:blueprint/public-invoice",
+  "status": 400
+ },
+ "bp_version": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "BlueprintArn",
+   "BlueprintVersion"
+  ]
+ },
+ "bp_version_again": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "BlueprintArn",
+   "BlueprintVersion"
+  ]
+ },
+ "bp_get_version": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "BlueprintArn",
+   "BlueprintName",
+   "BlueprintVersion",
+   "CreationTime",
+   "LastModifiedTime",
+   "Schema"
+  ]
+ },
+ "bp_list": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blueprints"
+  ]
+ },
+ "bp_list_versions": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blueprints"
+  ]
+ },
+ "bp_list_public": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blueprints"
+  ]
+ },
+ "bp_list_one": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blueprints",
+   "NextToken"
+  ],
+  "next": true
+ },
+ "bp_list_two": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Blueprints"
+  ]
+ },
+ "bp_list_bad_token": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "bp_tags": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Tags"
+  ]
+ },
+ "project": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "ProjectArn",
+   "Status"
+  ],
+  "status": "COMPLETED"
+ },
+ "project_same_token": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "ProjectArn",
+   "Status"
+  ],
+  "status": "COMPLETED"
+ },
+ "project_same_name": {
+  "expected": "ConflictException",
+  "ok": false,
+  "code": "ConflictException",
+  "message": "A project with the same name already exists.",
+  "status": 400
+ },
+ "project_bad_name": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "project_twice_type": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The provided project configuration is not valid. Granularity Types cannot contain duplicate values.",
+  "status": 400
+ },
+ "project_unknown_bp": {
+  "expected": "ResourceNotFoundException",
+  "ok": false,
+  "code": "ResourceNotFoundException",
+  "message": "One or more referenced blueprints were not found.",
+  "status": 400
+ },
+ "project_full": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "ProjectArn",
+   "Status"
+  ],
+  "status": "COMPLETED"
+ },
+ "project_split": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "ProjectArn",
+   "Status"
+  ],
+  "status": "COMPLETED"
+ },
+ "project_split_alone": {
+  "expected": "ValidationException",
+  "ok": true,
+  "keys": [
+   "ProjectArn",
+   "Status"
+  ],
+  "status": "COMPLETED"
+ },
+ "project_get": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "CreationTime",
+   "ExtractionConfiguration",
+   "LastModifiedTime",
+   "ProjectArn",
+   "ProjectDescription",
+   "ProjectName",
+   "Status"
+  ],
+  "status": "COMPLETED"
+ },
+ "project_get_full": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "CreationTime",
+   "CustomConfiguration",
+   "ExtractionConfiguration",
+   "GenerativeConfiguration",
+   "LastModifiedTime",
+   "ProjectArn",
+   "ProjectName",
+   "SensitiveDataConfiguration",
+   "Status"
+  ],
+  "status": "COMPLETED"
+ },
+ "project_get_unknown": {
+  "expected": "ResourceNotFoundException",
+  "ok": false,
+  "code": "ResourceNotFoundException",
+  "message": "The requested project was not found.",
+  "status": 400
+ },
+ "project_list": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Projects"
+  ]
+ },
+ "project_list_filter": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Projects"
+  ]
+ },
+ "bp_delete_used": {
+  "expected": "ConflictException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The blueprint cannot be deleted because one or more versions still exist.",
+  "status": 400
+ },
+ "project_tags": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Tags"
+  ]
+ },
+ "job_text": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobArn"
+  ]
+ },
+ "job_text_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "OutputConfiguration",
+   "Status"
+  ],
+  "status": "SUCCEEDED"
+ },
+ "job_full": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobArn"
+  ]
+ },
+ "job_full_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "OutputConfiguration",
+   "Status"
+  ],
+  "status": "SUCCEEDED"
+ },
+ "job_split": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobArn"
+  ]
+ },
+ "job_split_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "OutputConfiguration",
+   "Status"
+  ],
+  "status": "SUCCEEDED"
+ },
+ "job_public": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobArn"
+  ]
+ },
+ "job_public_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "OutputConfiguration",
+   "Status"
+  ],
+  "status": "SUCCEEDED"
+ },
+ "job_no_match": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobArn"
+  ]
+ },
+ "job_no_match_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "OutputConfiguration",
+   "Status"
+  ],
+  "status": "SUCCEEDED"
+ },
+ "job_licence_oregon": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobArn"
+  ]
+ },
+ "job_licence_oregon_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "OutputConfiguration",
+   "Status"
+  ],
+  "status": "SUCCEEDED"
+ },
+ "job_passport": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobArn"
+  ]
+ },
+ "job_passport_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "OutputConfiguration",
+   "Status"
+  ],
+  "status": "SUCCEEDED"
+ },
+ "job_receipt_diner": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobArn"
+  ]
+ },
+ "job_receipt_diner_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "OutputConfiguration",
+   "Status"
+  ],
+  "status": "SUCCEEDED"
+ },
+ "job_garbage": {
+  "expected": "ok",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The format of the input document isn't supported.",
+  "status": 400
+ },
+ "job_garbage_result": {
+  "expected": "ok",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "job_locked": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobArn"
+  ]
+ },
+ "job_locked_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "ErrorMessage",
+   "ErrorType",
+   "Status"
+  ],
+  "status": "FAILED",
+  "message": "Document format is invalid or not supported."
+ },
+ "job_docx": {
+  "expected": "ok",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The format of the input document isn't supported.",
+  "status": 400
+ },
+ "job_docx_result": {
+  "expected": "ok",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "job_neither": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "Either ProjectArn or Blueprints must be provided.",
+  "status": 400
+ },
+ "job_both": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "Only one of ProjectArn or Blueprints can be provided, not both.",
+  "status": 400
+ },
+ "job_unknown_project": {
+  "expected": "ResourceNotFoundException",
+  "ok": false,
+  "code": "ResourceNotFoundException",
+  "message": "The requested project was not found.",
+  "status": 400
+ },
+ "job_missing_input": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "AccessDeniedException",
+  "message": "Access Denied. Check S3 URIs and read/write permissions.",
+  "status": 400
+ },
+ "job_no_output_bucket": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "Unable to write file to given S3 location. Check bucket name, prefix, region and write permissions.",
+  "status": 400
+ },
+ "job_bad_uri": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "job_unknown_id": {
+  "expected": "InvalidJobIdException",
+  "ok": false,
+  "code": "InvalidJobIdException",
+  "message": "The requested job was not found.",
+  "status": 400
+ },
+ "project_update": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "ProjectArn",
+   "Status"
+  ],
+  "status": "COMPLETED"
+ },
+ "project_update_nothing": {
+  "expected": "ValidationException",
+  "ok": true,
+  "keys": [
+   "ProjectArn",
+   "Status"
+  ],
+  "status": "COMPLETED"
+ },
+ "project_get_updated": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "CreationTime",
+   "ExtractionConfiguration",
+   "LastModifiedTime",
+   "ProjectArn",
+   "ProjectDescription",
+   "ProjectName",
+   "Status"
+  ],
+  "status": "COMPLETED"
+ },
+ "project_delete": {
+  "expected": "ok",
+  "ok": true,
+  "keys": []
+ },
+ "project_delete_again": {
+  "expected": "ResourceNotFoundException",
+  "ok": false,
+  "code": "ResourceNotFoundException",
+  "message": "The requested project was not found.",
+  "status": 400
+ },
+ "project_delete_full": {
+  "expected": "ok",
+  "ok": true,
+  "keys": []
+ },
+ "bp_delete_with_versions": {
+  "expected": "ConflictException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "The blueprint cannot be deleted because one or more versions still exist.",
+  "status": 400
+ },
+ "bp_delete_version": {
+  "expected": "ok",
+  "ok": true,
+  "keys": []
+ },
+ "bp_delete_version_2": {
+  "expected": "ok",
+  "ok": true,
+  "keys": []
+ },
+ "bp_delete": {
+  "expected": "ok",
+  "ok": true,
+  "keys": []
+ },
+ "bp_delete_again": {
+  "expected": "ResourceNotFoundException",
+  "ok": false,
+  "code": "ResourceNotFoundException",
+  "message": "The requested blueprint was not found.",
+  "status": 400
+ },
+ "_output_files": {
+  "job_locked/0/.s3_access_check": {
+   "type": "text/plain; charset=UTF-8",
+   "size": 0
+  },
+  "job_split/0/.s3_access_check": {
+   "type": "text/plain; charset=UTF-8",
+   "size": 0
+  },
+  "job_split/0/custom/0/result.json": {
+   "type": "binary/octet-stream",
+   "size": 891
+  },
+  "job_split/0/custom/1/result.json": {
+   "type": "binary/octet-stream",
+   "size": 891
+  },
+  "job_split/0/extraction/0/result.json": {
+   "type": "binary/octet-stream",
+   "size": 815
+  },
+  "job_split/0/extraction/1/result.json": {
+   "type": "binary/octet-stream",
+   "size": 815
+  },
+  "job_split/job_metadata.json": {
+   "type": "binary/octet-stream",
+   "size": 747
+  },
+  "job_full/0/.s3_access_check": {
+   "type": "text/plain; charset=UTF-8",
+   "size": 0
+  },
+  "job_full/0/custom/0/redacted/result.json": {
+   "type": "binary/octet-stream",
+   "size": 21731
+  },
+  "job_full/0/custom/0/result.json": {
+   "type": "binary/octet-stream",
+   "size": 21731
+  },
+  "job_full/0/extraction/0/redacted/result.json": {
+   "type": "binary/octet-stream",
+   "size": 31221
+  },
+  "job_full/0/extraction/0/result.json": {
+   "type": "binary/octet-stream",
+   "size": 6188
+  },
+  "job_full/job_metadata.json": {
+   "type": "binary/octet-stream",
+   "size": 759
+  },
+  "job_no_match/0/.s3_access_check": {
+   "type": "text/plain; charset=UTF-8",
+   "size": 0
+  },
+  "job_no_match/0/custom/0/result.json": {
+   "type": "binary/octet-stream",
+   "size": 2516
+  },
+  "job_no_match/job_metadata.json": {
+   "type": "binary/octet-stream",
+   "size": 363
+  },
+  "job_public/0/.s3_access_check": {
+   "type": "text/plain; charset=UTF-8",
+   "size": 0
+  },
+  "job_public/0/custom/0/result.json": {
+   "type": "binary/octet-stream",
+   "size": 38281
+  },
+  "job_public/job_metadata.json": {
+   "type": "binary/octet-stream",
+   "size": 365
+  },
+  "job_text/0/.s3_access_check": {
+   "type": "text/plain; charset=UTF-8",
+   "size": 0
+  },
+  "job_text/0/extraction/0/assets/dd8c91ec-b8c2-4b24-b996-b369edbbc77d.csv": {
+   "type": "binary/octet-stream",
+   "size": 744
+  },
+  "job_text/0/extraction/0/assets/rectified_image_0.jpg": {
+   "type": "binary/octet-stream",
+   "size": 1135708
+  },
+  "job_text/0/extraction/0/result.html": {
+   "type": "binary/octet-stream",
+   "size": 2488
+  },
+  "job_text/0/extraction/0/result.json": {
+   "type": "binary/octet-stream",
+   "size": 130638
+  },
+  "job_text/0/extraction/0/result.md": {
+   "type": "binary/octet-stream",
+   "size": 2354
+  },
+  "job_text/0/extraction/0/result.txt": {
+   "type": "binary/octet-stream",
+   "size": 1739
+  },
+  "job_text/job_metadata.json": {
+   "type": "binary/octet-stream",
+   "size": 347
+  },
+  "job_passport/0/.s3_access_check": {
+   "type": "text/plain; charset=UTF-8",
+   "size": 0
+  },
+  "job_passport/0/custom/0/result.json": {
+   "type": "binary/octet-stream",
+   "size": 7438
+  },
+  "job_passport/job_metadata.json": {
+   "type": "binary/octet-stream",
+   "size": 372
+  },
+  "job_licence_oregon/0/.s3_access_check": {
+   "type": "text/plain; charset=UTF-8",
+   "size": 0
+  },
+  "job_licence_oregon/0/custom/0/result.json": {
+   "type": "binary/octet-stream",
+   "size": 9928
+  },
+  "job_licence_oregon/job_metadata.json": {
+   "type": "binary/octet-stream",
+   "size": 378
+  },
+  "job_receipt_diner/0/.s3_access_check": {
+   "type": "text/plain; charset=UTF-8",
+   "size": 0
+  },
+  "job_receipt_diner/0/custom/0/result.json": {
+   "type": "binary/octet-stream",
+   "size": 8912
+  },
+  "job_receipt_diner/job_metadata.json": {
+   "type": "binary/octet-stream",
+   "size": 377
+  }
+ }
+}

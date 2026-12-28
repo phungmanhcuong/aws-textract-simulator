@@ -1,0 +1,399 @@
+{
+ "create": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AdapterId"
+  ]
+ },
+ "create_same_token": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AdapterId"
+  ]
+ },
+ "create_token_other": {
+  "expected": "IdempotentParameterMismatchException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "ClientRequestToken already sent with different parameters.",
+  "status": 400
+ },
+ "create_same_name": {
+  "expected": "ConflictException",
+  "ok": false,
+  "code": "ConflictException",
+  "message": "Adapter name already exists.",
+  "status": 400
+ },
+ "create_tables": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "Request has invalid feature types.",
+  "status": 400
+ },
+ "create_no_features": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "Request has invalid feature types.",
+  "status": 400
+ },
+ "create_two_features": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "Request has invalid feature types.",
+  "status": 400
+ },
+ "create_bad_name": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "create_long_name": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "create_bad_auto": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "create_defaults": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AdapterId"
+  ]
+ },
+ "get_defaults": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AdapterId",
+   "AdapterName",
+   "AutoUpdate",
+   "CreationTime",
+   "FeatureTypes"
+  ]
+ },
+ "get": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AdapterId",
+   "AdapterName",
+   "AutoUpdate",
+   "CreationTime",
+   "Description",
+   "FeatureTypes",
+   "Tags"
+  ]
+ },
+ "get_unknown": {
+  "expected": "ResourceNotFoundException",
+  "ok": false,
+  "code": "ResourceNotFoundException",
+  "message": "Adapter Id not found.",
+  "status": 400
+ },
+ "get_bad_id": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "Request has invalid adapter Id.",
+  "status": 400
+ },
+ "list": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Adapters"
+  ]
+ },
+ "list_one": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Adapters",
+   "NextToken"
+  ],
+  "next": true
+ },
+ "list_two": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Adapters"
+  ]
+ },
+ "list_bad_token": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Request has invalid parameters",
+  "status": 400
+ },
+ "list_too_many": {
+  "expected": "InvalidParameterException",
+  "ok": true,
+  "keys": [
+   "Adapters"
+  ]
+ },
+ "list_future": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Adapters"
+  ]
+ },
+ "update": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AdapterId",
+   "AdapterName",
+   "AutoUpdate",
+   "CreationTime",
+   "Description",
+   "FeatureTypes"
+  ]
+ },
+ "update_name_taken": {
+  "expected": "ConflictException",
+  "ok": false,
+  "code": "ConflictException",
+  "message": "Adapter name already exists.",
+  "status": 400
+ },
+ "update_unknown": {
+  "expected": "ResourceNotFoundException",
+  "ok": false,
+  "code": "ResourceNotFoundException",
+  "message": "Adapter Id not found.",
+  "status": 400
+ },
+ "update_nothing": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "Request must have at least one of the parameters specified.",
+  "status": 400
+ },
+ "tags": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Tags"
+  ]
+ },
+ "tag": {
+  "expected": "ok",
+  "ok": true,
+  "keys": []
+ },
+ "tags_after": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Tags"
+  ]
+ },
+ "untag": {
+  "expected": "ok",
+  "ok": true,
+  "keys": []
+ },
+ "tags_last": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Tags"
+  ]
+ },
+ "tags_unknown": {
+  "expected": "ResourceNotFoundException",
+  "ok": false,
+  "code": "ResourceNotFoundException",
+  "message": "Adapter Id not found",
+  "status": 400
+ },
+ "tags_other_form": {
+  "expected": "ValidationException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "Request has invalid ResourceARN.",
+  "status": 400
+ },
+ "tags_bad_arn": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "Request has invalid ResourceARN.",
+  "status": 400
+ },
+ "tag_aws_prefix": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "Caller is an end user and not allowed to mutate system tags",
+  "status": 400
+ },
+ "tag_51": {
+  "expected": "ServiceQuotaExceededException",
+  "ok": false,
+  "code": "ServiceQuotaExceededException",
+  "message": "Too many tags specified for resource.",
+  "status": 400
+ },
+ "version_missing_manifest": {
+  "expected": "InvalidS3ObjectException",
+  "ok": false,
+  "code": "InvalidS3ObjectException",
+  "message": "Unable to access the manifest file.",
+  "status": 400
+ },
+ "version_no_manifest": {
+  "expected": "InvalidParameterException",
+  "ok": false,
+  "code": "ValidationException",
+  "message": "Request has invalid dataset config: ManifestS3Object cannot be empty.",
+  "status": 400
+ },
+ "version_unknown_adapter": {
+  "expected": "ResourceNotFoundException",
+  "ok": false,
+  "code": "ResourceNotFoundException",
+  "message": "Adapter Id not found.",
+  "status": 400
+ },
+ "version": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AdapterId",
+   "AdapterVersion"
+  ]
+ },
+ "version_get_first": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AdapterId",
+   "AdapterVersion",
+   "CreationTime",
+   "DatasetConfig",
+   "FeatureTypes",
+   "OutputConfig",
+   "Status",
+   "Tags"
+  ],
+  "status": "CREATION_IN_PROGRESS"
+ },
+ "version_get": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AdapterId",
+   "AdapterVersion",
+   "CreationTime",
+   "DatasetConfig",
+   "FeatureTypes",
+   "OutputConfig",
+   "Status",
+   "StatusMessage",
+   "Tags"
+  ],
+  "status": "CREATION_ERROR",
+  "message": "Manifest file contains invalid records. Consult validation error file at OutputConfig path for more details."
+ },
+ "version_get_unknown": {
+  "expected": "ResourceNotFoundException",
+  "ok": false,
+  "code": "ResourceNotFoundException",
+  "message": "Adapter version not found.",
+  "status": 400
+ },
+ "version_list": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AdapterVersions"
+  ]
+ },
+ "version_list_all": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AdapterVersions"
+  ]
+ },
+ "version_list_unknown": {
+  "expected": "ResourceNotFoundException",
+  "ok": false,
+  "code": "ResourceNotFoundException",
+  "message": "Adapter Id not found.",
+  "status": 400
+ },
+ "version_tags": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "Tags"
+  ]
+ },
+ "version_delete_unknown": {
+  "expected": "ResourceNotFoundException",
+  "ok": false,
+  "code": "ResourceNotFoundException",
+  "message": "Adapter version not found.",
+  "status": 400
+ },
+ "version_delete": {
+  "expected": "ok",
+  "ok": true,
+  "keys": []
+ },
+ "version_after_delete": {
+  "expected": "ResourceNotFoundException",
+  "ok": false,
+  "code": "ResourceNotFoundException",
+  "message": "Adapter version not found.",
+  "status": 400
+ },
+ "delete": {
+  "expected": "ok",
+  "ok": true,
+  "keys": []
+ },
+ "get_after_delete": {
+  "expected": "ResourceNotFoundException",
+  "ok": false,
+  "code": "ResourceNotFoundException",
+  "message": "Adapter Id not found.",
+  "status": 400
+ },
+ "delete_again": {
+  "expected": "ResourceNotFoundException",
+  "ok": false,
+  "code": "ResourceNotFoundException",
+  "message": "Adapter Id not found.",
+  "status": 400
+ },
+ "delete_defaults": {
+  "expected": "ok",
+  "ok": true,
+  "keys": []
+ }
+}

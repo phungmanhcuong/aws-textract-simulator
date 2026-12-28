@@ -1,0 +1,377 @@
+{
+ "document": "u17a_exam_timetable.pdf",
+ "headings": [
+  {
+   "text": "Winter Examination Timetable",
+   "level": 0
+  },
+  {
+   "text": "Room allocations",
+   "level": 1
+  },
+  {
+   "text": "Notes for candidates",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Be outside your room ten minutes before the start. Late arrivals may not be admitted.",
+   "label": "1."
+  },
+  {
+   "text": "Bring your candidate card and place it face up on the desk.",
+   "label": "2."
+  },
+  {
+   "text": "Phones, smart watches and notes must be left in the locker area.",
+   "label": "3."
+  },
+  {
+   "text": "Report any clash of papers to the Examinations Office by Friday 11 December.",
+   "label": "4."
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Written papers, week 1",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Session",
+     "Start",
+     "Code",
+     "Paper",
+     "Length",
+     "Rooms",
+     "Entries"
+    ],
+    [
+     "Monday 11 January",
+     "Morning",
+     "09:00",
+     "MA-31",
+     "Mathematics: Pure 1",
+     "2 h",
+     "Main Hall",
+     "112"
+    ],
+    [
+     null,
+     "Morning",
+     "09:00",
+     "HI-22",
+     "History: Europe 1815 to 1914",
+     "1 h 30 min",
+     "Gymnasium",
+     "46"
+    ],
+    [
+     null,
+     "Afternoon",
+     "13:30",
+     "BI-11",
+     "Biology: Cells and Systems",
+     "1 h 45 min",
+     "Main Hall",
+     "87"
+    ],
+    [
+     "Tuesday 12 January",
+     "Morning",
+     "09:00",
+     "EN-14",
+     "English Literature: Drama and Poetry",
+     "2 h 15 min",
+     "Main Hall",
+     "64"
+    ],
+    [
+     null,
+     "Afternoon",
+     "13:30",
+     "CS-20",
+     "Computer Science: Theory",
+     "2 h",
+     "Gymnasium",
+     "39"
+    ],
+    [
+     null,
+     "Afternoon",
+     "13:30",
+     "FR-08",
+     "French: Listening and Reading",
+     "1 h 50 min",
+     "B12, B14",
+     "21"
+    ],
+    [
+     "Wednesday 13 January",
+     "Morning",
+     "09:00",
+     "CH-11",
+     "Chemistry: Physical and Inorganic",
+     "1 h 45 min",
+     "Main Hall",
+     "79"
+    ],
+    [
+     null,
+     "Morning",
+     "09:00",
+     "AR-05",
+     "History of Art: Themes",
+     "1 h 30 min",
+     "B12",
+     "14"
+    ],
+    [
+     "Thursday 14 January",
+     "Morning",
+     "09:00",
+     "EC-17",
+     "Economics: Markets",
+     "2 h",
+     "Main Hall",
+     "71"
+    ],
+    [
+     null,
+     "Afternoon",
+     "13:30",
+     "PH-11",
+     "Physics: Mechanics and Materials",
+     "1 h 45 min",
+     "Main Hall",
+     "58"
+    ],
+    [
+     null,
+     "Afternoon",
+     "13:30",
+     "GE-09",
+     "Geography: Physical",
+     "1 h 30 min",
+     "Gymnasium",
+     "43"
+    ],
+    [
+     "Friday 15 January",
+     "Morning",
+     "09:00",
+     "PS-13",
+     "Psychology: Approaches and Methods",
+     "2 h",
+     "Main Hall",
+     "94"
+    ],
+    [
+     null,
+     "Afternoon",
+     "13:30",
+     "MU-02",
+     "Music: Listening and Analysis",
+     "1 h 40 min",
+     "Recital Room",
+     "11"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     3,
+     1
+    ],
+    [
+     4,
+     0,
+     3,
+     1
+    ],
+    [
+     7,
+     0,
+     2,
+     1
+    ],
+    [
+     9,
+     0,
+     3,
+     1
+    ],
+    [
+     12,
+     0,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "caption": "Written papers, week 2",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Session",
+     "Start",
+     "Code",
+     "Paper",
+     "Length",
+     "Rooms",
+     "Entries"
+    ],
+    [
+     "Monday 18 January",
+     "Morning",
+     "09:00",
+     "MA-32",
+     "Mathematics: Statistics and Mechanics",
+     "2 h",
+     "Main Hall, Gymnasium",
+     "112"
+    ],
+    [
+     null,
+     "Afternoon",
+     "13:30",
+     "HI-23",
+     "History: Britain since 1945",
+     "1 h 30 min",
+     "Gymnasium",
+     "46"
+    ],
+    [
+     "Tuesday 19 January",
+     "Morning",
+     "09:00",
+     "BI-12",
+     "Biology: Genetics and Ecology",
+     "1 h 45 min",
+     "Main Hall",
+     "87"
+    ],
+    [
+     null,
+     "Afternoon",
+     "13:30",
+     "FR-09",
+     "French: Writing",
+     "1 h 20 min",
+     "B12",
+     "21"
+    ],
+    [
+     "Wednesday 20 January",
+     "Morning",
+     "09:00",
+     "CH-12",
+     "Chemistry: Organic and Analytical",
+     "1 h 45 min",
+     "Main Hall",
+     "79"
+    ],
+    [
+     null,
+     "Afternoon",
+     "13:30",
+     "PH-12",
+     "Physics: Fields and Waves",
+     "1 h 45 min",
+     "Main Hall",
+     "58"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     2,
+     1
+    ],
+    [
+     3,
+     0,
+     2,
+     1
+    ],
+    [
+     5,
+     0,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Room",
+     "Seats",
+     "Rows",
+     "Lead invigilator"
+    ],
+    [
+     "Main Hall",
+     "120",
+     "A to K",
+     "Mr O. Fennimore"
+    ],
+    [
+     "Gymnasium",
+     "64",
+     "L to Q",
+     "Ms D. Harkaway"
+    ],
+    [
+     "Recital Room",
+     "18",
+     "R",
+     "Mr S. Undercliffe"
+    ],
+    [
+     "B12",
+     "24",
+     "S and T",
+     "Mrs V. Lomasney"
+    ],
+    [
+     "B14 (extra time)",
+     "16",
+     "U",
+     "Miss A. Pinkerly"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": [
+  {
+   "key": "Series:",
+   "value": "January 2027",
+   "kind": "text"
+  },
+  {
+   "key": "Year groups:",
+   "value": "12 and 13",
+   "kind": "text"
+  },
+  {
+   "key": "Exams officer:",
+   "value": "Mrs T. Quillfeather",
+   "kind": "text"
+  },
+  {
+   "key": "Extension:",
+   "value": "2214",
+   "kind": "text"
+  }
+ ]
+}

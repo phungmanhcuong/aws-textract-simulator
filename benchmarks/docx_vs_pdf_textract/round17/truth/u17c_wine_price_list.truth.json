@@ -1,0 +1,458 @@
+{
+ "document": "u17c_wine_price_list.html",
+ "headings": [
+  {
+   "text": "Trade Price List, Spring 2027",
+   "level": 0
+  },
+  {
+   "text": "Delivery",
+   "level": 1
+  },
+  {
+   "text": "Terms",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Orders placed before noon leave the next working day.",
+   "label": null
+  },
+  {
+   "text": "The case price already includes a discount of 5 per cent.",
+   "label": null
+  },
+  {
+   "text": "New accounts pay with the first order. After that, payment is due 30 days from the invoice date.",
+   "label": null
+  },
+  {
+   "text": "Check the delivery before signing. Breakages must be reported within two working days.",
+   "label": null
+  },
+  {
+   "text": "Corked bottles are credited in full if they are returned with at least two thirds of the wine.",
+   "label": null
+  },
+  {
+   "text": "Vintages may change without notice when a shipment is sold out. We will always ask before sending a different wine.",
+   "label": null
+  },
+  {
+   "text": "We do not sell alcohol to anyone under 18.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Code",
+     "Wine",
+     "Vintage",
+     "Size",
+     "Bottle (£)",
+     "Case of 6 (£)"
+    ],
+    [
+     "Sparkling",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "SP02",
+     "Cava Brut Reserva, Celler Montbrisa, Penedes",
+     "NV",
+     "75 cl",
+     "9.40",
+     "53.58"
+    ],
+    [
+     "SP05",
+     "Prosecco Extra Dry, Ca' del Merlo, Treviso",
+     "NV",
+     "75 cl",
+     "8.85",
+     "50.45"
+    ],
+    [
+     "SP09",
+     "Blanc de Blancs, Kingsfold Down, Sussex",
+     "2021",
+     "75 cl",
+     "21.50",
+     "122.55"
+    ],
+    [
+     "SP11",
+     "Champagne Brut Tradition, Aubertin-Lacaze",
+     "NV",
+     "75 cl",
+     "27.90",
+     "159.03"
+    ],
+    [
+     "SP12",
+     "Champagne Brut Tradition, Aubertin-Lacaze, magnum",
+     "NV",
+     "150 cl",
+     "58.00",
+     "330.60"
+    ],
+    [
+     "White",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "WH01",
+     "Picpoul de Pinet, Domaine des Trois Mouettes",
+     "2026",
+     "75 cl",
+     "7.95",
+     "45.32"
+    ],
+    [
+     "WH04",
+     "Vinho Verde, Quinta do Salgueiral",
+     "2026",
+     "75 cl",
+     "7.20",
+     "41.04"
+    ],
+    [
+     "WH07",
+     "Gruner Veltliner, Weingut Steinhuber, Kamptal",
+     "2025",
+     "75 cl",
+     "10.60",
+     "60.42"
+    ],
+    [
+     "WH08",
+     "Riesling Kabinett, Weingut Faldernbach, Mosel; off-dry, low in alcohol",
+     "2025",
+     "75 cl",
+     "12.40",
+     "70.68"
+    ],
+    [
+     "WH13",
+     "Chenin Blanc, Klipspringer Farm, Swartland; old bush vines",
+     "2025",
+     "75 cl",
+     "9.75",
+     "55.58"
+    ],
+    [
+     "WH15",
+     "Sauvignon Blanc, Tui Creek, Marlborough",
+     "2026",
+     "75 cl",
+     "9.30",
+     "53.01"
+    ],
+    [
+     "WH19",
+     "Macon-Villages, Domaine Perrachet-Vial",
+     "2024",
+     "75 cl",
+     "13.10",
+     "74.67"
+    ],
+    [
+     "WH22",
+     "Chablis Premier Cru, Domaine Roncevaux",
+     "2023",
+     "75 cl",
+     "24.80",
+     "141.36"
+    ],
+    [
+     "Rosé",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "RO01",
+     "Côtes de Provence, Château Mirandelle",
+     "2026",
+     "75 cl",
+     "11.20",
+     "63.84"
+    ],
+    [
+     "RO03",
+     "Rosado, Bodegas Altomonte, Navarra",
+     "2026",
+     "75 cl",
+     "7.40",
+     "42.18"
+    ],
+    [
+     "RO04",
+     "Bardolino Chiaretto, Corte Fontanel",
+     "2026",
+     "75 cl",
+     "8.60",
+     "49.02"
+    ],
+    [
+     "Red",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "RE02",
+     "Beaujolais-Villages, Domaine de la Grivoise; serve lightly chilled",
+     "2025",
+     "75 cl",
+     "9.90",
+     "56.43"
+    ],
+    [
+     "RE03",
+     "Rioja Crianza, Bodegas Altomonte",
+     "2022",
+     "75 cl",
+     "9.65",
+     "55.01"
+    ],
+    [
+     "RE05",
+     "Rioja Reserva, Bodegas Altomonte",
+     "2019",
+     "75 cl",
+     "14.30",
+     "81.51"
+    ],
+    [
+     "RE08",
+     "Montepulciano d'Abruzzo, Cantina Colle Sereno",
+     "2024",
+     "75 cl",
+     "7.60",
+     "43.32"
+    ],
+    [
+     "RE10",
+     "Chianti Classico, Podere Le Rondini",
+     "2023",
+     "75 cl",
+     "13.75",
+     "78.38"
+    ],
+    [
+     "RE14",
+     "Malbec, Finca Tres Condores, Mendoza",
+     "2024",
+     "75 cl",
+     "9.20",
+     "52.44"
+    ],
+    [
+     "RE16",
+     "Shiraz, Wattle Bend, McLaren Vale",
+     "2023",
+     "75 cl",
+     "11.85",
+     "67.55"
+    ],
+    [
+     "RE17",
+     "Pinot Noir, Rimutaka Edge, Martinborough",
+     "2023",
+     "75 cl",
+     "19.40",
+     "110.58"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     1,
+     6
+    ],
+    [
+     7,
+     0,
+     1,
+     6
+    ],
+    [
+     16,
+     0,
+     1,
+     6
+    ],
+    [
+     20,
+     0,
+     1,
+     6
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Code",
+     "Wine",
+     "Vintage",
+     "Size",
+     "Bottle (£)",
+     "Case of 6 (£)"
+    ],
+    [
+     "RE21",
+     "Saint-Emilion Grand Cru, Château Bellegrave-Tournier; decant one hour before serving",
+     "2018",
+     "75 cl",
+     "26.50",
+     "151.05"
+    ],
+    [
+     "RE24",
+     "Barolo, Cascina Boschetto",
+     "2020",
+     "75 cl",
+     "31.20",
+     "177.84"
+    ],
+    [
+     "Sweet and fortified",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "SW01",
+     "Moscatel de Setubal, Adega Pinheirinho",
+     "2022",
+     "75 cl",
+     "10.80",
+     "61.56"
+    ],
+    [
+     "SW03",
+     "Sauternes, Château Lamourelle, half bottle",
+     "2019",
+     "37.5 cl",
+     "14.90",
+     "84.93"
+    ],
+    [
+     "SW06",
+     "Fino Sherry, Hermanos Valdecira",
+     "NV",
+     "50 cl",
+     "8.10",
+     "46.17"
+    ],
+    [
+     "SW07",
+     "Late Bottled Vintage Port, Fontela Velha",
+     "2020",
+     "75 cl",
+     "15.60",
+     "88.92"
+    ],
+    [
+     "SW09",
+     "Tawny Port 10 Years Old, Fontela Velha",
+     "NV",
+     "75 cl",
+     "19.95",
+     "113.72"
+    ],
+    [
+     "Low and no alcohol",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "NA01",
+     "Sparkling Tea, Harrow Quay Drinks; white tea and elderflower",
+     "-",
+     "75 cl",
+     "6.40",
+     "36.48"
+    ],
+    [
+     "NA02",
+     "Riesling 0.0%, Weingut Faldernbach",
+     "-",
+     "75 cl",
+     "5.95",
+     "33.92"
+    ]
+   ],
+   "merges": [
+    [
+     3,
+     0,
+     1,
+     6
+    ],
+    [
+     9,
+     0,
+     1,
+     6
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Order value before VAT",
+     "Saltby and coast",
+     "Rest of mainland"
+    ],
+    [
+     "Under £150",
+     "£9.50",
+     "£14.00"
+    ],
+    [
+     "£150 to £399",
+     "£5.00",
+     "£9.00"
+    ],
+    [
+     "£400 and over",
+     "Free",
+     "Free"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": []
+}

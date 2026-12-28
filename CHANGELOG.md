@@ -3,7 +3,47 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.4.0] - 2026-12-28
+
+### Added
+- 170 calls recorded on real Textract (`tools/recorder`, `tests/fixtures/api/recorded`), replayed by
+  `tests/test_recorded.py`: limits, broken and locked files, queries, adapters, tokens, S3 output, paging.
+- `OutputConfig`: results are written to S3, with the names and fields of real result files.
+- `Simulator(sns=, kms=, job_limit=, retries=, clock=)`: completion messages published to SNS, keys checked, a limit of open
+  jobs, the client's own retries, and a clock (a JobId ends after 7 days).
+- Every parameter is checked against the lengths, patterns and values of the API description.
+
+- **Scans and photos**: PNG, JPEG, TIFF and scanned PDF pages are read on your computer with the `[ocr]` extra (RapidOCR):
+  even light, show-through and specks removed, tilt, quarter turns and camera angles straightened, then rulings, shading,
+  bullets and checkboxes found, and laid out by the PDF rules. Boxes are given on the picture as it came.
+  `textract-simulator --get-ocr-model` fetches a larger model for bad scans.
+- **QUERIES**: questions are answered from labels, tables, headings and sentences of the page; aliases, pages, limits and the
+  failure of a job with too many questions as recorded. `sim.answer(question, text)` sets an answer; `view().answers`;
+  `--ask` on the command line. On 156 questions ([benchmarks/questions](benchmarks/questions/README.md)) about as good as
+  real Textract.
+- **SIGNATURES**: drawn, pasted, scanned and photographed signatures; `view().signatures`.
+- **AnalyzeExpense, AnalyzeID, AnalyzeLending** and their jobs: vendor, receiver, addresses taken apart, dates, totals with
+  currency, line items; the 21 fields of licences and passports; 35 kinds of loan paper, their fields, the summary and
+  the split PDFs in S3. `sim.field(name, text)` sets a field.
+- **Adapters, tags and Textract Insights**: every operation of boto3 (38) now has a simulator. Blueprints, projects, versions,
+  jobs with their files in S3 (JSON, Markdown, HTML, text, CSV), the 35 public blueprints, splitting, masked sensitive data.
+- `benchmarks/scans`: scans of 17 qualities with known content, scored against real Textract.
+
+### Improved
+- PDF tables marked by horizontal lines only, or by one line under the header; headers in two rows; section rows; tables beside
+  text. Form fields without a colon: by a box or line to write in, or by another style. On 14 documents nobody had seen
+  ([round 17](benchmarks/docx_vs_pdf_textract/round17/HOLDOUT.md)): right table shape 68% -> 84% (real Textract 100%), cells
+  80% -> 87% (91%), form fields 83% -> 86% (100%); after that round was used for further work the same documents give 96%,
+  89% and 99%.
+- Text columns whose lines are not level, wrapped list items, headings over three lines, labels glued to their values, labels of checkboxes
+  that stand below each other.
+
+### Changed
+- An image is refused only without the `[ocr]` extra; `UnsupportedFormatError` names what to install.
+- Answers that the recordings showed to be wrong: `Bytes` together with `S3Object` is accepted; an unreadable document
+  fails the job with `INVALID_IMAGE_TYPE`, `INVALID_DOCUMENT_TYPE` or `PASSWORD_PROTECTED_DOCUMENT`; an empty
+  `DocumentLocation` has its own message; an unknown adapter is `AccessDeniedException`.
+- The operations moved from `hook.py` to `textract_simulator/api/`.
 
 ## [0.3.2] - 2026-12-23
 

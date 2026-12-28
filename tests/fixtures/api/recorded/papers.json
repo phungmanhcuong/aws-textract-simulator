@@ -1,0 +1,197 @@
+{
+ "tax_invoice": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DocumentMetadata",
+   "ExpenseDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "order_confirmation": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DocumentMetadata",
+   "ExpenseDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "purchase_order": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DocumentMetadata",
+   "ExpenseDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "hotel_booking_confirmation": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DocumentMetadata",
+   "ExpenseDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "service_work_order": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DocumentMetadata",
+   "ExpenseDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "freight_quote": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DocumentMetadata",
+   "ExpenseDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "receipt_cafe": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DocumentMetadata",
+   "ExpenseDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "receipt_diner": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DocumentMetadata",
+   "ExpenseDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "receipt_tools": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "DocumentMetadata",
+   "ExpenseDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "licence_oregon": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeIDModelVersion",
+   "DocumentMetadata",
+   "IdentityDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "licence_texas": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeIDModelVersion",
+   "DocumentMetadata",
+   "IdentityDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "licence_ohio": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeIDModelVersion",
+   "DocumentMetadata",
+   "IdentityDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "passport": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeIDModelVersion",
+   "DocumentMetadata",
+   "IdentityDocuments"
+  ],
+  "meta": {
+   "Pages": 1
+  }
+ },
+ "package": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "package_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeLendingModelVersion",
+   "DocumentMetadata",
+   "JobStatus",
+   "Results"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 8
+  }
+ },
+ "package_summary": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeLendingModelVersion",
+   "DocumentMetadata",
+   "JobStatus",
+   "Summary"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 8
+  }
+ },
+ "_output_files": [
+  "lend/0000000000000000000000000000000000000000000000000000000000000000/.s3_access_check",
+  "lend/0000000000000000000000000000000000000000000000000000000000000000/detailedResponse/1",
+  "lend/0000000000000000000000000000000000000000000000000000000000000000/splitDocuments/1099_INT/1099_INT_1.pdf",
+  "lend/0000000000000000000000000000000000000000000000000000000000000000/splitDocuments/BANK_STATEMENT/BANK_STATEMENT_1.pdf",
+  "lend/0000000000000000000000000000000000000000000000000000000000000000/splitDocuments/IDENTITY_DOCUMENT/IDENTITY_DOCUMENT_1.pdf",
+  "lend/0000000000000000000000000000000000000000000000000000000000000000/splitDocuments/INVOICES/INVOICES_1.pdf",
+  "lend/0000000000000000000000000000000000000000000000000000000000000000/splitDocuments/PAYSLIPS/PAYSLIPS_1.pdf",
+  "lend/0000000000000000000000000000000000000000000000000000000000000000/splitDocuments/RECEIPTS/RECEIPTS_1.pdf",
+  "lend/0000000000000000000000000000000000000000000000000000000000000000/splitDocuments/UTILITY_BILLS/UTILITY_BILLS_1.pdf",
+  "lend/0000000000000000000000000000000000000000000000000000000000000000/splitDocuments/W_2/W_2_1.pdf",
+  "lend/0000000000000000000000000000000000000000000000000000000000000000/summaryResponse/1"
+ ]
+}

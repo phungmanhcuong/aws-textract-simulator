@@ -92,6 +92,56 @@ with Simulator(in_progress=0) as sim:
 
 `fail_next_job("PARTIAL_SUCCESS", message, warnings)` gives a result with a status message and `Warnings`.
 
+## Questions and signatures
+
+```python
+import boto3
+from textract_simulator import Simulator, view
+
+with Simulator() as sim:
+    sim.answer("Is the invoice paid?", "yes")                  # an answer the page does not give
+    textract = boto3.client("textract", region_name="us-east-1")
+    out = view(textract.analyze_document(
+        Document={"Bytes": open("examples/invoice.docx", "rb").read()}, FeatureTypes=["QUERIES", "SIGNATURES"],
+        QueriesConfig={"Queries": [{"Text": "What is the invoice number?", "Alias": "NUMBER"}, {"Text": "Is the invoice paid?"}]}))
+    assert out.answers["NUMBER"].startswith("INV-") and out.answers["Is the invoice paid?"] == "yes"
+    assert out.signatures == []
+```
+
+Without `sim.answer` the answer is looked for on the page.
+
+## Invoices, identity papers, loan papers
+
+```python
+import boto3
+from textract_simulator import Simulator
+
+with Simulator() as sim:
+    sim.field("PO_NUMBER", "PO-77")                            # a field a test needs
+    textract = boto3.client("textract", region_name="us-east-1")
+    invoice = textract.analyze_expense(Document={"Bytes": open("examples/invoice.docx", "rb").read()})["ExpenseDocuments"][0]
+    fields = {f["Type"]["Text"]: f["ValueDetection"]["Text"] for f in invoice["SummaryFields"]}
+    assert fields["TOTAL"].startswith("$") and fields["PO_NUMBER"] == "PO-77"
+    assert invoice["LineItemGroups"][0]["LineItems"]
+```
+
+`analyze_id` and the expense and lending jobs work the same way.
+
+## Textract Insights
+
+Give the simulator an S3 client (a real one, or one of another simulator): it reads the document there and writes the
+result files there. `sim.answer("summary", "...")` and `sim.field("InvoiceNumber", "...")` set what a language model would
+have written on AWS.
+
+```mermaid
+flowchart LR
+    B[create_blueprint] --> P[create_project]
+    P --> S[start_document_insights]
+    I[(S3: document)] --> S
+    S --> G[get_document_insights]
+    S --> O[(S3: job_metadata.json, extraction/, custom/)]
+```
+
 ## pytest
 
 Installing the package registers two fixtures: `textract_simulator` (a started `Simulator`; dummy AWS credentials and

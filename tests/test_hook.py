@@ -13,7 +13,8 @@ from mockkit.story import feature
 
 boto3 = pytest.importorskip("boto3")
 from textract_simulator import Simulator, view  # noqa: E402
-from textract_simulator.hook import NotSimulated, _pdf_pages  # noqa: E402
+from textract_simulator.api.files import look  # noqa: E402
+from textract_simulator.hook import NotSimulated  # noqa: E402
 
 pytestmark = feature("Textract through boto3")
 
@@ -157,13 +158,13 @@ def test_fixtures(story, textract_client, textract_simulator):
 
 
 def test_review_fixes(story, tx):
-    """Bytes and S3 object together are refused, a long PDF too; a finished job is announced once."""
+    """Bytes win over an S3 object, a long PDF is refused; a finished job is announced once."""
     story.given("a client and a document in S3")
     t, sim = tx
-    with story.then("bytes and an S3 object in one call are refused"):
-        with pytest.raises(t.exceptions.InvalidParameterException):
-            t.analyze_document(Document={"Bytes": DOCX, "S3Object": {"Bucket": "bkt", "Name": "mixed.pdf"}},
-                               FeatureTypes=["TABLES"])
+    with story.then("with bytes and an S3 object in one call the bytes are read, as on real Textract"):
+        out = t.analyze_document(Document={"Bytes": DOCX, "S3Object": {"Bucket": "bkt", "Name": "mixed.pdf"}},
+                                 FeatureTypes=["TABLES"])
+        assert out["DocumentMetadata"] == {"Pages": 1}            # the object has two pages
     with story.then("a PDF of two pages is refused in a direct call"):
         with pytest.raises(t.exceptions.UnsupportedDocumentException):            # two pages, one scanned: refused first
             t.analyze_document(Document={"Bytes": PDF}, FeatureTypes=["TABLES"])
@@ -203,7 +204,9 @@ def test_r4_review_fixes(story, tx):
 
 # --- what the recording does not hold: options outside the simulator, test helpers, job outcomes ----------------
 
-PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 16
+# one white point
+PNG = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108000000003a7e9b550000000a49444154789c63f80f0001010100"
+                    "1bb6ee560000000049454e44ae426082")
 
 
 class VersionedS3:
@@ -216,26 +219,14 @@ class VersionedS3:
         return {"Body": io.BytesIO(DOCX)}
 
 
-def test_options_outside_the_simulator_raise_not_simulated(story, tx):
+def test_options_outside_the_simulator_raise_not_simulated(story, tx, no_ocr, monkeypatch):
     """An option that is not simulated never returns a guess."""
-    story.given("calls with operations, features and options outside the simulator, and an image")
+    story.given("an operation a newer boto3 could have, and an image without the OCR package")
     t, sim = tx
-    doc = {"Bytes": DOCX}
+    monkeypatch.delattr("textract_simulator.api.adapters.Adapters._op_ListAdapters")
     cases = {
-        "textract.AnalyzeExpense is not simulated": lambda: t.analyze_expense(Document=doc),
-        "FeatureTypes ['QUERIES'] are not simulated": lambda: t.analyze_document(
-            Document=doc, FeatureTypes=["QUERIES"], QueriesConfig={"Queries": [{"Text": "Total?"}]}),
-        "FeatureTypes ['SIGNATURES'] are not simulated": lambda: t.analyze_document(
-            Document=doc, FeatureTypes=["TABLES", "SIGNATURES"]),
-        "AdaptersConfig is not simulated": lambda: t.analyze_document(
-            Document=doc, FeatureTypes=["TABLES"],
-            AdaptersConfig={"Adapters": [{"AdapterId": "0123456789ab", "Version": "1"}]}),
-        "HumanLoopConfig is not simulated": lambda: t.analyze_document(
-            Document=doc, FeatureTypes=["TABLES"],
-            HumanLoopConfig={"HumanLoopName": "review", "FlowDefinitionArn": "arn:aws:sagemaker:us-east-1:1:flow/f"}),
-        "OutputConfig is not simulated": lambda: t.start_document_text_detection(
-            DocumentLocation=LOC, OutputConfig={"S3Bucket": "out"}),
-        "images are not simulated": lambda: t.detect_document_text(Document={"Bytes": PNG}),
+        "textract.ListAdapters is not simulated": lambda: t.list_adapters(),
+        "Pictures and scanned pages need ocr_images=": lambda: t.detect_document_text(Document={"Bytes": PNG}),
     }
     with story.then("each one raises NotSimulated and names what is missing"):
         for message, call in cases.items():
@@ -263,7 +254,7 @@ def test_parameter_checks_of_queries_documents_and_job_names(story, tx):
             t.detect_document_text(Document={})
         with pytest.raises(invalid, match="Document Location parameter must contain valid bucket/name values"):
             t.start_document_text_detection(DocumentLocation={"S3Object": {"Bucket": "bkt"}})
-        with pytest.raises(invalid, match="Request has invalid parameters"):
+        with pytest.raises(invalid, match="Document Location parameter must contain valid bucket/name values"):
             t.start_document_text_detection(DocumentLocation={})
     with story.then("a token or tag with other characters is refused"):
         for bad in ({"ClientRequestToken": "has space"}, {"JobTag": "no/slash"}):
@@ -398,12 +389,12 @@ def test_unreadable_document_fails_the_job_not_the_start_call(story):
             job = t.start_document_text_detection(DocumentLocation=LOC)["JobId"]
             assert t.get_document_text_detection(JobId=job)["JobStatus"] == "IN_PROGRESS"
             got = t.get_document_text_detection(JobId=job)
-            assert (got["JobStatus"], got["StatusMessage"]) == ("FAILED", "Request has unsupported document format")
-    with story.then("with strict=True a .docx is refused at the start"):
-        with Simulator(s3=FakeS3(), strict=True):
+            assert (got["JobStatus"], got["StatusMessage"]) == ("FAILED", "INVALID_IMAGE_TYPE")
+    with story.then("with strict=True a job on a .docx fails the same way, as on real Textract"):
+        with Simulator(s3=FakeS3(), strict=True, in_progress=0):
             t = client()
-            with pytest.raises(t.exceptions.UnsupportedDocumentException):       # strict: a .docx is refused at the start
-                t.start_document_text_detection(DocumentLocation=LOC)
+            job = t.start_document_text_detection(DocumentLocation=LOC)["JobId"]
+            assert t.get_document_text_detection(JobId=job)["StatusMessage"] == "INVALID_IMAGE_TYPE"
 
 
 def test_reset_drops_jobs_tokens_failures_and_calls(story, tx):
@@ -462,20 +453,20 @@ def test_pdf_page_count_with_and_without_pdfplumber(story, monkeypatch):
                 b"2 0 obj<</Type /Page>>endobj\n3 0 obj<</Type /Page>>endobj\n"
     monkeypatch.setitem(sys.modules, "pdfplumber", None)           # as if pdfplumber were not installed
     with story.then("pages are counted from the page tree"):
-        assert _pdf_pages(PDF) == 2
-        assert _pdf_pages(two_pages) == 2
+        assert look(PDF).pages == 2
+        assert look(two_pages).pages == 2
     with story.then("without a count in the tree the page objects are counted"):
-        assert _pdf_pages(b"%PDF-1.4\n2 0 obj<</Type /Page>>endobj\n3 0 obj<</Type/Page /Rotate 0>>endobj\n"
-                          b"4 0 obj<</Type /Page>>endobj\n") == 3      # no /Count: the page objects are counted
+        assert look(b"%PDF-1.4\n2 0 obj<</Type /Page>>endobj\n3 0 obj<</Type/Page /Rotate 0>>endobj\n"
+                    b"4 0 obj<</Type /Page>>endobj\n").pages == 3      # no /Count: the page objects are counted
     with story.then("an empty PDF has none"):
-        assert _pdf_pages(b"%PDF-1.4\n") == 0
+        assert look(b"%PDF-1.4\n").pages == 0
 
 
-def test_pdf_page_count_of_an_unreadable_pdf_is_left_to_the_reader(story):
-    """A broken PDF passes the page check, so the reader can say what is wrong."""
+def test_an_unreadable_pdf_is_known_as_broken(story):
+    """A PDF that is cut off is reported as broken before any text is read."""
     story.given("pdfplumber is installed")
     pytest.importorskip("pdfplumber")
     with story.then("a good PDF has its 2 pages"):
-        assert _pdf_pages(PDF) == 2
-    with story.then("one that is cut off counts as 1"):
-        assert _pdf_pages(b"%PDF-1.4 cut off") == 1
+        assert (look(PDF).pages, look(PDF).problem) == (2, "")
+    with story.then("one that is cut off is broken"):
+        assert look(b"%PDF-1.4 cut off").problem == "broken"
