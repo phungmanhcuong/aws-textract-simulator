@@ -1,0 +1,50 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "Nordhafen Spedition GmbH",
+  "RECEIVER_NAME": "Ahlbrecht Keramik KG",
+  "RECEIVER_ADDRESS": "Töpferweg 12\n31999 Lindenau",
+  "INVOICE_RECEIPT_ID": "RE-2026-08811",
+  "INVOICE_RECEIPT_DATE": "29.10.2026",
+  "PO_NUMBER": "B-55170",
+  "DUE_DATE": "28.11.2026",
+  "SUBTOTAL": "1.366,10",
+  "TAX": "259,56",
+  "TOTAL": "1.625,66",
+  "PAYMENT_TERMS": "30 days without deduction",
+  "VENDOR_ADDRESS": "Kaistraße 88\n24999 Nordhafen",
+  "VENDOR_PHONE": "+49 4999 5550147"
+ },
+ "items": [
+  {
+   "ITEM": "Road haulage, full trailer 13,6 m",
+   "QUANTITY": "486",
+   "UNIT_PRICE": "1,85",
+   "PRICE": "899,10"
+  },
+  {
+   "ITEM": "Loading and securing of euro pallets\nincluding edge protection",
+   "QUANTITY": "24",
+   "UNIT_PRICE": "6,40",
+   "PRICE": "153,60"
+  },
+  {
+   "ITEM": "Export declaration",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "65,00",
+   "PRICE": "65,00"
+  },
+  {
+   "ITEM": "Waiting time at unloading place\nin excess of two free hours",
+   "QUANTITY": "2,5",
+   "UNIT_PRICE": "58,00",
+   "PRICE": "145,00"
+  },
+  {
+   "ITEM": "Diesel surcharge October, 11,5 % of haulage",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "103,40",
+   "PRICE": "103,40"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "Pellbrook Heating & Plumbing Ltd",
+  "VENDOR_ADDRESS": "Unit 4, Tannery Yard\nMill Lane\nOtterby\nYO99 4ZQ",
+  "VENDOR_PHONE": "01632 960 418",
+  "RECEIVER_NAME": "Marchmont Lettings",
+  "RECEIVER_ADDRESS": "17 Corn Exchange Street\nOtterby\nYO99 1BD",
+  "INVOICE_RECEIPT_ID": "PHP-20418",
+  "INVOICE_RECEIPT_DATE": "09/11/2026",
+  "PO_NUMBER": "ML/7730",
+  "PAYMENT_TERMS": "30 days net",
+  "DUE_DATE": "09/12/2026",
+  "SUBTOTAL": "£1,338.70",
+  "TAX": "£267.74",
+  "TOTAL": "£1,606.44"
+ },
+ "items": [
+  {
+   "ITEM": "Call-out and fault finding, first hour",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "£78.00",
+   "PRICE": "£78.00"
+  },
+  {
+   "ITEM": "Labour, two engineers: drain down system,\nremove failed cylinder and make good",
+   "QUANTITY": "6.5",
+   "UNIT_PRICE": "£54.00",
+   "PRICE": "£351.00"
+  },
+  {
+   "ITEM": "Unvented hot water cylinder, 210 litre,\nstainless steel, with fittings kit",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "£742.50",
+   "PRICE": "£742.50"
+  },
+  {
+   "ITEM": "22 mm copper pipe, 3 m length",
+   "QUANTITY": "4",
+   "UNIT_PRICE": "£21.35",
+   "PRICE": "£85.40"
+  },
+  {
+   "ITEM": "Pressure reducing valve, 3 bar",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "£46.80",
+   "PRICE": "£46.80"
+  },
+  {
+   "ITEM": "Removal and disposal of old cylinder",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "£35.00",
+   "PRICE": "£35.00"
+  }
+ ]
+}

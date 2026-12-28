@@ -1,0 +1,41 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "THE COPPER SPOON DINER",
+  "VENDOR_ADDRESS": "604 Depot Street\nMillrace, OH 44999",
+  "VENDOR_PHONE": "330-555-0174",
+  "INVOICE_RECEIPT_ID": "4417",
+  "INVOICE_RECEIPT_DATE": "11/21/2026",
+  "SUBTOTAL": "49.75",
+  "TAX": "3.36",
+  "GRATUITY": "10.00",
+  "TOTAL": "$63.11"
+ },
+ "items": [
+  {
+   "ITEM": "Buttermilk Pancakes",
+   "QUANTITY": "1",
+   "PRICE": "9.75"
+  },
+  {
+   "ITEM": "Farmhouse Omelet\nw/ rye toast",
+   "QUANTITY": "1",
+   "PRICE": "12.50"
+  },
+  {
+   "ITEM": "Corned Beef Hash",
+   "QUANTITY": "1",
+   "PRICE": "13.25"
+  },
+  {
+   "ITEM": "Coffee",
+   "QUANTITY": "3",
+   "PRICE": "9.75"
+  },
+  {
+   "ITEM": "Orange Juice Lg",
+   "QUANTITY": "1",
+   "PRICE": "4.50"
+  }
+ ]
+}

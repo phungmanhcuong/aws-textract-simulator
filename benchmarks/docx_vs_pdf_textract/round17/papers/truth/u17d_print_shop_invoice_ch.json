@@ -1,0 +1,48 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "Druckerei Föhnblick AG",
+  "VENDOR_ADDRESS": "Gerbergasse 5\n8999 Oberwilen",
+  "VENDOR_PHONE": "+41 99 555 01 28",
+  "RECEIVER_NAME": "Verein Seefest Oberwilen",
+  "RECEIVER_ADDRESS": "c/o Annelies Zurbuchen\nRebhaldenstrasse 21\n8999 Oberwilen",
+  "INVOICE_RECEIPT_ID": "26-1184",
+  "INVOICE_RECEIPT_DATE": "3 November 2026",
+  "SUBTOTAL": "3'074.00",
+  "TAX": "248.99",
+  "TOTAL": "3'322.99",
+  "PAYMENT_TERMS": "20 days net"
+ },
+ "items": [
+  {
+   "ITEM": "Festival programme, A5, 24 pages,\nsaddle stitched, recycled paper 100 g",
+   "QUANTITY": "1'200",
+   "UNIT_PRICE": "1.46",
+   "PRICE": "1'752.00"
+  },
+  {
+   "ITEM": "Poster A2, four colours, 135 g",
+   "QUANTITY": "180",
+   "UNIT_PRICE": "2.85",
+   "PRICE": "513.00"
+  },
+  {
+   "ITEM": "Drink vouchers, numbered and perforated,\n5 colours of paper",
+   "QUANTITY": "4'000",
+   "UNIT_PRICE": "0.09",
+   "PRICE": "360.00"
+  },
+  {
+   "ITEM": "Banner 300 x 80 cm with eyelets",
+   "QUANTITY": "3",
+   "UNIT_PRICE": "118.00",
+   "PRICE": "354.00"
+  },
+  {
+   "ITEM": "Layout corrections",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "95.00",
+   "PRICE": "95.00"
+  }
+ ]
+}

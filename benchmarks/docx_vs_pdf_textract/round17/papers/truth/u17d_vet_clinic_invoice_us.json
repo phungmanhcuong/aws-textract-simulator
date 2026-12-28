@@ -1,0 +1,61 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "Juniper Hollow Animal Hospital",
+  "VENDOR_ADDRESS": "2280 Saddle Creek Road\nBirch Falls, OR 97999",
+  "VENDOR_PHONE": "(541) 555-0136",
+  "INVOICE_RECEIPT_ID": "118-6042",
+  "INVOICE_RECEIPT_DATE": "Oct 9, 2026",
+  "DUE_DATE": "Oct 23, 2026",
+  "RECEIVER_NAME": "Theodora Winslade",
+  "RECEIVER_ADDRESS": "915 Larkspur Court, Apt 6\nBirch Falls, OR 97998",
+  "SUBTOTAL": "767.90",
+  "TAX": "0.00",
+  "TOTAL": "$767.90",
+  "AMOUNT_DUE": "$567.90"
+ },
+ "items": [
+  {
+   "ITEM": "Office examination",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "68.00",
+   "PRICE": "68.00"
+  },
+  {
+   "ITEM": "Dental cleaning under anesthesia,\ngrade 2, with full-mouth radiographs",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "415.00",
+   "PRICE": "415.00"
+  },
+  {
+   "ITEM": "Pre-anesthetic blood panel",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "122.50",
+   "PRICE": "122.50"
+  },
+  {
+   "ITEM": "Tooth extraction, single root",
+   "QUANTITY": "2",
+   "UNIT_PRICE": "47.25",
+   "PRICE": "94.50"
+  },
+  {
+   "ITEM": "Carprofen 75 mg chewable tablets,\nbottle of 30",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "38.90",
+   "PRICE": "38.90"
+  },
+  {
+   "ITEM": "Rabies vaccine, 3 year",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "29.00",
+   "PRICE": "29.00"
+  },
+  {
+   "ITEM": "Nail trim",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "0.00",
+   "PRICE": "0.00"
+  }
+ ]
+}

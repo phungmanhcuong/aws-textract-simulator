@@ -1,0 +1,48 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "Neelkamal Residency",
+  "VENDOR_ADDRESS": "14 Boat Club Road\nSundarpur 999014, Rajasthan",
+  "VENDOR_PHONE": "+91 00000 55014",
+  "RECEIVER_NAME": "Mr. Rohan Vaidyanath",
+  "RECEIVER_ADDRESS": "Plot 77, Teakwood Enclave\nKaveripet 999632",
+  "INVOICE_RECEIPT_ID": "NR/26-27/3158",
+  "INVOICE_RECEIPT_DATE": "18-Nov-2026",
+  "SUBTOTAL": "1,09,255.00",
+  "TAX": "19,665.90",
+  "TOTAL": "1,28,920.90",
+  "AMOUNT_DUE": "78,920.90"
+ },
+ "items": [
+  {
+   "ITEM": "Deluxe double room, lake view,\nbreakfast included (3 nights)",
+   "QUANTITY": "3",
+   "UNIT_PRICE": "6,800.00",
+   "PRICE": "20,400.00"
+  },
+  {
+   "ITEM": "Airport pick-up, sedan",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "1,450.00",
+   "PRICE": "1,450.00"
+  },
+  {
+   "ITEM": "Dinner, Kamal restaurant,\nroom 207, slip 1882",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "2,365.00",
+   "PRICE": "2,365.00"
+  },
+  {
+   "ITEM": "Banquet hall, half day,\nwith tea service for 40 guests",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "84,500.00",
+   "PRICE": "84,500.00"
+  },
+  {
+   "ITEM": "Laundry",
+   "QUANTITY": "6",
+   "UNIT_PRICE": "90.00",
+   "PRICE": "540.00"
+  }
+ ]
+}
