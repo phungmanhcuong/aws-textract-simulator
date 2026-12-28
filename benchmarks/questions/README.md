@@ -15,5 +15,5 @@ so a question that shares no word with the page is not answered. A test that nee
 `sim.answer("Who signed?", "Ida Moreau")`.
 
 ```bash
-python benchmarks/questions/score.py unseen -v
+python benchmarks/questions/score_questions.py unseen -v
 ```
