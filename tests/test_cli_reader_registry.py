@@ -111,7 +111,7 @@ def test_cli_number_confidence(story, capsys):
 
 @pytest.mark.parametrize("args, message", [
     (["--confidence", "high"], "could not convert string to float"),
-    (["--features", "QUERIES"], "unsupported feature types: ['QUERIES']"),
+    (["--features", "QUERIES"], "queries must be given together with"),
 ])
 def test_cli_bad_values_exit_2_with_a_message(story, args, message, capsys):
     """A wrong value gives a message instead of a traceback."""

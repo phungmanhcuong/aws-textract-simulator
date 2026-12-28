@@ -6,7 +6,9 @@ facts inside sentences. The question's words, with their usual synonyms, pick th
 date, an amount, a person ...). Nothing that fits well enough: no answer, as real Textract does."""
 from __future__ import annotations
 
+import hashlib
 import re
+import uuid
 from dataclasses import dataclass, field
 
 MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
@@ -30,7 +32,7 @@ SAME = [
     ("phone", "telephone", "tel", "mobile"), ("email", "e-mail", "mail"), ("quantity", "qty", "quantities", "pieces", "count"),
     ("po", "p.o.", "purchaseorder"), ("tax", "vat", "gst"), ("shipping", "freight", "delivery", "ship", "shipped", "shipment"),
     ("name", "called"), ("address", "location", "located"), ("person", "contact"), ("employee", "staff", "worker"),
-    ("vehicle", "car"), ("make", "model"), ("return", "returned"), ("pickup", "picked"), ("weight", "weigh"), ("type", "kind", "category"),
+    ("vehicle", "car"), ("make", "model"), ("return", "returned"), ("pickup", "picked"), ("weight", "weigh", "kg", "lbs"), ("volume", "m3", "cbm"), ("type", "kind", "category"),
     ("guest", "guests"), ("reading", "readings"), ("rental", "rented", "rent"), ("renter", "tenant", "lessee"),
     ("submission", "submitted", "submit"), ("valid", "validity", "expires", "expiry"), ("purpose", "reason"), ("order", "ordered", "orders", "ordering", "placed"),
     ("received", "receipt", "receive"), ("collection", "collected"), ("checkin", "arrival"), ("checkout", "departure"),
@@ -78,6 +80,8 @@ class Page:
         self.blocks = blocks
         self.lines = [(b, self.kids(b)) for b in blocks if b["BlockType"] == "LINE"]
         self.in_table: set = set()
+        self.titles = {i for b in blocks if b["BlockType"] in ("LAYOUT_SECTION_HEADER", "LAYOUT_TITLE") for r in b.get("Relationships") or []
+                       for i in r["Ids"]}
         self.facts: list = []
         self._tables()
         self._fields()
@@ -93,6 +97,10 @@ class Page:
 
     def add(self, value: list, names: str, source: str, extra: str = "", text: str = ""):
         value = [w for w in value if w["BlockType"] == "WORD"]
+        # "Total m3: 27.50" in one cell: the label is no part of the answer
+        cut = next((i for i, w in enumerate(value[:-1]) if w["Text"].endswith(":") and i < 4), None)
+        if cut is not None and source == "cell":
+            names, value, text = names + " " + _text(value[:cut + 1]), value[cut + 1:], ""
         if value:
             self.facts.append(Fact(value, words(names), source, text or _text(value), words(extra)))
 
@@ -180,6 +188,8 @@ class Page:
             for c, cs in sorted(self.lines, key=lambda q: q[0]["Geometry"]["BoundingBox"]["Top"]):
                 h = c["Geometry"]["BoundingBox"]
                 if h["Top"] > at + 0.002 and abs(h["Left"] - g["Left"]) < 0.02 and h["Top"] - at < 0.03 and len(under) < 5:
+                    if c["Id"] in self.titles:          # the next heading: this block is over
+                        break
                     under.append(cs)
                     at = h["Top"]
             if under and not under[0][-1]["Text"].endswith(":") and ":" not in _text(under[0]):
@@ -250,7 +260,7 @@ def _wanted(question: str) -> str:
     if re.search(r"\bhow many\b|\bquantity\b", q):
         return "number"
     if re.search(r"\bhow much\b|\b(cost|price|amount|total|subtotal|charge|fee|tax|deposit|balance|gst|vat|surcharge)\b", q) \
-            and not re.search(r"\b(number|id|quantity|weight|volume|terms|name|packages|certificate)\b", q):
+            and not re.search(r"\b(number|id|quantity|weight|volume|terms|name|packages|certificate|center|centre|category)\b", q):
         return "money"
     if re.search(r"\bwho\b|\bwhich company\b|\bname\b", q):
         return "name"
@@ -271,7 +281,7 @@ def _fits(kind: str, text: str) -> float:
     if kind == "place":
         return 0.5 if digits and "," in text else 0.2 if "," in text else -0.4
     if kind == "id":
-        return 0.3 if digits >= 2 and len(text) < 30 else -0.8
+        return -1.0 if text[:1] in "$\u20ac\u00a3" else 0.3 if digits >= 2 and len(text) < 30 else -0.8
     if kind == "number":
         return 0.4 if KINDS["number"].match(text.strip()) and "$" not in text and len(text) < 14 else -1.0
     if kind == "money":
@@ -338,3 +348,97 @@ def pages_of(strings, count: int) -> set:
             return set(range(1, count + 1))
         out |= set(range(int(first), (count if last == "*" else int(last) if last else int(first)) + 1))
     return out
+
+
+class UnknownPages(ValueError):
+    """A query asks for a page the document does not have."""
+
+
+def as_queries(queries) -> list:
+    """Questions as text, or as boto3 writes them, in boto3's form."""
+    return [{"Text": q} if isinstance(q, str) else dict(q) for q in queries or ()]
+
+
+def norm(question: str) -> str:
+    return " ".join(question.split()).lower()
+
+
+def by_page(blocks: list) -> list:
+    pages: list = []
+    for b in blocks:
+        if b["BlockType"] == "PAGE" or not pages:
+            pages.append([])
+        pages[-1].append(b)
+    return pages
+
+
+def add_answers(response: dict, evidence: dict, queries: list, confidence: float, given: dict = {}) -> dict:  # noqa: B006
+    """Put QUERY and QUERY_RESULT blocks into a response, where real Textract has them: after the words, tables and form
+    fields of a page, before its layout. evidence: the same document with TABLES, FORMS and LAYOUT. given: answers a test
+    has set, by normalised question ("" or None: no answer)."""
+    pages, known = by_page(response["Blocks"]), by_page(evidence["Blocks"])
+    ids = _ids("|".join(q["Text"] for q in queries) + str(len(response["Blocks"])))
+    with_page = "JobStatus" in response
+    asked = [(q, pages_of(q.get("Pages"), len(pages))) for q in queries]
+    if any(max(on, default=1) > len(pages) for _, on in asked):
+        raise UnknownPages("a query asks for a page the document does not have")
+    out: list = []
+    for n, (blocks, facts) in enumerate(zip(pages, known), 1):
+        page, new = Page(facts), []
+        for q, on in asked:
+            if n not in on:
+                continue
+            block = {"BlockType": "QUERY", "Id": next(ids)}
+            new.append(block)
+            if norm(q["Text"]) in given:
+                text = given[norm(q["Text"])] or ""
+                ws = _printed(page, text) if text else []
+            else:
+                ws, text, _ = answer(page, q["Text"])
+            if text:
+                result = {"BlockType": "QUERY_RESULT", "Confidence": float(confidence), "Text": text}
+                if ws:
+                    result["Geometry"] = _around(ws)
+                result["Id"] = next(ids)
+                block["Relationships"] = [{"Type": "ANSWER", "Ids": [result["Id"]]}]
+                new.append(result)
+            if with_page:
+                for b in new:
+                    b["Page"] = n
+            block["Query"] = {k: q[k] for k in ("Text", "Alias", "Pages") if k in q and k != "Pages"}
+        at = next((i for i, b in enumerate(blocks) if b["BlockType"].startswith("LAYOUT_")), len(blocks))
+        blocks[at:at] = new
+        if new:
+            kids = blocks[0].setdefault("Relationships", [{"Type": "CHILD", "Ids": []}])[0]["Ids"]
+            layout = {b["Id"] for b in blocks if b["BlockType"].startswith("LAYOUT_")}
+            spot = next((i for i, k in enumerate(kids) if k in layout), len(kids))
+            kids[spot:spot] = [b["Id"] for b in new]
+        out += blocks
+    response["Blocks"] = out
+    return response
+
+
+def _printed(page: Page, text: str) -> list:
+    """The WORDs a given answer stands on, when it is on the page."""
+    want = text.split()
+    for _, ws in page.lines:
+        for i in range(len(ws) - len(want) + 1):
+            if [w["Text"].strip(".,;") for w in ws[i:i + len(want)]] == [w.strip(".,;") for w in want]:
+                return ws[i:i + len(want)]
+    return []
+
+
+def _around(ws: list) -> dict:
+    from .emit import _f32
+    boxes = [w["Geometry"]["BoundingBox"] for w in ws]
+    x0, y0 = min(b["Left"] for b in boxes), min(b["Top"] for b in boxes)
+    x1, y1 = max(b["Left"] + b["Width"] for b in boxes), max(b["Top"] + b["Height"] for b in boxes)
+    return {"BoundingBox": {"Width": _f32(x1 - x0), "Height": _f32(y1 - y0), "Left": _f32(x0), "Top": _f32(y0)},
+            "Polygon": [{"X": _f32(x), "Y": _f32(y)} for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))]}
+
+
+def _ids(seed: str):
+    n = 0
+    while True:
+        yield str(uuid.UUID(bytes=hashlib.sha256(f"{seed}:{n}".encode()).digest()[:16], version=4))
+        n += 1

@@ -16,7 +16,8 @@ def main(argv=None) -> int:
                                              f"(supported: {', '.join(supported_formats())}).")
     ap.add_argument("document", nargs="?", help="input file, e.g. report.docx or report.pdf")
     ap.add_argument("-o", "--output", help="output .json (default: stdout)")
-    ap.add_argument("--features", default="LAYOUT,TABLES", help='comma list of LAYOUT,TABLES,FORMS; "" for text only')
+    ap.add_argument("--features", default="LAYOUT,TABLES", help='comma list of LAYOUT,TABLES,FORMS,SIGNATURES; "" for text only')
+    ap.add_argument("--ask", action="append", default=[], metavar="QUESTION", help="a question about the document (repeat it)")
     ap.add_argument("--response", choices=("async", "sync"), default="async")
     ap.add_argument("--confidence", default="99.0", help='a number for every block, or "realistic"')
     ap.add_argument("--paginate", action="store_true", help="write a list of 1,000-block GetDocumentAnalysis pages")
@@ -29,10 +30,10 @@ def main(argv=None) -> int:
         return _get_model()
     if a.document is None:
         ap.error("the following arguments are required: document")
-    feats = [f.strip() for f in a.features.split(",") if f.strip()]
+    feats = [f.strip() for f in a.features.split(",") if f.strip()] + (["QUERIES"] if a.ask else [])
     try:
         conf = a.confidence if a.confidence == "realistic" else float(a.confidence)
-        resp = analyze_document(a.document, feats, a.response, conf)
+        resp = analyze_document(a.document, feats, a.response, conf, queries=a.ask or None)
     except (UnsupportedFormatError, ValueError) as e:
         sys.stderr.write(f"textract-simulator: {e}\n")
         return 2

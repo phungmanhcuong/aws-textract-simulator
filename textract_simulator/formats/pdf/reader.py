@@ -8,6 +8,8 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import Optional
 
+from ...core.signatures import H, W, joined, like_a_signature
+
 CHECK_GLYPHS = {"☐": False, "☑": True, "☒": True}
 # bullet glyphs of list labels; Word's PDFs print Symbol-font bullets as private-use U+F0B7 / U+F0A7
 BULLETS = frozenset("•▪●◦‣⁃∙■□‧")
@@ -87,6 +89,7 @@ class PdfPage:
     images: list = field(default_factory=list)      # (x0, top, x1, bottom)
     checkboxes: list = field(default_factory=list)
     has_graphics: bool = False
+    signatures: list = field(default_factory=list)  # (x0, x1, top, bottom) boxes of handwritten signatures
     gutters: list = field(default_factory=list)     # (x0, x1) strips between text columns (set by the layout)
 
 
@@ -290,9 +293,31 @@ def read_page(page, idx: int, pdfium_page=None) -> PdfPage:
                    min(cb.bottom, k.bottom) - max(cb.top, k.top) > 0.5 * (cb.bottom - cb.top) for k in kept):
             kept.append(cb)
     pg.checkboxes = list(reversed(kept))
+    drawn = [c for c in page.curves if not c.get("fill") and like_a_signature([(p[0], p[1]) for p in c["pts"]])]
+    pg.signatures = joined([(c["x0"], c["top"], c["x1"], c["bottom"]) for c in drawn] + _signed_pictures(page))
     pg.images = [(im["x0"], im["top"], im["x1"], im["bottom"]) for im in page.images]
     pg.has_graphics = pg.has_graphics or bool(pg.images or pg.fills or pg.hsegs or pg.vsegs or page.rects)
     return pg
+
+
+def _signed_pictures(page) -> list:
+    """Boxes of the ink of small pictures that hold a scanned or drawn signature (needs OpenCV, the [ocr] extra)."""
+    small = [im for im in page.images if W[0] <= im["x1"] - im["x0"] <= W[1] * 1.3 and H[0] <= im["bottom"] - im["top"] <= H[1] * 1.3
+             and im["x1"] - im["x0"] > im["bottom"] - im["top"]]
+    if not small:
+        return []
+    try:
+        import numpy as np
+
+        from ..image.strokes import scribbles
+    except ImportError:
+        return []
+    out = []
+    for im in small:
+        pic = page.crop((max(0, im["x0"]), max(0, im["top"]), min(page.width, im["x1"]), min(page.height, im["bottom"]))) \
+            .to_image(resolution=200).original.convert("L")
+        out += [(im["x0"] + a, im["top"] + b, im["x0"] + c, im["top"] + d) for a, b, c, d in scribbles(np.asarray(pic), 200 / 72)]
+    return out
 
 
 def _path_pieces(c: dict) -> list:

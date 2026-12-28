@@ -113,6 +113,7 @@ class _Page:
         self.recs = {"head": [], "body": [], "foot": []}
         self.tables: list = []
         self.sels: list = []        # checkboxes outside tables (returned with FORMS only)
+        self.signatures: list = []  # (x, y, w, h) of handwritten signatures (returned with SIGNATURES)
         self.fn_ids: list = []
         self.fn_seen: set = set()
         self.fn_h = 0.0

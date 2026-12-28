@@ -92,6 +92,24 @@ with Simulator(in_progress=0) as sim:
 
 `fail_next_job("PARTIAL_SUCCESS", message, warnings)` gives a result with a status message and `Warnings`.
 
+## Questions and signatures
+
+```python
+import boto3
+from textract_simulator import Simulator, view
+
+with Simulator() as sim:
+    sim.answer("Is the invoice paid?", "yes")                  # an answer the page does not give
+    textract = boto3.client("textract", region_name="us-east-1")
+    out = view(textract.analyze_document(
+        Document={"Bytes": open("examples/invoice.docx", "rb").read()}, FeatureTypes=["QUERIES", "SIGNATURES"],
+        QueriesConfig={"Queries": [{"Text": "What is the invoice number?", "Alias": "NUMBER"}, {"Text": "Is the invoice paid?"}]}))
+    assert out.answers["NUMBER"].startswith("INV-") and out.answers["Is the invoice paid?"] == "yes"
+    assert out.signatures == []
+```
+
+Without `sim.answer` the answer is looked for on the page.
+
 ## pytest
 
 Installing the package registers two fixtures: `textract_simulator` (a started `Simulator`; dummy AWS credentials and

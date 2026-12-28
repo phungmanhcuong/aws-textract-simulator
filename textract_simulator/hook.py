@@ -61,6 +61,7 @@ class Simulator(Core, Jobs):
         self._tokens: dict = {}            # (Start operation, ClientRequestToken) -> (JobId, request)
         self._failures: list = []
         self._job_outcomes: list = []
+        self.answers: dict = {}            # question -> the answer a test wants (see answer())
         self._clients: list = []
         self._original = None
         self._lock = threading.RLock()
@@ -115,8 +116,14 @@ class Simulator(Core, Jobs):
             raise ValueError("status must be FAILED or PARTIAL_SUCCESS")
         self._job_outcomes.append((status, message, warnings))
 
+    def answer(self, question: str, text: Optional[str]):
+        """Answer this query with this text, whatever the document says; None: no answer. Without it the simulator looks
+        for the answer on the page, and may find another one than Textract's model."""
+        self.answers[question] = text
+
     def reset(self):
-        """Drop every job, token, pending failure and recorded call."""
+        """Drop every job, token, pending failure, recorded call and given answer."""
+        self.answers.clear()
         self.calls.clear()
         self.notifications.clear()
         self.jobs.clear()

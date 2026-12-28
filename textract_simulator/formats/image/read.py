@@ -16,8 +16,10 @@ import cv2
 import numpy as np
 
 from ...core.fonts import _char_w, _Font
+from ...core.signatures import joined
 from ..pdf.reader import Checkbox, Fill, PdfPage, PdfWord, Seg
 from .clean import Clean, load, quarter_turn, straighten
+from .strokes import scribbles
 
 _LOCK = threading.Lock()
 
@@ -648,6 +650,12 @@ def read_picture(grey: np.ndarray, dpi: float, idx: int = 0) -> tuple:
     pg.fills += [Fill(a / k, t / k, b / k, e / k, (0.2,)) for a, t, b, e in bands]
     pg.checkboxes = [Checkbox(a / k, t / k, b / k, e / k, on) for a, t, b, e, on in squares]
     pg.has_graphics = True
+    # words that were read with some certainty are print; what the engine makes of a scribble is dropped
+    sure = [(w[1], w[3], w[2], w[4]) for ws, *_ in lines for w in ws if w[5] >= 0.8 and len(w[0]) > 1]
+    signed = scribbles(c.grey, k, sure, used)
+    pg.signatures = joined(signed)
+    pg.words = [w for w in pg.words if not any(a <= (w.x0 + w.x1) / 2 <= b and t <= (w.top + w.bottom) / 2 <= e
+                                               for a, t, b, e in pg.signatures)]
     return pg, c
 
 

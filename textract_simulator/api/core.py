@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 from . import errors as err
-from .errors import NotSimulated, TextractError
+from .errors import JobFailure, NotSimulated, TextractError
 from .files import SYNC_BYTES, look
 from .jobs import ANALYSIS, TEXT
 
@@ -63,13 +63,17 @@ class Core:
             raise TextractError(*err.UNSUPPORTED)
         return data
 
-    def _simulate(self, data: bytes, feats: tuple, response: str) -> dict:
+    def _simulate(self, data: bytes, feats: tuple, response: str, queries: list = ()) -> dict:
         from .. import analyze_document
+        from ..core.queries import UnknownPages
         from ..registry import UnsupportedFormatError
         try:
-            return analyze_document(data, feats, response=response, confidence=self.confidence, ocr_images=self.ocr_images)
+            return analyze_document(data, feats, response=response, confidence=self.confidence, ocr_images=self.ocr_images,
+                                    queries=queries or None, answers=self.answers)
         except UnsupportedFormatError as e:         # a picture or a scanned page, and no OCR to read it with
             raise NotSimulated(f"{e}. Pictures and scanned pages need ocr_images= (see docs/limits.md)") from None
+        except UnknownPages:
+            raise JobFailure(err.BAD_REQUEST) from None
         except (NotSimulated, ImportError):         # pdfplumber is missing: the installation is at fault, not the file
             raise
         except Exception:  # noqa: BLE001  (a .docx or HTML file that does not parse)
@@ -93,9 +97,6 @@ class Core:
             raise TextractError("InvalidParameterException", err.LOOP_UNKNOWN.format(name))
         if p.get("AdaptersConfig"):
             self._check_adapters(p["AdaptersConfig"]["Adapters"])
-        unsupported = [f for f in feats if f in ("QUERIES", "SIGNATURES")]
-        if unsupported:
-            raise NotSimulated(f"FeatureTypes {unsupported} are not simulated (see docs/limits.md)")
         return tuple(dict.fromkeys(feats))
 
     def _check_adapters(self, adapters: list):
@@ -103,7 +104,8 @@ class Core:
 
     # -- operations
     def _sync(self, p: dict, feats: tuple) -> dict:
-        out = self._simulate(self._one_page(self._load(p.get("Document") or {})), feats, "sync")
+        questions = (p.get("QueriesConfig") or {}).get("Queries") or []
+        out = self._simulate(self._one_page(self._load(p.get("Document") or {})), feats, "sync", questions)
         if out["DocumentMetadata"]["Pages"] > 1:    # a .docx or HTML file is known to be longer once it is laid out
             raise TextractError(*err.UNSUPPORTED)
         out.pop("ResponseMetadata", None)
@@ -117,7 +119,13 @@ class Core:
 
     def _op_StartDocumentAnalysis(self, p):
         feats = self._features(p, False)
-        return self._start(p, ANALYSIS, lambda data: self._simulate(data, feats, "async"))
+        questions = (p.get("QueriesConfig") or {}).get("Queries") or []
+
+        def read(data: bytes) -> dict:
+            if len(questions) > 30:             # accepted at the start; the job fails
+                raise JobFailure(err.BAD_REQUEST)
+            return self._simulate(data, feats, "async", questions)
+        return self._start(p, ANALYSIS, read)
 
     def _op_StartDocumentTextDetection(self, p):
         return self._start(p, TEXT, lambda data: self._simulate(data, (), "async"))
@@ -131,7 +139,7 @@ class Core:
 
 def check_queries(queries: list, sync: bool):
     """The rules of QueriesConfig that Textract checks before it reads the document."""
-    if len(queries) > (15 if sync else 30):
+    if sync and len(queries) > 15:
         raise TextractError(*err.QUERIES_LIMIT)
     texts = [" ".join(q["Text"].split()).lower() for q in queries]
     if len(set(texts)) < len(texts):

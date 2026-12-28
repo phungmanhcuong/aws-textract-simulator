@@ -928,6 +928,7 @@ class _PdfLayout:
                 for s in segs:
                     page.lines[z].append(_line(s))
                     segs_by_zone[z].append(s)
+            page.signatures = [(a, t, b - a, e - t) for a, t, b, e in p.signatures]
             self.cb_used = set()
             tables = []
             for g in sorted(ruled + free, key=lambda g: (g.ys[0], g.xs[0])):

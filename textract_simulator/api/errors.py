@@ -41,5 +41,11 @@ LOOP_BYTES = ("InvalidParameterException", "HumanLoop doesn’t support images s
                                            "stored in an S3 bucket and try your request again.")
 LOOP_UNKNOWN = "The referenced FlowDefinition '{}' does not exist or you do not have access to it."
 
+class JobFailure(Exception):
+    """A job that was accepted and cannot be done: its StatusMessage."""
+
+
+BAD_REQUEST = "INVALID_REQUEST_PARAMETER"       # too many queries, or a query for a page that is not there
+
 # StatusMessage of a job that FAILED because of its document
 BROKEN_PDF, BROKEN_IMAGE, LOCKED = "INVALID_DOCUMENT_TYPE", "INVALID_IMAGE_TYPE", "PASSWORD_PROTECTED_DOCUMENT"

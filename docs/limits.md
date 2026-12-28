@@ -21,7 +21,8 @@ What the simulator does not do, or does only approximately. Each item was measur
 
 | Feature | Status |
 |---|---|
-| `QUERIES`, `SIGNATURES` feature types | not simulated: `NotSimulated` through boto3, `ValueError` from `analyze_document` |
+| `QUERIES` | answered by searching the page, not by a language model: a question that shares no word with the page gets no answer ([how well](../benchmarks/questions/README.md)); `sim.answer(question, text)` sets an answer |
+| `SIGNATURES` | drawn and scanned signatures; pasted pictures need the `[ocr]` extra. Written on 11 drawn pages, not on real handwriting |
 | `FORMS`: a heading paired with the paragraph below it, and pairs no rule predicts | not simulated (about 10% of the pairs real Textract returns); see [accuracy](accuracy.md) |
 | AnalyzeExpense, AnalyzeID, lending APIs | not simulated |
 | `.doc`, and other formats | not supported; see [adding a format](adding-a-format.md) |

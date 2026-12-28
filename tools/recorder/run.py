@@ -73,7 +73,7 @@ def documents_in(value) -> set:
         return set().union(*map(documents_in, value.values())) if value else set()
     if isinstance(value, list):
         return set().union(*map(documents_in, value)) if value else set()
-    return set(re.findall(r"\$\{s3:([^}]+)\}", value)) if isinstance(value, str) else set()
+    return set(re.findall(r"\$\{(?:s3|doc):([^}]+)\}", value)) if isinstance(value, str) else set()
 
 
 def fill(value, ctx):
@@ -179,6 +179,8 @@ def record(family: str, only: str, again: bool):
     s3.create_bucket(Bucket=bucket)
     try:
         names = set().union(*(documents_in(c.get("params") or {}) for g in want for c in g))
+        for n in names:                     # made here, one by one: PDFium, which scans pages, is not made for threads
+            document(n)
         with cf.ThreadPoolExecutor(6) as pool:
             list(pool.map(lambda n: s3.put_object(Bucket=bucket, Key=f"docs/{n}", Body=document(n), **owner), names))
 

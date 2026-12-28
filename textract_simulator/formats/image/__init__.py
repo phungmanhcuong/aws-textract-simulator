@@ -3,6 +3,7 @@ the `[ocr]` extra (RapidOCR, OpenCV). The picture is cleaned and straightened, r
 checkboxes are found; the PDF simulator's layout rules do the rest."""
 from __future__ import annotations
 
+import copy
 import hashlib
 import io
 from typing import Callable, Optional
@@ -10,6 +11,9 @@ from typing import Callable, Optional
 NAME = "image"
 EXTENSIONS = (".png", ".jpg", ".jpeg", ".tif", ".tiff")
 INSTALL = "install the [ocr] extra (pip install 'aws-textract-simulator[ocr]') to read pictures on this computer, or pass ocr_images"
+
+
+_READ: dict = {}        # the last pictures read
 
 
 def sniff(data: bytes) -> bool:
@@ -28,7 +32,14 @@ def scan_page(picture, dpi: float, idx: int) -> tuple:
 
     from .place import to_picture
     from .read import read_picture
-    page, clean = read_picture(np.asarray(picture.convert("L")), dpi, idx)
+    grey = np.asarray(picture.convert("L"))
+    key = (hashlib.sha256(grey.tobytes()).digest(), grey.shape, round(dpi, 1))
+    if key not in _READ:                    # one document is often read twice: for the answer, and to look things up
+        while len(_READ) >= 6:
+            _READ.pop(next(iter(_READ)))
+        _READ[key] = read_picture(grey, dpi, idx)
+    page, clean = copy.deepcopy(_READ[key][0]), _READ[key][1]
+    page.idx = idx
     return page, (lambda blocks: to_picture(blocks, clean)) if clean.turned else None
 
 

@@ -30,6 +30,7 @@ unchanged. It reads the file on your computer: no AWS account, no network, no co
 | ✅ **Measured against real Textract** | Real responses for 145 PDFs (278 pages) are in the repository; tests fail if agreement drops |
 | 🔌 **Your parser works unchanged** | `textractor` and `trp` read the output as they read a real response |
 | 🖼️ **Scans and photos** | PNG, JPEG, TIFF and scanned PDF pages are cleaned, straightened and read with a free OCR engine (`[ocr]` extra) |
+| ❓ **Questions and signatures** | `QUERIES` with aliases and pages, `SIGNATURES` drawn or scanned; a test can set any answer |
 | ⚡ **Fast and free** | About 0.03 s per `.docx` and 0.1 to 0.3 s per PDF page, against 2.5 s and $0.015 per page |
 
 ## Installation
@@ -127,7 +128,7 @@ Against ground truth that neither side produced ([benchmark](docs/benchmark.md),
 | Second held-out round (round 15: 21 new documents, form fields included) | `.docx` and HTML: tables clearly better than real Textract on the PDF (cell texts 99.3 vs 91.4% and 100 vs 92.3%), form fields equal (98.0 vs 98.0%, 95.1 vs 97.2%). PDF: tables not clearly different (97.4 vs 89.5% right shape); real Textract clearly better on list items (68.4 vs 100%), form fields (88.7 vs 98.2%) and headings (96.0 vs 100%), mostly on pages set in columns |
 
 > [!NOTE]
-> Not simulated: `QUERIES` and `SIGNATURES`. `Confidence` is one value for all blocks unless you ask for
+> `QUERIES` are answered by searching the page, not by a language model. `Confidence` is one value for all blocks unless you ask for
 > `confidence="realistic"`. Fonts other than Calibri, Cambria, Arial, Times New Roman and Aptos use unmeasured
 > metrics. HTML positions are approximate. The full list is in [limits](docs/limits.md).
 

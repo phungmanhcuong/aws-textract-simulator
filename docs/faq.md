@@ -13,7 +13,7 @@ Yes, with the `[ocr]` extra: the picture is cleaned, straightened and read on yo
 `analyze_document` or to `Simulator`; without it an image raises `NotSimulated` in the hook and `UnsupportedFormatError`
 in `analyze_document`.
 
-## QUERIES, SIGNATURES, AnalyzeExpense, AnalyzeID?
+## AnalyzeExpense, AnalyzeID?
 
 Not simulated: the hook raises `NotSimulated` for them ([limits](limits.md)).
 

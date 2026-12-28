@@ -226,10 +226,6 @@ def test_options_outside_the_simulator_raise_not_simulated(story, tx, no_ocr):
     doc = {"Bytes": DOCX}
     cases = {
         "textract.AnalyzeExpense is not simulated": lambda: t.analyze_expense(Document=doc),
-        "FeatureTypes ['QUERIES'] are not simulated": lambda: t.analyze_document(
-            Document=doc, FeatureTypes=["QUERIES"], QueriesConfig={"Queries": [{"Text": "Total?"}]}),
-        "FeatureTypes ['SIGNATURES'] are not simulated": lambda: t.analyze_document(
-            Document=doc, FeatureTypes=["TABLES", "SIGNATURES"]),
         "Pictures and scanned pages need ocr_images=": lambda: t.detect_document_text(Document={"Bytes": PNG}),
     }
     with story.then("each one raises NotSimulated and names what is missing"):

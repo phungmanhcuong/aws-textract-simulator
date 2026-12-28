@@ -1,0 +1,80 @@
+{
+ "thirty": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "thirty_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "Blocks",
+   "DocumentMetadata",
+   "JobStatus"
+  ],
+  "status": "SUCCEEDED",
+  "meta": {
+   "Pages": 1
+  },
+  "blocks": {
+   "PAGE": 1,
+   "LINE": 12,
+   "WORD": 19,
+   "QUERY": 30,
+   "QUERY_RESULT": 28
+  }
+ },
+ "thirty_one": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "thirty_one_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "JobStatus",
+   "StatusMessage"
+  ],
+  "status": "FAILED",
+  "message": "INVALID_REQUEST_PARAMETER"
+ },
+ "thirty_one_on_two_pages": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "JobId"
+  ]
+ },
+ "thirty_one_on_two_pages_result": {
+  "expected": "ok",
+  "ok": true,
+  "keys": [
+   "AnalyzeDocumentModelVersion",
+   "JobStatus",
+   "StatusMessage"
+  ],
+  "status": "FAILED",
+  "message": "INVALID_REQUEST_PARAMETER"
+ },
+ "same_text_twice": {
+  "expected": "ok",
+  "ok": false,
+  "code": "InvalidParameterException",
+  "message": "Duplicated Query text is detected. Query text is case-insensitive and initial/trailing whitespaces will be ignored.",
+  "status": 400
+ },
+ "same_text_twice_result": {
+  "expected": "ok",
+  "ok": false,
+  "code": "InvalidJobIdException",
+  "message": "Request has invalid Job Id",
+  "status": 400
+ }
+}

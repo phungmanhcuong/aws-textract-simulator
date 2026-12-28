@@ -17,6 +17,11 @@ All notable changes to this project are documented here. The format follows
   even light, show-through and specks removed, tilt, quarter turns and camera angles straightened, then rulings, shading,
   bullets and checkboxes found, and laid out by the PDF rules. Boxes are given on the picture as it came.
   `textract-simulator --get-ocr-model` fetches a larger model for bad scans.
+- **QUERIES**: questions are answered from labels, tables, headings and sentences of the page; aliases, pages, limits and the
+  failure of a job with too many questions as recorded. `sim.answer(question, text)` sets an answer; `view().answers`;
+  `--ask` on the command line. On 156 questions ([benchmarks/questions](benchmarks/questions/README.md)) about as good as
+  real Textract.
+- **SIGNATURES**: drawn, pasted, scanned and photographed signatures; `view().signatures`.
 - `benchmarks/scans`: scans of 17 qualities with known content, scored against real Textract.
 
 ### Improved

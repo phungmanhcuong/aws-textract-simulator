@@ -77,7 +77,10 @@ class Jobs:
             raise TextractError("LimitExceededException", "Open jobs exceed maximum concurrent job limit")
         job.failure = self._unreadable(data)
         if not job.failure:
-            job.result = read(data)
+            try:
+                job.result = read(data)
+            except err.JobFailure as e:
+                job.failure = str(e)
         job.outcome = self._job_outcomes.pop(0) if self._job_outcomes else None     # only once a job exists
         self.jobs[job.id] = job
         if token:

@@ -3,7 +3,6 @@ code, message and HTTP status, or an answer's fields, job status, page count and
 
 Written as stories (mockkit): Given / When / Then."""
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -12,27 +11,24 @@ from mockkit.story import feature
 
 pytestmark = feature("Agreement with real Textract")
 
-for needed in ("boto3", "pdfplumber", "reportlab", "pypdf", "PIL"):
+for needed in ("boto3", "pdfplumber", "reportlab", "pypdf", "PIL", "rapidocr", "onnxruntime", "cv2"):
     pytest.importorskip(needed)
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 from tools.recorder import run  # noqa: E402
 
-KNOWN = {
-    # not simulated yet: pictures (no OCR in this package), QUERIES and SIGNATURES
-    "core": re.compile(r"(detect|analyze|detect_s3|job)_(png|jpeg|tiff)\w*|features_signatures_only|"
-                       r"queries_(ok|text_200|alias_ok|same_alias_twice|fifteen|pages_(one|star|range_star|twice))"),
-}
+# the calls of these families all get the recorded answer; how many blocks an answer has is compared elsewhere
+FAMILIES = ("core", "signatures", "queries_jobs")
 
 
-@pytest.mark.parametrize("family", sorted(KNOWN))
+@pytest.mark.parametrize("family", FAMILIES)
 def test_recorded_calls_get_the_recorded_answers(story, family):
     """A call gives the answer, or the error, that real Textract gave."""
     story.given(f"the recorded calls of the family {family!r}")
     with story.when("the simulator answers the same calls"):
         wrong = run.compare(family)
-    with story.then("each answer is the recorded one, except those listed as not simulated"):
-        assert {n: v for n, v in wrong.items() if not KNOWN[family].fullmatch(n)} == {}
+    with story.then("each answer is the recorded one"):
+        assert wrong == {}
 
 
 def test_the_files_written_to_s3_are_those_of_real_textract(story):
