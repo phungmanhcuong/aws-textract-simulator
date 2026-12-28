@@ -38,7 +38,7 @@ By quality, table cells (package with the larger model / real Textract):
 words, this package 99.8%.
 
 - `results/unseen_first_run.txt`: every quality, both sides. The seconds were measured with eight scans side by side; one
-  scan alone takes one to three.
+  scan alone takes two to four.
 - `results/unseen_built_in_model_only.txt`: without `textract-simulator --get-ocr-model`.
 - `results/dev.txt`: the 136 scans the reader was written on. Its numbers are higher and say less.
 

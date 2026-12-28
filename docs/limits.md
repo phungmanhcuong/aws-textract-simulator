@@ -95,7 +95,7 @@ Tested on PDFs from Word for Mac and Apple Pages (Quartz), Chrome (Skia), Report
 
 ## Scans and photos
 
-Read with the `[ocr]` extra, in one to a few seconds per page. On 68 unseen scans ([benchmark](../benchmarks/scans/README.md)):
+Read with the `[ocr]` extra, in two to four seconds per page. On 68 unseen scans ([benchmark](../benchmarks/scans/README.md)):
 
 - As good as or better than real Textract: words, table cells, tables, headings; far better on pages with print showing
   through from the back, folds and stains.
