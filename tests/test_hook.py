@@ -223,9 +223,8 @@ def test_options_outside_the_simulator_raise_not_simulated(story, tx, no_ocr):
     """An option that is not simulated never returns a guess."""
     story.given("calls with operations, features and options outside the simulator, and an image")
     t, sim = tx
-    doc = {"Bytes": DOCX}
     cases = {
-        "textract.AnalyzeExpense is not simulated": lambda: t.analyze_expense(Document=doc),
+        "textract.ListAdapters is not simulated": lambda: t.list_adapters(),
         "Pictures and scanned pages need ocr_images=": lambda: t.detect_document_text(Document={"Bytes": PNG}),
     }
     with story.then("each one raises NotSimulated and names what is missing"):

@@ -21,12 +21,13 @@ from .api.clock import Clock
 from .api.core import Core
 from .api.errors import NotSimulated, TextractError
 from .api.jobs import Jobs
+from .api.papers import Papers
 
 _ID = "aws-textract-simulator"
 __all__ = ["Simulator", "NotSimulated", "TextractError", "Clock"]
 
 
-class Simulator(Core, Jobs):
+class Simulator(Core, Jobs, Papers):
     """Textract for every boto3 / botocore Textract client in the process.
 
     strict      False (default): .docx and HTML are accepted as if Textract read their printed pages; True: they are
@@ -61,6 +62,7 @@ class Simulator(Core, Jobs):
         self._tokens: dict = {}            # (Start operation, ClientRequestToken) -> (JobId, request)
         self._failures: list = []
         self._job_outcomes: list = []
+        self.fields: dict = {}             # the value a test wants for a field (see field())
         self.answers: dict = {}            # question -> the answer a test wants (see answer())
         self._clients: list = []
         self._original = None
@@ -121,9 +123,15 @@ class Simulator(Core, Jobs):
         for the answer on the page, and may find another one than Textract's model."""
         self.answers[question] = text
 
+    def field(self, name: str, text: Optional[str]):
+        """Give this field of AnalyzeExpense ("TOTAL"), AnalyzeID ("LAST_NAME") or AnalyzeLending ("WAGES") this value,
+        whatever the document says; None: no value."""
+        self.fields[name] = text
+
     def reset(self):
         """Drop every job, token, pending failure, recorded call and given answer."""
         self.answers.clear()
+        self.fields.clear()
         self.calls.clear()
         self.notifications.clear()
         self.jobs.clear()

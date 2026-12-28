@@ -110,6 +110,23 @@ with Simulator() as sim:
 
 Without `sim.answer` the answer is looked for on the page.
 
+## Invoices, identity papers, loan papers
+
+```python
+import boto3
+from textract_simulator import Simulator
+
+with Simulator() as sim:
+    sim.field("PO_NUMBER", "PO-77")                            # a field a test needs
+    textract = boto3.client("textract", region_name="us-east-1")
+    invoice = textract.analyze_expense(Document={"Bytes": open("examples/invoice.docx", "rb").read()})["ExpenseDocuments"][0]
+    fields = {f["Type"]["Text"]: f["ValueDetection"]["Text"] for f in invoice["SummaryFields"]}
+    assert fields["TOTAL"].startswith("$") and fields["PO_NUMBER"] == "PO-77"
+    assert invoice["LineItemGroups"][0]["LineItems"]
+```
+
+`analyze_id` and the expense and lending jobs work the same way.
+
 ## pytest
 
 Installing the package registers two fixtures: `textract_simulator` (a started `Simulator`; dummy AWS credentials and

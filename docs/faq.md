@@ -13,9 +13,10 @@ Yes, with the `[ocr]` extra: the picture is cleaned, straightened and read on yo
 `analyze_document` or to `Simulator`; without it an image raises `NotSimulated` in the hook and `UnsupportedFormatError`
 in `analyze_document`.
 
-## AnalyzeExpense, AnalyzeID?
+## AnalyzeExpense, AnalyzeID, AnalyzeLending?
 
-Not simulated: the hook raises `NotSimulated` for them ([limits](limits.md)).
+Yes, with their jobs and output files. On the invented papers of `tools/recorder/papers.py` 474 of 492 fields are the same
+as real Textract's; [limits](limits.md) says what was not measured. `sim.field("TOTAL", "$5.00")` sets a field for a test.
 
 ## Does it work with aioboto3 / aiobotocore?
 

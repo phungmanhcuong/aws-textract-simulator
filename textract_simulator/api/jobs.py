@@ -182,11 +182,17 @@ class Jobs:
     def _write_result(self, job: Job):
         """Files "1", "2", ... of up to 1,000 blocks: every field of the API, sorted, null where a block has none."""
         items, kind = job.result[job.kind.items], job.kind
+        if kind.items == "Results":
+            self._write_lending(job)
+            return
         for n, at in enumerate(range(0, max(len(items), 1), kind.page), 1):
             body = {kind.version: "1.0", "DocumentMetadata": job.result["DocumentMetadata"], "JobStatus": job.status,
                     "NextToken": None, "StatusMessage": job.message, kind.items: [_full(b) for b in items[at:at + kind.page]],
                     "Warnings": job.outcome[2] if job.outcome else None}
-            self._put(job, str(n), json.dumps(body, sort_keys=True, separators=(",", ":")).encode(), "application/type")
+            self._put_json(job, str(n), body)
+
+    def _put_json(self, job: Job, name: str, body: dict):
+        self._put(job, name, json.dumps(body, sort_keys=True, separators=(",", ":")).encode(), "application/type")
 
 
 BLOCK_FIELDS = ("BlockType", "ColumnIndex", "ColumnSpan", "Confidence", "EntityTypes", "Geometry", "Hint", "Id", "Page",
@@ -194,4 +200,11 @@ BLOCK_FIELDS = ("BlockType", "ColumnIndex", "ColumnSpan", "Confidence", "EntityT
 
 
 def _full(item: dict) -> dict:
-    return {**dict.fromkeys(BLOCK_FIELDS), **item} if "BlockType" in item else item
+    if "BlockType" in item:
+        return {**dict.fromkeys(BLOCK_FIELDS), **item}
+    if "SummaryFields" in item:
+        empty = dict.fromkeys(("Currency", "GroupProperties", "LabelDetection", "PageNumber", "Type", "ValueDetection"))
+        line = lambda g: {**g, "LineItems": [{"LineItemExpenseFields": [{**empty, **f} for f in i["LineItemExpenseFields"]]} for i in g["LineItems"]]}
+        return {**item, "Blocks": [_full(b) for b in item["Blocks"]], "SummaryFields": [{**empty, **f} for f in item["SummaryFields"]],
+                "LineItemGroups": [line(g) for g in item["LineItemGroups"]]}
+    return item

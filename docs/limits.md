@@ -6,7 +6,7 @@ What the simulator does not do, or does only approximately. Each item was measur
 
 | Topic | Here |
 |---|---|
-| Operations | `AnalyzeDocument`, `DetectDocumentText`, `Start`/`GetDocumentAnalysis`, `Start`/`GetDocumentTextDetection`; others raise `NotSimulated` |
+| Operations | all that read documents: `AnalyzeDocument`, `DetectDocumentText`, `AnalyzeExpense`, `AnalyzeID` and the text, analysis, expense and lending jobs; adapters and Insights raise `NotSimulated` |
 | Formats | `.docx`, HTML, PDF, PNG, JPEG and TIFF; pictures and scanned pages need the `[ocr]` extra or `ocr_images`; `strict=True` refuses `.docx` and HTML, as Textract refuses `.docx` |
 | Jobs | finish after `in_progress` polls, or at once with `in_progress=0` (use that when your code waits for a message and never polls); a JobId ends after 7 days of `sim.clock` |
 | Messages | kept in `sim.notifications`; with `sns=` a boto3 SNS client they are published to the topic. The `RoleArn` is not checked |
@@ -24,7 +24,9 @@ What the simulator does not do, or does only approximately. Each item was measur
 | `QUERIES` | answered by searching the page, not by a language model: a question that shares no word with the page gets no answer ([how well](../benchmarks/questions/README.md)); `sim.answer(question, text)` sets an answer |
 | `SIGNATURES` | drawn and scanned signatures; pasted pictures need the `[ocr]` extra. Written on 11 drawn pages, not on real handwriting |
 | `FORMS`: a heading paired with the paragraph below it, and pairs no rule predicts | not simulated (about 10% of the pairs real Textract returns); see [accuracy](accuracy.md) |
-| AnalyzeExpense, AnalyzeID, lending APIs | not simulated |
+| AnalyzeExpense | fields and line items by rules, compared with real answers for nine invoices and receipts in English; other layouts and languages were not measured. `sim.field(name, text)` sets a field |
+| AnalyzeID | US driver's licences, identity cards and passports, as on Textract; compared on four plain specimens, not on photographs of real cards |
+| AnalyzeLending | 35 kinds of page are told apart by their titles; eight were compared with real answers. W-2, payslip, bank statement and utility bill give Textract's field lists, the others their own labels as `OTHER` |
 | `.doc`, and other formats | not supported; see [adding a format](adding-a-format.md) |
 | Handwriting (`TextType: HANDWRITING`) | every WORD is `PRINTED` |
 

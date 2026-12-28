@@ -18,7 +18,7 @@ sys.path.insert(0, str(REPO))
 from tools.recorder import run  # noqa: E402
 
 # the calls of these families all get the recorded answer; how many blocks an answer has is compared elsewhere
-FAMILIES = ("core", "signatures", "queries_jobs")
+FAMILIES = ("core", "signatures", "queries_jobs", "documents", "papers")
 
 
 @pytest.mark.parametrize("family", FAMILIES)
@@ -38,8 +38,11 @@ def test_the_files_written_to_s3_are_those_of_real_textract(story):
     one = json.loads((run.RECORDED / "core/output_file.json").read_text())
     with story.when("the simulator runs the same jobs"):
         files = run.simulate("core", in_progress=0)["_files"]      # jobs nobody polls finish too
-    with story.then("the names are the same"):
+    with story.then("the names are the same, also for expense and lending jobs"):
         assert sorted(files) == sorted(real)
+        for family in ("documents", "papers"):
+            want = json.loads((run.RECORDED / f"{family}.json").read_text())["_output_files"]
+            assert sorted(run.simulate(family, in_progress=0)["_files"]) == sorted(want)
     with story.then("the access check is 16 bytes"):
         assert {len(v) for k, v in files.items() if k.endswith(".s3_access_check")} == {16}
     with story.then("a result file has the same fields in the same order, null where a block has none"):
