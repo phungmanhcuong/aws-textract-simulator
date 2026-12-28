@@ -145,3 +145,11 @@ def test_every_python_block_runs(story, page, tmp_path, monkeypatch):
                 assert run.returncode == 0, f"{page} block {i}:\n{run.stdout[-1500:]}"
                 continue
             exec(compile(code, f"{page}#block{i}", "exec"), shared)
+
+
+def test_no_document_shows_a_folder_of_somebodys_computer(story):
+    """Generated pages must not hold absolute paths of the computer that made them."""
+    pages = [p for p in ROOT.rglob("*.md") if not {".git", ".venv", "node_modules"} & set(p.parts)]
+    story.given(f"the {len(pages)} documents of the repository")
+    with story.then("none has a path into a home or temporary folder"):
+        assert [str(p.relative_to(ROOT)) for p in pages if re.search(r"/(?:Users|home)/\w+/|/private/tmp|/var/folders", p.read_text(encoding="utf-8"))] == []

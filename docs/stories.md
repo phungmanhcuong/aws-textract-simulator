@@ -4,20 +4,27 @@
 | Feature | Scenarios | Cases | ✅ Passed | ❌ Failed | ⏭️ Skipped |
 |---|---:|---:|---:|---:|---:|
 | A missing PDF reader | 1 | 2 | 2 | 0 | 0 |
-| Agreement with real Textract | 5 | 23 | 23 | 0 | 0 |
+| Adapters and Insights | 9 | 16 | 16 | 0 | 0 |
+| Agreement with real Textract | 8 | 35 | 35 | 0 | 0 |
 | Command line, reader and formats | 28 | 36 | 36 | 0 | 0 |
 | Documentation | 8 | 29 | 29 | 0 | 0 |
 | Forms | 8 | 16 | 16 | 0 | 0 |
-| HTML documents | 5 | 29 | 29 | 0 | 0 |
-| PDF documents | 8 | 393 | 393 | 0 | 0 |
+| HTML documents | 6 | 34 | 34 | 0 | 0 |
+| Invoices, identity papers and loan papers | 6 | 19 | 19 | 0 | 0 |
+| PDF documents | 8 | 457 | 457 | 0 | 0 |
+| Questions and signatures | 4 | 15 | 15 | 0 | 0 |
+| Reading a PDF | 6 | 6 | 6 | 0 | 0 |
+| Reading scans and photos | 7 | 10 | 10 | 0 | 0 |
 | Small text parsers | 15 | 87 | 87 | 0 | 0 |
-| Textract through boto3 | 18 | 18 | 18 | 0 | 0 |
-| The benchmark | 3 | 196 | 196 | 0 | 0 |
+| Tables with horizontal lines | 4 | 4 | 4 | 0 | 0 |
+| Textract through boto3 | 23 | 23 | 23 | 0 | 0 |
+| The benchmark | 3 | 230 | 230 | 0 | 0 |
 | The recorders of real Textract | 4 | 4 | 4 | 0 | 0 |
 | The report scripts | 13 | 13 | 13 | 0 | 0 |
 | The structure check | 9 | 26 | 26 | 0 | 0 |
 | The structure of a response | 13 | 46 | 46 | 0 | 0 |
-| **Total** | 138 | 918 | 918 | 0 | 0 |
+| Together with other tools | 2 | 2 | 2 | 0 | 0 |
+| **Total** | 185 | 1110 | 1110 | 0 | 0 |
 
 ## A missing PDF reader
 
@@ -42,10 +49,136 @@ PDF support is an optional extra. What a user sees who did not install it.
 
 </details>
 
+## Adapters and Insights
+
+Adapters, tags and Textract Insights (blueprints, projects, jobs and their files in S3), compared with what real
+Textract wrote for the same calls (tests/fixtures/api/recorded).
+
+### ✅ No operation of the installed boto3 is missing, and each answer has the form boto3 defines
+
+- **Given** the operations of the installed boto3
+- **Then** each one has a simulator
+- **When** the recorded calls of all families are asked
+- **Then** every operation is asked at least once, and its answer fits boto3's definition
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_adapters_insights.py`](../tests/test_adapters_insights.py) `test_every_operation_of_boto3_is_simulated`
+
+</details>
+
+### ✅ An adapter version becomes ACTIVE and can then be used in AnalyzeDocument
+
+- **Given** an adapter, and a manifest in S3
+- **When** a version is made and looked at until it is ready
+- **Then** it goes from in progress to active
+- **Then** a document can be read with it, and the answer is the one without it
+- **Then** a version that does not exist is refused
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_adapters_insights.py`](../tests/test_adapters_insights.py) `test_an_adapter_lives_from_creation_to_use`
+
+</details>
+
+### ✅ Every file a job writes has the name, fields and types of the file real Textract wrote
+
+- **Given** the files real Textract wrote for 'job_full'
+- **Then** the simulator wrote each of them
+- **Then** each JSON file has the same fields and types
+
+*Steps shown for the example (job_full).*
+
+| Example | job | Result |
+|---|---|---|
+| job_full | job_full | ✅ |
+| job_licence_oregon | job_licence_oregon | ✅ |
+| job_no_match | job_no_match | ✅ |
+| job_passport | job_passport | ✅ |
+| job_public | job_public | ✅ |
+| job_receipt_diner | job_receipt_diner | ✅ |
+| job_split | job_split | ✅ |
+| job_text | job_text | ✅ |
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_adapters_insights.py`](../tests/test_adapters_insights.py) `test_insights_files_have_the_form_of_the_real_ones`
+
+</details>
+
+### ✅ The fields of a blueprint get the values real Textract gave them
+
+- **When** the values of the eight recorded results are compared
+- **Then** all 63 are the same, line items included, but one that real Textract cut off
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_adapters_insights.py`](../tests/test_adapters_insights.py) `test_insights_values_are_the_real_ones`
+
+</details>
+
+### ✅ The redacted copy holds no address, email, phone or bank number
+
+- **Then** as many of each kind are masked as in the real file
+- **Then** nothing of them is left
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_adapters_insights.py`](../tests/test_adapters_insights.py) `test_sensitive_data_is_found_and_masked`
+
+</details>
+
+### ✅ Numbers are told apart by their form, a card number by its check digit
+
+- **Then** each is found once, and a department is not a person
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_adapters_insights.py`](../tests/test_adapters_insights.py) `test_kinds_of_sensitive_data`
+
+</details>
+
+### ✅ A summary is marked as simulated unless the test gives it; a blueprint's field can be given too
+
+- **Given** a project with a summary and an invoice blueprint
+- **When** nothing is set
+- **Then** the summary says that it is simulated, and what is not on the page is empty
+- **When** the test sets both
+- **Then** the files hold what was set
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_adapters_insights.py`](../tests/test_adapters_insights.py) `test_a_test_sets_summary_and_field`
+
+</details>
+
+### ✅ A field with "enum" is answered with one of its values, or left empty
+
+- **Then** the value is found in the text, in its own spelling; a single letter must stand alone
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_adapters_insights.py`](../tests/test_adapters_insights.py) `test_a_field_takes_one_of_its_fixed_values`
+
+</details>
+
+### ✅ The 35 blueprints AWS offers can be listed and read
+
+- **When** they are listed
+- **Then** there are 35, and each has a schema that keeps the rules
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_adapters_insights.py`](../tests/test_adapters_insights.py) `test_the_public_blueprints_are_there`
+
+</details>
+
 ## Agreement with real Textract
 
 Agreement with REAL Amazon Textract output (AnalyzeDocument, FeatureTypes LAYOUT + TABLES, on Word's PDF export of
 each fixture document). These numbers are the project's claim; a change that lowers them fails here.
+Every call recorded on real Textract, asked again of the simulator (tools/recorder). A recording holds an error's
+code, message and HTTP status, or an answer's fields, job status, page count and whether more pages follow.
 The held-out cases Gemini wrote for the boto3 hook (2026-12-07), recorded on real Textract
 (tests/fixtures/api/holdout_real.json, with tools/record_textract_holdout.py). Scored once on v0.3.0: 18 of 29.
 The four that still differ are by design: .docx is read unless strict=True, and SIGNATURES and QUERIES are not
@@ -137,6 +270,64 @@ simulated (three cases follow from that).
 
 </details>
 
+### ✅ A call gives the answer, or the error, that real Textract gave
+
+- **Given** the recorded calls of the family 'core'
+- **When** the simulator answers the same calls
+- **Then** each answer is the recorded one
+
+*Steps shown for the example (core).*
+
+| Example | family | Result |
+|---|---|---|
+| core | core | ✅ |
+| signatures | signatures | ✅ |
+| queries_jobs | queries_jobs | ✅ |
+| documents | documents | ✅ |
+| papers | papers | ✅ |
+| adapters | adapters | ✅ |
+| insights | insights | ✅ |
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_recorded.py`](../tests/test_recorded.py) `test_recorded_calls_get_the_recorded_answers`
+
+</details>
+
+### ✅ No field is missing, and none is there that real Textract does not send
+
+- **Given** the whole answers recorded for 'papers'
+- **Then** the simulator's have the same fields
+
+*Steps shown for the example (papers).*
+
+| Example | family | Result |
+|---|---|---|
+| papers | papers | ✅ |
+| documents | documents | ✅ |
+| signatures | signatures | ✅ |
+| core | core | ✅ |
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_recorded.py`](../tests/test_recorded.py) `test_answers_have_exactly_the_fields_of_the_real_ones`
+
+</details>
+
+### ✅ OutputConfig writes the same files, with the same fields, as real Textract
+
+- **Given** the files a real job wrote to its output bucket, and one of them in full
+- **When** the simulator runs the same jobs
+- **Then** the names are the same, also for expense and lending jobs
+- **Then** the access check is 16 bytes
+- **Then** a result file has the same fields in the same order, null where a block has none
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_recorded.py`](../tests/test_recorded.py) `test_the_files_written_to_s3_are_those_of_real_textract`
+
+</details>
+
 ## Command line, reader and formats
 
 The command line, the response reader (view), the format registry, realistic confidence and the pytest fixtures.
@@ -224,7 +415,7 @@ The command line, the response reader (view), the format registry, realistic con
 | Example | args | message | Result |
 |---|---|---|---|
 | args0-could not convert string to float | ['--confidence', 'high'] | could not convert string to float | ✅ |
-| args1-unsupported feature types: ['QUERIES'] | ['--features', 'QUERIES'] | unsupported feature types: ['QUERIES'] | ✅ |
+| args1-queries must be given together with | ['--features', 'QUERIES'] | queries must be given together with | ✅ |
 
 <details><summary>Details</summary>
 
@@ -232,7 +423,7 @@ The command line, the response reader (view), the format registry, realistic con
 
 </details>
 
-### ✅ An image is refused: Textract itself reads images
+### ✅ An image is refused without the OCR extra, and the message says what to install
 
 - **Given** a PNG file
 - **Then** the command ends with 2 and says so
@@ -337,9 +528,9 @@ The command line, the response reader (view), the format registry, realistic con
 
 </details>
 
-### ✅ Images are for Textract, not for the simulator
+### ✅ PNG, TIFF and JPEG are recognised without a name
 
-- **Then** bytes that start with b'\x89PNG\r\n\x1a\n' are refused
+- **Then** bytes that start with b'\x89PNG\r\n\x1a\n' are an image
 
 *Steps shown for the example (\x89PNG\r\n\x1a\n).*
 
@@ -352,13 +543,13 @@ The command line, the response reader (view), the format registry, realistic con
 
 <details><summary>Details</summary>
 
-- Test: [`tests/test_cli_reader_registry.py`](../tests/test_cli_reader_registry.py) `test_detect_format_refuses_images_by_their_first_bytes`
+- Test: [`tests/test_cli_reader_registry.py`](../tests/test_cli_reader_registry.py) `test_detect_format_knows_images_by_their_first_bytes`
 
 </details>
 
-### ✅ The name of an image is enough to refuse it
+### ✅ The name of an image is enough to know it
 
-- **Then** scan.png is refused, although it holds a Word document
+- **Then** scan.png is an image
 
 *Steps shown for the example (scan.png).*
 
@@ -372,7 +563,7 @@ The command line, the response reader (view), the format registry, realistic con
 
 <details><summary>Details</summary>
 
-- Test: [`tests/test_cli_reader_registry.py`](../tests/test_cli_reader_registry.py) `test_detect_format_refuses_image_file_names_whatever_the_bytes`
+- Test: [`tests/test_cli_reader_registry.py`](../tests/test_cli_reader_registry.py) `test_detect_format_knows_images_by_their_names`
 
 </details>
 
@@ -524,23 +715,23 @@ README says, and generated pages equal what tools/gen_docs.py produces now.
 
 | Example | page | Result |
 |---|---|---|
-| README.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/README.md | ✅ |
-| CHANGELOG.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/CHANGELOG.md | ✅ |
-| CONTRIBUTING.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/CONTRIBUTING.md | ✅ |
-| SECURITY.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/SECURITY.md | ✅ |
-| docs/accuracy.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/docs/accuracy.md | ✅ |
-| docs/adding-a-format.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/docs/adding-a-format.md | ✅ |
-| docs/benchmark.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/docs/benchmark.md | ✅ |
-| docs/comparison.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/docs/comparison.md | ✅ |
-| docs/faq.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/docs/faq.md | ✅ |
-| docs/getting-started.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/docs/getting-started.md | ✅ |
-| docs/how-it-works.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/docs/how-it-works.md | ✅ |
-| docs/limits.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/docs/limits.md | ✅ |
-| docs/migrating.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/docs/migrating.md | ✅ |
-| docs/real-textract-findings.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/docs/real-textract-findings.md | ✅ |
-| docs/reference.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/docs/reference.md | ✅ |
-| docs/stories.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/docs/stories.md | ✅ |
-| docs/testing.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/docs/testing.md | ✅ |
+| README.md | README.md | ✅ |
+| CHANGELOG.md | CHANGELOG.md | ✅ |
+| CONTRIBUTING.md | CONTRIBUTING.md | ✅ |
+| SECURITY.md | SECURITY.md | ✅ |
+| docs/accuracy.md | docs/accuracy.md | ✅ |
+| docs/adding-a-format.md | docs/adding-a-format.md | ✅ |
+| docs/benchmark.md | docs/benchmark.md | ✅ |
+| docs/comparison.md | docs/comparison.md | ✅ |
+| docs/faq.md | docs/faq.md | ✅ |
+| docs/getting-started.md | docs/getting-started.md | ✅ |
+| docs/how-it-works.md | docs/how-it-works.md | ✅ |
+| docs/limits.md | docs/limits.md | ✅ |
+| docs/migrating.md | docs/migrating.md | ✅ |
+| docs/real-textract-findings.md | docs/real-textract-findings.md | ✅ |
+| docs/reference.md | docs/reference.md | ✅ |
+| docs/stories.md | docs/stories.md | ✅ |
+| docs/testing.md | docs/testing.md | ✅ |
 
 <details><summary>Details</summary>
 
@@ -589,8 +780,8 @@ README says, and generated pages equal what tools/gen_docs.py produces now.
 ### ✅ What the limits page calls missing is refused
 
 - **Given** an invoice and an image
-- **Then** queries and signatures are refused
-- **Then** the image is refused
+- **Then** QUERIES without a question is refused
+- **Then** a damaged image is refused
 
 <details><summary>Details</summary>
 
@@ -606,10 +797,10 @@ README says, and generated pages equal what tools/gen_docs.py produces now.
 
 | Example | path | Result |
 |---|---|---|
-| docs/accuracy.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/docs/accuracy.md | ✅ |
-| docs/assets/agreement-light.svg | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/docs/assets/agreement-light.svg | ✅ |
-| docs/assets/agreement-dark.svg | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/docs/assets/agreement-dark.svg | ✅ |
-| docs/comparison.md | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/docs/comparison.md | ✅ |
+| docs/accuracy.md | docs/accuracy.md | ✅ |
+| docs/assets/agreement-light.svg | docs/assets/agreement-light.svg | ✅ |
+| docs/assets/agreement-dark.svg | docs/assets/agreement-dark.svg | ✅ |
+| docs/comparison.md | docs/comparison.md | ✅ |
 
 <details><summary>Details</summary>
 
@@ -773,6 +964,17 @@ HTML input: the documents of the benchmark rounds that exist as HTML (Chrome pri
 read). The HTML simulator is scored against the documents' ground truth; its positions come from a Word-like layout,
 not a browser's, so boxes are not compared with real output.
 
+### ✅ Labels and values set in columns of a grid are not all found as form fields in the HTML of round 17 (docs/limits.md)
+
+- **When** the six documents of round 17 are read
+- **Then** tables and headings are right, and at least half of the form fields
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_html.py`](../tests/test_html.py) `test_the_last_round_is_weaker_on_labels_in_columns`
+
+</details>
+
 ### ✅ The scores below are measured on enough documents
 
 - **Then** there are at least 35 HTML documents
@@ -785,7 +987,7 @@ not a browser's, so boxes are not compared with real output.
 
 ### ✅ What is read from HTML is what the document says
 
-- **Then** cell_f1 is at least 99%
+- **Then** cell_f1 is at least 97%
 
 *Steps shown for the example (cell_f1).*
 
@@ -818,20 +1020,24 @@ not a browser's, so boxes are not compared with real output.
 
 | Example | doc | Result |
 |---|---|---|
-| round4/clinic_intake | (PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/documents/clinic_intake.html')) | ✅ |
-| round4/project_status | (PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/documents/project_status.html')) | ✅ |
-| round5/hotel_folio | (PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/documents/hotel_folio.html')) | ✅ |
-| round5/survey_results | (PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/documents/survey_results.html')) | ✅ |
-| round7/fleet_dashboard | (PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/documents/fleet_dashboard.html')) | ✅ |
-| round9/bank_reconciliation | (PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/documents/bank_reconciliation.html')) | ✅ |
-| round9/purchase_order_form | (PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/documents/purchase_order_form.html')) | ✅ |
-| round11/clinic_price_list | (PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/documents/clinic_price_list.html')) | ✅ |
-| round11/tenant_newsletter | (PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/documents/tenant_newsletter.html')) | ✅ |
-| round12/product_roadmap | (PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/documents/product_roadmap.html')) | ✅ |
-| round14/conference_registration | (PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/documents/conference_registration.html')) | ✅ |
-| round14/tenant_maintenance_request | (PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/documents/tenant_maintenance_request.html')) | ✅ |
-| round15/company_newsletter | (PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/documents/company_newsletter.html')) | ✅ |
-| round15/training_feedback_form | (PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/documents/training_feedback_form.html')) | ✅ |
+| round4/clinic_intake | (PosixPath('benchmarks/docx_vs_pdf_textract/round4'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/documents/clinic_intake.html')) | ✅ |
+| round4/project_status | (PosixPath('benchmarks/docx_vs_pdf_textract/round4'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/documents/project_status.html')) | ✅ |
+| round5/hotel_folio | (PosixPath('benchmarks/docx_vs_pdf_textract/round5'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/documents/hotel_folio.html')) | ✅ |
+| round5/survey_results | (PosixPath('benchmarks/docx_vs_pdf_textract/round5'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/documents/survey_results.html')) | ✅ |
+| round7/fleet_dashboard | (PosixPath('benchmarks/docx_vs_pdf_textract/round7'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/documents/fleet_dashboard.html')) | ✅ |
+| round9/bank_reconciliation | (PosixPath('benchmarks/docx_vs_pdf_textract/round9'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/documents/bank_reconciliation.html')) | ✅ |
+| round9/purchase_order_form | (PosixPath('benchmarks/docx_vs_pdf_textract/round9'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/documents/purchase_order_form.html')) | ✅ |
+| round11/clinic_price_list | (PosixPath('benchmarks/docx_vs_pdf_textract/round11'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/documents/clinic_price_list.html')) | ✅ |
+| round11/tenant_newsletter | (PosixPath('benchmarks/docx_vs_pdf_textract/round11'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/documents/tenant_newsletter.html')) | ✅ |
+| round12/product_roadmap | (PosixPath('benchmarks/docx_vs_pdf_textract/round12'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/documents/product_roadmap.html')) | ✅ |
+| round14/conference_registration | (PosixPath('benchmarks/docx_vs_pdf_textract/round14'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/documents/conference_registration.html')) | ✅ |
+| round14/tenant_maintenance_request | (PosixPath('benchmarks/docx_vs_pdf_textract/round14'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/documents/tenant_maintenance_request.html')) | ✅ |
+| round15/company_newsletter | (PosixPath('benchmarks/docx_vs_pdf_textract/round15'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/documents/company_newsletter.html')) | ✅ |
+| round15/training_feedback_form | (PosixPath('benchmarks/docx_vs_pdf_textract/round15'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/documents/training_feedback_form.html')) | ✅ |
+| round16/u16c_fund_factsheet | (PosixPath('benchmarks/docx_vs_pdf_textract/round16'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/documents/u16c_fund_factsheet.html')) | ✅ |
+| round16/u16c_software_licence_quotation | (PosixPath('benchmarks/docx_vs_pdf_textract/round16'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/documents/u16c_software_licence_quotation.html')) | ✅ |
+| round17/u17c_payroll_summary | (PosixPath('benchmarks/docx_vs_pdf_textract/round17'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/documents/u17c_payroll_summary.html')) | ✅ |
+| round17/u17c_wine_price_list | (PosixPath('benchmarks/docx_vs_pdf_textract/round17'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/documents/u17c_wine_price_list.html')) | ✅ |
 
 <details><summary>Details</summary>
 
@@ -866,6 +1072,117 @@ not a browser's, so boxes are not compared with real output.
 
 </details>
 
+## Invoices, identity papers and loan papers
+
+Invoices, receipts, identity papers and loan papers: AnalyzeExpense, AnalyzeID and AnalyzeLending, compared field by
+field with what real Textract read on the same papers (invented ones: tools/recorder/papers.py).
+
+### ✅ The recordings the tests below run on are there
+
+- **Then** nine invoices and receipts, four identity papers
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_papers.py`](../tests/test_papers.py) `test_there_are_invoices_and_ids`
+
+</details>
+
+### ✅ Vendor, receiver, addresses, dates, numbers, totals and line items agree with real AnalyzeExpense
+
+- **Given** the paper 'freight_quote' and real Textract's answer
+- **When** it is analysed
+- **Then** at least 7 in 10 summary fields are the same, value by value
+- **Then** nearly all of what is given is right
+- **Then** quantities, prices and codes of every line item are the same
+- **Then** total and tax carry the currency real Textract gives them
+
+*Steps shown for the example (freight_quote).*
+
+| Example | name | Result |
+|---|---|---|
+| freight_quote | freight_quote | ✅ |
+| hotel_booking_confirmation | hotel_booking_confirmation | ✅ |
+| order_confirmation | order_confirmation | ✅ |
+| purchase_order | purchase_order | ✅ |
+| receipt_cafe | receipt_cafe | ✅ |
+| receipt_diner | receipt_diner | ✅ |
+| receipt_tools | receipt_tools | ✅ |
+| service_work_order | service_work_order | ✅ |
+| tax_invoice | tax_invoice | ✅ |
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_papers.py`](../tests/test_papers.py) `test_an_invoice_is_read_as_real_textract_reads_it`
+
+</details>
+
+### ✅ All 21 fields of a licence or passport agree, with normalised dates and the empty entries
+
+- **Given** the specimen 'licence_ohio' and real Textract's answer
+- **When** it is analysed
+- **Then** every field is the same, in the same order
+
+*Steps shown for the example (licence_ohio).*
+
+| Example | name | Result |
+|---|---|---|
+| licence_ohio | licence_ohio | ✅ |
+| licence_oregon | licence_oregon | ✅ |
+| licence_texas | licence_texas | ✅ |
+| passport | passport | ✅ |
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_papers.py`](../tests/test_papers.py) `test_an_identity_paper_is_read_as_real_textract_reads_it`
+
+</details>
+
+### ✅ A package of eight papers is split into its kinds, and each kind gives its fields
+
+- **Given** a PDF with a W-2, a 1099-INT, a payslip, a bank statement, a utility bill, an invoice, a receipt and a licence
+- **When** a lending job has read it
+- **Then** every page is of the kind real Textract found
+- **Then** the summary is the same
+- **Then** payslip, bank statement and utility bill agree field by field, the W-2 in all but two
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_papers.py`](../tests/test_papers.py) `test_a_loan_package_is_sorted_and_read`
+
+</details>
+
+### ✅ sim.field() gives a field the value a test needs
+
+- **Given** a receipt
+- **When** the test sets the total, and a field the paper does not have
+- **Then** both are in the answer, the rest is as printed
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_papers.py`](../tests/test_papers.py) `test_a_test_sets_a_field`
+
+</details>
+
+### ✅ 32 invoices, receipts and identity papers by separate authors, against what is printed on them. (Each set was first scored
+
+- **Given** the 8 papers of round16/papers and their true content
+- **When** they are analysed
+- **Then** at least 94% of the fields and 97% of the line item cells are right
+
+*Steps shown for the example (round16-papers).*
+
+| Example | folder | Result |
+|---|---|---|
+| round16-papers | benchmarks/docx_vs_pdf_textract/round16/papers | ✅ |
+| round16-papers2 | benchmarks/docx_vs_pdf_textract/round16/papers2 | ✅ |
+| round17-papers | benchmarks/docx_vs_pdf_textract/round17/papers | ✅ |
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_papers.py`](../tests/test_papers.py) `test_papers_written_by_others_are_read_right`
+
+</details>
+
 ## PDF documents
 
 PDF input: well-formed responses, agreement with REAL Textract on the same PDFs, scanned pages through the OCR
@@ -880,378 +1197,442 @@ function, feature switches and format detection. Needs pdfplumber (pip install -
 
 | Example | doc | mode | Result |
 |---|---|---|---|
-| docx/contract-async | ('contract', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/contract.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | async | ✅ |
-| docx/contract-sync | ('contract', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/contract.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | sync | ✅ |
-| docx/financial_report-async | ('financial_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/financial_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | async | ✅ |
-| docx/financial_report-sync | ('financial_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/financial_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | sync | ✅ |
-| docx/hr_form-async | ('hr_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/hr_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | async | ✅ |
-| docx/hr_form-sync | ('hr_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/hr_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | sync | ✅ |
-| docx/invoice-async | ('invoice', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/invoice.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | async | ✅ |
-| docx/invoice-sync | ('invoice', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/invoice.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | sync | ✅ |
-| docx/meeting_minutes-async | ('meeting_minutes', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/meeting_minutes.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | async | ✅ |
-| docx/meeting_minutes-sync | ('meeting_minutes', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/meeting_minutes.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | sync | ✅ |
-| docx/newsletter-async | ('newsletter', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/newsletter.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | async | ✅ |
-| docx/newsletter-sync | ('newsletter', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/newsletter.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | sync | ✅ |
-| docx/s1_report-async | ('s1_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/s1_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | async | ✅ |
-| docx/s1_report-sync | ('s1_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/s1_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | sync | ✅ |
-| docx/s2_long_table-async | ('s2_long_table', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/s2_long_table.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | async | ✅ |
-| docx/s2_long_table-sync | ('s2_long_table', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/s2_long_table.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | sync | ✅ |
-| docx/s3_plain-async | ('s3_plain', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/s3_plain.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | async | ✅ |
-| docx/s3_plain-sync | ('s3_plain', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/s3_plain.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | sync | ✅ |
-| docx/s4_tables-async | ('s4_tables', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/s4_tables.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | async | ✅ |
-| docx/s4_tables-sync | ('s4_tables', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/pdf/s4_tables.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/tests/fixtures/docx/real/sync')) | sync | ✅ |
-| round1/bank_statement-async | ('bank_statement', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/bank_statement.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
-| round1/bank_statement-sync | ('bank_statement', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/bank_statement.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
-| round1/insurance_claim-async | ('insurance_claim', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/insurance_claim.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
-| round1/insurance_claim-sync | ('insurance_claim', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/insurance_claim.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
-| round1/lab_report-async | ('lab_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/lab_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
-| round1/lab_report-sync | ('lab_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/lab_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
-| round1/medical_intake-async | ('medical_intake', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/medical_intake.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
-| round1/medical_intake-sync | ('medical_intake', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/medical_intake.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
-| round1/policy_excerpt-async | ('policy_excerpt', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/policy_excerpt.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
-| round1/policy_excerpt-sync | ('policy_excerpt', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/policy_excerpt.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
-| round1/product_spec-async | ('product_spec', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/product_spec.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
-| round1/product_spec-sync | ('product_spec', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/product_spec.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
-| round1/project_status-async | ('project_status', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/project_status.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
-| round1/project_status-sync | ('project_status', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/project_status.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
-| round1/purchase_order-async | ('purchase_order', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/purchase_order.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
-| round1/purchase_order-sync | ('purchase_order', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/purchase_order.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
-| round1/shipping_manifest-async | ('shipping_manifest', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/shipping_manifest.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
-| round1/shipping_manifest-sync | ('shipping_manifest', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/shipping_manifest.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
-| round1/travel_itinerary-async | ('travel_itinerary', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/travel_itinerary.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
-| round1/travel_itinerary-sync | ('travel_itinerary', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/pdf/travel_itinerary.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
-| round10/account_statement_letter-async | ('account_statement_letter', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/account_statement_letter.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
-| round10/account_statement_letter-sync | ('account_statement_letter', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/account_statement_letter.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
-| round10/exam_timetable-async | ('exam_timetable', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/exam_timetable.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
-| round10/exam_timetable-sync | ('exam_timetable', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/exam_timetable.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
-| round10/grant_budget-async | ('grant_budget', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/grant_budget.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
-| round10/grant_budget-sync | ('grant_budget', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/grant_budget.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
-| round10/house_rules_notice-async | ('house_rules_notice', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/house_rules_notice.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
-| round10/house_rules_notice-sync | ('house_rules_notice', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/house_rules_notice.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
-| round10/maintenance_request-async | ('maintenance_request', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/maintenance_request.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
-| round10/maintenance_request-sync | ('maintenance_request', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/maintenance_request.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
-| round10/payroll_summary-async | ('payroll_summary', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/payroll_summary.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
-| round10/payroll_summary-sync | ('payroll_summary', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/payroll_summary.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
-| round10/product_datasheet-async | ('product_datasheet', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/product_datasheet.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
-| round10/product_datasheet-sync | ('product_datasheet', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/product_datasheet.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
-| round10/supplier_comparison-async | ('supplier_comparison', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/supplier_comparison.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
-| round10/supplier_comparison-sync | ('supplier_comparison', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/supplier_comparison.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
-| round10/visitor_log-async | ('visitor_log', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/visitor_log.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
-| round10/visitor_log-sync | ('visitor_log', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/visitor_log.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
-| round10/volunteer_signup-async | ('volunteer_signup', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/volunteer_signup.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
-| round10/volunteer_signup-sync | ('volunteer_signup', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/pdf/volunteer_signup.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
-| round11/annual_general_meeting_notice-async | ('annual_general_meeting_notice', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/annual_general_meeting_notice.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
-| round11/annual_general_meeting_notice-sync | ('annual_general_meeting_notice', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/annual_general_meeting_notice.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
-| round11/board_report_kpis-async | ('board_report_kpis', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/board_report_kpis.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
-| round11/board_report_kpis-sync | ('board_report_kpis', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/board_report_kpis.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
-| round11/clinic_price_list-async | ('clinic_price_list', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/clinic_price_list.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
-| round11/clinic_price_list-sync | ('clinic_price_list', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/clinic_price_list.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
-| round11/course_registration_form-async | ('course_registration_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/course_registration_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
-| round11/course_registration_form-sync | ('course_registration_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/course_registration_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
-| round11/equipment_rental_agreement-async | ('equipment_rental_agreement', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/equipment_rental_agreement.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
-| round11/equipment_rental_agreement-sync | ('equipment_rental_agreement', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/equipment_rental_agreement.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
-| round11/inventory_count_sheet-async | ('inventory_count_sheet', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/inventory_count_sheet.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
-| round11/inventory_count_sheet-sync | ('inventory_count_sheet', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/inventory_count_sheet.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
-| round11/quarterly_tax_summary-async | ('quarterly_tax_summary', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/quarterly_tax_summary.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
-| round11/quarterly_tax_summary-sync | ('quarterly_tax_summary', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/quarterly_tax_summary.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
-| round11/safety_data_sheet_excerpt-async | ('safety_data_sheet_excerpt', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/safety_data_sheet_excerpt.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
-| round11/safety_data_sheet_excerpt-sync | ('safety_data_sheet_excerpt', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/safety_data_sheet_excerpt.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
-| round11/sales_commission_report-async | ('sales_commission_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/sales_commission_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
-| round11/sales_commission_report-sync | ('sales_commission_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/sales_commission_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
-| round11/tenant_newsletter-async | ('tenant_newsletter', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/tenant_newsletter.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
-| round11/tenant_newsletter-sync | ('tenant_newsletter', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/pdf/tenant_newsletter.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
-| round12/annual_leave_summary-pages-async | ('annual_leave_summary-pages', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/annual_leave_summary-pages.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/annual_leave_summary-pages-sync | ('annual_leave_summary-pages', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/annual_leave_summary-pages.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/annual_leave_summary-word-async | ('annual_leave_summary-word', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/annual_leave_summary-word.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/annual_leave_summary-word-sync | ('annual_leave_summary-word', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/annual_leave_summary-word.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/event_registration-async | ('event_registration', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/event_registration.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/event_registration-sync | ('event_registration', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/event_registration.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/freight_quote-async | ('freight_quote', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/freight_quote.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/freight_quote-sync | ('freight_quote', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/freight_quote.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/hosting_invoice-async | ('hosting_invoice', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/hosting_invoice.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/hosting_invoice-sync | ('hosting_invoice', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/hosting_invoice.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/incident_report_form-async | ('incident_report_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/incident_report_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/incident_report_form-sync | ('incident_report_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/incident_report_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/invoice_dispute_letter-pages-async | ('invoice_dispute_letter-pages', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/invoice_dispute_letter-pages.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/invoice_dispute_letter-pages-sync | ('invoice_dispute_letter-pages', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/invoice_dispute_letter-pages.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/invoice_dispute_letter-word-async | ('invoice_dispute_letter-word', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/invoice_dispute_letter-word.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/invoice_dispute_letter-word-sync | ('invoice_dispute_letter-word', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/invoice_dispute_letter-word.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/member_renewal_form-async | ('member_renewal_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/member_renewal_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/member_renewal_form-sync | ('member_renewal_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/member_renewal_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/monthly_budget_report-async | ('monthly_budget_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/monthly_budget_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/monthly_budget_report-sync | ('monthly_budget_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/monthly_budget_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/new_hire_checklist-pages-async | ('new_hire_checklist-pages', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/new_hire_checklist-pages.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/new_hire_checklist-pages-sync | ('new_hire_checklist-pages', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/new_hire_checklist-pages.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/new_hire_checklist-word-async | ('new_hire_checklist-word', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/new_hire_checklist-word.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/new_hire_checklist-word-sync | ('new_hire_checklist-word', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/new_hire_checklist-word.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/office_move_plan-pages-async | ('office_move_plan-pages', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/office_move_plan-pages.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/office_move_plan-pages-sync | ('office_move_plan-pages', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/office_move_plan-pages.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/office_move_plan-word-async | ('office_move_plan-word', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/office_move_plan-word.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/office_move_plan-word-sync | ('office_move_plan-word', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/office_move_plan-word.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/policy_acknowledgement-async | ('policy_acknowledgement', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/policy_acknowledgement.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/policy_acknowledgement-sync | ('policy_acknowledgement', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/policy_acknowledgement.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/product_roadmap-async | ('product_roadmap', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/product_roadmap.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/product_roadmap-sync | ('product_roadmap', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/product_roadmap.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/quarterly_newsletter-async | ('quarterly_newsletter', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/quarterly_newsletter.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/quarterly_newsletter-sync | ('quarterly_newsletter', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/quarterly_newsletter.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/service_level_report-pages-async | ('service_level_report-pages', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/service_level_report-pages.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/service_level_report-pages-sync | ('service_level_report-pages', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/service_level_report-pages.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/service_level_report-word-async | ('service_level_report-word', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/service_level_report-word.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/service_level_report-word-sync | ('service_level_report-word', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/service_level_report-word.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/site_visit_report-async | ('site_visit_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/site_visit_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/site_visit_report-sync | ('site_visit_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/site_visit_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/stock_take_variance-async | ('stock_take_variance', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/stock_take_variance.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/stock_take_variance-sync | ('stock_take_variance', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/stock_take_variance.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/tax_invoice-async | ('tax_invoice', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/tax_invoice.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/tax_invoice-sync | ('tax_invoice', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/tax_invoice.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/training_plan-async | ('training_plan', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/training_plan.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/training_plan-sync | ('training_plan', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/training_plan.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/vendor_contact_sheet-async | ('vendor_contact_sheet', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/vendor_contact_sheet.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/vendor_contact_sheet-sync | ('vendor_contact_sheet', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/vendor_contact_sheet.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round12/warehouse_safety_audit-async | ('warehouse_safety_audit', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/warehouse_safety_audit.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
-| round12/warehouse_safety_audit-sync | ('warehouse_safety_audit', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/pdf/warehouse_safety_audit.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
-| round13/customer_feedback_survey-async | ('customer_feedback_survey', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/customer_feedback_survey.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
-| round13/customer_feedback_survey-sync | ('customer_feedback_survey', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/customer_feedback_survey.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
-| round13/equipment_loan_agreement-async | ('equipment_loan_agreement', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/equipment_loan_agreement.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
-| round13/equipment_loan_agreement-sync | ('equipment_loan_agreement', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/equipment_loan_agreement.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
-| round13/expense_reimbursement-async | ('expense_reimbursement', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/expense_reimbursement.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
-| round13/expense_reimbursement-sync | ('expense_reimbursement', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/expense_reimbursement.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
-| round13/job_application-async | ('job_application', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/job_application.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
-| round13/job_application-sync | ('job_application', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/job_application.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
-| round13/lab_test_requisition-async | ('lab_test_requisition', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/lab_test_requisition.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
-| round13/lab_test_requisition-sync | ('lab_test_requisition', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/lab_test_requisition.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
-| round13/loan_application-async | ('loan_application', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/loan_application.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
-| round13/loan_application-sync | ('loan_application', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/loan_application.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
-| round13/patient_registration-async | ('patient_registration', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/patient_registration.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
-| round13/patient_registration-sync | ('patient_registration', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/patient_registration.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
-| round13/shipping_bill_of_lading-async | ('shipping_bill_of_lading', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/shipping_bill_of_lading.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
-| round13/shipping_bill_of_lading-sync | ('shipping_bill_of_lading', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/shipping_bill_of_lading.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
-| round13/utility_service_request-async | ('utility_service_request', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/utility_service_request.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
-| round13/utility_service_request-sync | ('utility_service_request', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/utility_service_request.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
-| round13/vendor_onboarding_form-async | ('vendor_onboarding_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/vendor_onboarding_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
-| round13/vendor_onboarding_form-sync | ('vendor_onboarding_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/pdf/vendor_onboarding_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
-| round14/bank_account_opening-async | ('bank_account_opening', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/bank_account_opening.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
-| round14/bank_account_opening-sync | ('bank_account_opening', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/bank_account_opening.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
-| round14/conference_registration-async | ('conference_registration', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/conference_registration.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
-| round14/conference_registration-sync | ('conference_registration', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/conference_registration.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
-| round14/employee_timesheet-async | ('employee_timesheet', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/employee_timesheet.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
-| round14/employee_timesheet-sync | ('employee_timesheet', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/employee_timesheet.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
-| round14/event_catering_order-async | ('event_catering_order', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/event_catering_order.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
-| round14/event_catering_order-sync | ('event_catering_order', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/event_catering_order.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
-| round14/insurance_claim_form-async | ('insurance_claim_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/insurance_claim_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
-| round14/insurance_claim_form-sync | ('insurance_claim_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/insurance_claim_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
-| round14/medical_history_questionnaire-async | ('medical_history_questionnaire', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/medical_history_questionnaire.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
-| round14/medical_history_questionnaire-sync | ('medical_history_questionnaire', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/medical_history_questionnaire.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
-| round14/purchase_requisition-async | ('purchase_requisition', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/purchase_requisition.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
-| round14/purchase_requisition-sync | ('purchase_requisition', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/purchase_requisition.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
-| round14/tenant_maintenance_request-async | ('tenant_maintenance_request', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/tenant_maintenance_request.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
-| round14/tenant_maintenance_request-sync | ('tenant_maintenance_request', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/tenant_maintenance_request.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
-| round14/vehicle_rental_agreement-async | ('vehicle_rental_agreement', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/vehicle_rental_agreement.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
-| round14/vehicle_rental_agreement-sync | ('vehicle_rental_agreement', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/vehicle_rental_agreement.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
-| round14/volunteer_application-async | ('volunteer_application', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/volunteer_application.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
-| round14/volunteer_application-sync | ('volunteer_application', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/pdf/volunteer_application.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
-| round15/annual_benefits_enrollment-async | ('annual_benefits_enrollment', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/annual_benefits_enrollment.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/annual_benefits_enrollment-sync | ('annual_benefits_enrollment', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/annual_benefits_enrollment.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/community_notice-async | ('community_notice', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/community_notice.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/community_notice-sync | ('community_notice', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/community_notice.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/company_newsletter-async | ('company_newsletter', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/company_newsletter.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/company_newsletter-sync | ('company_newsletter', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/company_newsletter.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/fleet_fuel_log-async | ('fleet_fuel_log', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/fleet_fuel_log.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/fleet_fuel_log-sync | ('fleet_fuel_log', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/fleet_fuel_log.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/grant_application_form-async | ('grant_application_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/grant_application_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/grant_application_form-sync | ('grant_application_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/grant_application_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/hotel_booking_confirmation-async | ('hotel_booking_confirmation', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/hotel_booking_confirmation.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/hotel_booking_confirmation-sync | ('hotel_booking_confirmation', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/hotel_booking_confirmation.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/inventory_reorder_report-async | ('inventory_reorder_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/inventory_reorder_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/inventory_reorder_report-sync | ('inventory_reorder_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/inventory_reorder_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/laboratory_safety_rules-async | ('laboratory_safety_rules', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/laboratory_safety_rules.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/laboratory_safety_rules-sync | ('laboratory_safety_rules', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/laboratory_safety_rules.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/membership_application-async | ('membership_application', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/membership_application.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/membership_application-sync | ('membership_application', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/membership_application.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/product_return_form-async | ('product_return_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/product_return_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/product_return_form-sync | ('product_return_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/product_return_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/quarterly_headcount-async | ('quarterly_headcount', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/quarterly_headcount.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/quarterly_headcount-sync | ('quarterly_headcount', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/quarterly_headcount.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/research_grant_summary-async | ('research_grant_summary', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/research_grant_summary.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/research_grant_summary-sync | ('research_grant_summary', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/research_grant_summary.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/sales_by_region-async | ('sales_by_region', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/sales_by_region.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/sales_by_region-sync | ('sales_by_region', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/sales_by_region.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/service_work_order-async | ('service_work_order', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/service_work_order.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/service_work_order-sync | ('service_work_order', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/service_work_order.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/site_access_policy-async | ('site_access_policy', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/site_access_policy.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/site_access_policy-sync | ('site_access_policy', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/site_access_policy.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/staff_bulletin-async | ('staff_bulletin', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/staff_bulletin.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/staff_bulletin-sync | ('staff_bulletin', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/staff_bulletin.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/supplier_quality_audit-async | ('supplier_quality_audit', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/supplier_quality_audit.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/supplier_quality_audit-sync | ('supplier_quality_audit', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/supplier_quality_audit.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/tenancy_inspection_report-async | ('tenancy_inspection_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/tenancy_inspection_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/tenancy_inspection_report-sync | ('tenancy_inspection_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/tenancy_inspection_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/training_feedback_form-async | ('training_feedback_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/training_feedback_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/training_feedback_form-sync | ('training_feedback_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/training_feedback_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/warehouse_receiving_log-async | ('warehouse_receiving_log', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/warehouse_receiving_log.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/warehouse_receiving_log-sync | ('warehouse_receiving_log', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/warehouse_receiving_log.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round15/weekly_status_report-async | ('weekly_status_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/weekly_status_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
-| round15/weekly_status_report-sync | ('weekly_status_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/pdf/weekly_status_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
-| round2/course_transcript-async | ('course_transcript', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/course_transcript.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
-| round2/course_transcript-sync | ('course_transcript', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/course_transcript.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
-| round2/employee_timesheet-async | ('employee_timesheet', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/employee_timesheet.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
-| round2/employee_timesheet-sync | ('employee_timesheet', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/employee_timesheet.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
-| round2/event_registration-async | ('event_registration', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/event_registration.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
-| round2/event_registration-sync | ('event_registration', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/event_registration.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
-| round2/incident_report-async | ('incident_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/incident_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
-| round2/incident_report-sync | ('incident_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/incident_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
-| round2/lease_summary-async | ('lease_summary', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/lease_summary.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
-| round2/lease_summary-sync | ('lease_summary', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/lease_summary.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
-| round2/maintenance_checklist-async | ('maintenance_checklist', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/maintenance_checklist.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
-| round2/maintenance_checklist-sync | ('maintenance_checklist', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/maintenance_checklist.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
-| round2/meeting_agenda-async | ('meeting_agenda', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/meeting_agenda.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
-| round2/meeting_agenda-sync | ('meeting_agenda', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/meeting_agenda.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
-| round2/product_catalog-async | ('product_catalog', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/product_catalog.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
-| round2/product_catalog-sync | ('product_catalog', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/product_catalog.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
-| round2/sales_report-async | ('sales_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/sales_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
-| round2/sales_report-sync | ('sales_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/sales_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
-| round2/supplier_onboarding-async | ('supplier_onboarding', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/supplier_onboarding.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
-| round2/supplier_onboarding-sync | ('supplier_onboarding', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/pdf/supplier_onboarding.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
-| round3/board_resolution-async | ('board_resolution', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/board_resolution.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
-| round3/board_resolution-sync | ('board_resolution', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/board_resolution.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
-| round3/price_quotation-async | ('price_quotation', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/price_quotation.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
-| round3/price_quotation-sync | ('price_quotation', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/price_quotation.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
-| round3/quarterly_budget-async | ('quarterly_budget', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/quarterly_budget.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
-| round3/quarterly_budget-sync | ('quarterly_budget', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/quarterly_budget.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
-| round3/rental_application-async | ('rental_application', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/rental_application.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
-| round3/rental_application-sync | ('rental_application', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/rental_application.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
-| round3/research_brief-async | ('research_brief', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/research_brief.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
-| round3/research_brief-sync | ('research_brief', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/research_brief.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
-| round3/safety_audit-async | ('safety_audit', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/safety_audit.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
-| round3/safety_audit-sync | ('safety_audit', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/safety_audit.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
-| round3/training_attendance-async | ('training_attendance', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/training_attendance.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
-| round3/training_attendance-sync | ('training_attendance', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/training_attendance.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
-| round3/utility_bill-async | ('utility_bill', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/utility_bill.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
-| round3/utility_bill-sync | ('utility_bill', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/utility_bill.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
-| round3/vehicle_inspection-async | ('vehicle_inspection', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/vehicle_inspection.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
-| round3/vehicle_inspection-sync | ('vehicle_inspection', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/vehicle_inspection.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
-| round3/warranty_registration-async | ('warranty_registration', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/warranty_registration.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
-| round3/warranty_registration-sync | ('warranty_registration', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/pdf/warranty_registration.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
-| round4/bank_statement-async | ('bank_statement', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/bank_statement.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
-| round4/bank_statement-sync | ('bank_statement', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/bank_statement.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
-| round4/clinic_intake-async | ('clinic_intake', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/clinic_intake.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
-| round4/clinic_intake-sync | ('clinic_intake', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/clinic_intake.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
-| round4/employee_timesheet-async | ('employee_timesheet', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/employee_timesheet.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
-| round4/employee_timesheet-sync | ('employee_timesheet', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/employee_timesheet.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
-| round4/event_agenda-async | ('event_agenda', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/event_agenda.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
-| round4/event_agenda-sync | ('event_agenda', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/event_agenda.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
-| round4/freight_invoice-async | ('freight_invoice', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/freight_invoice.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
-| round4/freight_invoice-sync | ('freight_invoice', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/freight_invoice.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
-| round4/packing_list-async | ('packing_list', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/packing_list.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
-| round4/packing_list-sync | ('packing_list', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/packing_list.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
-| round4/policy_handbook-async | ('policy_handbook', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/policy_handbook.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
-| round4/policy_handbook-sync | ('policy_handbook', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/policy_handbook.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
-| round4/project_status-async | ('project_status', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/project_status.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
-| round4/project_status-sync | ('project_status', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/project_status.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
-| round4/sales_report-async | ('sales_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/sales_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
-| round4/sales_report-sync | ('sales_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/sales_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
-| round4/vendor_onboarding-async | ('vendor_onboarding', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/vendor_onboarding.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
-| round4/vendor_onboarding-sync | ('vendor_onboarding', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/pdf/vendor_onboarding.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
-| round5/board_minutes-async | ('board_minutes', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/board_minutes.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
-| round5/board_minutes-sync | ('board_minutes', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/board_minutes.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
-| round5/course_syllabus-async | ('course_syllabus', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/course_syllabus.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
-| round5/course_syllabus-sync | ('course_syllabus', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/course_syllabus.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
-| round5/hotel_folio-async | ('hotel_folio', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/hotel_folio.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
-| round5/hotel_folio-sync | ('hotel_folio', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/hotel_folio.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
-| round5/insurance_claim-async | ('insurance_claim', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/insurance_claim.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
-| round5/insurance_claim-sync | ('insurance_claim', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/insurance_claim.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
-| round5/it_access_request-async | ('it_access_request', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/it_access_request.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
-| round5/it_access_request-sync | ('it_access_request', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/it_access_request.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
-| round5/lab_results-async | ('lab_results', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/lab_results.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
-| round5/lab_results-sync | ('lab_results', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/lab_results.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
-| round5/loan_amortization-async | ('loan_amortization', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/loan_amortization.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
-| round5/loan_amortization-sync | ('loan_amortization', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/loan_amortization.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
-| round5/maintenance_log-async | ('maintenance_log', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/maintenance_log.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
-| round5/maintenance_log-sync | ('maintenance_log', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/maintenance_log.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
-| round5/product_catalog-async | ('product_catalog', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/product_catalog.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
-| round5/product_catalog-sync | ('product_catalog', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/product_catalog.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
-| round5/survey_results-async | ('survey_results', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/survey_results.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
-| round5/survey_results-sync | ('survey_results', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/pdf/survey_results.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
-| round6/annual_letter-async | ('annual_letter', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/annual_letter.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
-| round6/annual_letter-sync | ('annual_letter', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/annual_letter.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
-| round6/audit_findings-async | ('audit_findings', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/audit_findings.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
-| round6/audit_findings-sync | ('audit_findings', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/audit_findings.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
-| round6/clinical_trial_summary-async | ('clinical_trial_summary', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/clinical_trial_summary.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
-| round6/clinical_trial_summary-sync | ('clinical_trial_summary', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/clinical_trial_summary.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
-| round6/delivery_note-async | ('delivery_note', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/delivery_note.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
-| round6/delivery_note-sync | ('delivery_note', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/delivery_note.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
-| round6/expense_report-async | ('expense_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/expense_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
-| round6/expense_report-sync | ('expense_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/expense_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
-| round6/policy_renewal-async | ('policy_renewal', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/policy_renewal.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
-| round6/policy_renewal-sync | ('policy_renewal', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/policy_renewal.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
-| round6/price_list-async | ('price_list', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/price_list.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
-| round6/price_list-sync | ('price_list', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/price_list.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
-| round6/purchase_requisition-async | ('purchase_requisition', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/purchase_requisition.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
-| round6/purchase_requisition-sync | ('purchase_requisition', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/purchase_requisition.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
-| round6/tender_notice-async | ('tender_notice', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/tender_notice.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
-| round6/tender_notice-sync | ('tender_notice', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/tender_notice.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
-| round6/warehouse_report-async | ('warehouse_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/warehouse_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
-| round6/warehouse_report-sync | ('warehouse_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/pdf/warehouse_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
-| round7/compliance_checklist-async | ('compliance_checklist', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/compliance_checklist.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
-| round7/compliance_checklist-sync | ('compliance_checklist', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/compliance_checklist.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
-| round7/employee_handbook_excerpt-async | ('employee_handbook_excerpt', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/employee_handbook_excerpt.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
-| round7/employee_handbook_excerpt-sync | ('employee_handbook_excerpt', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/employee_handbook_excerpt.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
-| round7/fleet_dashboard-async | ('fleet_dashboard', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/fleet_dashboard.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
-| round7/fleet_dashboard-sync | ('fleet_dashboard', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/fleet_dashboard.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
-| round7/incident_log-async | ('incident_log', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/incident_log.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
-| round7/incident_log-sync | ('incident_log', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/incident_log.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
-| round7/menu_card-async | ('menu_card', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/menu_card.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
-| round7/menu_card-sync | ('menu_card', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/menu_card.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
-| round7/order_confirmation-async | ('order_confirmation', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/order_confirmation.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
-| round7/order_confirmation-sync | ('order_confirmation', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/order_confirmation.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
-| round7/research_poster_summary-async | ('research_poster_summary', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/research_poster_summary.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
-| round7/research_poster_summary-sync | ('research_poster_summary', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/research_poster_summary.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
-| round7/shipping_label_sheet-async | ('shipping_label_sheet', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/shipping_label_sheet.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
-| round7/shipping_label_sheet-sync | ('shipping_label_sheet', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/shipping_label_sheet.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
-| round7/training_certificate_register-async | ('training_certificate_register', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/training_certificate_register.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
-| round7/training_certificate_register-sync | ('training_certificate_register', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/training_certificate_register.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
-| round7/utility_statement-async | ('utility_statement', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/utility_statement.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
-| round7/utility_statement-sync | ('utility_statement', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/pdf/utility_statement.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
-| round8/catering_order-async | ('catering_order', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/catering_order.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
-| round8/catering_order-sync | ('catering_order', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/catering_order.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
-| round8/it_change_request-async | ('it_change_request', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/it_change_request.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
-| round8/it_change_request-sync | ('it_change_request', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/it_change_request.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
-| round8/lease_renewal_notice-async | ('lease_renewal_notice', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/lease_renewal_notice.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
-| round8/lease_renewal_notice-sync | ('lease_renewal_notice', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/lease_renewal_notice.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
-| round8/meeting_agenda-async | ('meeting_agenda', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/meeting_agenda.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
-| round8/meeting_agenda-sync | ('meeting_agenda', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/meeting_agenda.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
-| round8/project_charter-async | ('project_charter', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/project_charter.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
-| round8/project_charter-sync | ('project_charter', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/project_charter.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
-| round8/quarterly_kpi_report-async | ('quarterly_kpi_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/quarterly_kpi_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
-| round8/quarterly_kpi_report-sync | ('quarterly_kpi_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/quarterly_kpi_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
-| round8/student_progress_report-async | ('student_progress_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/student_progress_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
-| round8/student_progress_report-sync | ('student_progress_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/student_progress_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
-| round8/travel_expense_claim-async | ('travel_expense_claim', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/travel_expense_claim.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
-| round8/travel_expense_claim-sync | ('travel_expense_claim', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/travel_expense_claim.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
-| round8/vendor_scorecard-async | ('vendor_scorecard', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/vendor_scorecard.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
-| round8/vendor_scorecard-sync | ('vendor_scorecard', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/vendor_scorecard.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
-| round8/warranty_claim_form-async | ('warranty_claim_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/warranty_claim_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
-| round8/warranty_claim_form-sync | ('warranty_claim_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/pdf/warranty_claim_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
-| round9/bank_reconciliation-async | ('bank_reconciliation', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/bank_reconciliation.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
-| round9/bank_reconciliation-sync | ('bank_reconciliation', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/bank_reconciliation.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
-| round9/conference_schedule-async | ('conference_schedule', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/conference_schedule.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
-| round9/conference_schedule-sync | ('conference_schedule', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/conference_schedule.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
-| round9/donor_acknowledgement-async | ('donor_acknowledgement', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/donor_acknowledgement.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
-| round9/donor_acknowledgement-sync | ('donor_acknowledgement', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/donor_acknowledgement.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
-| round9/inspection_report-async | ('inspection_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/inspection_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
-| round9/inspection_report-sync | ('inspection_report', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/inspection_report.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
-| round9/insurance_quote-async | ('insurance_quote', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/insurance_quote.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
-| round9/insurance_quote-sync | ('insurance_quote', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/insurance_quote.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
-| round9/job_posting-async | ('job_posting', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/job_posting.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
-| round9/job_posting-sync | ('job_posting', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/job_posting.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
-| round9/lab_equipment_inventory-async | ('lab_equipment_inventory', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/lab_equipment_inventory.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
-| round9/lab_equipment_inventory-sync | ('lab_equipment_inventory', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/lab_equipment_inventory.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
-| round9/purchase_order_form-async | ('purchase_order_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/purchase_order_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
-| round9/purchase_order_form-sync | ('purchase_order_form', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/purchase_order_form.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
-| round9/school_newsletter-async | ('school_newsletter', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/school_newsletter.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
-| round9/school_newsletter-sync | ('school_newsletter', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/school_newsletter.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
-| round9/sprint_review-async | ('sprint_review', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/sprint_review.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
-| round9/sprint_review-sync | ('sprint_review', PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/pdf/sprint_review.pdf'), PosixPath('/home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
+| docx/contract-async | ('contract', PosixPath('tests/fixtures/docx/pdf/contract.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | async | ✅ |
+| docx/contract-sync | ('contract', PosixPath('tests/fixtures/docx/pdf/contract.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | sync | ✅ |
+| docx/financial_report-async | ('financial_report', PosixPath('tests/fixtures/docx/pdf/financial_report.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | async | ✅ |
+| docx/financial_report-sync | ('financial_report', PosixPath('tests/fixtures/docx/pdf/financial_report.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | sync | ✅ |
+| docx/hr_form-async | ('hr_form', PosixPath('tests/fixtures/docx/pdf/hr_form.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | async | ✅ |
+| docx/hr_form-sync | ('hr_form', PosixPath('tests/fixtures/docx/pdf/hr_form.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | sync | ✅ |
+| docx/invoice-async | ('invoice', PosixPath('tests/fixtures/docx/pdf/invoice.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | async | ✅ |
+| docx/invoice-sync | ('invoice', PosixPath('tests/fixtures/docx/pdf/invoice.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | sync | ✅ |
+| docx/meeting_minutes-async | ('meeting_minutes', PosixPath('tests/fixtures/docx/pdf/meeting_minutes.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | async | ✅ |
+| docx/meeting_minutes-sync | ('meeting_minutes', PosixPath('tests/fixtures/docx/pdf/meeting_minutes.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | sync | ✅ |
+| docx/newsletter-async | ('newsletter', PosixPath('tests/fixtures/docx/pdf/newsletter.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | async | ✅ |
+| docx/newsletter-sync | ('newsletter', PosixPath('tests/fixtures/docx/pdf/newsletter.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | sync | ✅ |
+| docx/s1_report-async | ('s1_report', PosixPath('tests/fixtures/docx/pdf/s1_report.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | async | ✅ |
+| docx/s1_report-sync | ('s1_report', PosixPath('tests/fixtures/docx/pdf/s1_report.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | sync | ✅ |
+| docx/s2_long_table-async | ('s2_long_table', PosixPath('tests/fixtures/docx/pdf/s2_long_table.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | async | ✅ |
+| docx/s2_long_table-sync | ('s2_long_table', PosixPath('tests/fixtures/docx/pdf/s2_long_table.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | sync | ✅ |
+| docx/s3_plain-async | ('s3_plain', PosixPath('tests/fixtures/docx/pdf/s3_plain.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | async | ✅ |
+| docx/s3_plain-sync | ('s3_plain', PosixPath('tests/fixtures/docx/pdf/s3_plain.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | sync | ✅ |
+| docx/s4_tables-async | ('s4_tables', PosixPath('tests/fixtures/docx/pdf/s4_tables.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | async | ✅ |
+| docx/s4_tables-sync | ('s4_tables', PosixPath('tests/fixtures/docx/pdf/s4_tables.pdf'), PosixPath('tests/fixtures/docx/real/sync')) | sync | ✅ |
+| round1/bank_statement-async | ('bank_statement', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/bank_statement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
+| round1/bank_statement-sync | ('bank_statement', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/bank_statement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
+| round1/insurance_claim-async | ('insurance_claim', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/insurance_claim.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
+| round1/insurance_claim-sync | ('insurance_claim', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/insurance_claim.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
+| round1/lab_report-async | ('lab_report', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/lab_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
+| round1/lab_report-sync | ('lab_report', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/lab_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
+| round1/medical_intake-async | ('medical_intake', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/medical_intake.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
+| round1/medical_intake-sync | ('medical_intake', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/medical_intake.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
+| round1/policy_excerpt-async | ('policy_excerpt', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/policy_excerpt.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
+| round1/policy_excerpt-sync | ('policy_excerpt', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/policy_excerpt.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
+| round1/product_spec-async | ('product_spec', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/product_spec.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
+| round1/product_spec-sync | ('product_spec', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/product_spec.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
+| round1/project_status-async | ('project_status', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/project_status.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
+| round1/project_status-sync | ('project_status', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/project_status.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
+| round1/purchase_order-async | ('purchase_order', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/purchase_order.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
+| round1/purchase_order-sync | ('purchase_order', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/purchase_order.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
+| round1/shipping_manifest-async | ('shipping_manifest', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/shipping_manifest.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
+| round1/shipping_manifest-sync | ('shipping_manifest', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/shipping_manifest.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
+| round1/travel_itinerary-async | ('travel_itinerary', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/travel_itinerary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | async | ✅ |
+| round1/travel_itinerary-sync | ('travel_itinerary', PosixPath('benchmarks/docx_vs_pdf_textract/round1/pdf/travel_itinerary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round1/real')) | sync | ✅ |
+| round10/account_statement_letter-async | ('account_statement_letter', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/account_statement_letter.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
+| round10/account_statement_letter-sync | ('account_statement_letter', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/account_statement_letter.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
+| round10/exam_timetable-async | ('exam_timetable', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/exam_timetable.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
+| round10/exam_timetable-sync | ('exam_timetable', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/exam_timetable.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
+| round10/grant_budget-async | ('grant_budget', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/grant_budget.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
+| round10/grant_budget-sync | ('grant_budget', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/grant_budget.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
+| round10/house_rules_notice-async | ('house_rules_notice', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/house_rules_notice.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
+| round10/house_rules_notice-sync | ('house_rules_notice', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/house_rules_notice.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
+| round10/maintenance_request-async | ('maintenance_request', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/maintenance_request.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
+| round10/maintenance_request-sync | ('maintenance_request', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/maintenance_request.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
+| round10/payroll_summary-async | ('payroll_summary', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/payroll_summary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
+| round10/payroll_summary-sync | ('payroll_summary', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/payroll_summary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
+| round10/product_datasheet-async | ('product_datasheet', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/product_datasheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
+| round10/product_datasheet-sync | ('product_datasheet', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/product_datasheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
+| round10/supplier_comparison-async | ('supplier_comparison', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/supplier_comparison.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
+| round10/supplier_comparison-sync | ('supplier_comparison', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/supplier_comparison.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
+| round10/visitor_log-async | ('visitor_log', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/visitor_log.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
+| round10/visitor_log-sync | ('visitor_log', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/visitor_log.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
+| round10/volunteer_signup-async | ('volunteer_signup', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/volunteer_signup.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | async | ✅ |
+| round10/volunteer_signup-sync | ('volunteer_signup', PosixPath('benchmarks/docx_vs_pdf_textract/round10/pdf/volunteer_signup.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round10/real')) | sync | ✅ |
+| round11/annual_general_meeting_notice-async | ('annual_general_meeting_notice', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/annual_general_meeting_notice.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
+| round11/annual_general_meeting_notice-sync | ('annual_general_meeting_notice', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/annual_general_meeting_notice.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
+| round11/board_report_kpis-async | ('board_report_kpis', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/board_report_kpis.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
+| round11/board_report_kpis-sync | ('board_report_kpis', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/board_report_kpis.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
+| round11/clinic_price_list-async | ('clinic_price_list', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/clinic_price_list.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
+| round11/clinic_price_list-sync | ('clinic_price_list', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/clinic_price_list.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
+| round11/course_registration_form-async | ('course_registration_form', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/course_registration_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
+| round11/course_registration_form-sync | ('course_registration_form', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/course_registration_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
+| round11/equipment_rental_agreement-async | ('equipment_rental_agreement', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/equipment_rental_agreement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
+| round11/equipment_rental_agreement-sync | ('equipment_rental_agreement', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/equipment_rental_agreement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
+| round11/inventory_count_sheet-async | ('inventory_count_sheet', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/inventory_count_sheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
+| round11/inventory_count_sheet-sync | ('inventory_count_sheet', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/inventory_count_sheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
+| round11/quarterly_tax_summary-async | ('quarterly_tax_summary', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/quarterly_tax_summary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
+| round11/quarterly_tax_summary-sync | ('quarterly_tax_summary', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/quarterly_tax_summary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
+| round11/safety_data_sheet_excerpt-async | ('safety_data_sheet_excerpt', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/safety_data_sheet_excerpt.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
+| round11/safety_data_sheet_excerpt-sync | ('safety_data_sheet_excerpt', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/safety_data_sheet_excerpt.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
+| round11/sales_commission_report-async | ('sales_commission_report', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/sales_commission_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
+| round11/sales_commission_report-sync | ('sales_commission_report', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/sales_commission_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
+| round11/tenant_newsletter-async | ('tenant_newsletter', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/tenant_newsletter.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | async | ✅ |
+| round11/tenant_newsletter-sync | ('tenant_newsletter', PosixPath('benchmarks/docx_vs_pdf_textract/round11/pdf/tenant_newsletter.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round11/real')) | sync | ✅ |
+| round12/annual_leave_summary-pages-async | ('annual_leave_summary-pages', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/annual_leave_summary-pages.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/annual_leave_summary-pages-sync | ('annual_leave_summary-pages', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/annual_leave_summary-pages.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/annual_leave_summary-word-async | ('annual_leave_summary-word', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/annual_leave_summary-word.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/annual_leave_summary-word-sync | ('annual_leave_summary-word', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/annual_leave_summary-word.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/event_registration-async | ('event_registration', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/event_registration.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/event_registration-sync | ('event_registration', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/event_registration.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/freight_quote-async | ('freight_quote', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/freight_quote.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/freight_quote-sync | ('freight_quote', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/freight_quote.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/hosting_invoice-async | ('hosting_invoice', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/hosting_invoice.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/hosting_invoice-sync | ('hosting_invoice', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/hosting_invoice.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/incident_report_form-async | ('incident_report_form', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/incident_report_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/incident_report_form-sync | ('incident_report_form', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/incident_report_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/invoice_dispute_letter-pages-async | ('invoice_dispute_letter-pages', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/invoice_dispute_letter-pages.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/invoice_dispute_letter-pages-sync | ('invoice_dispute_letter-pages', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/invoice_dispute_letter-pages.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/invoice_dispute_letter-word-async | ('invoice_dispute_letter-word', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/invoice_dispute_letter-word.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/invoice_dispute_letter-word-sync | ('invoice_dispute_letter-word', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/invoice_dispute_letter-word.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/member_renewal_form-async | ('member_renewal_form', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/member_renewal_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/member_renewal_form-sync | ('member_renewal_form', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/member_renewal_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/monthly_budget_report-async | ('monthly_budget_report', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/monthly_budget_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/monthly_budget_report-sync | ('monthly_budget_report', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/monthly_budget_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/new_hire_checklist-pages-async | ('new_hire_checklist-pages', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/new_hire_checklist-pages.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/new_hire_checklist-pages-sync | ('new_hire_checklist-pages', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/new_hire_checklist-pages.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/new_hire_checklist-word-async | ('new_hire_checklist-word', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/new_hire_checklist-word.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/new_hire_checklist-word-sync | ('new_hire_checklist-word', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/new_hire_checklist-word.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/office_move_plan-pages-async | ('office_move_plan-pages', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/office_move_plan-pages.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/office_move_plan-pages-sync | ('office_move_plan-pages', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/office_move_plan-pages.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/office_move_plan-word-async | ('office_move_plan-word', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/office_move_plan-word.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/office_move_plan-word-sync | ('office_move_plan-word', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/office_move_plan-word.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/policy_acknowledgement-async | ('policy_acknowledgement', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/policy_acknowledgement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/policy_acknowledgement-sync | ('policy_acknowledgement', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/policy_acknowledgement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/product_roadmap-async | ('product_roadmap', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/product_roadmap.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/product_roadmap-sync | ('product_roadmap', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/product_roadmap.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/quarterly_newsletter-async | ('quarterly_newsletter', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/quarterly_newsletter.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/quarterly_newsletter-sync | ('quarterly_newsletter', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/quarterly_newsletter.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/service_level_report-pages-async | ('service_level_report-pages', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/service_level_report-pages.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/service_level_report-pages-sync | ('service_level_report-pages', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/service_level_report-pages.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/service_level_report-word-async | ('service_level_report-word', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/service_level_report-word.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/service_level_report-word-sync | ('service_level_report-word', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/service_level_report-word.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/site_visit_report-async | ('site_visit_report', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/site_visit_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/site_visit_report-sync | ('site_visit_report', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/site_visit_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/stock_take_variance-async | ('stock_take_variance', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/stock_take_variance.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/stock_take_variance-sync | ('stock_take_variance', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/stock_take_variance.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/tax_invoice-async | ('tax_invoice', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/tax_invoice.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/tax_invoice-sync | ('tax_invoice', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/tax_invoice.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/training_plan-async | ('training_plan', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/training_plan.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/training_plan-sync | ('training_plan', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/training_plan.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/vendor_contact_sheet-async | ('vendor_contact_sheet', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/vendor_contact_sheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/vendor_contact_sheet-sync | ('vendor_contact_sheet', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/vendor_contact_sheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round12/warehouse_safety_audit-async | ('warehouse_safety_audit', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/warehouse_safety_audit.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | async | ✅ |
+| round12/warehouse_safety_audit-sync | ('warehouse_safety_audit', PosixPath('benchmarks/docx_vs_pdf_textract/round12/pdf/warehouse_safety_audit.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round12/real')) | sync | ✅ |
+| round13/customer_feedback_survey-async | ('customer_feedback_survey', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/customer_feedback_survey.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
+| round13/customer_feedback_survey-sync | ('customer_feedback_survey', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/customer_feedback_survey.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
+| round13/equipment_loan_agreement-async | ('equipment_loan_agreement', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/equipment_loan_agreement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
+| round13/equipment_loan_agreement-sync | ('equipment_loan_agreement', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/equipment_loan_agreement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
+| round13/expense_reimbursement-async | ('expense_reimbursement', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/expense_reimbursement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
+| round13/expense_reimbursement-sync | ('expense_reimbursement', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/expense_reimbursement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
+| round13/job_application-async | ('job_application', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/job_application.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
+| round13/job_application-sync | ('job_application', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/job_application.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
+| round13/lab_test_requisition-async | ('lab_test_requisition', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/lab_test_requisition.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
+| round13/lab_test_requisition-sync | ('lab_test_requisition', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/lab_test_requisition.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
+| round13/loan_application-async | ('loan_application', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/loan_application.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
+| round13/loan_application-sync | ('loan_application', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/loan_application.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
+| round13/patient_registration-async | ('patient_registration', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/patient_registration.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
+| round13/patient_registration-sync | ('patient_registration', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/patient_registration.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
+| round13/shipping_bill_of_lading-async | ('shipping_bill_of_lading', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/shipping_bill_of_lading.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
+| round13/shipping_bill_of_lading-sync | ('shipping_bill_of_lading', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/shipping_bill_of_lading.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
+| round13/utility_service_request-async | ('utility_service_request', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/utility_service_request.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
+| round13/utility_service_request-sync | ('utility_service_request', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/utility_service_request.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
+| round13/vendor_onboarding_form-async | ('vendor_onboarding_form', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/vendor_onboarding_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | async | ✅ |
+| round13/vendor_onboarding_form-sync | ('vendor_onboarding_form', PosixPath('benchmarks/docx_vs_pdf_textract/round13/pdf/vendor_onboarding_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round13/real')) | sync | ✅ |
+| round14/bank_account_opening-async | ('bank_account_opening', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/bank_account_opening.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
+| round14/bank_account_opening-sync | ('bank_account_opening', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/bank_account_opening.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
+| round14/conference_registration-async | ('conference_registration', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/conference_registration.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
+| round14/conference_registration-sync | ('conference_registration', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/conference_registration.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
+| round14/employee_timesheet-async | ('employee_timesheet', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/employee_timesheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
+| round14/employee_timesheet-sync | ('employee_timesheet', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/employee_timesheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
+| round14/event_catering_order-async | ('event_catering_order', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/event_catering_order.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
+| round14/event_catering_order-sync | ('event_catering_order', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/event_catering_order.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
+| round14/insurance_claim_form-async | ('insurance_claim_form', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/insurance_claim_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
+| round14/insurance_claim_form-sync | ('insurance_claim_form', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/insurance_claim_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
+| round14/medical_history_questionnaire-async | ('medical_history_questionnaire', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/medical_history_questionnaire.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
+| round14/medical_history_questionnaire-sync | ('medical_history_questionnaire', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/medical_history_questionnaire.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
+| round14/purchase_requisition-async | ('purchase_requisition', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/purchase_requisition.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
+| round14/purchase_requisition-sync | ('purchase_requisition', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/purchase_requisition.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
+| round14/tenant_maintenance_request-async | ('tenant_maintenance_request', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/tenant_maintenance_request.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
+| round14/tenant_maintenance_request-sync | ('tenant_maintenance_request', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/tenant_maintenance_request.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
+| round14/vehicle_rental_agreement-async | ('vehicle_rental_agreement', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/vehicle_rental_agreement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
+| round14/vehicle_rental_agreement-sync | ('vehicle_rental_agreement', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/vehicle_rental_agreement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
+| round14/volunteer_application-async | ('volunteer_application', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/volunteer_application.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | async | ✅ |
+| round14/volunteer_application-sync | ('volunteer_application', PosixPath('benchmarks/docx_vs_pdf_textract/round14/pdf/volunteer_application.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round14/real')) | sync | ✅ |
+| round15/annual_benefits_enrollment-async | ('annual_benefits_enrollment', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/annual_benefits_enrollment.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/annual_benefits_enrollment-sync | ('annual_benefits_enrollment', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/annual_benefits_enrollment.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/community_notice-async | ('community_notice', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/community_notice.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/community_notice-sync | ('community_notice', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/community_notice.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/company_newsletter-async | ('company_newsletter', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/company_newsletter.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/company_newsletter-sync | ('company_newsletter', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/company_newsletter.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/fleet_fuel_log-async | ('fleet_fuel_log', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/fleet_fuel_log.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/fleet_fuel_log-sync | ('fleet_fuel_log', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/fleet_fuel_log.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/grant_application_form-async | ('grant_application_form', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/grant_application_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/grant_application_form-sync | ('grant_application_form', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/grant_application_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/hotel_booking_confirmation-async | ('hotel_booking_confirmation', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/hotel_booking_confirmation.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/hotel_booking_confirmation-sync | ('hotel_booking_confirmation', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/hotel_booking_confirmation.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/inventory_reorder_report-async | ('inventory_reorder_report', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/inventory_reorder_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/inventory_reorder_report-sync | ('inventory_reorder_report', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/inventory_reorder_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/laboratory_safety_rules-async | ('laboratory_safety_rules', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/laboratory_safety_rules.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/laboratory_safety_rules-sync | ('laboratory_safety_rules', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/laboratory_safety_rules.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/membership_application-async | ('membership_application', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/membership_application.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/membership_application-sync | ('membership_application', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/membership_application.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/product_return_form-async | ('product_return_form', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/product_return_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/product_return_form-sync | ('product_return_form', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/product_return_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/quarterly_headcount-async | ('quarterly_headcount', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/quarterly_headcount.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/quarterly_headcount-sync | ('quarterly_headcount', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/quarterly_headcount.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/research_grant_summary-async | ('research_grant_summary', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/research_grant_summary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/research_grant_summary-sync | ('research_grant_summary', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/research_grant_summary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/sales_by_region-async | ('sales_by_region', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/sales_by_region.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/sales_by_region-sync | ('sales_by_region', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/sales_by_region.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/service_work_order-async | ('service_work_order', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/service_work_order.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/service_work_order-sync | ('service_work_order', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/service_work_order.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/site_access_policy-async | ('site_access_policy', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/site_access_policy.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/site_access_policy-sync | ('site_access_policy', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/site_access_policy.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/staff_bulletin-async | ('staff_bulletin', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/staff_bulletin.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/staff_bulletin-sync | ('staff_bulletin', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/staff_bulletin.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/supplier_quality_audit-async | ('supplier_quality_audit', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/supplier_quality_audit.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/supplier_quality_audit-sync | ('supplier_quality_audit', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/supplier_quality_audit.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/tenancy_inspection_report-async | ('tenancy_inspection_report', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/tenancy_inspection_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/tenancy_inspection_report-sync | ('tenancy_inspection_report', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/tenancy_inspection_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/training_feedback_form-async | ('training_feedback_form', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/training_feedback_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/training_feedback_form-sync | ('training_feedback_form', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/training_feedback_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/warehouse_receiving_log-async | ('warehouse_receiving_log', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/warehouse_receiving_log.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/warehouse_receiving_log-sync | ('warehouse_receiving_log', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/warehouse_receiving_log.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round15/weekly_status_report-async | ('weekly_status_report', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/weekly_status_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | async | ✅ |
+| round15/weekly_status_report-sync | ('weekly_status_report', PosixPath('benchmarks/docx_vs_pdf_textract/round15/pdf/weekly_status_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round15/real')) | sync | ✅ |
+| round16/u16a_clinical_lab_results-async | ('u16a_clinical_lab_results', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16a_clinical_lab_results.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | async | ✅ |
+| round16/u16a_clinical_lab_results-sync | ('u16a_clinical_lab_results', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16a_clinical_lab_results.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | sync | ✅ |
+| round16/u16a_construction_progress-async | ('u16a_construction_progress', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16a_construction_progress.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | async | ✅ |
+| round16/u16a_construction_progress-sync | ('u16a_construction_progress', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16a_construction_progress.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | sync | ✅ |
+| round16/u16a_council_agenda_minutes-async | ('u16a_council_agenda_minutes', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16a_council_agenda_minutes.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | async | ✅ |
+| round16/u16a_council_agenda_minutes-sync | ('u16a_council_agenda_minutes', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16a_council_agenda_minutes.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | sync | ✅ |
+| round16/u16a_packing_declaration-async | ('u16a_packing_declaration', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16a_packing_declaration.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | async | ✅ |
+| round16/u16a_packing_declaration-sync | ('u16a_packing_declaration', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16a_packing_declaration.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | sync | ✅ |
+| round16/u16a_school_timetable_notices-async | ('u16a_school_timetable_notices', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16a_school_timetable_notices.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | async | ✅ |
+| round16/u16a_school_timetable_notices-sync | ('u16a_school_timetable_notices', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16a_school_timetable_notices.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | sync | ✅ |
+| round16/u16a_utility_tariff-async | ('u16a_utility_tariff', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16a_utility_tariff.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | async | ✅ |
+| round16/u16a_utility_tariff-sync | ('u16a_utility_tariff', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16a_utility_tariff.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | sync | ✅ |
+| round16/u16b_expense_claim-async | ('u16b_expense_claim', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16b_expense_claim.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | async | ✅ |
+| round16/u16b_expense_claim-sync | ('u16b_expense_claim', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16b_expense_claim.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | sync | ✅ |
+| round16/u16b_food_safety_audit-async | ('u16b_food_safety_audit', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16b_food_safety_audit.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | async | ✅ |
+| round16/u16b_food_safety_audit-sync | ('u16b_food_safety_audit', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16b_food_safety_audit.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | sync | ✅ |
+| round16/u16b_loan_amortisation-async | ('u16b_loan_amortisation', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16b_loan_amortisation.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | async | ✅ |
+| round16/u16b_loan_amortisation-sync | ('u16b_loan_amortisation', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16b_loan_amortisation.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | sync | ✅ |
+| round16/u16b_maintenance_log-async | ('u16b_maintenance_log', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16b_maintenance_log.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | async | ✅ |
+| round16/u16b_maintenance_log-sync | ('u16b_maintenance_log', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16b_maintenance_log.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | sync | ✅ |
+| round16/u16b_research_newsletter-async | ('u16b_research_newsletter', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16b_research_newsletter.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | async | ✅ |
+| round16/u16b_research_newsletter-sync | ('u16b_research_newsletter', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16b_research_newsletter.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | sync | ✅ |
+| round16/u16b_vehicle_inspection-async | ('u16b_vehicle_inspection', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16b_vehicle_inspection.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | async | ✅ |
+| round16/u16b_vehicle_inspection-sync | ('u16b_vehicle_inspection', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16b_vehicle_inspection.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | sync | ✅ |
+| round16/u16c_apartment_lease_summary-async | ('u16c_apartment_lease_summary', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16c_apartment_lease_summary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | async | ✅ |
+| round16/u16c_apartment_lease_summary-sync | ('u16c_apartment_lease_summary', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16c_apartment_lease_summary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | sync | ✅ |
+| round16/u16c_clinic_patient_intake-async | ('u16c_clinic_patient_intake', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16c_clinic_patient_intake.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | async | ✅ |
+| round16/u16c_clinic_patient_intake-sync | ('u16c_clinic_patient_intake', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16c_clinic_patient_intake.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | sync | ✅ |
+| round16/u16c_fund_factsheet-async | ('u16c_fund_factsheet', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16c_fund_factsheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | async | ✅ |
+| round16/u16c_fund_factsheet-sync | ('u16c_fund_factsheet', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16c_fund_factsheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | sync | ✅ |
+| round16/u16c_hockey_club_season_report-async | ('u16c_hockey_club_season_report', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16c_hockey_club_season_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | async | ✅ |
+| round16/u16c_hockey_club_season_report-sync | ('u16c_hockey_club_season_report', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16c_hockey_club_season_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | sync | ✅ |
+| round16/u16c_pump_specification_sheet-async | ('u16c_pump_specification_sheet', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16c_pump_specification_sheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | async | ✅ |
+| round16/u16c_pump_specification_sheet-sync | ('u16c_pump_specification_sheet', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16c_pump_specification_sheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | sync | ✅ |
+| round16/u16c_software_licence_quotation-async | ('u16c_software_licence_quotation', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16c_software_licence_quotation.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | async | ✅ |
+| round16/u16c_software_licence_quotation-sync | ('u16c_software_licence_quotation', PosixPath('benchmarks/docx_vs_pdf_textract/round16/pdf/u16c_software_licence_quotation.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round16/real')) | sync | ✅ |
+| round17/u17a_discharge_summary-async | ('u17a_discharge_summary', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17a_discharge_summary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | async | ✅ |
+| round17/u17a_discharge_summary-sync | ('u17a_discharge_summary', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17a_discharge_summary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | sync | ✅ |
+| round17/u17a_energy_audit_q3-async | ('u17a_energy_audit_q3', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17a_energy_audit_q3.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | async | ✅ |
+| round17/u17a_energy_audit_q3-sync | ('u17a_energy_audit_q3', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17a_energy_audit_q3.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | sync | ✅ |
+| round17/u17a_exam_timetable-async | ('u17a_exam_timetable', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17a_exam_timetable.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | async | ✅ |
+| round17/u17a_exam_timetable-sync | ('u17a_exam_timetable', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17a_exam_timetable.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | sync | ✅ |
+| round17/u17a_union_membership_form-async | ('u17a_union_membership_form', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17a_union_membership_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | async | ✅ |
+| round17/u17a_union_membership_form-sync | ('u17a_union_membership_form', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17a_union_membership_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | sync | ✅ |
+| round17/u17b_community_newsletter-async | ('u17b_community_newsletter', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17b_community_newsletter.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | async | ✅ |
+| round17/u17b_community_newsletter-sync | ('u17b_community_newsletter', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17b_community_newsletter.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | sync | ✅ |
+| round17/u17b_property_tax_assessment-async | ('u17b_property_tax_assessment', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17b_property_tax_assessment.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | async | ✅ |
+| round17/u17b_property_tax_assessment-sync | ('u17b_property_tax_assessment', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17b_property_tax_assessment.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | sync | ✅ |
+| round17/u17b_stock_count_sheet-async | ('u17b_stock_count_sheet', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17b_stock_count_sheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | async | ✅ |
+| round17/u17b_stock_count_sheet-sync | ('u17b_stock_count_sheet', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17b_stock_count_sheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | sync | ✅ |
+| round17/u17b_tool_hire_agreement-async | ('u17b_tool_hire_agreement', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17b_tool_hire_agreement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | async | ✅ |
+| round17/u17b_tool_hire_agreement-sync | ('u17b_tool_hire_agreement', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17b_tool_hire_agreement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | sync | ✅ |
+| round17/u17c_grant_progress_report-async | ('u17c_grant_progress_report', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17c_grant_progress_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | async | ✅ |
+| round17/u17c_grant_progress_report-sync | ('u17c_grant_progress_report', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17c_grant_progress_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | sync | ✅ |
+| round17/u17c_job_safety_analysis-async | ('u17c_job_safety_analysis', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17c_job_safety_analysis.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | async | ✅ |
+| round17/u17c_job_safety_analysis-sync | ('u17c_job_safety_analysis', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17c_job_safety_analysis.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | sync | ✅ |
+| round17/u17c_payroll_summary-async | ('u17c_payroll_summary', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17c_payroll_summary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | async | ✅ |
+| round17/u17c_payroll_summary-sync | ('u17c_payroll_summary', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17c_payroll_summary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | sync | ✅ |
+| round17/u17c_travel_itinerary-async | ('u17c_travel_itinerary', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17c_travel_itinerary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | async | ✅ |
+| round17/u17c_travel_itinerary-sync | ('u17c_travel_itinerary', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17c_travel_itinerary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | sync | ✅ |
+| round17/u17c_volunteer_application-async | ('u17c_volunteer_application', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17c_volunteer_application.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | async | ✅ |
+| round17/u17c_volunteer_application-sync | ('u17c_volunteer_application', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17c_volunteer_application.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | sync | ✅ |
+| round17/u17c_wine_price_list-async | ('u17c_wine_price_list', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17c_wine_price_list.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | async | ✅ |
+| round17/u17c_wine_price_list-sync | ('u17c_wine_price_list', PosixPath('benchmarks/docx_vs_pdf_textract/round17/pdf/u17c_wine_price_list.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round17/real')) | sync | ✅ |
+| round2/course_transcript-async | ('course_transcript', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/course_transcript.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
+| round2/course_transcript-sync | ('course_transcript', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/course_transcript.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
+| round2/employee_timesheet-async | ('employee_timesheet', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/employee_timesheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
+| round2/employee_timesheet-sync | ('employee_timesheet', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/employee_timesheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
+| round2/event_registration-async | ('event_registration', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/event_registration.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
+| round2/event_registration-sync | ('event_registration', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/event_registration.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
+| round2/incident_report-async | ('incident_report', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/incident_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
+| round2/incident_report-sync | ('incident_report', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/incident_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
+| round2/lease_summary-async | ('lease_summary', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/lease_summary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
+| round2/lease_summary-sync | ('lease_summary', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/lease_summary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
+| round2/maintenance_checklist-async | ('maintenance_checklist', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/maintenance_checklist.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
+| round2/maintenance_checklist-sync | ('maintenance_checklist', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/maintenance_checklist.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
+| round2/meeting_agenda-async | ('meeting_agenda', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/meeting_agenda.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
+| round2/meeting_agenda-sync | ('meeting_agenda', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/meeting_agenda.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
+| round2/product_catalog-async | ('product_catalog', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/product_catalog.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
+| round2/product_catalog-sync | ('product_catalog', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/product_catalog.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
+| round2/sales_report-async | ('sales_report', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/sales_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
+| round2/sales_report-sync | ('sales_report', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/sales_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
+| round2/supplier_onboarding-async | ('supplier_onboarding', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/supplier_onboarding.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | async | ✅ |
+| round2/supplier_onboarding-sync | ('supplier_onboarding', PosixPath('benchmarks/docx_vs_pdf_textract/round2/pdf/supplier_onboarding.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round2/real')) | sync | ✅ |
+| round3/board_resolution-async | ('board_resolution', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/board_resolution.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
+| round3/board_resolution-sync | ('board_resolution', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/board_resolution.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
+| round3/price_quotation-async | ('price_quotation', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/price_quotation.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
+| round3/price_quotation-sync | ('price_quotation', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/price_quotation.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
+| round3/quarterly_budget-async | ('quarterly_budget', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/quarterly_budget.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
+| round3/quarterly_budget-sync | ('quarterly_budget', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/quarterly_budget.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
+| round3/rental_application-async | ('rental_application', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/rental_application.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
+| round3/rental_application-sync | ('rental_application', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/rental_application.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
+| round3/research_brief-async | ('research_brief', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/research_brief.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
+| round3/research_brief-sync | ('research_brief', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/research_brief.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
+| round3/safety_audit-async | ('safety_audit', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/safety_audit.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
+| round3/safety_audit-sync | ('safety_audit', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/safety_audit.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
+| round3/training_attendance-async | ('training_attendance', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/training_attendance.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
+| round3/training_attendance-sync | ('training_attendance', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/training_attendance.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
+| round3/utility_bill-async | ('utility_bill', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/utility_bill.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
+| round3/utility_bill-sync | ('utility_bill', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/utility_bill.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
+| round3/vehicle_inspection-async | ('vehicle_inspection', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/vehicle_inspection.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
+| round3/vehicle_inspection-sync | ('vehicle_inspection', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/vehicle_inspection.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
+| round3/warranty_registration-async | ('warranty_registration', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/warranty_registration.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | async | ✅ |
+| round3/warranty_registration-sync | ('warranty_registration', PosixPath('benchmarks/docx_vs_pdf_textract/round3/pdf/warranty_registration.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round3/real')) | sync | ✅ |
+| round4/bank_statement-async | ('bank_statement', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/bank_statement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
+| round4/bank_statement-sync | ('bank_statement', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/bank_statement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
+| round4/clinic_intake-async | ('clinic_intake', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/clinic_intake.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
+| round4/clinic_intake-sync | ('clinic_intake', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/clinic_intake.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
+| round4/employee_timesheet-async | ('employee_timesheet', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/employee_timesheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
+| round4/employee_timesheet-sync | ('employee_timesheet', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/employee_timesheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
+| round4/event_agenda-async | ('event_agenda', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/event_agenda.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
+| round4/event_agenda-sync | ('event_agenda', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/event_agenda.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
+| round4/freight_invoice-async | ('freight_invoice', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/freight_invoice.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
+| round4/freight_invoice-sync | ('freight_invoice', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/freight_invoice.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
+| round4/packing_list-async | ('packing_list', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/packing_list.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
+| round4/packing_list-sync | ('packing_list', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/packing_list.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
+| round4/policy_handbook-async | ('policy_handbook', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/policy_handbook.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
+| round4/policy_handbook-sync | ('policy_handbook', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/policy_handbook.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
+| round4/project_status-async | ('project_status', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/project_status.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
+| round4/project_status-sync | ('project_status', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/project_status.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
+| round4/sales_report-async | ('sales_report', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/sales_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
+| round4/sales_report-sync | ('sales_report', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/sales_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
+| round4/vendor_onboarding-async | ('vendor_onboarding', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/vendor_onboarding.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | async | ✅ |
+| round4/vendor_onboarding-sync | ('vendor_onboarding', PosixPath('benchmarks/docx_vs_pdf_textract/round4/pdf/vendor_onboarding.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round4/real')) | sync | ✅ |
+| round5/board_minutes-async | ('board_minutes', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/board_minutes.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
+| round5/board_minutes-sync | ('board_minutes', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/board_minutes.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
+| round5/course_syllabus-async | ('course_syllabus', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/course_syllabus.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
+| round5/course_syllabus-sync | ('course_syllabus', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/course_syllabus.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
+| round5/hotel_folio-async | ('hotel_folio', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/hotel_folio.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
+| round5/hotel_folio-sync | ('hotel_folio', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/hotel_folio.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
+| round5/insurance_claim-async | ('insurance_claim', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/insurance_claim.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
+| round5/insurance_claim-sync | ('insurance_claim', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/insurance_claim.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
+| round5/it_access_request-async | ('it_access_request', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/it_access_request.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
+| round5/it_access_request-sync | ('it_access_request', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/it_access_request.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
+| round5/lab_results-async | ('lab_results', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/lab_results.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
+| round5/lab_results-sync | ('lab_results', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/lab_results.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
+| round5/loan_amortization-async | ('loan_amortization', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/loan_amortization.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
+| round5/loan_amortization-sync | ('loan_amortization', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/loan_amortization.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
+| round5/maintenance_log-async | ('maintenance_log', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/maintenance_log.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
+| round5/maintenance_log-sync | ('maintenance_log', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/maintenance_log.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
+| round5/product_catalog-async | ('product_catalog', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/product_catalog.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
+| round5/product_catalog-sync | ('product_catalog', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/product_catalog.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
+| round5/survey_results-async | ('survey_results', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/survey_results.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | async | ✅ |
+| round5/survey_results-sync | ('survey_results', PosixPath('benchmarks/docx_vs_pdf_textract/round5/pdf/survey_results.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round5/real')) | sync | ✅ |
+| round6/annual_letter-async | ('annual_letter', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/annual_letter.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
+| round6/annual_letter-sync | ('annual_letter', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/annual_letter.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
+| round6/audit_findings-async | ('audit_findings', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/audit_findings.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
+| round6/audit_findings-sync | ('audit_findings', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/audit_findings.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
+| round6/clinical_trial_summary-async | ('clinical_trial_summary', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/clinical_trial_summary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
+| round6/clinical_trial_summary-sync | ('clinical_trial_summary', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/clinical_trial_summary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
+| round6/delivery_note-async | ('delivery_note', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/delivery_note.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
+| round6/delivery_note-sync | ('delivery_note', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/delivery_note.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
+| round6/expense_report-async | ('expense_report', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/expense_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
+| round6/expense_report-sync | ('expense_report', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/expense_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
+| round6/policy_renewal-async | ('policy_renewal', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/policy_renewal.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
+| round6/policy_renewal-sync | ('policy_renewal', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/policy_renewal.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
+| round6/price_list-async | ('price_list', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/price_list.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
+| round6/price_list-sync | ('price_list', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/price_list.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
+| round6/purchase_requisition-async | ('purchase_requisition', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/purchase_requisition.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
+| round6/purchase_requisition-sync | ('purchase_requisition', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/purchase_requisition.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
+| round6/tender_notice-async | ('tender_notice', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/tender_notice.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
+| round6/tender_notice-sync | ('tender_notice', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/tender_notice.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
+| round6/warehouse_report-async | ('warehouse_report', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/warehouse_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | async | ✅ |
+| round6/warehouse_report-sync | ('warehouse_report', PosixPath('benchmarks/docx_vs_pdf_textract/round6/pdf/warehouse_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round6/real')) | sync | ✅ |
+| round7/compliance_checklist-async | ('compliance_checklist', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/compliance_checklist.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
+| round7/compliance_checklist-sync | ('compliance_checklist', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/compliance_checklist.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
+| round7/employee_handbook_excerpt-async | ('employee_handbook_excerpt', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/employee_handbook_excerpt.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
+| round7/employee_handbook_excerpt-sync | ('employee_handbook_excerpt', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/employee_handbook_excerpt.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
+| round7/fleet_dashboard-async | ('fleet_dashboard', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/fleet_dashboard.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
+| round7/fleet_dashboard-sync | ('fleet_dashboard', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/fleet_dashboard.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
+| round7/incident_log-async | ('incident_log', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/incident_log.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
+| round7/incident_log-sync | ('incident_log', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/incident_log.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
+| round7/menu_card-async | ('menu_card', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/menu_card.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
+| round7/menu_card-sync | ('menu_card', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/menu_card.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
+| round7/order_confirmation-async | ('order_confirmation', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/order_confirmation.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
+| round7/order_confirmation-sync | ('order_confirmation', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/order_confirmation.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
+| round7/research_poster_summary-async | ('research_poster_summary', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/research_poster_summary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
+| round7/research_poster_summary-sync | ('research_poster_summary', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/research_poster_summary.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
+| round7/shipping_label_sheet-async | ('shipping_label_sheet', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/shipping_label_sheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
+| round7/shipping_label_sheet-sync | ('shipping_label_sheet', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/shipping_label_sheet.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
+| round7/training_certificate_register-async | ('training_certificate_register', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/training_certificate_register.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
+| round7/training_certificate_register-sync | ('training_certificate_register', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/training_certificate_register.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
+| round7/utility_statement-async | ('utility_statement', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/utility_statement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | async | ✅ |
+| round7/utility_statement-sync | ('utility_statement', PosixPath('benchmarks/docx_vs_pdf_textract/round7/pdf/utility_statement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round7/real')) | sync | ✅ |
+| round8/catering_order-async | ('catering_order', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/catering_order.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
+| round8/catering_order-sync | ('catering_order', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/catering_order.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
+| round8/it_change_request-async | ('it_change_request', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/it_change_request.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
+| round8/it_change_request-sync | ('it_change_request', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/it_change_request.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
+| round8/lease_renewal_notice-async | ('lease_renewal_notice', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/lease_renewal_notice.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
+| round8/lease_renewal_notice-sync | ('lease_renewal_notice', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/lease_renewal_notice.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
+| round8/meeting_agenda-async | ('meeting_agenda', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/meeting_agenda.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
+| round8/meeting_agenda-sync | ('meeting_agenda', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/meeting_agenda.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
+| round8/project_charter-async | ('project_charter', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/project_charter.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
+| round8/project_charter-sync | ('project_charter', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/project_charter.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
+| round8/quarterly_kpi_report-async | ('quarterly_kpi_report', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/quarterly_kpi_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
+| round8/quarterly_kpi_report-sync | ('quarterly_kpi_report', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/quarterly_kpi_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
+| round8/student_progress_report-async | ('student_progress_report', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/student_progress_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
+| round8/student_progress_report-sync | ('student_progress_report', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/student_progress_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
+| round8/travel_expense_claim-async | ('travel_expense_claim', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/travel_expense_claim.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
+| round8/travel_expense_claim-sync | ('travel_expense_claim', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/travel_expense_claim.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
+| round8/vendor_scorecard-async | ('vendor_scorecard', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/vendor_scorecard.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
+| round8/vendor_scorecard-sync | ('vendor_scorecard', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/vendor_scorecard.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
+| round8/warranty_claim_form-async | ('warranty_claim_form', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/warranty_claim_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | async | ✅ |
+| round8/warranty_claim_form-sync | ('warranty_claim_form', PosixPath('benchmarks/docx_vs_pdf_textract/round8/pdf/warranty_claim_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round8/real')) | sync | ✅ |
+| round9/bank_reconciliation-async | ('bank_reconciliation', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/bank_reconciliation.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
+| round9/bank_reconciliation-sync | ('bank_reconciliation', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/bank_reconciliation.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
+| round9/conference_schedule-async | ('conference_schedule', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/conference_schedule.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
+| round9/conference_schedule-sync | ('conference_schedule', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/conference_schedule.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
+| round9/donor_acknowledgement-async | ('donor_acknowledgement', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/donor_acknowledgement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
+| round9/donor_acknowledgement-sync | ('donor_acknowledgement', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/donor_acknowledgement.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
+| round9/inspection_report-async | ('inspection_report', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/inspection_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
+| round9/inspection_report-sync | ('inspection_report', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/inspection_report.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
+| round9/insurance_quote-async | ('insurance_quote', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/insurance_quote.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
+| round9/insurance_quote-sync | ('insurance_quote', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/insurance_quote.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
+| round9/job_posting-async | ('job_posting', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/job_posting.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
+| round9/job_posting-sync | ('job_posting', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/job_posting.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
+| round9/lab_equipment_inventory-async | ('lab_equipment_inventory', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/lab_equipment_inventory.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
+| round9/lab_equipment_inventory-sync | ('lab_equipment_inventory', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/lab_equipment_inventory.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
+| round9/purchase_order_form-async | ('purchase_order_form', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/purchase_order_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
+| round9/purchase_order_form-sync | ('purchase_order_form', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/purchase_order_form.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
+| round9/school_newsletter-async | ('school_newsletter', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/school_newsletter.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
+| round9/school_newsletter-sync | ('school_newsletter', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/school_newsletter.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
+| round9/sprint_review-async | ('sprint_review', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/sprint_review.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | async | ✅ |
+| round9/sprint_review-sync | ('sprint_review', PosixPath('benchmarks/docx_vs_pdf_textract/round9/pdf/sprint_review.pdf'), PosixPath('benchmarks/docx_vs_pdf_textract/round9/real')) | sync | ✅ |
 
 <details><summary>Details</summary>
 
@@ -1299,12 +1680,12 @@ function, feature switches and format detection. Needs pdfplumber (pip install -
 
 </details>
 
-### ✅ A PDF is recognised from its bytes; images still go to Textract
+### ✅ A PDF is recognised from its bytes; a damaged image is refused
 
 - **Given** the bytes of an invoice
 - **When** they are analysed with and without the file name
 - **Then** both answers are the same
-- **Then** an image is refused
+- **Then** a damaged image is refused
 
 <details><summary>Details</summary>
 
@@ -1358,6 +1739,251 @@ function, feature switches and format detection. Needs pdfplumber (pip install -
 <details><summary>Details</summary>
 
 - Test: [`tests/test_pdf.py`](../tests/test_pdf.py) `test_picture_text_comes_from_the_ocr_function`
+
+</details>
+
+## Questions and signatures
+
+QUERIES and SIGNATURES: answers to questions, and handwritten signatures.
+
+### ✅ Questions about invoices, orders, reports and forms get the right answer
+
+- **Given** 78 questions about six documents, with their right answers
+- **When** they are asked
+- **Then** at least 76 answers are right (real Textract: 76)
+
+*Steps shown for the example (dev-76).*
+
+| Example | which | least | Result |
+|---|---|---|---|
+| dev-76 | dev | 76 | ✅ |
+| unseen-73 | unseen | 73 | ✅ |
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_queries_signatures.py`](../tests/test_queries_signatures.py) `test_questions_are_answered`
+
+</details>
+
+### ✅ An answer has the blocks, fields and places of a real one
+
+- **Given** the real answer to two questions, with all features asked for
+- **When** the simulator gets the same call
+- **Then** the questions, the answers and their fields are the same
+- **Then** an answer lies where the real one lies
+- **Then** they stand before the layout, on the page and in its list of children
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_queries_signatures.py`](../tests/test_queries_signatures.py) `test_the_blocks_of_an_answer`
+
+</details>
+
+### ✅ sim.answer() gives the answer a test needs, or none
+
+- **When** an answer is set for one question
+- **Then** it is given, however the question is written
+- **Then** None means that there is no answer
+- **Then** other questions are looked up on the page
+- **Then** reset() forgets the given answers
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_queries_signatures.py`](../tests/test_queries_signatures.py) `test_a_test_sets_the_answer`
+
+</details>
+
+### ✅ Drawn, pasted, scanned and photographed signatures are found; charts, logos and empty lines are not
+
+- **Given** the page 'blue', on which real Textract found 2 signature(s)
+- **When** it is analysed
+- **Then** the same number is found, at the same places
+
+*Steps shown for the example (blue).*
+
+| Example | name | Result |
+|---|---|---|
+| blue | blue | ✅ |
+| chart | chart | ✅ |
+| letter | letter | ✅ |
+| letter_photo | letter_photo | ✅ |
+| one_missing | one_missing | ✅ |
+| pictures | pictures | ✅ |
+| pictures_fax | pictures_fax | ✅ |
+| strokes | strokes | ✅ |
+| strokes_scan | strokes_scan | ✅ |
+| unsigned | unsigned | ✅ |
+| unsigned_scan | unsigned_scan | ✅ |
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_queries_signatures.py`](../tests/test_queries_signatures.py) `test_signatures_are_found_where_real_textract_finds_them`
+
+</details>
+
+## Reading a PDF
+
+Pages that were read wrongly before, each reduced to the few lines that matter.
+
+### ✅ Columns are found when their lines stand at different heights, and a list in one of them is read whole
+
+- **Given** a notice in two columns with different line heights and a bulleted list on the right
+- **Then** the left column is one paragraph
+- **Then** the list has its three items, each with its second line
+- **Then** nothing on the page is taken for a table
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_reading_rules.py`](../tests/test_reading_rules.py) `test_two_columns_whose_lines_are_not_level`
+
+</details>
+
+### ✅ A PDF may leave out the space between a bold label and its value; they are still two words
+
+- **Given** 'Full Name:' in bold and 'Catherine' 2.6 points after it, without a space character
+- **Then** the words are apart
+- **Then** the form field has its value
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_reading_rules.py`](../tests/test_reading_rules.py) `test_a_label_and_a_value_without_a_space_between`
+
+</details>
+
+### ✅ A heading set with wide, even spaces between its letters is not cut into letters
+
+- **Given** a word set with 3 points between its letters
+- **Then** it is one word
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_reading_rules.py`](../tests/test_reading_rules.py) `test_letter_spaced_headings_stay_whole`
+
+</details>
+
+### ✅ A checkbox keeps its own label, also when the label wraps and another checkbox follows below
+
+- **Given** a consent that wraps under its box, and two options close below each other
+- **Then** there are three fields with their whole labels
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_reading_rules.py`](../tests/test_reading_rules.py) `test_checkbox_labels_under_each_other`
+
+</details>
+
+### ✅ '6.2 of the agreement' at the start of a line goes on with the sentence
+
+- **Given** a sentence whose second line starts with '6.2 of'
+- **Then** it is one paragraph and no list
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_reading_rules.py`](../tests/test_reading_rules.py) `test_a_reference_at_the_start_of_a_line_is_no_list_item`
+
+</details>
+
+### ✅ A table with rules across it stays a table, although its cells hold running text
+
+- **Given** a table of twelve rows with a rule under each row
+- **Then** it has 13 rows and 2 columns
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_reading_rules.py`](../tests/test_reading_rules.py) `test_a_checklist_with_rules_is_no_text_in_columns`
+
+</details>
+
+## Reading scans and photos
+
+Pictures of pages: scans, photos and faxes, read with the free OCR engine of the [ocr] extra.
+
+### ✅ The words and the table of a scanned invoice are read, whatever the scanner did to it
+
+- **Given** an invoice scanned as 'dpi_150': a PDF that holds only a picture
+- **When** it is analysed
+- **Then** at least 98% of its words are read
+- **Then** its table has the six columns and the prices
+
+*Steps shown for the example (dpi_150-0.98).*
+
+| Example | quality | least | Result |
+|---|---|---|---|
+| dpi_150-0.98 | dpi_150 | 0.98 | ✅ |
+| dirty-0.95 | dirty | 0.95 | ✅ |
+| photo-0.95 | photo | 0.95 | ✅ |
+| fax-0.9 | fax | 0.9 | ✅ |
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_scans.py`](../tests/test_scans.py) `test_a_scanned_invoice_is_read`
+
+</details>
+
+### ✅ A page scanned sideways is read, and every box is given where it is on the scan
+
+- **Given** a delivery note, upright and turned by 90 degrees
+- **When** both are read
+- **Then** the words are the same
+- **Then** what was at the top is now at the left, standing on end
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_scans.py`](../tests/test_scans.py) `test_a_page_on_its_side_keeps_its_places`
+
+</details>
+
+### ✅ A PDF may mix pages with text and scanned pages
+
+- **Given** a PDF of a typed page and a scanned page
+- **When** it is analysed
+- **Then** both pages have their words and their table
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_scans.py`](../tests/test_scans.py) `test_a_scan_between_typed_pages`
+
+</details>
+
+### ✅ Each picture of a TIFF is a page
+
+- **When** a TIFF of two pages is read
+- **Then** there are two pages, in order
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_scans.py`](../tests/test_scans.py) `test_a_tiff_with_two_pages`
+
+</details>
+
+### ✅ A white picture is a page without text, as on real Textract
+
+- **Then** there is a page and nothing on it
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_scans.py`](../tests/test_scans.py) `test_an_empty_picture`
+
+</details>
+
+### ✅ Without the OCR extra a scan is refused, not returned empty
+
+- **Given** a machine without the OCR engine
+- **Then** a picture and a scanned PDF are refused, naming the extra
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_scans.py`](../tests/test_scans.py) `test_without_the_extra_the_message_says_what_to_install`
+
+</details>
+
+### ✅ The benchmark's scans can be made again: a seed gives the same picture
+
+- **Then** two scans with one seed are equal, with another seed they are not
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_scans.py`](../tests/test_scans.py) `test_scans_are_made_the_same_every_time`
 
 </details>
 
@@ -1642,8 +2268,61 @@ The small text parsers of the HTML, PDF and .docx simulators: CSS declarations a
 
 </details>
 
+## Tables with horizontal lines
+
+Tables that are marked by horizontal lines only, drawn here with ReportLab.
+
+### ✅ The lines give the table's sides: the text of the column next to it is no cell
+
+- **Given** a page with text at the left and a table with lines under its rows at the right
+- **When** it is read
+- **Then** the table has its header and four rows of four cells
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_ruled_tables.py`](../tests/test_ruled_tables.py) `test_text_beside_a_ruled_table_stays_out`
+
+</details>
+
+### ✅ Rows without lines under a header with one belong to its table
+
+- **Given** a table whose only line is the one under its bold header
+- **When** it is read
+- **Then** header and rows are one table
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_ruled_tables.py`](../tests/test_ruled_tables.py) `test_one_line_under_the_header_is_enough`
+
+</details>
+
+### ✅ A caption between two tables with the same sides parts them
+
+- **Given** two tables under each other, with a caption between them
+- **When** they are read
+- **Then** they are two, and no word is printed twice
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_ruled_tables.py`](../tests/test_ruled_tables.py) `test_two_tables_of_one_width_with_a_caption_between`
+
+</details>
+
+### ✅ A label beside a drawn box or line is a form field, filled in or not
+
+- **Given** two boxes, one filled in, and a line to sign on
+- **When** the form is read
+- **Then** there are three fields, two of them empty
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_ruled_tables.py`](../tests/test_ruled_tables.py) `test_labels_without_a_colon`
+
+</details>
+
 ## Textract through boto3
 
+Asynchronous jobs beyond the recorded calls: expiry, limits, completion messages, keys, retries.
 The boto3 hook against what real Textract answered for the same calls (tests/fixtures/api/real_textract_api.json,
 recorded with tools/record_textract_api.py on 2026-12-07). Throttled answers in that file are left out.
 
@@ -1713,10 +2392,10 @@ recorded with tools/record_textract_api.py on 2026-12-07). Throttled answers in 
 
 </details>
 
-### ✅ Bytes and S3 object together are refused, a long PDF too; a finished job is announced once
+### ✅ Bytes win over an S3 object, a long PDF is refused; a finished job is announced once
 
 - **Given** a client and a document in S3
-- **Then** bytes and an S3 object in one call are refused
+- **Then** with bytes and an S3 object in one call the bytes are read, as on real Textract
 - **Then** a PDF of two pages is refused in a direct call
 - **When** a job with a tag and a notification channel is polled until it is done
 - **Then** one message tells job, status, tag and document
@@ -1744,7 +2423,7 @@ recorded with tools/record_textract_api.py on 2026-12-07). Throttled answers in 
 
 ### ✅ An option that is not simulated never returns a guess
 
-- **Given** calls with operations, features and options outside the simulator, and an image
+- **Given** an operation a newer boto3 could have, and an image without the OCR package
 - **Then** each one raises NotSimulated and names what is missing
 - **Then** NotSimulated is a NotImplementedError
 - **Then** the calls are kept, and none started a job
@@ -1830,7 +2509,7 @@ recorded with tools/record_textract_api.py on 2026-12-07). Throttled answers in 
 
 - **Given** a file in S3 that is no document
 - **Then** the job starts and ends as FAILED, with the reason
-- **Then** with strict=True a .docx is refused at the start
+- **Then** with strict=True a job on a .docx fails the same way, as on real Textract
 
 <details><summary>Details</summary>
 
@@ -1878,15 +2557,76 @@ recorded with tools/record_textract_api.py on 2026-12-07). Throttled answers in 
 
 </details>
 
-### ✅ A broken PDF passes the page check, so the reader can say what is wrong
+### ✅ A PDF that is cut off is reported as broken before any text is read
 
 - **Given** pdfplumber is installed
 - **Then** a good PDF has its 2 pages
-- **Then** one that is cut off counts as 1
+- **Then** one that is cut off is broken
 
 <details><summary>Details</summary>
 
-- Test: [`tests/test_hook.py`](../tests/test_hook.py) `test_pdf_page_count_of_an_unreadable_pdf_is_left_to_the_reader`
+- Test: [`tests/test_hook.py`](../tests/test_hook.py) `test_an_unreadable_pdf_is_known_as_broken`
+
+</details>
+
+### ✅ A JobId can be read for seven days
+
+- **Given** a finished job
+- **Then** it can be read just before the seven days are over
+- **Then** after them its id is invalid
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_jobs.py`](../tests/test_jobs.py) `test_a_job_id_ends_after_seven_days`
+
+</details>
+
+### ✅ A test can limit how many jobs run at once, as an AWS account does
+
+- **Given** a limit of one job, and one job running
+- **Then** a second start is refused
+- **When** the first job has finished
+- **Then** another one can start
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_jobs.py`](../tests/test_jobs.py) `test_a_limit_of_open_jobs`
+
+</details>
+
+### ✅ With an SNS client the completion message reaches the topic; a topic that fails does not fail the job
+
+- **When** a job with a channel has finished
+- **Then** its message is on the topic, as JSON
+- **Then** a topic that cannot be reached leaves the job finished, and the reason is kept
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_jobs.py`](../tests/test_jobs.py) `test_the_completion_message_is_published`
+
+</details>
+
+### ✅ KMSKeyId encrypts the result files; without it S3's own key does
+
+- **When** one job names a key and one does not
+- **Then** the files of the first use that key
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_jobs.py`](../tests/test_jobs.py) `test_results_are_encrypted_with_the_given_key`
+
+</details>
+
+### ✅ With retries=True a short failure is hidden by boto3's own retries, as on the wire
+
+- **Given** a client that tries again up to three times
+- **When** the first two calls are throttled
+- **Then** the code gets the answer of the third
+- **Then** a longer failure reaches the code
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_jobs.py`](../tests/test_jobs.py) `test_retries_follow_the_client`
 
 </details>
 
@@ -2079,6 +2819,38 @@ The benchmark against "convert to PDF with Word, then real Textract" (benchmarks
 | round15/training_feedback_form | ('round15', 'training_feedback_form') | ✅ |
 | round15/warehouse_receiving_log | ('round15', 'warehouse_receiving_log') | ✅ |
 | round15/weekly_status_report | ('round15', 'weekly_status_report') | ✅ |
+| round16/u16a_clinical_lab_results | ('round16', 'u16a_clinical_lab_results') | ✅ |
+| round16/u16a_construction_progress | ('round16', 'u16a_construction_progress') | ✅ |
+| round16/u16a_council_agenda_minutes | ('round16', 'u16a_council_agenda_minutes') | ✅ |
+| round16/u16a_packing_declaration | ('round16', 'u16a_packing_declaration') | ✅ |
+| round16/u16a_school_timetable_notices | ('round16', 'u16a_school_timetable_notices') | ✅ |
+| round16/u16a_utility_tariff | ('round16', 'u16a_utility_tariff') | ✅ |
+| round16/u16b_expense_claim | ('round16', 'u16b_expense_claim') | ✅ |
+| round16/u16b_food_safety_audit | ('round16', 'u16b_food_safety_audit') | ✅ |
+| round16/u16b_loan_amortisation | ('round16', 'u16b_loan_amortisation') | ✅ |
+| round16/u16b_maintenance_log | ('round16', 'u16b_maintenance_log') | ✅ |
+| round16/u16b_research_newsletter | ('round16', 'u16b_research_newsletter') | ✅ |
+| round16/u16b_vehicle_inspection | ('round16', 'u16b_vehicle_inspection') | ✅ |
+| round16/u16c_apartment_lease_summary | ('round16', 'u16c_apartment_lease_summary') | ✅ |
+| round16/u16c_clinic_patient_intake | ('round16', 'u16c_clinic_patient_intake') | ✅ |
+| round16/u16c_fund_factsheet | ('round16', 'u16c_fund_factsheet') | ✅ |
+| round16/u16c_hockey_club_season_report | ('round16', 'u16c_hockey_club_season_report') | ✅ |
+| round16/u16c_pump_specification_sheet | ('round16', 'u16c_pump_specification_sheet') | ✅ |
+| round16/u16c_software_licence_quotation | ('round16', 'u16c_software_licence_quotation') | ✅ |
+| round17/u17a_discharge_summary | ('round17', 'u17a_discharge_summary') | ✅ |
+| round17/u17a_energy_audit_q3 | ('round17', 'u17a_energy_audit_q3') | ✅ |
+| round17/u17a_exam_timetable | ('round17', 'u17a_exam_timetable') | ✅ |
+| round17/u17a_union_membership_form | ('round17', 'u17a_union_membership_form') | ✅ |
+| round17/u17b_community_newsletter | ('round17', 'u17b_community_newsletter') | ✅ |
+| round17/u17b_property_tax_assessment | ('round17', 'u17b_property_tax_assessment') | ✅ |
+| round17/u17b_stock_count_sheet | ('round17', 'u17b_stock_count_sheet') | ✅ |
+| round17/u17b_tool_hire_agreement | ('round17', 'u17b_tool_hire_agreement') | ✅ |
+| round17/u17c_grant_progress_report | ('round17', 'u17c_grant_progress_report') | ✅ |
+| round17/u17c_job_safety_analysis | ('round17', 'u17c_job_safety_analysis') | ✅ |
+| round17/u17c_payroll_summary | ('round17', 'u17c_payroll_summary') | ✅ |
+| round17/u17c_travel_itinerary | ('round17', 'u17c_travel_itinerary') | ✅ |
+| round17/u17c_volunteer_application | ('round17', 'u17c_volunteer_application') | ✅ |
+| round17/u17c_wine_price_list | ('round17', 'u17c_wine_price_list') | ✅ |
 
 <details><summary>Details</summary>
 
@@ -2117,21 +2889,23 @@ The benchmark against "convert to PDF with Word, then real Textract" (benchmarks
 
 | Example | rd | Result |
 |---|---|---|
-| round1 | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round1 | ✅ |
-| round2 | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round2 | ✅ |
-| round3 | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round3 | ✅ |
-| round4 | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round4 | ✅ |
-| round5 | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round5 | ✅ |
-| round6 | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round6 | ✅ |
-| round7 | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round7 | ✅ |
-| round8 | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round8 | ✅ |
-| round9 | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round9 | ✅ |
-| round10 | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round10 | ✅ |
-| round11 | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round11 | ✅ |
-| round12 | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round12 | ✅ |
-| round13 | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round13 | ✅ |
-| round14 | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round14 | ✅ |
-| round15 | /home/ec2-user/works/labs/2026-12-23-sim-improve/repos/aws-textract-simulator/benchmarks/docx_vs_pdf_textract/round15 | ✅ |
+| round1 | benchmarks/docx_vs_pdf_textract/round1 | ✅ |
+| round2 | benchmarks/docx_vs_pdf_textract/round2 | ✅ |
+| round3 | benchmarks/docx_vs_pdf_textract/round3 | ✅ |
+| round4 | benchmarks/docx_vs_pdf_textract/round4 | ✅ |
+| round5 | benchmarks/docx_vs_pdf_textract/round5 | ✅ |
+| round6 | benchmarks/docx_vs_pdf_textract/round6 | ✅ |
+| round7 | benchmarks/docx_vs_pdf_textract/round7 | ✅ |
+| round8 | benchmarks/docx_vs_pdf_textract/round8 | ✅ |
+| round9 | benchmarks/docx_vs_pdf_textract/round9 | ✅ |
+| round10 | benchmarks/docx_vs_pdf_textract/round10 | ✅ |
+| round11 | benchmarks/docx_vs_pdf_textract/round11 | ✅ |
+| round12 | benchmarks/docx_vs_pdf_textract/round12 | ✅ |
+| round13 | benchmarks/docx_vs_pdf_textract/round13 | ✅ |
+| round14 | benchmarks/docx_vs_pdf_textract/round14 | ✅ |
+| round15 | benchmarks/docx_vs_pdf_textract/round15 | ✅ |
+| round16 | benchmarks/docx_vs_pdf_textract/round16 | ✅ |
+| round17 | benchmarks/docx_vs_pdf_textract/round17 | ✅ |
 
 <details><summary>Details</summary>
 
@@ -2613,11 +3387,11 @@ Well-formedness, response shapes, feature switches, format detection, and the ex
 
 </details>
 
-### ✅ A Word document is recognised from its bytes; images are refused
+### ✅ A Word document is recognised from its bytes; damaged images are refused
 
 - **Given** the formats there are
 - **Then** bytes are read as the file is
-- **Then** images and unknown files are refused
+- **Then** damaged images and unknown files are refused
 - **Then** PDF is a format of its own
 
 <details><summary>Details</summary>
@@ -2730,5 +3504,36 @@ Well-formedness, response shapes, feature switches, format detection, and the ex
 <details><summary>Details</summary>
 
 - Test: [`tests/test_structure.py`](../tests/test_structure.py) `test_word_boxes_of_measured_fonts_meet_real_ones`
+
+</details>
+
+## Together with other tools
+
+Textract together with the S3, SNS and SQS simulators of the same family, and its answers read by the two libraries
+AWS offers for them.
+
+### ✅ The usual serverless flow: a file in S3, a job, a message through SNS into SQS, the result from the API and from S3
+
+- **Given** a bucket with an invoice, and a topic that delivers to a queue
+- **When** an analysis job and an expense job are started
+- **Then** the queue holds one message for each, with the job, its status and the document
+- **Then** the answer of the API and the file in S3 hold the same words
+- **Then** the expense job found the total
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_together.py`](../tests/test_together.py) `test_upload_start_message_result`
+
+</details>
+
+### ✅ textractor and trp, the libraries AWS offers, read invoices, identity papers, queries and signatures
+
+- **Given** the simulator's answers for an invoice, a licence and two questions
+- **Then** textractor finds the total, the name and the answer
+- **Then** trp finds them too
+
+<details><summary>Details</summary>
+
+- Test: [`tests/test_together.py`](../tests/test_together.py) `test_aws_libraries_read_the_answers`
 
 </details>
