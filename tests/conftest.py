@@ -32,6 +32,12 @@ def field_orders():
     return key_orders(real_responses())
 
 
+@pytest.fixture()
+def no_ocr(monkeypatch):
+    """A machine without the [ocr] extra."""
+    monkeypatch.setattr("textract_simulator.formats.image.available", lambda: False)
+
+
 @pytest.fixture(scope="session")
 def expected():
     return json.loads((FIX / "expected.json").read_text())

@@ -103,14 +103,13 @@ def test_paginate(story):
 
 
 def test_format_detection(story):
-    """A Word document is recognised from its bytes; images are refused."""
+    """A Word document is recognised from its bytes; damaged images are refused."""
     story.given("the formats there are")
     assert "docx" in supported_formats()
     with story.then("bytes are read as the file is"):
         data = doc_path("invoice").read_bytes()
         assert json.dumps(analyze_document(data)) == json.dumps(analyze_docx(doc_path("invoice")))
-        # images go to Textract; PDF is a format of its own now (tests/test_pdf.py)
-    with story.then("images and unknown files are refused"):
+    with story.then("damaged images and unknown files are refused"):
         for payload, filename in ((b"\x89PNG\r\n", None), (b"abc", "scan.tiff"), (b"abc", "photo.jpg"), (b"abc", None)):
             with pytest.raises(UnsupportedFormatError):
                 analyze_document(payload, filename=filename)

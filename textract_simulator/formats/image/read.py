@@ -45,7 +45,7 @@ SECOND = "PP-OCRv6_rec_medium.onnx"
 
 def second_model() -> bool:
     """The larger recognition model is there (textract-simulator --get-ocr-model fetches it)."""
-    return (_models() / SECOND).is_file()
+    return os.environ.get("TEXTRACT_SIMULATOR_SECOND_MODEL", "1") != "0" and (_models() / SECOND).is_file()
 
 
 @functools.lru_cache(maxsize=1)
@@ -598,6 +598,8 @@ def read_picture(grey: np.ndarray, dpi: float, idx: int = 0) -> tuple:
     squares = boxes(c.grey, k)
     lined = [(q, crop) for q in quads if (crop := _crop(c.grey, q)) is not None]
     reads = _recognise([crop for _, crop in lined])
+    if not lined:
+        return pg, c
     if c.raw is not None:                   # grain was removed, and thin strokes with it: read the lines with it too
         again = _recognise([_crop(c.raw, q) for q, _ in lined])
         reads = [b if b.score > a.score + 0.005 else a for a, b in zip(reads, again)]
@@ -606,7 +608,7 @@ def read_picture(grey: np.ndarray, dpi: float, idx: int = 0) -> tuple:
         for raw in (False, True) if c.raw is not None else (False,):
             again = _recognise([_crop(c.raw if raw else c.grey, lined[i][0]) for i in unsure], True)
             for i, b in zip(unsure, again):
-                if b.score > reads[i].score - 0.02:
+                if b.score > reads[i].score + MARGIN:
                     reads[i] = b
     lines = []
     for (q, _), r in zip(lined, reads):
@@ -650,6 +652,7 @@ def read_picture(grey: np.ndarray, dpi: float, idx: int = 0) -> tuple:
 
 
 SURE = 0.985         # a line read with a lower certainty is read again
+MARGIN = -0.02       # how much surer the second reading must be
 
 
 def _own_script(words: list) -> list:

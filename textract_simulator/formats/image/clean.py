@@ -122,9 +122,10 @@ def even(grey: np.ndarray, scale: float) -> np.ndarray:
 def load(grey: np.ndarray, dpi: float) -> Clean:
     """The picture at the reading resolution, flattened and evenly lit (not yet turned)."""
     h, w = grey.shape
-    k = DPI / dpi
+    k = min(DPI / dpi, max(1.0, (24e6 / max(h * w, 1)) ** 0.5), 5.0)      # not beyond 24 million pixels
+    dpi = k * dpi                                                       # what it is read at
     calm = quiet(grey)
-    c = flatten(Clean(calm, DPI / 72.0, size=(w, h), raw=None if calm is grey else grey))
+    c = flatten(Clean(calm, dpi / 72.0, size=(w, h), raw=None if calm is grey else grey))
     if abs(k - 1) > 0.05:
         nh, nw = int(round(c.grey.shape[0] * k)), int(round(c.grey.shape[1] * k))
         how = cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC

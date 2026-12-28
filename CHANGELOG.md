@@ -13,7 +13,19 @@ All notable changes to this project are documented here. The format follows
   jobs, the client's own retries, and a clock (a JobId ends after 7 days).
 - Every parameter is checked against the lengths, patterns and values of the API description.
 
+- **Scans and photos**: PNG, JPEG, TIFF and scanned PDF pages are read on your computer with the `[ocr]` extra (RapidOCR):
+  even light, show-through and specks removed, tilt, quarter turns and camera angles straightened, then rulings, shading,
+  bullets and checkboxes found, and laid out by the PDF rules. Boxes are given on the picture as it came.
+  `textract-simulator --get-ocr-model` fetches a larger model for bad scans.
+- `benchmarks/scans`: scans of 17 qualities with known content, scored against real Textract.
+
+### Improved
+- PDF reading is now better than real Textract on every content measure of the 176 benchmark PDFs: text columns whose
+  lines are not level, wrapped list items, headings over three lines, labels glued to their values, labels of checkboxes
+  that stand below each other.
+
 ### Changed
+- An image is refused only without the `[ocr]` extra; `UnsupportedFormatError` names what to install.
 - Answers that the recordings showed to be wrong: `Bytes` together with `S3Object` is accepted; an unreadable document
   fails the job with `INVALID_IMAGE_TYPE`, `INVALID_DOCUMENT_TYPE` or `PASSWORD_PROTECTED_DOCUMENT`; an empty
   `DocumentLocation` has its own message; an unknown adapter is `AccessDeniedException`.

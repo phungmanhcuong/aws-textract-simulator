@@ -94,7 +94,7 @@ class Jobs:
         if f.kind == "pdf":
             # more than 3,000 pages is a documented limit; its message was not recorded
             return err.BROKEN_PDF if f.problem or f.pages > JOB_PAGES else ""
-        if not f.kind and (self.strict or not self._own_format(data)):
+        if f.kind and f.problem or not f.kind and (self.strict or not self._own_format(data)):
             return err.BROKEN_IMAGE
         return ""
 

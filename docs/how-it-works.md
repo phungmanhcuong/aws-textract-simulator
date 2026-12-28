@@ -8,7 +8,7 @@ flowchart LR
     D[".docx"] --> DR["read<br/>python-docx + XML"] --> DL["lay out like Word<br/>line breaks, pagination"]
     H["HTML"] --> HB["build a Word document<br/>python-docx"] --> DR
     P["PDF"] --> PR["read text layer<br/>pdfplumber"] --> PL["infer structure<br/>tables, columns, headings"]
-    P -. "page without text layer" .-> O(["your ocr_images function"])
+    P -. "page without text layer" .-> O(["OCR extra, or your<br/>ocr_images function"])
     DL --> M[("page model<br/>core/model.py")]
     PL --> M
     O -. "that page's blocks" .-> E

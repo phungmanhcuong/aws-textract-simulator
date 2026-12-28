@@ -43,7 +43,8 @@ def frames(data: bytes) -> list:
             pic = ImageOps.exif_transpose(frame).convert("RGB")
             short = min(pic.size)
             told = float((frame.info.get("dpi") or (0, 0))[0] or 0)
-            out.append((pic, told if told and 5.0 <= short / told <= 14.0 else short / 8.5))
+            # (a strip or a stamp is no page: at least 72 dots per inch)
+            out.append((pic, told if told and 5.0 <= short / told <= 14.0 else max(short / 8.5, max(pic.size) / 17.0, 72.0)))
     return out
 
 
@@ -57,8 +58,12 @@ def simulate(data: bytes, feats: set, response: str, confidence: float,
         raise UnsupportedFormatError(f"this is a PNG/JPEG/TIFF image: {INSTALL}, or send it to Textract")
     from ...core.emit import _emit
     from ..pdf.layout import _PdfLayout
+    try:
+        pictures = frames(data)
+    except Exception as e:  # noqa: BLE001  (Pillow raises many kinds)
+        raise UnsupportedFormatError(f"this picture is damaged: {e}") from None
     pages, places = [], []
-    for i, (picture, dpi) in enumerate(frames(data)):
+    for i, (picture, dpi) in enumerate(pictures):
         page, place = scan_page(picture, dpi, i)
         pages.append(page)
         places.append(place)

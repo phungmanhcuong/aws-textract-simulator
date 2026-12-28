@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install
-        run: pip install -e ".[test,pdf]" ruff
+        run: pip install -e ".[test,pdf${{ matrix.python-version == '3.13' && ',ocr' || '' }}]" ruff
       - name: Lint
         run: ruff check .
       - name: "Test (no AWS or Word needed: real Textract responses are fixtures)"

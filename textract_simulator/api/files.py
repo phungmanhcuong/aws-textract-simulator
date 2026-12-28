@@ -20,12 +20,26 @@ def look(data: bytes) -> File:
     if data[:5] == b"%PDF-":
         return _pdf(data)
     if data[:4] == b"\x89PNG":
-        return File("png")
+        return File("png", 1, _picture_problem(data))
     if data[:3] == b"\xff\xd8\xff":
-        return File("jpeg")
+        return File("jpeg", 1, _picture_problem(data))
     if data[:4] in (b"II*\0", b"MM\0*"):
-        return File("tiff", _tiff_pages(data))
+        return File("tiff", _tiff_pages(data), _picture_problem(data))
     return File("")
+
+
+def _picture_problem(data: bytes) -> str:
+    """ "broken" for a picture that is cut off or damaged (known only with Pillow)."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return ""
+    try:
+        with Image.open(io.BytesIO(data)) as im:
+            im.load()
+    except Exception:  # noqa: BLE001  (whatever stops the reader)
+        return "broken"
+    return ""
 
 
 def _tiff_pages(data: bytes) -> int:

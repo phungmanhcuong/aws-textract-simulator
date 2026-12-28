@@ -97,7 +97,7 @@ def test_limits_page_matches_the_refusals(story):
         for name in ("QUERIES", "SIGNATURES"):
             with pytest.raises(ValueError):
                 analyze_document(ROOT / "examples" / "invoice.docx", [name])
-    with story.then("the image is refused"):
+    with story.then("a damaged image is refused"):
         with pytest.raises(UnsupportedFormatError):
             analyze_document(b"\x89PNG\r\n\x1a\n", filename="scan.png")
 

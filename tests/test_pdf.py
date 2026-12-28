@@ -88,7 +88,7 @@ def test_pdf_agreement_at_least(story, totals, metric):
 
 
 def test_pdf_is_a_supported_format(story):
-    """A PDF is recognised from its bytes; images still go to Textract."""
+    """A PDF is recognised from its bytes; a damaged image is refused."""
     story.given("the bytes of an invoice")
     assert "pdf" in supported_formats()
     data = (FIX / "pdf" / "invoice.pdf").read_bytes()
@@ -97,9 +97,9 @@ def test_pdf_is_a_supported_format(story):
         b = analyze_document(FIX / "pdf" / "invoice.pdf")
     with story.then("both answers are the same"):
         assert json.dumps(a) == json.dumps(b)
-    with story.then("an image is refused"):
+    with story.then("a damaged image is refused"):
         with pytest.raises(UnsupportedFormatError):
-            analyze_document(b"\x89PNG\r\n\x1a\n" + b"\0" * 32)     # images still go to Textract
+            analyze_document(b"\x89PNG\r\n\x1a\n" + b"\0" * 32)
 
 
 def test_pdf_feature_switch(story):
@@ -117,7 +117,7 @@ def test_pdf_feature_switch(story):
         assert kinds(analyze_document(pdf, [])) == {"PAGE", "LINE", "WORD"}
 
 
-def test_scanned_page_needs_an_ocr_function(story):
+def test_scanned_page_needs_an_ocr_function(no_ocr, story):
     """A scan is not silently read as an empty page."""
     with story.then("a scanned PDF is refused: it has no text layer"):
         with pytest.raises(UnsupportedFormatError, match="no text layer"):

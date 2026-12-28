@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center"><em>Amazon Textract-shaped JSON for .docx and PDF, without OCR, checked against real Textract output.</em></p>
+<p align="center"><em>Amazon Textract on your own computer: the same API and JSON for PDF, scans, .docx and HTML, checked against real Textract.</em></p>
 
 <p align="center">
   <a href="https://github.com/phungmanhcuong/aws-textract-simulator/actions/workflows/tests.yml"><img src="https://github.com/phungmanhcuong/aws-textract-simulator/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
@@ -18,7 +18,7 @@
 
 aws-textract-simulator returns the JSON that Amazon Textract's **AnalyzeDocument / GetDocumentAnalysis** (FeatureTypes
 `LAYOUT`, `TABLES` and `FORMS`) would return for a document, so code written for Textract responses takes the document
-unchanged. It reads the file itself: no OCR, no AWS account, no network.
+unchanged. It reads the file on your computer: no AWS account, no network, no cost per page.
 
 ## Highlights
 
@@ -29,16 +29,17 @@ unchanged. It reads the file itself: no OCR, no AWS account, no network.
 | 🧱 **The real response shape** | Sync and async shapes, block order, field order, 1,000-block pages, float32 geometry |
 | ✅ **Measured against real Textract** | Real responses for 145 PDFs (278 pages) are in the repository; tests fail if agreement drops |
 | 🔌 **Your parser works unchanged** | `textractor` and `trp` read the output as they read a real response |
-| 🖼️ **Scans stay possible** | Pages without a text layer go to an OCR function you pass, for example a real Textract call |
+| 🖼️ **Scans and photos** | PNG, JPEG, TIFF and scanned PDF pages are cleaned, straightened and read with a free OCR engine (`[ocr]` extra) |
 | ⚡ **Fast and free** | About 0.03 s per `.docx` and 0.1 to 0.3 s per PDF page, against 2.5 s and $0.015 per page |
 
 ## Installation
 
 ```bash
-pip install "aws-textract-simulator[pdf,boto3] @ git+https://github.com/phungmanhcuong/aws-textract-simulator@v0.3.2"
+pip install "aws-textract-simulator[pdf,ocr,boto3] @ git+https://github.com/phungmanhcuong/aws-textract-simulator@v0.3.2"
 ```
 
-Python 3.10+. `.docx` needs only `python-docx`; the `pdf` extra adds `pdfplumber`.
+Python 3.10+. `.docx` needs only `python-docx`; the `pdf` extra adds `pdfplumber`, the `ocr` extra a free OCR engine
+(RapidOCR, about 30 MB of models, nothing is sent anywhere).
 
 ## A 30-second example
 
@@ -83,7 +84,7 @@ textract-simulator contract.docx -o contract.json [--response sync] [--features 
 ```
 
 > [!TIP]
-> One function can route every format: `.docx` and PDF to the simulator, images to real Textract. See
+> One function can route every format: some to the simulator, others to real Textract. See
 > [getting started](docs/getting-started.md#6-route-every-format-through-one-function).
 
 ## How it works
@@ -93,11 +94,11 @@ flowchart LR
     H["HTML"] --> HD["build a Word document"] --> DL
     D[".docx"] --> DL["lay out like Word"]
     P["PDF"] --> PL["read text layer<br/>infer structure"]
-    P -. "scanned page" .-> O(["your OCR function"])
+    I["scan, photo"] --> C["clean, straighten,<br/>read with OCR"] --> PL
+    P -. "scanned page" .-> C
     DL --> M[("page model")]
     PL --> M
     M --> E["emit with the conventions<br/>of real Textract output"]
-    O -.-> E
     E --> J["Textract-shaped JSON"]
 ```
 
@@ -137,7 +138,7 @@ Against ground truth that neither side produced ([benchmark](docs/benchmark.md),
 | `.docx` (Word 2007+) | supported | 10 documents / 27 pages against real Textract output of Word's PDF export |
 | `.pdf` | supported (`[pdf]` extra) | 145 PDFs / 278 pages from Word, Pages, Chrome, ReportLab and PyMuPDF against real Textract output of the same PDFs |
 | `.html` | supported: text and structure; positions are approximate | 35 HTML documents against ground truth and real Textract output of Chrome's PDF ([limits](docs/limits.md#html)) |
-| `.png` `.jpg` `.tiff` | refused | images: call Textract |
+| `.png` `.jpg` `.tiff`, scanned PDF | supported (`[ocr]` extra) | 136 scans of 17 qualities to write it, 68 unseen ones to test it, against known content and real Textract ([scans](benchmarks/scans/README.md)) |
 | others | not yet | a format is listed only after the same validation: [adding a format](docs/adding-a-format.md) |
 
 ## Documentation

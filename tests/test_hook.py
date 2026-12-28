@@ -204,7 +204,9 @@ def test_r4_review_fixes(story, tx):
 
 # --- what the recording does not hold: options outside the simulator, test helpers, job outcomes ----------------
 
-PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 16
+# one white point
+PNG = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108000000003a7e9b550000000a49444154789c63f80f0001010100"
+                    "1bb6ee560000000049454e44ae426082")
 
 
 class VersionedS3:
@@ -217,7 +219,7 @@ class VersionedS3:
         return {"Body": io.BytesIO(DOCX)}
 
 
-def test_options_outside_the_simulator_raise_not_simulated(story, tx):
+def test_options_outside_the_simulator_raise_not_simulated(story, tx, no_ocr):
     """An option that is not simulated never returns a guess."""
     story.given("calls with operations, features and options outside the simulator, and an image")
     t, sim = tx
