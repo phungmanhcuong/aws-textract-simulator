@@ -42,8 +42,8 @@
       "position_pt": 0.01744776941642014
      },
      "pages": 2,
-     "simulator_seconds": 0.0555504160001874,
-     "pdf_simulator_seconds": 0.7411164999939501,
+     "simulator_seconds": 0.028346124992822297,
+     "pdf_simulator_seconds": 0.2943124169978546,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -104,8 +104,8 @@
       "position_pt": 0.016340902876790252
      },
      "pages": 2,
-     "simulator_seconds": 0.019709874992258847,
-     "pdf_simulator_seconds": 0.13950529205612838,
+     "simulator_seconds": 0.010179374992731027,
+     "pdf_simulator_seconds": 0.0827971249964321,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -166,8 +166,8 @@
       "position_pt": 0.01593053690130368
      },
      "pages": 1,
-     "simulator_seconds": 0.018644999945536256,
-     "pdf_simulator_seconds": 0.13735083304345608,
+     "simulator_seconds": 0.00921383299282752,
+     "pdf_simulator_seconds": 0.05479366600047797,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -228,8 +228,8 @@
       "position_pt": 0.008822486101334678
      },
      "pages": 2,
-     "simulator_seconds": 0.02039304096251726,
-     "pdf_simulator_seconds": 0.1440492089604959,
+     "simulator_seconds": 0.010187541003688239,
+     "pdf_simulator_seconds": 0.06581754199578427,
      "pdf_route": {
       "text_f1": 0.9951534733441034,
       "number_f1": 0.9333333333333333,
@@ -290,8 +290,8 @@
       "position_pt": 0.90299942383919
      },
      "pages": 2,
-     "simulator_seconds": 0.025373416021466255,
-     "pdf_simulator_seconds": 0.2250140419928357,
+     "simulator_seconds": 0.011803957997472025,
+     "pdf_simulator_seconds": 0.10103333299048245,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -352,8 +352,8 @@
       "position_pt": 0.007848056568998396
      },
      "pages": 1,
-     "simulator_seconds": 0.018987292074598372,
-     "pdf_simulator_seconds": 0.12912966590374708,
+     "simulator_seconds": 0.009079750001546927,
+     "pdf_simulator_seconds": 0.06066562498745043,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -414,8 +414,8 @@
       "position_pt": 0.009091773750222814
      },
      "pages": 2,
-     "simulator_seconds": 0.02724870794918388,
-     "pdf_simulator_seconds": 0.2350559999467805,
+     "simulator_seconds": 0.012539957999251783,
+     "pdf_simulator_seconds": 0.09721141699992586,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -476,8 +476,8 @@
       "position_pt": 0.008335822998321855
      },
      "pages": 1,
-     "simulator_seconds": 0.02129262499511242,
-     "pdf_simulator_seconds": 0.1389322499744594,
+     "simulator_seconds": 0.009856917007709853,
+     "pdf_simulator_seconds": 0.08455374999903142,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -538,8 +538,8 @@
       "position_pt": 0.013310792930472437
      },
      "pages": 2,
-     "simulator_seconds": 0.07914874993730336,
-     "pdf_simulator_seconds": 0.5932012910488993,
+     "simulator_seconds": 0.02760116700665094,
+     "pdf_simulator_seconds": 0.23043037499883212,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -591,7 +591,7 @@
       "checkbox_state": null,
       "heading_recall": 1.0,
       "heading_precision": 1.0,
-      "list_recall": 0.9,
+      "list_recall": 1.0,
       "field_recall": null,
       "field_key_recall": null,
       "field_precision": null,
@@ -600,8 +600,8 @@
       "position_pt": 0.00915353787800357
      },
      "pages": 1,
-     "simulator_seconds": 0.02472579199820757,
-     "pdf_simulator_seconds": 0.18653262499719858,
+     "simulator_seconds": 0.010558124995441176,
+     "pdf_simulator_seconds": 0.0843325830064714,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -894,10 +894,10 @@
      "label": "T8 list items found",
      "group": "content",
      "n": 7,
-     "simulator": 0.9857142857142858,
+     "simulator": 1.0,
      "pdf_route": 1.0,
-     "difference": -0.014285714285714282,
-     "low": -0.04285714285714285,
+     "difference": 0.0,
+     "low": 0.0,
      "high": 0.0,
      "verdict": "no clear difference"
     },
@@ -1500,8 +1500,8 @@
       "position_pt": 0.05676624046613525
      },
      "pages": 2,
-     "simulator_seconds": 0.07981762499548495,
-     "pdf_simulator_seconds": 0.492734458995983,
+     "simulator_seconds": 0.025135167001280934,
+     "pdf_simulator_seconds": 0.21234479200211354,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -1562,8 +1562,8 @@
       "position_pt": 0.00788554203499267
      },
      "pages": 1,
-     "simulator_seconds": 0.025996249984018505,
-     "pdf_simulator_seconds": 0.18491637508850545,
+     "simulator_seconds": 0.011604416009504348,
+     "pdf_simulator_seconds": 0.08060012500209268,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -1624,8 +1624,8 @@
       "position_pt": 0.0121248312168282
      },
      "pages": 2,
-     "simulator_seconds": 0.02646970807109028,
-     "pdf_simulator_seconds": 0.2051767500815913,
+     "simulator_seconds": 0.01143633300671354,
+     "pdf_simulator_seconds": 0.08372012501058634,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -1686,8 +1686,8 @@
       "position_pt": 0.01826500015788084
      },
      "pages": 2,
-     "simulator_seconds": 0.02482291602063924,
-     "pdf_simulator_seconds": 0.1927450419170782,
+     "simulator_seconds": 0.011452083010226488,
+     "pdf_simulator_seconds": 0.08913254099024925,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -1748,8 +1748,8 @@
       "position_pt": 0.9047632394448648
      },
      "pages": 3,
-     "simulator_seconds": 0.051611832925118506,
-     "pdf_simulator_seconds": 0.28613420797046274,
+     "simulator_seconds": 0.016463417006889358,
+     "pdf_simulator_seconds": 0.15392191700811964,
      "pdf_route": {
       "text_f1": 0.9981285090455396,
       "number_f1": 1.0,
@@ -1810,8 +1810,8 @@
       "position_pt": 0.0183388647396236
      },
      "pages": 2,
-     "simulator_seconds": 0.02408650005236268,
-     "pdf_simulator_seconds": 0.20379945903550833,
+     "simulator_seconds": 0.011043708000215702,
+     "pdf_simulator_seconds": 0.08877212498919107,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -1872,8 +1872,8 @@
       "position_pt": 0.7403685435440868
      },
      "pages": 2,
-     "simulator_seconds": 0.017484707990661263,
-     "pdf_simulator_seconds": 0.13131262501701713,
+     "simulator_seconds": 0.008253416992374696,
+     "pdf_simulator_seconds": 0.061105957996915095,
      "pdf_route": {
       "text_f1": 0.9969135802469136,
       "number_f1": 1.0,
@@ -1934,8 +1934,8 @@
       "position_pt": 0.01254864104746122
      },
      "pages": 2,
-     "simulator_seconds": 0.0237120829988271,
-     "pdf_simulator_seconds": 0.18211466702632606,
+     "simulator_seconds": 0.010736459007603116,
+     "pdf_simulator_seconds": 0.07692033400235232,
      "pdf_route": {
       "text_f1": 0.9798270893371758,
       "number_f1": 1.0,
@@ -1996,8 +1996,8 @@
       "position_pt": 0.035728886713046706
      },
      "pages": 3,
-     "simulator_seconds": 0.032059666933491826,
-     "pdf_simulator_seconds": 0.2658066670410335,
+     "simulator_seconds": 0.014736124998307787,
+     "pdf_simulator_seconds": 0.11726737499702722,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -2058,8 +2058,8 @@
       "position_pt": 0.06442772784694595
      },
      "pages": 2,
-     "simulator_seconds": 0.027334958082064986,
-     "pdf_simulator_seconds": 0.22159900004044175,
+     "simulator_seconds": 0.01305391600180883,
+     "pdf_simulator_seconds": 0.13462495799467433,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -2958,8 +2958,8 @@
       "position_pt": 0.06444382149563911
      },
      "pages": 2,
-     "simulator_seconds": 0.0403729589888826,
-     "pdf_simulator_seconds": 0.17153216595761478,
+     "simulator_seconds": 0.010684957989724353,
+     "pdf_simulator_seconds": 0.08297425000637304,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -3020,8 +3020,8 @@
       "position_pt": 0.01251227275939364
      },
      "pages": 2,
-     "simulator_seconds": 0.021907374961301684,
-     "pdf_simulator_seconds": 0.16867249994538724,
+     "simulator_seconds": 0.010080874999403022,
+     "pdf_simulator_seconds": 0.07406975000048988,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -3065,7 +3065,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.17425816704053432,
+     "pdf_simulator_seconds": 0.050902207993203774,
      "pdf_route": {
       "text_f1": 0.9951060358890701,
       "number_f1": 0.9808917197452229,
@@ -3126,8 +3126,8 @@
       "position_pt": 0.01818694772486707
      },
      "pages": 2,
-     "simulator_seconds": 0.02385633299127221,
-     "pdf_simulator_seconds": 0.19482762494590133,
+     "simulator_seconds": 0.012145332992076874,
+     "pdf_simulator_seconds": 0.0910979159962153,
      "pdf_route": {
       "text_f1": 0.9990147783251232,
       "number_f1": 1.0,
@@ -3171,7 +3171,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.1361260829726234,
+     "pdf_simulator_seconds": 0.0558865409984719,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -3232,8 +3232,8 @@
       "position_pt": 0.7064996246400236
      },
      "pages": 3,
-     "simulator_seconds": 0.04100383399054408,
-     "pdf_simulator_seconds": 0.36106616689357907,
+     "simulator_seconds": 0.041170000011334196,
+     "pdf_simulator_seconds": 0.16968991699104663,
      "pdf_route": {
       "text_f1": 0.9989373007438895,
       "number_f1": 0.9871794871794872,
@@ -3277,7 +3277,7 @@
      },
      "pages": 3,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.11246149998623878,
+     "pdf_simulator_seconds": 0.05622475000564009,
      "pdf_route": {
       "text_f1": 0.998589562764457,
       "number_f1": 1.0,
@@ -3321,7 +3321,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.11765770905185491,
+     "pdf_simulator_seconds": 0.050994125005672686,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -3382,8 +3382,8 @@
       "position_pt": 0.012060839269811196
      },
      "pages": 2,
-     "simulator_seconds": 0.025463250000029802,
-     "pdf_simulator_seconds": 0.19412895804271102,
+     "simulator_seconds": 0.012271165993297473,
+     "pdf_simulator_seconds": 0.09666499999002554,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -3427,7 +3427,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.052425290923565626,
+     "pdf_simulator_seconds": 0.026586207997752354,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4560,7 +4560,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.15702049992978573,
+     "pdf_simulator_seconds": 0.06736545899184421,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4604,7 +4604,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.2025353329954669,
+     "pdf_simulator_seconds": 0.12019995799346361,
      "pdf_route": {
       "text_f1": 0.9969230769230769,
       "number_f1": 1.0,
@@ -4624,7 +4624,7 @@
       "page_text_f1": 0.9969230769230769,
       "position_pt": 0.21548474301777726
      },
-     "html_simulator_seconds": 0.1214393749833107,
+     "html_simulator_seconds": 0.055472792009823024,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4668,7 +4668,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.05512837506830692,
+     "pdf_simulator_seconds": 0.018981042012455873,
      "pdf_route": {
       "text_f1": 0.994535519125683,
       "number_f1": 1.0,
@@ -4712,7 +4712,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.12050112499855459,
+     "pdf_simulator_seconds": 0.059167416009586304,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4756,7 +4756,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.1907116670627147,
+     "pdf_simulator_seconds": 0.0917663750005886,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4776,7 +4776,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.22682919877809835
      },
-     "html_simulator_seconds": 0.31474554096348584,
+     "html_simulator_seconds": 0.14051900000777096,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4820,7 +4820,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06843637500423938,
+     "pdf_simulator_seconds": 0.03553845899295993,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4864,7 +4864,7 @@
      },
      "pages": 3,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.3461894999491051,
+     "pdf_simulator_seconds": 0.16548683401197195,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4884,7 +4884,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.40790793980824525
      },
-     "html_simulator_seconds": 0.11913549993187189,
+     "html_simulator_seconds": 0.04476120899198577,
      "html_simulator": {
       "text_f1": 0.9890489913544669,
       "number_f1": 0.9183673469387755,
@@ -4928,7 +4928,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.17446320899762213,
+     "pdf_simulator_seconds": 0.10438004200113937,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4948,7 +4948,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.2634060986432432
      },
-     "html_simulator_seconds": 0.13028079201467335,
+     "html_simulator_seconds": 0.05899741699977312,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4992,7 +4992,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.20207470806781203,
+     "pdf_simulator_seconds": 0.08477762500115205,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -5012,7 +5012,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.6223965061043888
      },
-     "html_simulator_seconds": 0.13125862495508045,
+     "html_simulator_seconds": 0.058522541003185324,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -5056,7 +5056,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.11743049998767674,
+     "pdf_simulator_seconds": 0.05874916700122412,
      "pdf_route": {
       "text_f1": 0.9864364981504316,
       "number_f1": 0.8813559322033898,
@@ -6150,7 +6150,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.28429683297872543,
+     "pdf_simulator_seconds": 0.12884612499328796,
      "pdf_route": {
       "text_f1": 0.9992716678805535,
       "number_f1": 1.0,
@@ -6170,7 +6170,7 @@
       "page_text_f1": 0.9992716678805535,
       "position_pt": 0.2820524804645883
      },
-     "html_simulator_seconds": 0.09812520898412913,
+     "html_simulator_seconds": 0.046112875003018416,
      "html_simulator": {
       "text_f1": 0.9978150036416606,
       "number_f1": 1.0,
@@ -6214,7 +6214,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.16148545895703137,
+     "pdf_simulator_seconds": 0.07437070799642242,
      "pdf_route": {
       "text_f1": 0.999129677980853,
       "number_f1": 1.0,
@@ -6258,7 +6258,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.12903333303984255,
+     "pdf_simulator_seconds": 0.050479041994549334,
      "pdf_route": {
       "text_f1": 0.9980879541108987,
       "number_f1": 1.0,
@@ -6278,7 +6278,7 @@
       "page_text_f1": 0.9980879541108987,
       "position_pt": 0.23193948668631748
      },
-     "html_simulator_seconds": 0.17406191700138152,
+     "html_simulator_seconds": 0.07978158399055246,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -6322,7 +6322,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.09700812492519617,
+     "pdf_simulator_seconds": 0.07244791700213682,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -6366,7 +6366,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.20133633294608444,
+     "pdf_simulator_seconds": 0.08666499999526422,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -6386,7 +6386,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.2710337105448299
      },
-     "html_simulator_seconds": 0.10204379202332348,
+     "html_simulator_seconds": 0.047403000004123896,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -6430,7 +6430,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06942791701294482,
+     "pdf_simulator_seconds": 0.034805957999196835,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -6474,7 +6474,7 @@
      },
      "pages": 3,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.13797220797277987,
+     "pdf_simulator_seconds": 0.06813237500318792,
      "pdf_route": {
       "text_f1": 0.9961880559085133,
       "number_f1": 0.9935205183585313,
@@ -6518,7 +6518,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.15370791603345424,
+     "pdf_simulator_seconds": 0.06308995799918193,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -6562,7 +6562,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.18559720797929913,
+     "pdf_simulator_seconds": 0.08922341700235847,
      "pdf_route": {
       "text_f1": 0.9757462686567164,
       "number_f1": 1.0,
@@ -6582,7 +6582,7 @@
       "page_text_f1": 0.9757462686567164,
       "position_pt": 0.48236763198589416
      },
-     "html_simulator_seconds": 0.193203708040528,
+     "html_simulator_seconds": 0.09178474999498576,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -6626,7 +6626,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.24176991696003824,
+     "pdf_simulator_seconds": 0.13324374999501742,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -6646,7 +6646,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.2873800127974486
      },
-     "html_simulator_seconds": 0.1205502919619903,
+     "html_simulator_seconds": 0.056525292005972005,
      "html_simulator": {
       "text_f1": 0.9858356940509915,
       "number_f1": 0.9662921348314607,
@@ -7720,8 +7720,8 @@
     "annual_letter": {
      "simulator": null,
      "pdf_simulator": {
-      "text_f1": 0.9970443349753695,
-      "number_f1": 0.9692307692307692,
+      "text_f1": 1.0,
+      "number_f1": 1.0,
       "cell_f1": null,
       "tables_found": null,
       "table_shape": null,
@@ -7735,12 +7735,12 @@
       "field_key_recall": null,
       "field_precision": null,
       "page_count": 1.0,
-      "page_text_f1": 0.9970443349753695,
+      "page_text_f1": 1.0,
       "position_pt": 0.722766263906388
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.3129001250490546,
+     "pdf_simulator_seconds": 0.14442091700038873,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -7784,7 +7784,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.14645070803817362,
+     "pdf_simulator_seconds": 0.073752083000727,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -7828,7 +7828,7 @@
      },
      "pages": 4,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.17445987497922033,
+     "pdf_simulator_seconds": 0.07679462499800138,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -7872,7 +7872,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.053801125031895936,
+     "pdf_simulator_seconds": 0.025595291997888125,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -7916,7 +7916,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.05595866707153618,
+     "pdf_simulator_seconds": 0.026494249992538244,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -7960,7 +7960,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.09326179197523743,
+     "pdf_simulator_seconds": 0.04553958399628755,
      "pdf_route": {
       "text_f1": 0.9984399375975039,
       "number_f1": 1.0,
@@ -8004,7 +8004,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.18399562500417233,
+     "pdf_simulator_seconds": 0.08683033300621901,
      "pdf_route": {
       "text_f1": 0.9690140845070423,
       "number_f1": 1.0,
@@ -8048,7 +8048,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07559141691308469,
+     "pdf_simulator_seconds": 0.06648291599412914,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -8092,7 +8092,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.13392900000326335,
+     "pdf_simulator_seconds": 0.06609479201142676,
      "pdf_route": {
       "text_f1": 0.9990539262062441,
       "number_f1": 1.0,
@@ -8136,7 +8136,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.18247316603083163,
+     "pdf_simulator_seconds": 0.07783904200186953,
      "pdf_route": {
       "text_f1": 0.9982905982905983,
       "number_f1": 1.0,
@@ -8164,21 +8164,21 @@
      "label": "T1 printed words, F1",
      "group": "content",
      "n": 10,
-     "simulator": 0.9997044334975369,
+     "simulator": 1.0,
      "pdf_route": 0.9964798546601388,
-     "difference": 0.0032245788373980845,
-     "low": -0.0004965256255505146,
-     "high": 0.009640995646888095,
-     "verdict": "no clear difference"
+     "difference": 0.003520145339861136,
+     "low": 0.00017094017094017034,
+     "high": 0.00973226236914324,
+     "verdict": "simulator better"
     },
     "number_f1": {
      "label": "T2 printed words with a digit, F1",
      "group": "content",
      "n": 10,
-     "simulator": 0.9969230769230769,
+     "simulator": 1.0,
      "pdf_route": 1.0,
-     "difference": -0.003076923076923077,
-     "low": -0.009230769230769232,
+     "difference": 0.0,
+     "low": 0.0,
      "high": 0.0,
      "verdict": "no clear difference"
     },
@@ -8285,12 +8285,12 @@
      "label": "P2 printed words on the right page, F1",
      "group": "layout",
      "n": 10,
-     "simulator": 0.9997044334975369,
+     "simulator": 1.0,
      "pdf_route": 0.9964798546601388,
-     "difference": 0.0032245788373980845,
-     "low": -0.0004965256255505146,
-     "high": 0.009640995646888095,
-     "verdict": "no clear difference"
+     "difference": 0.003520145339861136,
+     "low": 0.00017094017094017034,
+     "high": 0.00973226236914324,
+     "verdict": "simulator better"
     },
     "position_pt": {
      "label": "P3 word centre to the printed word, median pt",
@@ -9186,7 +9186,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.2544864579103887,
+     "pdf_simulator_seconds": 0.12275166600011289,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -9206,7 +9206,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.2573213643813423
      },
-     "html_simulator_seconds": 0.16700087499339134,
+     "html_simulator_seconds": 0.0803356660035206,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -9250,7 +9250,7 @@
      },
      "pages": 3,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.21350908291060477,
+     "pdf_simulator_seconds": 0.0969303339952603,
      "pdf_route": {
       "text_f1": 0.9986282578875172,
       "number_f1": 1.0,
@@ -9270,7 +9270,7 @@
       "page_text_f1": 0.9986282578875172,
       "position_pt": 0.42766600406134725
      },
-     "html_simulator_seconds": 0.09661108301952481,
+     "html_simulator_seconds": 0.04654712499177549,
      "html_simulator": {
       "text_f1": 0.9897048730267674,
       "number_f1": 0.9482758620689655,
@@ -9314,7 +9314,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08689187502022833,
+     "pdf_simulator_seconds": 0.04302608300349675,
      "pdf_route": {
       "text_f1": 0.9951923076923077,
       "number_f1": 1.0,
@@ -9334,7 +9334,7 @@
       "page_text_f1": 0.9951923076923077,
       "position_pt": 0.23408849663544798
      },
-     "html_simulator_seconds": 0.10520395799539983,
+     "html_simulator_seconds": 0.048402665997855365,
      "html_simulator": {
       "text_f1": 0.981042654028436,
       "number_f1": 0.9935483870967742,
@@ -9378,7 +9378,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.20120537502225488,
+     "pdf_simulator_seconds": 0.11403779199463315,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -9422,7 +9422,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06599525001365691,
+     "pdf_simulator_seconds": 0.032779208006104454,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -9466,7 +9466,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.09886370890308172,
+     "pdf_simulator_seconds": 0.049067542000557296,
      "pdf_route": {
       "text_f1": 0.9885931558935361,
       "number_f1": 1.0,
@@ -9486,7 +9486,7 @@
       "page_text_f1": 0.9885931558935361,
       "position_pt": 0.24406854361561614
      },
-     "html_simulator_seconds": 0.0777321249479428,
+     "html_simulator_seconds": 0.03667275000771042,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -9530,7 +9530,7 @@
      },
      "pages": 3,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.42930829199030995,
+     "pdf_simulator_seconds": 0.1954279579949798,
      "pdf_route": {
       "text_f1": 0.9988789237668162,
       "number_f1": 1.0,
@@ -9550,7 +9550,7 @@
       "page_text_f1": 0.9988789237668162,
       "position_pt": 0.32725542930974766
      },
-     "html_simulator_seconds": 0.09067566692829132,
+     "html_simulator_seconds": 0.04414716600149404,
      "html_simulator": {
       "text_f1": 0.9915588069780529,
       "number_f1": 1.0,
@@ -9594,7 +9594,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.09399933298118412,
+     "pdf_simulator_seconds": 0.0334572499996284,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -9638,7 +9638,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.17552662501111627,
+     "pdf_simulator_seconds": 0.0858460410090629,
      "pdf_route": {
       "text_f1": 0.9974424552429667,
       "number_f1": 1.0,
@@ -9682,7 +9682,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.11174112500157207,
+     "pdf_simulator_seconds": 0.05392791698977817,
      "pdf_route": {
       "text_f1": 0.993234100135318,
       "number_f1": 0.9948717948717949,
@@ -10793,8 +10793,8 @@
       "position_pt": 0.735216163498195
      },
      "pages": 1,
-     "simulator_seconds": 0.015518917003646493,
-     "pdf_simulator_seconds": 0.12746554089244455,
+     "simulator_seconds": 0.008188834006432444,
+     "pdf_simulator_seconds": 0.05346645800455008,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -10855,8 +10855,8 @@
       "position_pt": 0.8763417743988291
      },
      "pages": 2,
-     "simulator_seconds": 0.02561249991413206,
-     "pdf_simulator_seconds": 0.15888329094741493,
+     "simulator_seconds": 0.03862483300326858,
+     "pdf_simulator_seconds": 0.07862170800217427,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -10917,8 +10917,8 @@
       "position_pt": 0.07032299343231228
      },
      "pages": 2,
-     "simulator_seconds": 0.016542541910894215,
-     "pdf_simulator_seconds": 0.14809879194945097,
+     "simulator_seconds": 0.00868395900761243,
+     "pdf_simulator_seconds": 0.06245395800215192,
      "pdf_route": {
       "text_f1": 0.9987261146496815,
       "number_f1": 1.0,
@@ -10979,8 +10979,8 @@
       "position_pt": 0.008201222267066741
      },
      "pages": 1,
-     "simulator_seconds": 0.01375037501566112,
-     "pdf_simulator_seconds": 0.07818975008558482,
+     "simulator_seconds": 0.006308208001428284,
+     "pdf_simulator_seconds": 0.0390718749986263,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -11041,8 +11041,8 @@
       "position_pt": 0.7403746218379472
      },
      "pages": 3,
-     "simulator_seconds": 0.036980667035095394,
-     "pdf_simulator_seconds": 0.32720437506213784,
+     "simulator_seconds": 0.017596624995348975,
+     "pdf_simulator_seconds": 0.14996662500198,
      "pdf_route": {
       "text_f1": 0.9982089552238806,
       "number_f1": 0.9696969696969697,
@@ -11103,8 +11103,8 @@
       "position_pt": 0.8765447112466165
      },
      "pages": 2,
-     "simulator_seconds": 0.027431083959527314,
-     "pdf_simulator_seconds": 0.14801245799753815,
+     "simulator_seconds": 0.01257295798859559,
+     "pdf_simulator_seconds": 0.07206412499363068,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -11165,8 +11165,8 @@
       "position_pt": 0.06600498167064875
      },
      "pages": 2,
-     "simulator_seconds": 0.02478129102382809,
-     "pdf_simulator_seconds": 0.1437943340279162,
+     "simulator_seconds": 0.011184791990672238,
+     "pdf_simulator_seconds": 0.08267433301080018,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -11227,8 +11227,8 @@
       "position_pt": 0.01184174031587136
      },
      "pages": 2,
-     "simulator_seconds": 0.026022874983027577,
-     "pdf_simulator_seconds": 0.19888391601853073,
+     "simulator_seconds": 0.012180999998236075,
+     "pdf_simulator_seconds": 0.09157699999923352,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -11289,8 +11289,8 @@
       "position_pt": 0.01829297810395176
      },
      "pages": 2,
-     "simulator_seconds": 0.02275987493339926,
-     "pdf_simulator_seconds": 0.21110591699834913,
+     "simulator_seconds": 0.011057499999878928,
+     "pdf_simulator_seconds": 0.09309399999619927,
      "pdf_route": {
       "text_f1": 0.9990503323836657,
       "number_f1": 1.0,
@@ -11351,8 +11351,8 @@
       "position_pt": 0.017511982981529183
      },
      "pages": 2,
-     "simulator_seconds": 0.019917249912396073,
-     "pdf_simulator_seconds": 0.09833033406175673,
+     "simulator_seconds": 0.009366207988932729,
+     "pdf_simulator_seconds": 0.047893457987811416,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -13194,7 +13194,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.18000337504781783,
+     "pdf_simulator_seconds": 0.07781129100476392,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -13214,7 +13214,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.23868663171267313
      },
-     "html_simulator_seconds": 0.2826488750288263,
+     "html_simulator_seconds": 0.1314254169992637,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -13275,8 +13275,8 @@
       "position_pt": 0.016717286281291894
      },
      "pages": 2,
-     "simulator_seconds": 0.021661249920725822,
-     "pdf_simulator_seconds": 0.11815758293960243,
+     "simulator_seconds": 0.009691999992355704,
+     "pdf_simulator_seconds": 0.06036808300996199,
      "pdf_route": {
       "text_f1": 0.9963008631319359,
       "number_f1": 1.0,
@@ -13337,8 +13337,8 @@
       "position_pt": 0.06635303988926024
      },
      "pages": 1,
-     "simulator_seconds": 0.0128404590068385,
-     "pdf_simulator_seconds": 0.08334570797160268,
+     "simulator_seconds": 0.00603729099384509,
+     "pdf_simulator_seconds": 0.02981112500128802,
      "pdf_route": {
       "text_f1": 0.9928400954653938,
       "number_f1": 0.9433962264150944,
@@ -13399,8 +13399,8 @@
       "position_pt": 0.17794893096553316
      },
      "pages": 2,
-     "simulator_seconds": 0.02616783301346004,
-     "pdf_simulator_seconds": 0.15458370896521956,
+     "simulator_seconds": 0.012178874996607192,
+     "pdf_simulator_seconds": 0.07496500000706874,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -13461,8 +13461,8 @@
       "position_pt": 0.6757982128975859
      },
      "pages": 2,
-     "simulator_seconds": 0.020153374993242323,
-     "pdf_simulator_seconds": 0.15097670804243535,
+     "simulator_seconds": 0.009801375010283664,
+     "pdf_simulator_seconds": 0.06590604200027883,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -13506,7 +13506,7 @@
      },
      "pages": 3,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.30028479208704084,
+     "pdf_simulator_seconds": 0.14521591700031422,
      "pdf_route": {
       "text_f1": 0.9984894259818731,
       "number_f1": 1.0,
@@ -13526,7 +13526,7 @@
       "page_text_f1": 0.9984894259818731,
       "position_pt": 0.3412549294935128
      },
-     "html_simulator_seconds": 0.08016466698609293,
+     "html_simulator_seconds": 0.03828545901342295,
      "html_simulator": {
       "text_f1": 0.9939393939393939,
       "number_f1": 0.9285714285714286,
@@ -13570,7 +13570,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.37808950000908226,
+     "pdf_simulator_seconds": 0.17156612500548363,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -13590,7 +13590,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.3441162334536366
      },
-     "html_simulator_seconds": 0.7874761670827866,
+     "html_simulator_seconds": 0.3735440829914296,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -13634,7 +13634,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.19942862505558878,
+     "pdf_simulator_seconds": 0.09861058300884906,
      "pdf_route": {
       "text_f1": 0.9942196531791907,
       "number_f1": 1.0,
@@ -13654,7 +13654,7 @@
       "page_text_f1": 0.9942196531791907,
       "position_pt": 0.2592259457623724
      },
-     "html_simulator_seconds": 0.16140354191884398,
+     "html_simulator_seconds": 0.0764956670027459,
      "html_simulator": {
       "text_f1": 0.9930555555555556,
       "number_f1": 0.9714285714285714,
@@ -13686,8 +13686,8 @@
       "merge_recall": null,
       "header_rows": 1.0,
       "checkbox_state": null,
-      "heading_recall": 0.9166666666666666,
-      "heading_precision": 0.7857142857142857,
+      "heading_recall": 1.0,
+      "heading_precision": 0.8571428571428571,
       "list_recall": 0.8333333333333334,
       "field_recall": null,
       "field_key_recall": null,
@@ -13698,7 +13698,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.36511437501758337,
+     "pdf_simulator_seconds": 0.168876249997993,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -13718,7 +13718,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.3021043910611778
      },
-     "html_simulator_seconds": 0.08567608299199492,
+     "html_simulator_seconds": 0.040544374991441146,
      "html_simulator": {
       "text_f1": 0.994475138121547,
       "number_f1": 1.0,
@@ -13779,8 +13779,8 @@
       "position_pt": 0.8305114336380401
      },
      "pages": 2,
-     "simulator_seconds": 0.02602612494956702,
-     "pdf_simulator_seconds": 0.16269170795567334,
+     "simulator_seconds": 0.01171891699777916,
+     "pdf_simulator_seconds": 0.06896141599281691,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -14051,21 +14051,21 @@
      "label": "T7 headings found",
      "group": "content",
      "n": 10,
-     "simulator": 0.9916666666666666,
+     "simulator": 1.0,
      "pdf_route": 0.9916666666666666,
-     "difference": 0.0,
+     "difference": 0.008333333333333337,
      "low": 0.0,
-     "high": 0.0,
+     "high": 0.025000000000000012,
      "verdict": "no clear difference"
     },
     "heading_precision": {
      "label": "T7 heading blocks that are headings",
      "group": "content",
      "n": 10,
-     "simulator": 0.9785714285714286,
+     "simulator": 0.9857142857142858,
      "pdf_route": 1.0,
-     "difference": -0.02142857142857143,
-     "low": -0.0642857142857143,
+     "difference": -0.01428571428571429,
+     "low": -0.04285714285714287,
      "high": 0.0,
      "verdict": "no clear difference"
     },
@@ -15403,7 +15403,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.09802754188422114,
+     "pdf_simulator_seconds": 0.04943616600940004,
      "pdf_route": {
       "text_f1": 0.9985185185185185,
       "number_f1": 1.0,
@@ -15447,7 +15447,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.11897641699761152,
+     "pdf_simulator_seconds": 0.05750745900149923,
      "pdf_route": {
       "text_f1": 0.998062015503876,
       "number_f1": 1.0,
@@ -15491,7 +15491,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.16233233304228634,
+     "pdf_simulator_seconds": 0.09309824999945704,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -15525,7 +15525,7 @@
       "checkbox_state": null,
       "heading_recall": 1.0,
       "heading_precision": 1.0,
-      "list_recall": 0.5,
+      "list_recall": 1.0,
       "field_recall": null,
       "field_key_recall": null,
       "field_precision": null,
@@ -15535,7 +15535,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08724224998150021,
+     "pdf_simulator_seconds": 0.041364750009961426,
      "pdf_route": {
       "text_f1": 0.9985974754558204,
       "number_f1": 1.0,
@@ -15579,7 +15579,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.04040479101240635,
+     "pdf_simulator_seconds": 0.019925874992622994,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -15623,7 +15623,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.13043991604354233,
+     "pdf_simulator_seconds": 0.06227829199633561,
      "pdf_route": {
       "text_f1": 0.996031746031746,
       "number_f1": 1.0,
@@ -15667,7 +15667,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.1273505830904469,
+     "pdf_simulator_seconds": 0.05108233400096651,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -15711,7 +15711,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.10346104193013161,
+     "pdf_simulator_seconds": 0.050400916996295564,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -15755,7 +15755,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.14780737506225705,
+     "pdf_simulator_seconds": 0.07063495799957309,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -15799,7 +15799,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.062285416992381215,
+     "pdf_simulator_seconds": 0.02983970899367705,
      "pdf_route": {
       "text_f1": 0.9977426636568849,
       "number_f1": 1.0,
@@ -15937,10 +15937,10 @@
      "label": "T8 list items found",
      "group": "content",
      "n": 4,
-     "simulator": 0.875,
+     "simulator": 1.0,
      "pdf_route": 1.0,
-     "difference": -0.125,
-     "low": -0.375,
+     "difference": 0.0,
+     "low": 0.0,
      "high": 0.0,
      "verdict": "no clear difference"
     },
@@ -16893,7 +16893,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.16217204101849347,
+     "pdf_simulator_seconds": 0.0702545829990413,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -16937,7 +16937,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.18630520801525563,
+     "pdf_simulator_seconds": 0.09200899999996182,
      "pdf_route": {
       "text_f1": 0.9954022988505747,
       "number_f1": 1.0,
@@ -16957,7 +16957,7 @@
       "page_text_f1": 0.9954022988505747,
       "position_pt": 0.29737723517642123
      },
-     "html_simulator_seconds": 0.09933354100212455,
+     "html_simulator_seconds": 0.07143291700049303,
      "html_simulator": {
       "text_f1": 0.988479262672811,
       "number_f1": 0.9635036496350365,
@@ -17001,7 +17001,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.22817245894111693,
+     "pdf_simulator_seconds": 0.10315554100088775,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17021,7 +17021,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.3063521453935616
      },
-     "html_simulator_seconds": 0.09189566597342491,
+     "html_simulator_seconds": 0.04410625000309665,
      "html_simulator": {
       "text_f1": 0.9966777408637874,
       "number_f1": 1.0,
@@ -17065,7 +17065,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.12028266699053347,
+     "pdf_simulator_seconds": 0.0599484590056818,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17085,7 +17085,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.20723227269716044
      },
-     "html_simulator_seconds": 0.07343308301642537,
+     "html_simulator_seconds": 0.0347844170028111,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17129,7 +17129,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.17115516704507172,
+     "pdf_simulator_seconds": 0.07062725001014769,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17173,7 +17173,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07399933401029557,
+     "pdf_simulator_seconds": 0.03668670899060089,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17217,7 +17217,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.30085887503810227,
+     "pdf_simulator_seconds": 0.13652225000259932,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17237,7 +17237,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.27055762059318006
      },
-     "html_simulator_seconds": 0.07948837499134243,
+     "html_simulator_seconds": 0.040116959004080854,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17269,7 +17269,7 @@
       "merge_recall": null,
       "header_rows": 1.0,
       "checkbox_state": null,
-      "heading_recall": 0.75,
+      "heading_recall": 1.0,
       "heading_precision": 1.0,
       "list_recall": 1.0,
       "field_recall": null,
@@ -17281,7 +17281,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.1930164999794215,
+     "pdf_simulator_seconds": 0.12095470899657812,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17325,7 +17325,7 @@
      },
      "pages": 3,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.10474495799280703,
+     "pdf_simulator_seconds": 0.04460845900757704,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17369,7 +17369,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.3631667080335319,
+     "pdf_simulator_seconds": 0.18149208299291786,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17389,7 +17389,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.29166932851293015
      },
-     "html_simulator_seconds": 0.059440917102620006,
+     "html_simulator_seconds": 0.031085166992852464,
      "html_simulator": {
       "text_f1": 0.993103448275862,
       "number_f1": 1.0,
@@ -17505,10 +17505,10 @@
      "label": "T7 headings found",
      "group": "content",
      "n": 10,
-     "simulator": 0.975,
+     "simulator": 1.0,
      "pdf_route": 1.0,
-     "difference": -0.025,
-     "low": -0.075,
+     "difference": 0.0,
+     "low": 0.0,
      "high": 0.0,
      "verdict": "no clear difference"
     },
@@ -18500,8 +18500,8 @@
       "position_pt": 0.01981869266487688
      },
      "pages": 2,
-     "simulator_seconds": 0.044506500009447336,
-     "pdf_simulator_seconds": 0.14395058306399733,
+     "simulator_seconds": 0.01218325000081677,
+     "pdf_simulator_seconds": 0.07224275000044145,
      "pdf_route": {
       "text_f1": 0.9990356798457087,
       "number_f1": 1.0,
@@ -18562,8 +18562,8 @@
       "position_pt": 0.01626722648873178
      },
      "pages": 2,
-     "simulator_seconds": 0.025428875000216067,
-     "pdf_simulator_seconds": 0.20175412495154887,
+     "simulator_seconds": 0.01211541700467933,
+     "pdf_simulator_seconds": 0.08879320901178289,
      "pdf_route": {
       "text_f1": 0.9990356798457087,
       "number_f1": 1.0,
@@ -18607,7 +18607,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.05417804198805243,
+     "pdf_simulator_seconds": 0.027266917008091696,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -18651,7 +18651,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06270750006660819,
+     "pdf_simulator_seconds": 0.03226087499933783,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -18695,7 +18695,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.11127008299808949,
+     "pdf_simulator_seconds": 0.056630874998518266,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -18715,7 +18715,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.24888392340877846
      },
-     "html_simulator_seconds": 0.09174645796883851,
+     "html_simulator_seconds": 0.04569183300191071,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -18759,7 +18759,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07542941707652062,
+     "pdf_simulator_seconds": 0.06157687499944586,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -18820,8 +18820,8 @@
       "position_pt": 0.12139833172435986
      },
      "pages": 1,
-     "simulator_seconds": 0.014691125019453466,
-     "pdf_simulator_seconds": 0.07088529202155769,
+     "simulator_seconds": 0.006785541991121136,
+     "pdf_simulator_seconds": 0.03651775000616908,
      "pdf_route": {
       "text_f1": 0.9977628635346756,
       "number_f1": 1.0,
@@ -18882,8 +18882,8 @@
       "position_pt": 0.08466532174636114
      },
      "pages": 1,
-     "simulator_seconds": 0.013906250009313226,
-     "pdf_simulator_seconds": 0.09180291602388024,
+     "simulator_seconds": 0.006691125003271736,
+     "pdf_simulator_seconds": 0.04702433300553821,
      "pdf_route": {
       "text_f1": 0.9977628635346756,
       "number_f1": 1.0,
@@ -18927,7 +18927,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.11685454193502665,
+     "pdf_simulator_seconds": 0.06078104200423695,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -18947,7 +18947,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.2958215795103582
      },
-     "html_simulator_seconds": 0.048816499998793006,
+     "html_simulator_seconds": 0.025663874999736436,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -18991,7 +18991,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.09772079205140471,
+     "pdf_simulator_seconds": 0.0413093750103144,
      "pdf_route": {
       "text_f1": 0.9957264957264957,
       "number_f1": 1.0,
@@ -19052,8 +19052,8 @@
       "position_pt": 0.020061384921638684
      },
      "pages": 2,
-     "simulator_seconds": 0.01762704097200185,
-     "pdf_simulator_seconds": 0.10047304106410593,
+     "simulator_seconds": 0.009912124995025806,
+     "pdf_simulator_seconds": 0.04957037499116268,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19114,8 +19114,8 @@
       "position_pt": 0.016133024666864327
      },
      "pages": 2,
-     "simulator_seconds": 0.017789957928471267,
-     "pdf_simulator_seconds": 0.12118437502067536,
+     "simulator_seconds": 0.00845116599521134,
+     "pdf_simulator_seconds": 0.062231415999121964,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19176,8 +19176,8 @@
       "position_pt": 0.018971665341720605
      },
      "pages": 2,
-     "simulator_seconds": 0.022442416986450553,
-     "pdf_simulator_seconds": 0.15591741597745568,
+     "simulator_seconds": 0.011121042000013404,
+     "pdf_simulator_seconds": 0.06872779100376647,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19238,8 +19238,8 @@
       "position_pt": 0.017896803283016235
      },
      "pages": 2,
-     "simulator_seconds": 0.024036040995270014,
-     "pdf_simulator_seconds": 0.1577781670494005,
+     "simulator_seconds": 0.011320333011099137,
+     "pdf_simulator_seconds": 0.08102225000038743,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19283,7 +19283,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07166241703089327,
+     "pdf_simulator_seconds": 0.057894665995263495,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19327,7 +19327,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.13038308394607157,
+     "pdf_simulator_seconds": 0.06746533299155999,
      "pdf_route": {
       "text_f1": 0.9969512195121951,
       "number_f1": 1.0,
@@ -19347,7 +19347,7 @@
       "page_text_f1": 0.9969512195121951,
       "position_pt": 0.5686823790728124
      },
-     "html_simulator_seconds": 0.07031445798929781,
+     "html_simulator_seconds": 0.03507295799499843,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19379,7 +19379,7 @@
       "merge_recall": null,
       "header_rows": 1.0,
       "checkbox_state": null,
-      "heading_recall": 0.8888888888888888,
+      "heading_recall": 1.0,
       "heading_precision": 1.0,
       "list_recall": 1.0,
       "field_recall": null,
@@ -19391,7 +19391,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.3632368330145255,
+     "pdf_simulator_seconds": 0.17422479200467933,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19411,7 +19411,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.3497724797315734
      },
-     "html_simulator_seconds": 0.07140983291901648,
+     "html_simulator_seconds": 0.036448625003686175,
      "html_simulator": {
       "text_f1": 0.9943001899936669,
       "number_f1": 0.9875,
@@ -19463,7 +19463,7 @@
       "checkbox_state": null,
       "heading_recall": 1.0,
       "heading_precision": 1.0,
-      "list_recall": 0.8333333333333334,
+      "list_recall": 1.0,
       "field_recall": null,
       "field_key_recall": null,
       "field_precision": null,
@@ -19472,8 +19472,8 @@
       "position_pt": 0.020508027076041328
      },
      "pages": 2,
-     "simulator_seconds": 0.02239687496330589,
-     "pdf_simulator_seconds": 0.14103812503162771,
+     "simulator_seconds": 0.011222624991205521,
+     "pdf_simulator_seconds": 0.07496233400888741,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19525,7 +19525,7 @@
       "checkbox_state": null,
       "heading_recall": 1.0,
       "heading_precision": 1.0,
-      "list_recall": 0.8333333333333334,
+      "list_recall": 1.0,
       "field_recall": null,
       "field_key_recall": null,
       "field_precision": null,
@@ -19534,8 +19534,8 @@
       "position_pt": 0.022127908710941554
      },
      "pages": 2,
-     "simulator_seconds": 0.021996875060722232,
-     "pdf_simulator_seconds": 0.18912337499205023,
+     "simulator_seconds": 0.011279375001322478,
+     "pdf_simulator_seconds": 0.08734495801036246,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19579,7 +19579,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.1440565410302952,
+     "pdf_simulator_seconds": 0.07434104199637659,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19623,7 +19623,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.11248958297073841,
+     "pdf_simulator_seconds": 0.08497525000711903,
      "pdf_route": {
       "text_f1": 0.9857697283311773,
       "number_f1": 0.990521327014218,
@@ -19667,7 +19667,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08083162491675466,
+     "pdf_simulator_seconds": 0.03237087499292102,
      "pdf_route": {
       "text_f1": 0.9855072463768116,
       "number_f1": 1.0,
@@ -19711,7 +19711,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.09510962490458041,
+     "pdf_simulator_seconds": 0.04913379199570045,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19755,7 +19755,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.04500291706062853,
+     "pdf_simulator_seconds": 0.02356700001109857,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19799,7 +19799,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.2688119589583948,
+     "pdf_simulator_seconds": 0.12912091700127348,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19819,7 +19819,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.49338594766700045
      },
-     "html_simulator_seconds": 0.10024083300959319,
+     "html_simulator_seconds": 0.05126429200754501,
      "html_simulator": {
       "text_f1": 0.9953426480372588,
       "number_f1": 0.9875,
@@ -20090,10 +20090,10 @@
      "label": "T7 headings found",
      "group": "content",
      "n": 25,
-     "simulator": 0.9955555555555555,
+     "simulator": 1.0,
      "pdf_route": 0.9955555555555555,
-     "difference": 0.0,
-     "low": -0.01333333333333334,
+     "difference": 0.004444444444444446,
+     "low": 0.0,
      "high": 0.01333333333333334,
      "verdict": "no clear difference"
     },
@@ -20112,10 +20112,10 @@
      "label": "T8 list items found",
      "group": "content",
      "n": 15,
-     "simulator": 0.9777777777777777,
+     "simulator": 1.0,
      "pdf_route": 1.0,
-     "difference": -0.022222222222222216,
-     "low": -0.055555555555555546,
+     "difference": 0.0,
+     "low": 0.0,
      "high": 0.0,
      "verdict": "no clear difference"
     },
@@ -22783,8 +22783,8 @@
       "position_pt": 0.00839701833876547
      },
      "pages": 1,
-     "simulator_seconds": 0.014946416951715946,
-     "pdf_simulator_seconds": 0.09879395796451718,
+     "simulator_seconds": 0.007832583010895178,
+     "pdf_simulator_seconds": 0.05249470799753908,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -22845,8 +22845,8 @@
       "position_pt": 0.7742507681575528
      },
      "pages": 2,
-     "simulator_seconds": 0.041565916035324335,
-     "pdf_simulator_seconds": 0.126190833048895,
+     "simulator_seconds": 0.010106832996825688,
+     "pdf_simulator_seconds": 0.06627529099932872,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -22907,8 +22907,8 @@
       "position_pt": 0.706509326887144
      },
      "pages": 1,
-     "simulator_seconds": 0.016574832960031927,
-     "pdf_simulator_seconds": 0.1077001669909805,
+     "simulator_seconds": 0.008299332999740727,
+     "pdf_simulator_seconds": 0.04580870798963588,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -22952,7 +22952,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06345554091967642,
+     "pdf_simulator_seconds": 0.03329183299501892,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -22996,7 +22996,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.038802916067652404,
+     "pdf_simulator_seconds": 0.0186764999962179,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -23040,7 +23040,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07298500009346753,
+     "pdf_simulator_seconds": 0.03892975000781007,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -23101,8 +23101,8 @@
       "position_pt": 0.01230568346711749
      },
      "pages": 2,
-     "simulator_seconds": 0.021640375023707747,
-     "pdf_simulator_seconds": 0.17392349999863654,
+     "simulator_seconds": 0.010490916989510879,
+     "pdf_simulator_seconds": 0.08212595900113229,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -23146,7 +23146,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.05141600000206381,
+     "pdf_simulator_seconds": 0.02657008299138397,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -23190,7 +23190,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.04245845798868686,
+     "pdf_simulator_seconds": 0.040656333992956206,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -23251,8 +23251,8 @@
       "position_pt": 0.007719558797629656
      },
      "pages": 1,
-     "simulator_seconds": 0.01403020799625665,
-     "pdf_simulator_seconds": 0.09028899995610118,
+     "simulator_seconds": 0.00822745799086988,
+     "pdf_simulator_seconds": 0.04437841700564604,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25181,7 +25181,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.0740823750384152,
+     "pdf_simulator_seconds": 0.040949457994429395,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25225,7 +25225,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.10526600002776831,
+     "pdf_simulator_seconds": 0.04437199998938013,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25245,7 +25245,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.2631707045545878
      },
-     "html_simulator_seconds": 0.07136237504892051,
+     "html_simulator_seconds": 0.03591516599408351,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25289,7 +25289,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.05409429199062288,
+     "pdf_simulator_seconds": 0.02791099999740254,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25333,7 +25333,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.11905804206617177,
+     "pdf_simulator_seconds": 0.05023758299648762,
      "pdf_route": {
       "text_f1": 0.9740634005763689,
       "number_f1": 0.8928571428571429,
@@ -25370,14 +25370,14 @@
       "list_recall": 1.0,
       "field_recall": 0.967741935483871,
       "field_key_recall": 1.0,
-      "field_precision": 0.8157894736842105,
+      "field_precision": 1.0,
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.36843391657995384
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.09602195804473013,
+     "pdf_simulator_seconds": 0.04983383300714195,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25421,7 +25421,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.17529554199427366,
+     "pdf_simulator_seconds": 0.09306716700666584,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25441,7 +25441,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.6081506777409497
      },
-     "html_simulator_seconds": 0.07713133294600993,
+     "html_simulator_seconds": 0.03895241700229235,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25485,7 +25485,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.13168108300305903,
+     "pdf_simulator_seconds": 0.05821658299828414,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25505,7 +25505,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.5266302720683189
      },
-     "html_simulator_seconds": 0.14040745794773102,
+     "html_simulator_seconds": 0.07076341699576005,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25540,16 +25540,16 @@
       "heading_recall": 1.0,
       "heading_precision": 1.0,
       "list_recall": null,
-      "field_recall": 0.9166666666666666,
-      "field_key_recall": 0.9166666666666666,
-      "field_precision": 0.6111111111111112,
+      "field_recall": 1.0,
+      "field_key_recall": 1.0,
+      "field_precision": 0.6666666666666666,
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.535263131838764
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08715512498747557,
+     "pdf_simulator_seconds": 0.04847999999765307,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25569,7 +25569,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.25772775178353896
      },
-     "html_simulator_seconds": 0.055803332943469286,
+     "html_simulator_seconds": 0.028630415996303782,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25613,7 +25613,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.050702915992587805,
+     "pdf_simulator_seconds": 0.025933334007277153,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25648,16 +25648,16 @@
       "heading_recall": 1.0,
       "heading_precision": 1.0,
       "list_recall": 1.0,
-      "field_recall": 0.6875,
-      "field_key_recall": 0.75,
-      "field_precision": 0.8571428571428571,
+      "field_recall": 0.9375,
+      "field_key_recall": 1.0,
+      "field_precision": 1.0,
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.11178297325199062
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.13744941703043878,
+     "pdf_simulator_seconds": 0.07266208399960306,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25677,7 +25677,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.3250661815662033
      },
-     "html_simulator_seconds": 0.06983995798509568,
+     "html_simulator_seconds": 0.03657154100073967,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25826,33 +25826,33 @@
      "label": "F1 form fields found with the right value",
      "group": "content",
      "n": 10,
-     "simulator": 0.9208272238514175,
+     "simulator": 0.9541605571847507,
      "pdf_route": 0.9152847152847153,
-     "difference": 0.005542508566702131,
-     "low": -0.08422619047619047,
-     "high": 0.08553113553113555,
+     "difference": 0.03887584190003547,
+     "low": -0.007594086021505364,
+     "high": 0.09951923076923079,
      "verdict": "no clear difference"
     },
     "field_key_recall": {
      "label": "F1 form field labels found",
      "group": "content",
      "n": 10,
-     "simulator": 0.9303030303030303,
+     "simulator": 0.9636363636363636,
      "pdf_route": 0.9367132867132867,
-     "difference": -0.00641025641025641,
-     "low": -0.08333333333333334,
-     "high": 0.07243589743589744,
+     "difference": 0.026923076923076928,
+     "low": 0.0,
+     "high": 0.08076923076923079,
      "verdict": "no clear difference"
     },
     "field_precision": {
      "label": "F1 key/value pairs that are form fields",
      "group": "content",
      "n": 10,
-     "simulator": 0.8894221259012548,
+     "simulator": 0.9276844483741036,
      "pdf_route": 0.8927676343264579,
-     "difference": -0.003345508425203114,
-     "low": -0.07370639714207561,
-     "high": 0.060352234911058435,
+     "difference": 0.03491681404764567,
+     "low": -0.034122659700753045,
+     "high": 0.08515762124585653,
      "verdict": "no clear difference"
     },
     "page_count": {
@@ -26954,16 +26954,16 @@
       "heading_recall": 1.0,
       "heading_precision": 1.0,
       "list_recall": null,
-      "field_recall": 0.8333333333333334,
-      "field_key_recall": 0.8333333333333334,
-      "field_precision": 0.8333333333333334,
+      "field_recall": 1.0,
+      "field_key_recall": 1.0,
+      "field_precision": 1.0,
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.6042122602169688
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.09417862491682172,
+     "pdf_simulator_seconds": 0.05293804200482555,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -26983,7 +26983,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.6085729764446774
      },
-     "html_simulator_seconds": 0.0699233750347048,
+     "html_simulator_seconds": 0.03712841699598357,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -26996,9 +26996,9 @@
       "heading_recall": 1.0,
       "heading_precision": 1.0,
       "list_recall": null,
-      "field_recall": 0.9166666666666666,
-      "field_key_recall": 0.9166666666666666,
-      "field_precision": 0.9166666666666666,
+      "field_recall": 1.0,
+      "field_key_recall": 1.0,
+      "field_precision": 1.0,
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 43.77029241734646
@@ -27009,15 +27009,15 @@
      "pdf_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
-      "cell_f1": 0.0,
+      "cell_f1": null,
       "tables_found": null,
       "table_shape": null,
       "merge_recall": null,
       "header_rows": null,
       "checkbox_state": null,
-      "heading_recall": 0.6666666666666666,
+      "heading_recall": 1.0,
       "heading_precision": 1.0,
-      "list_recall": 0.4,
+      "list_recall": 1.0,
       "field_recall": null,
       "field_key_recall": null,
       "field_precision": null,
@@ -27027,7 +27027,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.14790970797184855,
+     "pdf_simulator_seconds": 0.06086641599540599,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27059,7 +27059,7 @@
       "merge_recall": null,
       "header_rows": 1.0,
       "checkbox_state": null,
-      "heading_recall": 0.8571428571428571,
+      "heading_recall": 1.0,
       "heading_precision": 1.0,
       "list_recall": 0.8,
       "field_recall": null,
@@ -27071,7 +27071,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.20938162493985146,
+     "pdf_simulator_seconds": 0.11251741700107232,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27091,7 +27091,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.3435178023379468
      },
-     "html_simulator_seconds": 0.059930042014457285,
+     "html_simulator_seconds": 0.029826708996552043,
      "html_simulator": {
       "text_f1": 0.9836779107725789,
       "number_f1": 1.0,
@@ -27135,7 +27135,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.05987066600937396,
+     "pdf_simulator_seconds": 0.03286258400476072,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27179,7 +27179,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07656941597815603,
+     "pdf_simulator_seconds": 0.0315896249958314,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27240,8 +27240,8 @@
       "position_pt": 0.015066106048478859
      },
      "pages": 1,
-     "simulator_seconds": 0.01593545894138515,
-     "pdf_simulator_seconds": 0.10880625003483146,
+     "simulator_seconds": 0.007986833006725647,
+     "pdf_simulator_seconds": 0.0550411250005709,
      "pdf_route": {
       "text_f1": 0.9966555183946488,
       "number_f1": 1.0,
@@ -27285,7 +27285,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.17286695900838822,
+     "pdf_simulator_seconds": 0.10233033300028183,
      "pdf_route": {
       "text_f1": 0.9974358974358974,
       "number_f1": 1.0,
@@ -27305,7 +27305,7 @@
       "page_text_f1": 0.9974358974358974,
       "position_pt": 0.7227593645183988
      },
-     "html_simulator_seconds": 0.3410268749576062,
+     "html_simulator_seconds": 0.15983812500780914,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27339,7 +27339,7 @@
       "checkbox_state": null,
       "heading_recall": 1.0,
       "heading_precision": 1.0,
-      "list_recall": 0.5,
+      "list_recall": 1.0,
       "field_recall": null,
       "field_key_recall": null,
       "field_precision": null,
@@ -27349,7 +27349,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.15380566695239395,
+     "pdf_simulator_seconds": 0.0814282089995686,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27373,9 +27373,9 @@
     "membership_application": {
      "simulator": null,
      "pdf_simulator": {
-      "text_f1": 0.856,
-      "number_f1": 0.7058823529411765,
-      "cell_f1": 0.75,
+      "text_f1": 1.0,
+      "number_f1": 1.0,
+      "cell_f1": 1.0,
       "tables_found": 1.0,
       "table_shape": 1.0,
       "merge_recall": 1.0,
@@ -27384,16 +27384,16 @@
       "heading_recall": 1.0,
       "heading_precision": 1.0,
       "list_recall": null,
-      "field_recall": 0.5,
-      "field_key_recall": 0.5,
-      "field_precision": 0.6666666666666666,
+      "field_recall": 1.0,
+      "field_key_recall": 1.0,
+      "field_precision": 1.0,
       "page_count": 1.0,
-      "page_text_f1": 0.856,
-      "position_pt": 0.37901101880604876
+      "page_text_f1": 1.0,
+      "position_pt": 0.379009635500774
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.03996058308985084,
+     "pdf_simulator_seconds": 0.020955083004082553,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27446,16 +27446,16 @@
       "heading_recall": 1.0,
       "heading_precision": 1.0,
       "list_recall": null,
-      "field_recall": 0.6923076923076923,
-      "field_key_recall": 0.6923076923076923,
-      "field_precision": 0.9,
+      "field_recall": 1.0,
+      "field_key_recall": 1.0,
+      "field_precision": 1.0,
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.05180759456783658
      },
      "pages": 1,
-     "simulator_seconds": 0.013156250002793968,
-     "pdf_simulator_seconds": 0.07040329196024686,
+     "simulator_seconds": 0.006659834005404264,
+     "pdf_simulator_seconds": 0.03768783299892675,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27499,7 +27499,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.04480783303733915,
+     "pdf_simulator_seconds": 0.02455654200457502,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27535,7 +27535,7 @@
       "list_recall": 1.0,
       "field_recall": 1.0,
       "field_key_recall": 1.0,
-      "field_precision": 0.8571428571428571,
+      "field_precision": 1.0,
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 1.0576163872800501
@@ -27554,14 +27554,14 @@
       "list_recall": 1.0,
       "field_recall": 1.0,
       "field_key_recall": 1.0,
-      "field_precision": 0.8571428571428571,
+      "field_precision": 1.0,
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.07832586275704866
      },
      "pages": 2,
-     "simulator_seconds": 0.021699749981053174,
-     "pdf_simulator_seconds": 0.16823995800223202,
+     "simulator_seconds": 0.011299791993224062,
+     "pdf_simulator_seconds": 0.08658449999347795,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27605,7 +27605,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.05342862498946488,
+     "pdf_simulator_seconds": 0.018587625003419816,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27637,11 +27637,11 @@
       "merge_recall": 1.0,
       "header_rows": 1.0,
       "checkbox_state": null,
-      "heading_recall": 0.8333333333333334,
-      "heading_precision": 0.8333333333333334,
+      "heading_recall": 1.0,
+      "heading_precision": 1.0,
       "list_recall": null,
-      "field_recall": 0.9444444444444444,
-      "field_key_recall": 0.9444444444444444,
+      "field_recall": 1.0,
+      "field_key_recall": 1.0,
       "field_precision": 1.0,
       "page_count": 1.0,
       "page_text_f1": 1.0,
@@ -27649,7 +27649,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08218558400403708,
+     "pdf_simulator_seconds": 0.06946529100241605,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27669,7 +27669,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.2275093019339533
      },
-     "html_simulator_seconds": 0.09476775000803173,
+     "html_simulator_seconds": 0.04725904201040976,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27693,7 +27693,7 @@
     "site_access_policy": {
      "simulator": null,
      "pdf_simulator": {
-      "text_f1": 0.9970149253731343,
+      "text_f1": 1.0,
       "number_f1": 1.0,
       "cell_f1": 0.9230769230769231,
       "tables_found": 1.0,
@@ -27703,17 +27703,17 @@
       "checkbox_state": null,
       "heading_recall": 1.0,
       "heading_precision": 1.0,
-      "list_recall": 0.375,
+      "list_recall": 0.75,
       "field_recall": null,
       "field_key_recall": null,
       "field_precision": null,
       "page_count": 1.0,
-      "page_text_f1": 0.9970149253731343,
+      "page_text_f1": 1.0,
       "position_pt": 0.5686041697503734
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.15795812499709427,
+     "pdf_simulator_seconds": 0.07358145900070667,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27739,15 +27739,15 @@
      "pdf_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
-      "cell_f1": 0.0,
+      "cell_f1": null,
       "tables_found": null,
       "table_shape": null,
       "merge_recall": null,
       "header_rows": null,
       "checkbox_state": null,
-      "heading_recall": 0.8,
+      "heading_recall": 1.0,
       "heading_precision": 1.0,
-      "list_recall": 0.4,
+      "list_recall": 1.0,
       "field_recall": null,
       "field_key_recall": null,
       "field_precision": null,
@@ -27757,7 +27757,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08127554191742092,
+     "pdf_simulator_seconds": 0.04210491599224042,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27818,8 +27818,8 @@
       "position_pt": 0.01750708820430278
      },
      "pages": 2,
-     "simulator_seconds": 0.021673791925422847,
-     "pdf_simulator_seconds": 0.1802496670279652,
+     "simulator_seconds": 0.010753166003269143,
+     "pdf_simulator_seconds": 0.09091558400541544,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27853,9 +27853,9 @@
       "heading_recall": 1.0,
       "heading_precision": 1.0,
       "list_recall": null,
-      "field_recall": 0.9,
-      "field_key_recall": 0.9,
-      "field_precision": 0.9,
+      "field_recall": 1.0,
+      "field_key_recall": 1.0,
+      "field_precision": 1.0,
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.3785603916022086
@@ -27872,16 +27872,16 @@
       "heading_recall": 1.0,
       "heading_precision": 1.0,
       "list_recall": null,
-      "field_recall": 0.9,
-      "field_key_recall": 0.9,
-      "field_precision": 0.9,
+      "field_recall": 1.0,
+      "field_key_recall": 1.0,
+      "field_precision": 1.0,
       "page_count": 1.0,
       "page_text_f1": 1.0,
       "position_pt": 0.06445161029964491
      },
      "pages": 1,
-     "simulator_seconds": 0.015074875089339912,
-     "pdf_simulator_seconds": 0.0798251669621095,
+     "simulator_seconds": 0.007291041998541914,
+     "pdf_simulator_seconds": 0.038845667004352435,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27925,7 +27925,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.13396249990910292,
+     "pdf_simulator_seconds": 0.07607941700553056,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27945,7 +27945,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.26504727585656357
      },
-     "html_simulator_seconds": 0.07481862499844283,
+     "html_simulator_seconds": 0.035097707994282246,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27989,7 +27989,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.12252229207661003,
+     "pdf_simulator_seconds": 0.047671082997112535,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -28050,8 +28050,8 @@
       "position_pt": 0.0572156858458721
      },
      "pages": 2,
-     "simulator_seconds": 0.024640250019729137,
-     "pdf_simulator_seconds": 0.18421075004152954,
+     "simulator_seconds": 0.010848916004761122,
+     "pdf_simulator_seconds": 0.08976104199246038,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -28199,21 +28199,21 @@
      "label": "F1 form fields found with the right value",
      "group": "content",
      "n": 5,
-     "simulator": 0.9800000000000001,
+     "simulator": 1.0,
      "pdf_route": 0.9800000000000001,
-     "difference": 0.0,
+     "difference": 0.019999999999999997,
      "low": 0.0,
-     "high": 0.0,
+     "high": 0.059999999999999984,
      "verdict": "no clear difference"
     },
     "field_key_recall": {
      "label": "F1 form field labels found",
      "group": "content",
      "n": 5,
-     "simulator": 0.9800000000000001,
+     "simulator": 1.0,
      "pdf_route": 1.0,
-     "difference": -0.019999999999999997,
-     "low": -0.059999999999999984,
+     "difference": 0.0,
+     "low": 0.0,
      "high": 0.0,
      "verdict": "no clear difference"
     },
@@ -28221,11 +28221,11 @@
      "label": "F1 key/value pairs that are form fields",
      "group": "content",
      "n": 5,
-     "simulator": 0.9403174603174603,
+     "simulator": 0.9888888888888889,
      "pdf_route": 0.7840988835725677,
-     "difference": 0.15621857674489253,
-     "low": 0.006305156831472636,
-     "high": 0.3662770562770563,
+     "difference": 0.2047900053163211,
+     "low": 0.03806485911749069,
+     "high": 0.406608187134503,
      "verdict": "simulator better"
     },
     "page_count": {
@@ -28267,34 +28267,34 @@
      "label": "T1 printed words, F1",
      "group": "content",
      "n": 21,
-     "simulator": 0.993000710732054,
+     "simulator": 1.0,
      "pdf_route": 0.9997186388490736,
-     "difference": -0.006717928117019619,
-     "low": -0.020696460364208587,
-     "high": 0.0005255613951266111,
+     "difference": 0.0002813611509263678,
+     "low": 0.0,
+     "high": 0.0007219833306789816,
      "verdict": "no clear difference"
     },
     "number_f1": {
      "label": "T2 printed words with a digit, F1",
      "group": "content",
      "n": 21,
-     "simulator": 0.9859943977591037,
+     "simulator": 1.0,
      "pdf_route": 1.0,
-     "difference": -0.014005602240896356,
-     "low": -0.04201680672268907,
+     "difference": 0.0,
+     "low": 0.0,
      "high": 0.0,
      "verdict": "no clear difference"
     },
     "cell_f1": {
      "label": "T3 table cell texts in order, F1",
      "group": "content",
-     "n": 21,
-     "simulator": 0.8771317813153278,
-     "pdf_route": 0.8446525342885358,
-     "difference": 0.03247924702679207,
-     "low": -0.007485728371040244,
-     "high": 0.071516636298653,
-     "verdict": "no clear difference"
+     "n": 19,
+     "simulator": 0.982619337243257,
+     "pdf_route": 0.9335633273715396,
+     "difference": 0.04905600987171755,
+     "low": 0.020134091118151787,
+     "high": 0.08360402740371875,
+     "verdict": "simulator better"
     },
     "tables_found": {
      "label": "T3 tables found",
@@ -28355,21 +28355,21 @@
      "label": "T7 headings found",
      "group": "content",
      "n": 21,
-     "simulator": 0.9598639455782314,
+     "simulator": 1.0,
      "pdf_route": 1.0,
-     "difference": -0.04013605442176871,
-     "low": -0.08253968253968254,
-     "high": -0.0068027210884353765,
-     "verdict": "PDF route better"
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "verdict": "no clear difference"
     },
     "heading_precision": {
      "label": "T7 heading blocks that are headings",
      "group": "content",
      "n": 21,
-     "simulator": 0.9825396825396825,
+     "simulator": 0.9904761904761905,
      "pdf_route": 1.0,
-     "difference": -0.017460317460317457,
-     "low": -0.04444444444444443,
+     "difference": -0.009523809523809521,
+     "low": -0.028571428571428564,
      "high": 0.0,
      "verdict": "no clear difference"
     },
@@ -28377,45 +28377,45 @@
      "label": "T8 list items found",
      "group": "content",
      "n": 8,
-     "simulator": 0.684375,
+     "simulator": 0.94375,
      "pdf_route": 1.0,
-     "difference": -0.315625,
-     "low": -0.50625,
-     "high": -0.128125,
-     "verdict": "PDF route better"
+     "difference": -0.056249999999999994,
+     "low": -0.13124999999999998,
+     "high": 0.0,
+     "verdict": "no clear difference"
     },
     "field_recall": {
      "label": "F1 form fields found with the right value",
      "group": "content",
      "n": 10,
-     "simulator": 0.887008547008547,
+     "simulator": 1.0,
      "pdf_route": 0.9816666666666667,
-     "difference": -0.09465811965811965,
-     "low": -0.20619658119658119,
-     "high": -0.008333333333333326,
-     "verdict": "PDF route better"
+     "difference": 0.018333333333333333,
+     "low": 0.0,
+     "high": 0.045000000000000005,
+     "verdict": "no clear difference"
     },
     "field_key_recall": {
      "label": "F1 form field labels found",
      "group": "content",
      "n": 10,
-     "simulator": 0.887008547008547,
+     "simulator": 1.0,
      "pdf_route": 1.0,
-     "difference": -0.112991452991453,
-     "low": -0.22222222222222224,
-     "high": -0.025555555555555554,
-     "verdict": "PDF route better"
+     "difference": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "verdict": "no clear difference"
     },
     "field_precision": {
      "label": "F1 key/value pairs that are form fields",
      "group": "content",
      "n": 10,
-     "simulator": 0.9101587301587302,
+     "simulator": 0.9944444444444445,
      "pdf_route": 0.8861670888451074,
-     "difference": 0.023991641313622747,
-     "low": -0.1044664692033113,
-     "high": 0.16732247284878865,
-     "verdict": "no clear difference"
+     "difference": 0.10827735559933704,
+     "low": 0.01673546611627107,
+     "high": 0.2267354661162711,
+     "verdict": "simulator better"
     },
     "page_count": {
      "label": "P1 page count right",
@@ -28432,21 +28432,21 @@
      "label": "P2 printed words on the right page, F1",
      "group": "layout",
      "n": 21,
-     "simulator": 0.993000710732054,
+     "simulator": 1.0,
      "pdf_route": 0.9997186388490736,
-     "difference": -0.006717928117019619,
-     "low": -0.020696460364208587,
-     "high": 0.0005255613951266111,
+     "difference": 0.0002813611509263678,
+     "low": 0.0,
+     "high": 0.0007219833306789816,
      "verdict": "no clear difference"
     },
     "position_pt": {
      "label": "P3 word centre to the printed word, median pt",
      "group": "layout",
      "n": 21,
-     "simulator": 0.3264165884649382,
+     "simulator": 0.32641652259325843,
      "pdf_route": 0.4798069740785251,
-     "difference": 0.15339038561358687,
-     "low": 0.0989904970518892,
+     "difference": 0.15339045148526662,
+     "low": 0.09899069466692845,
      "high": 0.19780298187114778,
      "verdict": "simulator better"
     }
@@ -31189,8 +31189,8 @@
      "position_pt": 0.012711331900878657
     },
     "pages": 4,
-    "simulator_seconds": 0.03754108399152756,
-    "pdf_simulator_seconds": 0.4174168750178069,
+    "simulator_seconds": 0.01649599999655038,
+    "pdf_simulator_seconds": 0.17707270800019614,
     "pdf_route": {
      "text_f1": 0.9946768060836502,
      "number_f1": 1.0,
@@ -31251,8 +31251,8 @@
      "position_pt": 0.008793256807472104
     },
     "pages": 4,
-    "simulator_seconds": 0.07820954197086394,
-    "pdf_simulator_seconds": 0.5616999169578776,
+    "simulator_seconds": 0.04960616600874346,
+    "pdf_simulator_seconds": 0.23489641699416097,
     "pdf_route": {
      "text_f1": 0.971542025148908,
      "number_f1": 0.9672977624784854,
@@ -31313,8 +31313,8 @@
      "position_pt": 0.008484058566741856
     },
     "pages": 2,
-    "simulator_seconds": 0.021977499942295253,
-    "pdf_simulator_seconds": 0.19464999996125698,
+    "simulator_seconds": 0.01018416699662339,
+    "pdf_simulator_seconds": 0.07877083399216644,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -31375,8 +31375,8 @@
      "position_pt": 0.011644548476418933
     },
     "pages": 1,
-    "simulator_seconds": 0.01640329195652157,
-    "pdf_simulator_seconds": 0.1108431660104543,
+    "simulator_seconds": 0.00757845799671486,
+    "pdf_simulator_seconds": 0.051206709002144635,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -31437,8 +31437,8 @@
      "position_pt": 0.01327491485804597
     },
     "pages": 2,
-    "simulator_seconds": 0.021278166910633445,
-    "pdf_simulator_seconds": 0.14816437498666346,
+    "simulator_seconds": 0.008633792007458396,
+    "pdf_simulator_seconds": 0.06838491700182203,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -31499,8 +31499,8 @@
      "position_pt": 0.013960671562470217
     },
     "pages": 1,
-    "simulator_seconds": 0.03522724995855242,
-    "pdf_simulator_seconds": 0.14800029108300805,
+    "simulator_seconds": 0.008692667004652321,
+    "pdf_simulator_seconds": 0.09740258299279958,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -31561,8 +31561,8 @@
      "position_pt": 0.7742619931384659
     },
     "pages": 2,
-    "simulator_seconds": 0.013693250017240644,
-    "pdf_simulator_seconds": 0.07370774995069951,
+    "simulator_seconds": 0.006523916992591694,
+    "pdf_simulator_seconds": 0.03568066700245254,
     "pdf_route": {
      "text_f1": 0.9925558312655087,
      "number_f1": 0.9615384615384616,
@@ -31623,8 +31623,8 @@
      "position_pt": 0.7742446576664517
     },
     "pages": 4,
-    "simulator_seconds": 0.02633625001180917,
-    "pdf_simulator_seconds": 0.2528344589518383,
+    "simulator_seconds": 0.011564750006073155,
+    "pdf_simulator_seconds": 0.09860862499044742,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -31685,8 +31685,8 @@
      "position_pt": 1.039198992586492
     },
     "pages": 6,
-    "simulator_seconds": 0.05471454199869186,
-    "pdf_simulator_seconds": 0.6413628329755738,
+    "simulator_seconds": 0.024920333991758525,
+    "pdf_simulator_seconds": 0.3111066660057986,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -31747,8 +31747,8 @@
      "position_pt": 0.7742473731423556
     },
     "pages": 1,
-    "simulator_seconds": 0.008419582969509065,
-    "pdf_simulator_seconds": 0.031192040885798633,
+    "simulator_seconds": 0.003962667004088871,
+    "pdf_simulator_seconds": 0.014300625000032596,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,

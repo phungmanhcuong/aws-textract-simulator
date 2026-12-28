@@ -18,13 +18,13 @@
   <text x="140" y="130" font-size="13" text-anchor="end" fill="#1f2328">Lines</text>
   <rect x="150" y="110" width="462.4" height="14" rx="2" fill="#0b6bcb"/>
   <text x="618.4" y="121" font-size="11" fill="#59636e">96.3%</text>
-  <rect x="150" y="127" width="466.8" height="14" rx="2" fill="#1a7f37"/>
-  <text x="622.8" y="138" font-size="11" fill="#59636e">97.2%</text>
+  <rect x="150" y="127" width="466.9" height="14" rx="2" fill="#1a7f37"/>
+  <text x="622.9" y="138" font-size="11" fill="#59636e">97.3%</text>
   <text x="140" y="176" font-size="13" text-anchor="end" fill="#1f2328">Layout class</text>
   <rect x="150" y="156" width="454.7" height="14" rx="2" fill="#0b6bcb"/>
   <text x="610.7" y="167" font-size="11" fill="#59636e">94.7%</text>
-  <rect x="150" y="173" width="432.9" height="14" rx="2" fill="#1a7f37"/>
-  <text x="588.9" y="184" font-size="11" fill="#59636e">90.2%</text>
+  <rect x="150" y="173" width="438.6" height="14" rx="2" fill="#1a7f37"/>
+  <text x="594.6" y="184" font-size="11" fill="#59636e">91.4%</text>
   <text x="140" y="222" font-size="13" text-anchor="end" fill="#1f2328">Table shape</text>
   <rect x="150" y="202" width="373.3" height="14" rx="2" fill="#0b6bcb"/>
   <text x="529.3" y="213" font-size="11" fill="#59636e">77.8%</text>

@@ -138,12 +138,16 @@ def fields(pg) -> list:
             continue
         if home is None:
             # the sentence after a box may run on below, starting under its first word
+            # (or under the box itself, as a browser wraps a label); a line with a box of its own is another label
             cur = best
             while True:
                 cb = _box(cur)
                 nxt = [l.words for l in lines if free(l.words) and l.words[0] is not cur[0]
-                       and abs(l.words[0].x - best[0].x) <= 2 and 0 < _box(l.words)[1] - cb[1] <= 1.7 * (cb[3] - cb[1])
-                       and id(l.words[0]) not in cell_of and _label_end(l.words) is None]
+                       and min(abs(l.words[0].x - best[0].x), abs(l.words[0].x - s.x)) <= 2
+                       and 0 < _box(l.words)[1] - cb[1] <= 1.7 * (cb[3] - cb[1])
+                       and id(l.words[0]) not in cell_of and _label_end(l.words) is None
+                       and not any(o is not s and 0 <= l.words[0].x - (o.x + o.w) <= 3 * o.w
+                                   and _same_row(sb_of(o), _box(l.words)) for o in every)]
                 if len(nxt) != 1 or len(cur) < 4:
                     break
                 cur = nxt[0]
@@ -195,7 +199,11 @@ def fields(pg) -> list:
                 best = l
         return best
 
+    # a heading with a colon ("Section A: Policyholder Details") names a part of the form, not a field
+    headings = {id(l) for r in pg.recs["body"] if r.kind in ("TITLE", "SECTION_HEADER") for l in r.lines}
     for l in lines:
+        if id(l) in headings:
+            continue
         ws = [w for w in l.words if id(w) not in used]
         if len(ws) != len(l.words):
             continue

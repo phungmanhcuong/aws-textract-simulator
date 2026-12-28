@@ -127,6 +127,25 @@ def _word(chars: list) -> Optional[PdfWord]:
                    sum(_is_italic(_font_name(c["fontname"])) for c in body) * 2 > len(body))
 
 
+def _split_glued(chars: list) -> list:
+    """The words in a run of characters that pdfplumber took for one: a PDF that places every piece of text itself may
+    leave the space out ("Full Name:" in bold, then "Catherine" 2.6 pt further). A gap counts as a space when it is
+    wider than a fifth of the font size and clearly wider than the other gaps of the run (letter-spaced headings have
+    even gaps), or a seventh where the font changes."""
+    if len(chars) < 2:
+        return [chars]
+    gaps = [b["x0"] - a["x1"] for a, b in zip(chars, chars[1:])]
+    usual = max(0.0, statistics.median(gaps)) if len(gaps) > 2 else 0.0
+    out = [[chars[0]]]
+    for gap, a, b in zip(gaps, chars, chars[1:]):
+        size = max(a["size"], b["size"])
+        enough = 0.14 if a["fontname"] != b["fontname"] else 0.2
+        if gap > enough * size and gap > 2.5 * usual + 0.02 * size:
+            out.append([])
+        out[-1].append(b)
+    return out
+
+
 # glyph codes pdfminer cannot map to Unicode in a standard (not embedded) font: ReportLab writes "•" as code 127 of
 # its WinAnsi encoding, which the standard WinAnsiEncoding leaves undefined
 _UNMAPPED = {"(cid:127)": "\u2022"}
@@ -187,19 +206,14 @@ def read_page(page, idx: int, pdfium_page=None) -> PdfPage:
         run: list = []
         for c in chars:
             if c["text"] in CHECK_GLYPHS:
-                if run:
-                    wd = _word(run)
-                    if wd:
-                        pg.words.append(wd)
-                    run = []
+                pg.words += [wd for part in _split_glued(run) if (wd := _word(part))] if run else []
+                run = []
                 pg.checkboxes.append(Checkbox(c["x0"], c["top"], c["x1"], c["bottom"], CHECK_GLYPHS[c["text"]],
                                               _baseline(c), c["size"], _font_name(c["fontname"])))
             else:
                 run.append(c)
         if run:
-            wd = _word(run)
-            if wd:
-                pg.words.append(wd)
+            pg.words += [wd for part in _split_glued(run) if (wd := _word(part))]
     rects, diagonals, rounded, dots = list(page.rects), [], [], []
     # general paths (PyMuPDF and other producers draw boxes as m/l/h paths, Chrome rounds its checkboxes): an
     # axis-aligned closed four-corner path is a rectangle, other axis-aligned pieces are rulings; a small closed
