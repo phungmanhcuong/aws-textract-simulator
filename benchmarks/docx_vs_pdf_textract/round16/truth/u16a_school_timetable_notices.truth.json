@@ -1,0 +1,358 @@
+{
+ "document": "u16a_school_timetable_notices.pdf",
+ "headings": [
+  {
+   "text": "Class 5 Timetable and Notices",
+   "level": 0
+  },
+  {
+   "text": "Weekly timetable",
+   "level": 1
+  },
+  {
+   "text": "Welcome back",
+   "level": 1
+  },
+  {
+   "text": "What to bring",
+   "level": 1
+  },
+  {
+   "text": "Homework",
+   "level": 1
+  },
+  {
+   "text": "Dates for the diary",
+   "level": 1
+  },
+  {
+   "text": "Clubs after school",
+   "level": 1
+  },
+  {
+   "text": "Clubs and costs",
+   "level": 1
+  },
+  {
+   "text": "Lunches",
+   "level": 1
+  },
+  {
+   "text": "Absence",
+   "level": 1
+  },
+  {
+   "text": "Rules for the river trip",
+   "level": 1
+  },
+  {
+   "text": "Lost property",
+   "level": 1
+  },
+  {
+   "text": "River trip reply slip",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "A named water bottle, plain water only",
+   "label": null
+  },
+  {
+   "text": "Reading book and record, every day",
+   "label": null
+  },
+  {
+   "text": "Swimming kit and towel on Wednesdays",
+   "label": null
+  },
+  {
+   "text": "Outdoor shoes and joggers on Tuesdays and Thursdays",
+   "label": null
+  },
+  {
+   "text": "Wear a waterproof coat and strong shoes or boots.",
+   "label": "1."
+  },
+  {
+   "text": "Bring a packed lunch with no glass bottles.",
+   "label": "2."
+  },
+  {
+   "text": "Stay with your group leader at all times.",
+   "label": "3."
+  },
+  {
+   "text": "Spending money is not needed.",
+   "label": "4."
+  },
+  {
+   "text": "The bus returns to school at about 3.40 pm.",
+   "label": "5."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Time",
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday"
+    ],
+    [
+     "8.50 - 9.10",
+     "Registration and assembly",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "9.10 - 10.10",
+     "Mathematics",
+     "English",
+     "Mathematics",
+     "English",
+     "Mathematics"
+    ],
+    [
+     "10.10 - 10.30",
+     "Morning break",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "10.30 - 11.30",
+     "English",
+     "Mathematics",
+     "English",
+     "Mathematics",
+     "Spelling and handwriting"
+    ],
+    [
+     "11.30 - 12.20",
+     "Science",
+     "History",
+     "Swimming (bus leaves 11.30)",
+     "Science",
+     "Music"
+    ],
+    [
+     "12.20 - 1.20",
+     "Lunch",
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "1.20 - 2.15",
+     "Geography",
+     "Physical education",
+     "Art and design",
+     "Computing",
+     "French"
+    ],
+    [
+     "2.15 - 3.10",
+     "Reading circle",
+     "Religious studies",
+     "Art and design",
+     "Physical education",
+     "Golden time"
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     1,
+     1,
+     5
+    ],
+    [
+     3,
+     1,
+     1,
+     5
+    ],
+    [
+     6,
+     1,
+     1,
+     5
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Date",
+     "Event"
+    ],
+    [
+     "Tue 5 January",
+     "Term starts"
+    ],
+    [
+     "Fri 22 January",
+     "Tudor day, costumes welcome"
+    ],
+    [
+     "Thu 4 February",
+     "Parents' evening, 4 to 7 pm"
+    ],
+    [
+     "15 - 19 February",
+     "Half-term holiday"
+    ],
+    [
+     "Wed 10 March",
+     "River trip to Sallow Weir"
+    ],
+    [
+     "Fri 26 March",
+     "Term ends at 2 pm"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Club",
+     "Day",
+     "Leader",
+     "Places",
+     "Cost per term"
+    ],
+    [
+     "Chess",
+     "Monday",
+     "Mr. Whitcombe",
+     "16",
+     "Free"
+    ],
+    [
+     "Recorder group",
+     "Tuesday",
+     "Mrs. Osei-Lamb",
+     "12",
+     "£18.00"
+    ],
+    [
+     "Netball",
+     "Wednesday",
+     "Miss Tranter",
+     "20",
+     "£24.00"
+    ],
+    [
+     "Coding",
+     "Thursday",
+     "Ms. Farrant",
+     "14",
+     "£15.50"
+    ],
+    [
+     "Gardening",
+     "Friday",
+     "Mr. Pascoe",
+     "10",
+     "£9.00"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "drawn"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Class teacher:",
+   "value": "Ms. Imogen Farrant",
+   "kind": "text"
+  },
+  {
+   "key": "Room:",
+   "value": "12",
+   "kind": "text"
+  },
+  {
+   "key": "Assistant:",
+   "value": "Mr. Dele Whitcombe",
+   "kind": "text"
+  },
+  {
+   "key": "Child's name:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Class:",
+   "value": "5",
+   "kind": "text"
+  },
+  {
+   "key": "Emergency contact:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Telephone:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "I give permission for my child to go",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "I can help as a volunteer",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "My child needs a school packed lunch",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Signed:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank"
+  }
+ ]
+}

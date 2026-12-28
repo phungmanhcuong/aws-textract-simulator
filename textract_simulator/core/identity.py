@@ -9,10 +9,10 @@ from .sheet import Bit, Sheet, iso
 FIELDS = ("FIRST_NAME", "LAST_NAME", "MIDDLE_NAME", "SUFFIX", "CITY_IN_ADDRESS", "ZIP_CODE_IN_ADDRESS", "STATE_IN_ADDRESS", "STATE_NAME",
           "DOCUMENT_NUMBER", "EXPIRATION_DATE", "DATE_OF_BIRTH", "DATE_OF_ISSUE", "ID_TYPE", "ENDORSEMENTS", "VETERAN", "RESTRICTIONS", "CLASS",
           "ADDRESS", "COUNTY", "PLACE_OF_BIRTH", "MRZ_CODE")
-LABELS = [("DOCUMENT_NUMBER", r"(4d\s*)?(dl\s?#?|lic(ense)?\.? ?(no|#|number)|id ?(no|#|number)|passport no\.?|dln|dl ?no)\b\.?#?"),
-          ("EXPIRATION_DATE", r"(4b\s*)?(exp(ires|iry)?|date of expir(ation|y)|expiration date)\b"), ("DATE_OF_ISSUE", r"(4a\s*)?(iss(ued)?|date of issue|issue date)\b"),
+LABELS = [("DOCUMENT_NUMBER", r"(4d\s*)?((dl|id) ?no\b\.?|dl\s?#?|lic(ense)?\.? ?(no|#|number)|id ?(no|#|number)|passport no\.?|dln|dl ?no)\b\.?#?"),
+          ("EXPIRATION_DATE", r"(4b\s*)?(exp(ires|iry)?( date)?|date of expir(ation|y)|expiration date)\b"), ("DATE_OF_ISSUE", r"(4a\s*)?(iss(ued)?|date of issue|issue date)\b"),
           ("DATE_OF_BIRTH", r"(3\s*)?(dob|date of birth|birth date)\b"), ("PLACE_OF_BIRTH", r"place of birth\b"),
-          ("LAST_NAME", r"(1\s*)?(ln|surname|last name|family name)\b"), ("GIVEN", r"(2\s*)?(fn|given names?|first name)\b"),
+          ("LAST_NAME", r"(1\s*)?(ln|surname|last name|family name)\b"), ("FULL", r"(full )?name\b"), ("GIVEN", r"(2\s*)?(fn|given names?|first name)\b"),
           ("CLASS", r"(9a?\s*)?class\b"), ("RESTRICTIONS", r"(12\s*)?(rest(r|rictions)?)\b"), ("ENDORSEMENTS", r"(9a\s*)?end(orsements)?\b"),
           ("ADDRESS", r"(8\s*)?add(ress)?\b"), ("COUNTY", r"county\b"), ("VETERAN", r"veteran\b"),
           ("", r"(15\s*)?sex\b|nationality\b|authority\b|(16\s*)?hgt\b|(17\s*)?wgt\b|(18\s*)?eyes\b|specimen\b|photo\b|passport\b|type\b|code\b")]
@@ -52,6 +52,19 @@ def read(sheet: Sheet) -> dict:
             first = value
             more = _next(first, lines)
             _address(got, first, more)
+        elif name == "FULL":                    # "THADDEUS ORRIN" over "WINDLESTRAW JR", or all in one line
+            under = _next(value, lines)
+            first, last = (value, under) if under and _label(under)[0] is None and re.fullmatch(r"[A-Za-z' .-]+", under) else ("", "")
+            if not first and "," in value:
+                last, first = (x.strip() for x in value.split(",", 1))
+            elif not first:
+                parts = value.split()
+                n = 2 if len(parts) > 2 and SUFFIX.match(parts[-1]) else 1
+                first, last = " ".join(parts[:-n]), " ".join(parts[-n:])
+            given = first.split()
+            got.setdefault("FIRST_NAME", given[0] if given else "")
+            got.setdefault("MIDDLE_NAME", " ".join(given[1:]))
+            got.setdefault("LAST_NAME", last)
         elif name == "GIVEN":
             parts = value.split()
             if len(parts) > 1 and SUFFIX.match(parts[-1]):

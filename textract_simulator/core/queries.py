@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 
 MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
 KINDS = {
-    "date": re.compile(rf"\b(\d{{1,2}}\s+{MONTH},?\s+\d{{4}}|{MONTH}\s+\d{{1,2}},?\s*\d{{4}}|\d{{4}}-\d{{2}}-\d{{2}}|\d{{1,2}}[/.]\d{{1,2}}[/.]\d{{2,4}})"
+    "date": re.compile(rf"\b(\d{{1,2}}[\s-]+{MONTH},?[\s-]+\d{{4}}|{MONTH}\s+\d{{1,2}},?\s*\d{{4}}|\d{{4}}-\d{{2}}-\d{{2}}|\d{{1,2}}[/.]\d{{1,2}}[/.]\d{{2,4}})"
                        r"(\s+\d{1,2}:\d{2})?", re.I),
     "money": re.compile(r"(?<![\w.])(?:US|A|C|S)?[$\u20ac\u00a3\u00a5\u20b9]\s?\d[\d,]*(?:\.\d+)?|\b\d[\d,]*\.\d{2}\b(?!\s*%)"),
     "phone": re.compile(r"(?:\+\d{1,3}[\s.-]?)?(?:\(\d{2,4}\)[\s.-]?)?\d{2,4}[\s.-]\d{3,4}(?:[\s.-]\d{3,4})?"),

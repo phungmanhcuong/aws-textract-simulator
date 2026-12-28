@@ -1,0 +1,240 @@
+{
+ "document": "u16b_food_safety_audit.pdf",
+ "headings": [
+  {
+   "text": "Food Safety Audit Report",
+   "level": 0
+  },
+  {
+   "text": "Summary",
+   "level": 1
+  },
+  {
+   "text": "Scores by area",
+   "level": 1
+  },
+  {
+   "text": "What the site does well",
+   "level": 1
+  },
+  {
+   "text": "Findings",
+   "level": 1
+  },
+  {
+   "text": "Finding 1: Cold store 2 above the limit",
+   "level": 2
+  },
+  {
+   "text": "Finding 2: Gaps in the cleaning record",
+   "level": 2
+  },
+  {
+   "text": "Finding 3: Hand wash basin blocked",
+   "level": 2
+  },
+  {
+   "text": "Finding 4: Refresher training overdue",
+   "level": 2
+  },
+  {
+   "text": "Corrective action plan",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Allergen information is printed on every tray label and matches the recipe sheets that were checked.",
+   "label": null
+  },
+  {
+   "text": "Cooking temperatures are recorded for each batch, and all 36 records sampled were above 75 °C.",
+   "label": null
+  },
+  {
+   "text": "Raw and cooked foods are prepared in separate rooms with colour-coded boards and knives.",
+   "label": null
+  },
+  {
+   "text": "moved all food to cold store 1 within 20 minutes;",
+   "label": "a)"
+  },
+  {
+   "text": "discarded 14 trays that had been above 8 °C for an unknown time;",
+   "label": "b)"
+  },
+  {
+   "text": "called the refrigeration contractor, who replaced the seal the same afternoon.",
+   "label": "c)"
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Area audited",
+     "Maximum",
+     "Score",
+     "Percent",
+     "Rating"
+    ],
+    [
+     "Receiving and supplier approval",
+     "20",
+     "19",
+     "95%",
+     "Good"
+    ],
+    [
+     "Cold storage and temperature control",
+     "30",
+     "21",
+     "70%",
+     "Needs improvement"
+    ],
+    [
+     "Preparation and cross-contamination",
+     "30",
+     "28",
+     "93%",
+     "Good"
+    ],
+    [
+     "Cooking, cooling and reheating",
+     "30",
+     "29",
+     "97%",
+     "Good"
+    ],
+    [
+     "Personal hygiene and hand washing",
+     "20",
+     "18",
+     "90%",
+     "Good"
+    ],
+    [
+     "Cleaning and pest control",
+     "25",
+     "20",
+     "80%",
+     "Satisfactory"
+    ],
+    [
+     "Allergen management",
+     "25",
+     "24",
+     "96%",
+     "Good"
+    ],
+    [
+     "Records and staff training",
+     "20",
+     "16",
+     "80%",
+     "Satisfactory"
+    ],
+    [
+     "Total",
+     "200",
+     "175",
+     "87.5%",
+     "Satisfactory"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Finding",
+     "Action required",
+     "Responsible",
+     "Complete by"
+    ],
+    [
+     "1",
+     "Reconnect the alarm to the duty phone and test it weekly. Add door seals to the monthly inspection.",
+     "Maintenance lead",
+     "29 September 2026"
+    ],
+    [
+     "2",
+     "Supervisor to check and countersign the cleaning record at the end of each shift.",
+     "Shift supervisors",
+     "6 October 2026"
+    ],
+    [
+     "3",
+     "Mark the floor around the basin as a no-storage area.",
+     "Packing manager",
+     "6 October 2026"
+    ],
+    [
+     "4",
+     "Book the refresher course for the five staff members and send the certificates to the auditor.",
+     "Human resources",
+     "30 October 2026"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": [
+  {
+   "key": "Audit date:",
+   "value": "22 September 2026",
+   "kind": "text"
+  },
+  {
+   "key": "Report No.:",
+   "value": "FSA-2026-118",
+   "kind": "text"
+  },
+  {
+   "key": "Auditor:",
+   "value": "Beatrix Nolan",
+   "kind": "text"
+  },
+  {
+   "key": "Site contact:",
+   "value": "Emil Santoro",
+   "kind": "text"
+  },
+  {
+   "key": "Audit type:",
+   "value": "Unannounced, full scope",
+   "kind": "text"
+  },
+  {
+   "key": "Overall rating:",
+   "value": "Satisfactory",
+   "kind": "text"
+  },
+  {
+   "key": "Auditor signature:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Site representative:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank"
+  }
+ ]
+}

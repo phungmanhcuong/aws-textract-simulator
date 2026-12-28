@@ -1,0 +1,433 @@
+{
+ "document": "u16a_construction_progress.pdf",
+ "headings": [
+  {
+   "text": "Monthly Construction Progress Report",
+   "level": 0
+  },
+  {
+   "text": "1. Summary",
+   "level": 1
+  },
+  {
+   "text": "2. Work done this period",
+   "level": 1
+  },
+  {
+   "text": "3. Programme",
+   "level": 1
+  },
+  {
+   "text": "4. Cost report",
+   "level": 1
+  },
+  {
+   "text": "5. Matters needing a decision",
+   "level": 1
+  },
+  {
+   "text": "6. Health and safety",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Standing seam zinc roof completed, including gutters and lightning protection tapes.",
+   "label": null
+  },
+  {
+   "text": "Ground floor slab insulation and screed laid in zones A to C.",
+   "label": null
+  },
+  {
+   "text": "First fix electrical containment installed to the reading room and the plant room.",
+   "label": null
+  },
+  {
+   "text": "Temporary works to the existing east wall removed after inspection by the structural engineer.",
+   "label": null
+  },
+  {
+   "text": "Colour of the acoustic ceiling panels in the reading room. A reply is needed by 16 October.",
+   "label": "1."
+  },
+  {
+   "text": "Approval of the revised drainage route around the lime tree, drawing TSL-C-114 revision C.",
+   "label": "2."
+  },
+  {
+   "text": "Permission for Saturday working from 10 October to 14 November, 8 am to 2 pm.",
+   "label": "3."
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1. Schedule status at 30 September 2026",
+   "header_rows": 1,
+   "cells": [
+    [
+     "ID",
+     "Activity",
+     "Planned start",
+     "Planned finish",
+     "Done %",
+     "Float (days)",
+     "Remarks"
+    ],
+    [
+     "A10",
+     "Site set-up and hoarding",
+     "12 Jan 26",
+     "23 Jan 26",
+     "100",
+     "0",
+     ""
+    ],
+    [
+     "A20",
+     "Demolition of rear annexe",
+     "26 Jan 26",
+     "13 Feb 26",
+     "100",
+     "0",
+     "Asbestos survey clear"
+    ],
+    [
+     "A30",
+     "Bored piling, 46 no.",
+     "16 Feb 26",
+     "20 Mar 26",
+     "100",
+     "0",
+     "Two piles re-tested and passed"
+    ],
+    [
+     "A40",
+     "Pile caps and ground beams",
+     "23 Mar 26",
+     "24 Apr 26",
+     "100",
+     "2",
+     ""
+    ],
+    [
+     "A50",
+     "Ground floor slab",
+     "27 Apr 26",
+     "15 May 26",
+     "100",
+     "0",
+     ""
+    ],
+    [
+     "B10",
+     "Structural steel frame",
+     "18 May 26",
+     "26 Jun 26",
+     "100",
+     "0",
+     "Last bolts torqued 30 June"
+    ],
+    [
+     "B20",
+     "Precast stairs and landings",
+     "29 Jun 26",
+     "10 Jul 26",
+     "100",
+     "5",
+     ""
+    ],
+    [
+     "B30",
+     "Metal deck and first floor slab",
+     "29 Jun 26",
+     "24 Jul 26",
+     "100",
+     "0",
+     ""
+    ],
+    [
+     "B40",
+     "Roof structure and zinc covering",
+     "27 Jul 26",
+     "18 Sep 26",
+     "100",
+     "0",
+     "Finished on programme"
+    ],
+    [
+     "C10",
+     "Brickwork, south and west elevations",
+     "10 Aug 26",
+     "9 Oct 26",
+     "85",
+     "6",
+     ""
+    ],
+    [
+     "C20",
+     "Curtain wall, north elevation",
+     "7 Sep 26",
+     "16 Oct 26",
+     "20",
+     "-8",
+     "Frames delivered 14 days late; second crew starts 6 October"
+    ],
+    [
+     "C30",
+     "Windows and external doors",
+     "28 Sep 26",
+     "23 Oct 26",
+     "10",
+     "3",
+     ""
+    ],
+    [
+     "D10",
+     "Screed and floor insulation",
+     "7 Sep 26",
+     "2 Oct 26",
+     "75",
+     "4",
+     "Zone D after drainage test"
+    ],
+    [
+     "D20",
+     "Partitions and dry lining",
+     "5 Oct 26",
+     "20 Nov 26",
+     "15",
+     "7",
+     "Started early, zones A and B"
+    ],
+    [
+     "D30",
+     "First fix mechanical",
+     "14 Sep 26",
+     "30 Oct 26",
+     "30",
+     "2",
+     ""
+    ],
+    [
+     "D40",
+     "First fix electrical",
+     "14 Sep 26",
+     "30 Oct 26",
+     "35",
+     "2",
+     ""
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "ID",
+     "Activity",
+     "Planned start",
+     "Planned finish",
+     "Done %",
+     "Float (days)",
+     "Remarks"
+    ],
+    [
+     "D50",
+     "Passenger lift installation",
+     "2 Nov 26",
+     "27 Nov 26",
+     "0",
+     "5",
+     "Lift car approved by client"
+    ],
+    [
+     "E10",
+     "Joinery and fitted shelving",
+     "23 Nov 26",
+     "15 Jan 27",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "E20",
+     "Decoration",
+     "7 Dec 26",
+     "29 Jan 27",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "E30",
+     "External works and planting",
+     "4 Jan 27",
+     "5 Feb 27",
+     "0",
+     "10",
+     "Weather dependent"
+    ],
+    [
+     "F10",
+     "Commissioning and testing",
+     "18 Jan 27",
+     "12 Feb 27",
+     "0",
+     "0",
+     ""
+    ],
+    [
+     "F20",
+     "Snagging and handover",
+     "15 Feb 27",
+     "26 Feb 27",
+     "0",
+     "0",
+     ""
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Work section",
+     "Contract value (£)",
+     "Certified to date (£)",
+     "Remaining (£)"
+    ],
+    [
+     "Preliminaries",
+     "268,000.00",
+     "163,480.00",
+     "104,520.00"
+    ],
+    [
+     "Substructure",
+     "341,500.00",
+     "341,500.00",
+     "0.00"
+    ],
+    [
+     "Frame and roof",
+     "702,300.00",
+     "688,250.00",
+     "14,050.00"
+    ],
+    [
+     "Envelope",
+     "418,900.00",
+     "176,400.00",
+     "242,500.00"
+    ],
+    [
+     "Internal finishes",
+     "372,600.00",
+     "41,900.00",
+     "330,700.00"
+    ],
+    [
+     "Building services",
+     "382,700.00",
+     "98,300.00",
+     "284,400.00"
+    ],
+    [
+     "Total",
+     "2,486,000.00",
+     "1,509,830.00",
+     "976,170.00"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": [
+  {
+   "key": "Project:",
+   "value": "Tarn Street Library Extension",
+   "kind": "text"
+  },
+  {
+   "key": "Report No.:",
+   "value": "9",
+   "kind": "text"
+  },
+  {
+   "key": "Client:",
+   "value": "Aldermouth District Council",
+   "kind": "text"
+  },
+  {
+   "key": "Period:",
+   "value": "1 to 30 September 2026",
+   "kind": "text"
+  },
+  {
+   "key": "Contract No.:",
+   "value": "ADC/L/2241",
+   "kind": "text"
+  },
+  {
+   "key": "Issued:",
+   "value": "5 October 2026",
+   "kind": "text"
+  },
+  {
+   "key": "Site manager:",
+   "value": "Rowan Ellery",
+   "kind": "text"
+  },
+  {
+   "key": "Contract sum:",
+   "value": "£2,486,000.00",
+   "kind": "text"
+  },
+  {
+   "key": "Operatives on site (average):",
+   "value": "34",
+   "kind": "text"
+  },
+  {
+   "key": "Hours worked:",
+   "value": "5,712",
+   "kind": "text"
+  },
+  {
+   "key": "Toolbox talks held:",
+   "value": "8",
+   "kind": "text"
+  },
+  {
+   "key": "Days lost to weather:",
+   "value": "2",
+   "kind": "text"
+  },
+  {
+   "key": "Prepared by:",
+   "value": "Rowan Ellery",
+   "kind": "text"
+  },
+  {
+   "key": "Signature:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Accepted for the client:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank"
+  }
+ ]
+}

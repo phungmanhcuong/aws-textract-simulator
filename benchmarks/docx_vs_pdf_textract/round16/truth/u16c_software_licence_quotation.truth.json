@@ -1,0 +1,305 @@
+{
+ "document": "u16c_software_licence_quotation.html",
+ "headings": [
+  {
+   "text": "Quotation",
+   "level": 0
+  },
+  {
+   "text": "Licences and support",
+   "level": 1
+  },
+  {
+   "text": "Optional services",
+   "level": 1
+  },
+  {
+   "text": "Terms",
+   "level": 1
+  },
+  {
+   "text": "What we need from you",
+   "level": 1
+  },
+  {
+   "text": "Acceptance",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Prices are in pounds sterling and hold until the date shown at the top of this quotation.",
+   "label": "1."
+  },
+  {
+   "text": "We send the invoice when you accept. Payment is due within 30 days of the invoice date.",
+   "label": "2."
+  },
+  {
+   "text": "The licence allows you to:",
+   "label": "3."
+  },
+  {
+   "text": "install the server software on one live and one test machine;",
+   "label": "a)"
+  },
+  {
+   "text": "move a named user licence to another employee once in any 30 days;",
+   "label": "b)"
+  },
+  {
+   "text": "keep backup copies for your own use.",
+   "label": "c)"
+  },
+  {
+   "text": "You may not rent, resell or sublicense the software, or let a third party run it for you without our written consent.",
+   "label": "4."
+  },
+  {
+   "text": "Licence keys are sent by email within two working days of payment and stop working 14 days after the end of the term.",
+   "label": "5."
+  },
+  {
+   "text": "Support covers the current version and the version before it. Faults caused by changes that we did not make are charged at our daily rate.",
+   "label": "6."
+  },
+  {
+   "text": "Either party may end the agreement at the end of the term by giving 60 days' notice in writing. Fees already paid are not returned.",
+   "label": "7."
+  },
+  {
+   "text": "Our liability in any twelve months is limited to the fees you paid in that period.",
+   "label": "8."
+  },
+  {
+   "text": "A purchase order that shows the quotation number",
+   "label": null
+  },
+  {
+   "text": "The names and work email addresses of the new users",
+   "label": null
+  },
+  {
+   "text": "The serial numbers of the 24 handheld scanners",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Item",
+     "Description",
+     "Qty",
+     "Unit price",
+     "Disc. %",
+     "Amount GBP"
+    ],
+    [
+     "BM-CORE-50",
+     "Stockroom Core server licence, up to 50 named users, 12 months",
+     "1",
+     "6,480.00",
+     "",
+     "6,480.00"
+    ],
+    [
+     "BM-USER-10",
+     "Additional named users, pack of 10, 12 months",
+     "3",
+     "940.00",
+     "10",
+     "2,538.00"
+    ],
+    [
+     "BM-SCAN",
+     "Handheld scanner module, licensed for each device",
+     "24",
+     "58.50",
+     "10",
+     "1,263.60"
+    ],
+    [
+     "BM-EDI",
+     "Supplier message gateway with two trading partners included",
+     "1",
+     "1,750.00",
+     "",
+     "1,750.00"
+    ],
+    [
+     "BM-SUP-P",
+     "Priority support, weekdays 07:00 to 19:00, four-hour response",
+     "1",
+     "1,295.00",
+     "",
+     "1,295.00"
+    ],
+    [
+     "Subtotal",
+     null,
+     null,
+     null,
+     null,
+     "13,326.60"
+    ],
+    [
+     "Renewal discount 5%",
+     null,
+     null,
+     null,
+     null,
+     "-666.33"
+    ],
+    [
+     "Net amount",
+     null,
+     null,
+     null,
+     null,
+     "12,660.27"
+    ],
+    [
+     "VAT 20%",
+     null,
+     null,
+     null,
+     null,
+     "2,532.05"
+    ],
+    [
+     "Total due GBP",
+     null,
+     null,
+     null,
+     null,
+     "15,192.32"
+    ]
+   ],
+   "merges": [
+    [
+     6,
+     0,
+     1,
+     5
+    ],
+    [
+     7,
+     0,
+     1,
+     5
+    ],
+    [
+     8,
+     0,
+     1,
+     5
+    ],
+    [
+     9,
+     0,
+     1,
+     5
+    ],
+    [
+     10,
+     0,
+     1,
+     5
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Service",
+     "Effort",
+     "Price GBP"
+    ],
+    [
+     "Installation and data import",
+     "2 days",
+     "780.00"
+    ],
+    [
+     "Administrator training, on site",
+     "1 day",
+     "720.00"
+    ],
+    [
+     "Label printer set-up",
+     "0.5 day",
+     "390.00"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": [
+  {
+   "key": "Prepared for",
+   "value": "Ms Odette Farrant Fenwick and Rowe Trade Supplies Unit 12, Cobble Mill Estate Lower Stanbridge ZZ4 7QX",
+   "kind": "text"
+  },
+  {
+   "key": "Quote no:",
+   "value": "Q-26-1187",
+   "kind": "text"
+  },
+  {
+   "key": "Date:",
+   "value": "9 December 2026",
+   "kind": "text"
+  },
+  {
+   "key": "Valid until:",
+   "value": "31 January 2027",
+   "kind": "text"
+  },
+  {
+   "key": "Customer ref:",
+   "value": "FR/IT/0452",
+   "kind": "text"
+  },
+  {
+   "key": "Contact:",
+   "value": "Callum Whitlock",
+   "kind": "text"
+  },
+  {
+   "key": "Telephone:",
+   "value": "01632 960 418",
+   "kind": "text"
+  },
+  {
+   "key": "Name:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Job title:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Signature:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date signed:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Purchase order no:",
+   "value": "",
+   "kind": "blank"
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "document": "u16b_research_newsletter.pdf",
+ "headings": [
+  {
+   "text": "Coastal Soils Research Bulletin",
+   "level": 0
+  },
+  {
+   "text": "Salt marsh trial enters its third year",
+   "level": 1
+  },
+  {
+   "text": "New methods in the soil laboratory",
+   "level": 1
+  },
+  {
+   "text": "Faster carbon measurements",
+   "level": 2
+  },
+  {
+   "text": "Shared sample labels",
+   "level": 2
+  },
+  {
+   "text": "Yields under cover crops",
+   "level": 1
+  },
+  {
+   "text": "How to take part",
+   "level": 1
+  },
+  {
+   "text": "People",
+   "level": 1
+  },
+  {
+   "text": "Dates for your diary",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Planted plots trapped most of their sediment between October and January, when storms stirred up the bay.",
+   "label": null
+  },
+  {
+   "text": "Plots with a brush fence on the seaward side gained twice as much as plots without one.",
+   "label": null
+  },
+  {
+   "text": "Soil salinity fell by about a fifth in the upper 10 cm of planted plots.",
+   "label": null
+  },
+  {
+   "text": "Print labels before leaving the office; the field printer has been withdrawn.",
+   "label": null
+  },
+  {
+   "text": "Put one label inside the bag and one outside.",
+   "label": null
+  },
+  {
+   "text": "Write the depth in centimetres, not in inches.",
+   "label": null
+  },
+  {
+   "text": "Send the size, soil type and last three crops of the field to the programme office by 15 January.",
+   "label": "1."
+  },
+  {
+   "text": "Agree a date for a first visit, when we will take 12 soil cores.",
+   "label": "2."
+  },
+  {
+   "text": "Sow the seed mix that we supply before 20 September.",
+   "label": "3."
+  },
+  {
+   "text": "Marguerite Oduya joins the hydrology group in January from the Tarn Valley survey.",
+   "label": null
+  },
+  {
+   "text": "Piotr Hallam has completed his thesis on root growth in compacted clay.",
+   "label": null
+  },
+  {
+   "text": "Dr Ines Valcourt will spend the spring term as a guest lecturer in Norhaven.",
+   "label": null
+  },
+  {
+   "text": "12 January: open laboratory afternoon, from 14:00",
+   "label": null
+  },
+  {
+   "text": "9 February: talk on tidal gauges, lecture room 2",
+   "label": null
+  },
+  {
+   "text": "18 March: field walk at Dunmore Creek; bring boots",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Table 1. Barley yield, mean of four farms (t/ha)",
+   "header_rows": 1,
+   "cells": [
+    [
+     "Winter cover",
+     "2025",
+     "2026",
+     "Mean"
+    ],
+    [
+     "Bare soil",
+     "5.8",
+     "6.2",
+     "6.0"
+    ],
+    [
+     "Clover",
+     "6.1",
+     "6.5",
+     "6.3"
+    ],
+    [
+     "Rye",
+     "5.5",
+     "6.1",
+     "5.8"
+    ],
+    [
+     "Clover and rye",
+     "5.9",
+     "6.3",
+     "6.1"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": []
+}

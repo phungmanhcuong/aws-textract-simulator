@@ -1,0 +1,549 @@
+{
+ "document": "u16c_clinic_patient_intake.html",
+ "headings": [
+  {
+   "text": "New Patient Intake Form",
+   "level": 0
+  },
+  {
+   "text": "1. Patient details",
+   "level": 1
+  },
+  {
+   "text": "2. Emergency contact",
+   "level": 1
+  },
+  {
+   "text": "3. Insurance",
+   "level": 1
+  },
+  {
+   "text": "4. Reason for today's visit",
+   "level": 1
+  },
+  {
+   "text": "5. Medical history",
+   "level": 1
+  },
+  {
+   "text": "6. Current medicines",
+   "level": 1
+  },
+  {
+   "text": "7. Allergies and lifestyle",
+   "level": 1
+  },
+  {
+   "text": "8. Consent",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "I confirm that the information on this form is correct to the best of my knowledge.",
+   "label": "1."
+  },
+  {
+   "text": "I agree that the clinic may share my records with other providers who treat me.",
+   "label": "2."
+  },
+  {
+   "text": "I understand that I must pay any charge that my insurer does not cover.",
+   "label": "3."
+  },
+  {
+   "text": "I have been offered a copy of the clinic's privacy notice.",
+   "label": "4."
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Condition",
+     "You",
+     "Family"
+    ],
+    [
+     "Asthma or other lung disease",
+     "",
+     ""
+    ],
+    [
+     "Diabetes",
+     "",
+     ""
+    ],
+    [
+     "High blood pressure",
+     "",
+     ""
+    ],
+    [
+     "Heart disease or stroke",
+     "",
+     ""
+    ],
+    [
+     "Thyroid problems",
+     "",
+     ""
+    ],
+    [
+     "Kidney disease",
+     "",
+     ""
+    ],
+    [
+     "Depression or anxiety",
+     "",
+     ""
+    ],
+    [
+     "Cancer (any type)",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Medicine",
+     "Dose",
+     "How often",
+     "Prescribed by"
+    ],
+    [
+     "Lisinopril",
+     "10 mg",
+     "Once a day",
+     "Dr. Imre Castell"
+    ],
+    [
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": true,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": true,
+   "in_table": false,
+   "kind": "input"
+  },
+  {
+   "checked": false,
+   "in_table": false,
+   "kind": "input"
+  }
+ ],
+ "fields": [
+  {
+   "key": "Phone:",
+   "value": "(555) 555-0142",
+   "kind": "text"
+  },
+  {
+   "key": "Fax:",
+   "value": "(555) 555-0143",
+   "kind": "text"
+  },
+  {
+   "key": "Full name:",
+   "value": "Rosalind T. Averley",
+   "kind": "text"
+  },
+  {
+   "key": "Date of birth:",
+   "value": "04/17/1979",
+   "kind": "text"
+  },
+  {
+   "key": "Home address:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "City:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "ZIP code:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Mobile phone:",
+   "value": "(555) 555-0178",
+   "kind": "text"
+  },
+  {
+   "key": "Email:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Occupation:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Preferred pharmacy:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Text message",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Phone call",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Email",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Letter by post",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Contact name:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Relationship:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Daytime phone:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Evening phone:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Private insurance",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Employer plan",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Self-pay",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Insurer:",
+   "value": "Northfield Mutual Health",
+   "kind": "text"
+  },
+  {
+   "key": "Member ID:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Group number:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Policy holder, if not you:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Annual check-up",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "New problem",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Follow-up",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Vaccination",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Prescription renewal",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Describe the problem:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "When did it start?",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Medicine allergies:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Food or other allergies:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Never",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "In the past",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Every day",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Rarely",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "1 or 2 days a week",
+   "value": "SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "3 or more days a week",
+   "value": "NOT_SELECTED",
+   "kind": "checkbox"
+  },
+  {
+   "key": "Patient signature:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Date:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Guardian signature, if under 18:",
+   "value": "",
+   "kind": "blank"
+  },
+  {
+   "key": "Received by:",
+   "value": "",
+   "kind": "blank"
+  }
+ ]
+}

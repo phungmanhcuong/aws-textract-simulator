@@ -1,0 +1,444 @@
+{
+ "document": "u16c_fund_factsheet.html",
+ "headings": [
+  {
+   "text": "Global Smaller Companies Fund",
+   "level": 0
+  },
+  {
+   "text": "Key facts",
+   "level": 1
+  },
+  {
+   "text": "Charges",
+   "level": 1
+  },
+  {
+   "text": "Investment objective",
+   "level": 1
+  },
+  {
+   "text": "Performance",
+   "level": 1
+  },
+  {
+   "text": "Managers' comment",
+   "level": 1
+  },
+  {
+   "text": "Ten largest holdings",
+   "level": 1
+  },
+  {
+   "text": "Regions",
+   "level": 1
+  },
+  {
+   "text": "Sectors",
+   "level": 1
+  },
+  {
+   "text": "Share classes",
+   "level": 1
+  },
+  {
+   "text": "Main risks",
+   "level": 1
+  },
+  {
+   "text": "How to invest",
+   "level": 1
+  },
+  {
+   "text": "Important information",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Shares in smaller companies can be hard to sell quickly, and their prices move more than those of large companies.",
+   "label": null
+  },
+  {
+   "text": "The fund holds assets in many currencies, so exchange rates can lower the value of your investment.",
+   "label": null
+  },
+  {
+   "text": "The managers may use derivatives to reduce risk, but these may not work as planned.",
+   "label": null
+  },
+  {
+   "text": "You may get back less than you invested.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": "Total return to 30 November 2026, %",
+   "header_rows": 1,
+   "cells": [
+    [
+     "",
+     "1 month",
+     "3 months",
+     "1 year",
+     "3 years",
+     "5 years"
+    ],
+    [
+     "Fund",
+     "1.8",
+     "4.2",
+     "11.6",
+     "27.9",
+     "46.3"
+    ],
+    [
+     "Benchmark",
+     "1.5",
+     "3.7",
+     "10.1",
+     "24.4",
+     "41.8"
+    ],
+    [
+     "Difference",
+     "0.3",
+     "0.5",
+     "1.5",
+     "3.5",
+     "4.5"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": "Discrete yearly return, %",
+   "header_rows": 1,
+   "cells": [
+    [
+     "12 months to November",
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    [
+     "Fund",
+     "9.4",
+     "4.6",
+     "8.8",
+     "5.3",
+     "11.6"
+    ],
+    [
+     "Benchmark",
+     "10.6",
+     "3.1",
+     "7.5",
+     "5.1",
+     "10.1"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Company",
+     "Sector",
+     "Weight %"
+    ],
+    [
+     "Tessaline Instruments",
+     "Industrials",
+     "3.4"
+    ],
+    [
+     "Orbeck Dental Supply",
+     "Health care",
+     "3.1"
+    ],
+    [
+     "Mirafjord Seafoods",
+     "Consumer staples",
+     "2.9"
+    ],
+    [
+     "Quillon Software",
+     "Technology",
+     "2.8"
+    ],
+    [
+     "Hanazono Precision",
+     "Industrials",
+     "2.6"
+    ],
+    [
+     "Vantry Logistics",
+     "Industrials",
+     "2.5"
+    ],
+    [
+     "Pellworth Homes",
+     "Consumer discretionary",
+     "2.3"
+    ],
+    [
+     "Sable Creek Bancorp",
+     "Financials",
+     "2.2"
+    ],
+    [
+     "Lumenor Optics",
+     "Technology",
+     "2.1"
+    ],
+    [
+     "Adria Packaging",
+     "Materials",
+     "2.0"
+    ],
+    [
+     "Total of ten largest",
+     null,
+     "25.9"
+    ]
+   ],
+   "merges": [
+    [
+     11,
+     0,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Region",
+     "Fund %"
+    ],
+    [
+     "North America",
+     "48.7"
+    ],
+    [
+     "Europe excluding UK",
+     "19.5"
+    ],
+    [
+     "Japan",
+     "12.3"
+    ],
+    [
+     "United Kingdom",
+     "9.8"
+    ],
+    [
+     "Asia Pacific excluding Japan",
+     "7.0"
+    ],
+    [
+     "Cash",
+     "2.7"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Sector",
+     "Fund %",
+     "Index %",
+     "Active %"
+    ],
+    [
+     "Industrials",
+     "24.6",
+     "19.8",
+     "+4.8"
+    ],
+    [
+     "Technology",
+     "18.3",
+     "14.1",
+     "+4.2"
+    ],
+    [
+     "Health care",
+     "14.9",
+     "11.6",
+     "+3.3"
+    ],
+    [
+     "Consumer discretionary",
+     "12.2",
+     "13.5",
+     "-1.3"
+    ],
+    [
+     "Financials",
+     "11.0",
+     "15.2",
+     "-4.2"
+    ],
+    [
+     "Consumer staples",
+     "7.4",
+     "5.3",
+     "+2.1"
+    ],
+    [
+     "Materials",
+     "6.1",
+     "7.9",
+     "-1.8"
+    ],
+    [
+     "Real estate",
+     "2.8",
+     "8.4",
+     "-5.6"
+    ],
+    [
+     "Energy",
+     "0.0",
+     "4.2",
+     "-4.2"
+    ],
+    [
+     "Cash",
+     "2.7",
+     "0.0",
+     "+2.7"
+    ]
+   ],
+   "merges": []
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Class",
+     "Currency",
+     "Minimum",
+     "Ongoing charge"
+    ],
+    [
+     "A income",
+     "GBP",
+     "1,000",
+     "1.64%"
+    ],
+    [
+     "B accumulation",
+     "GBP",
+     "50,000",
+     "0.89%"
+    ],
+    [
+     "B accumulation",
+     "EUR",
+     "50,000",
+     "0.89%"
+    ],
+    [
+     "I accumulation",
+     "USD",
+     "5,000,000",
+     "0.71%"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": [
+  {
+   "key": "Launch date",
+   "value": "14 May 2015",
+   "kind": "text"
+  },
+  {
+   "key": "Fund size",
+   "value": "GBP 412.6 million",
+   "kind": "text"
+  },
+  {
+   "key": "Number of holdings",
+   "value": "78",
+   "kind": "text"
+  },
+  {
+   "key": "Share price",
+   "value": "284.17p",
+   "kind": "text"
+  },
+  {
+   "key": "Benchmark",
+   "value": "Meridian World Small Cap Index",
+   "kind": "text"
+  },
+  {
+   "key": "Domicile",
+   "value": "Ireland",
+   "kind": "text"
+  },
+  {
+   "key": "Dealing",
+   "value": "Daily, 12:00 Dublin time",
+   "kind": "text"
+  },
+  {
+   "key": "Risk indicator",
+   "value": "5 out of 7",
+   "kind": "text"
+  },
+  {
+   "key": "Fund managers",
+   "value": "Ingrid Solvay Tobias Renwick",
+   "kind": "text"
+  },
+  {
+   "key": "Initial charge",
+   "value": "None",
+   "kind": "text"
+  },
+  {
+   "key": "Ongoing charge",
+   "value": "0.89% a year",
+   "kind": "text"
+  },
+  {
+   "key": "Performance fee",
+   "value": "None",
+   "kind": "text"
+  },
+  {
+   "key": "Transaction costs",
+   "value": "0.14% a year",
+   "kind": "text"
+  },
+  {
+   "key": "Telephone",
+   "value": "+353 1 555 0136",
+   "kind": "text"
+  },
+  {
+   "key": "Email",
+   "value": "clients@calderridge.example",
+   "kind": "text"
+  }
+ ]
+}

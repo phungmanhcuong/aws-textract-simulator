@@ -1,0 +1,518 @@
+{
+ "document": "u16c_pump_specification_sheet.html",
+ "headings": [
+  {
+   "text": "KD Series Submersible Drainage Pumps",
+   "level": 0
+  },
+  {
+   "text": "Performance",
+   "level": 1
+  },
+  {
+   "text": "Construction",
+   "level": 1
+  },
+  {
+   "text": "Installation",
+   "level": 1
+  },
+  {
+   "text": "Dimensions and weight",
+   "level": 1
+  },
+  {
+   "text": "Materials",
+   "level": 1
+  },
+  {
+   "text": "Accessories",
+   "level": 1
+  },
+  {
+   "text": "Approvals and ordering",
+   "level": 1
+  }
+ ],
+ "list_items": [
+  {
+   "text": "Hydraulic end",
+   "label": null
+  },
+  {
+   "text": "Semi-open impeller in high-chrome iron",
+   "label": null
+  },
+  {
+   "text": "Wear plate can be adjusted from outside",
+   "label": null
+  },
+  {
+   "text": "Shaft seal",
+   "label": null
+  },
+  {
+   "text": "Double mechanical seal in an oil bath",
+   "label": null
+  },
+  {
+   "text": "Upper faces carbon and ceramic",
+   "label": null
+  },
+  {
+   "text": "Lower faces silicon carbide",
+   "label": null
+  },
+  {
+   "text": "Motor",
+   "label": null
+  },
+  {
+   "text": "Thermal switch in each winding",
+   "label": null
+  },
+  {
+   "text": "Class F insulation",
+   "label": null
+  },
+  {
+   "text": "Stainless steel handle and strainer",
+   "label": null
+  },
+  {
+   "text": "Before lowering the pump:",
+   "label": "1."
+  },
+  {
+   "text": "check the oil level;",
+   "label": "a)"
+  },
+  {
+   "text": "check that the impeller turns freely;",
+   "label": "b)"
+  },
+  {
+   "text": "tie a rope to the handle.",
+   "label": "c)"
+  },
+  {
+   "text": "Connect the hose and tighten both clamps.",
+   "label": "2."
+  },
+  {
+   "text": "After starting:",
+   "label": "3."
+  },
+  {
+   "text": "compare the current with the table above;",
+   "label": "a)"
+  },
+  {
+   "text": "stop at once if the pump runs dry.",
+   "label": "b)"
+  },
+  {
+   "text": "Rinse with clean water before storage.",
+   "label": "4."
+  },
+  {
+   "text": "Every pump is tested before it leaves the factory:",
+   "label": null
+  },
+  {
+   "text": "insulation test at 1,500 volts",
+   "label": null
+  },
+  {
+   "text": "seal leak test with air at 29 psi",
+   "label": null
+  },
+  {
+   "text": "running test at three points on the curve",
+   "label": null
+  },
+  {
+   "text": "The order must state:",
+   "label": null
+  },
+  {
+   "text": "model and voltage",
+   "label": null
+  },
+  {
+   "text": "cable length, if other than 33 ft",
+   "label": null
+  },
+  {
+   "text": "The warranty is 24 months from the date of delivery and does not cover wear parts.",
+   "label": null
+  }
+ ],
+ "tables": [
+  {
+   "caption": null,
+   "header_rows": 2,
+   "cells": [
+    [
+     "Model",
+     "Maximum flow",
+     null,
+     "Maximum head",
+     null,
+     "Motor",
+     null,
+     null
+    ],
+    [
+     null,
+     "L/min",
+     "gal/min",
+     "ft",
+     "m",
+     "kW",
+     "Volts",
+     "Amps"
+    ],
+    [
+     "KD-40",
+     "120",
+     "31.7",
+     "46",
+     "14.0",
+     "0.75",
+     "115",
+     "9.6"
+    ],
+    [
+     "KD-55",
+     "190",
+     "50.2",
+     "59",
+     "18.0",
+     "1.10",
+     "115",
+     "13.2"
+    ],
+    [
+     "KD-55H",
+     "165",
+     "43.6",
+     "82",
+     "25.0",
+     "1.50",
+     "230",
+     "9.1"
+    ],
+    [
+     "KD-80",
+     "340",
+     "89.8",
+     "66",
+     "20.1",
+     "2.20",
+     "230",
+     "13.8"
+    ],
+    [
+     "KD-80H",
+     "290",
+     "76.6",
+     "98",
+     "29.9",
+     "3.00",
+     "230",
+     "18.4"
+    ],
+    [
+     "KD-100",
+     "520",
+     "137.4",
+     "75",
+     "22.9",
+     "4.00",
+     "460",
+     "7.9"
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     2
+    ],
+    [
+     0,
+     3,
+     1,
+     2
+    ],
+    [
+     0,
+     5,
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 2,
+   "cells": [
+    [
+     "Model",
+     "Dimensions, in",
+     null,
+     null,
+     "Outlet",
+     "Weight, lb",
+     null
+    ],
+    [
+     null,
+     "Height",
+     "Width",
+     "Depth",
+     null,
+     "Net",
+     "Shipping"
+    ],
+    [
+     "KD-40",
+     "15.2",
+     "8.3",
+     "7.1",
+     "2 in NPT",
+     "31",
+     "36"
+    ],
+    [
+     "KD-55",
+     "17.0",
+     "9.1",
+     "7.9",
+     "2 in NPT",
+     "42",
+     "48"
+    ],
+    [
+     "KD-55H",
+     "18.4",
+     "9.1",
+     "7.9",
+     "2 in NPT",
+     "46",
+     "52"
+    ],
+    [
+     "KD-80",
+     "21.7",
+     "11.4",
+     "9.8",
+     "3 in NPT",
+     "75",
+     "84"
+    ],
+    [
+     "KD-80H",
+     "23.2",
+     "11.4",
+     "9.8",
+     "3 in NPT",
+     "82",
+     "91"
+    ],
+    [
+     "KD-100",
+     "26.5",
+     "13.6",
+     "12.0",
+     "4 in flange",
+     "128",
+     "143"
+    ]
+   ],
+   "merges": [
+    [
+     0,
+     0,
+     2,
+     1
+    ],
+    [
+     0,
+     1,
+     1,
+     3
+    ],
+    [
+     0,
+     4,
+     2,
+     1
+    ],
+    [
+     0,
+     5,
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Assembly",
+     "Part",
+     "Material",
+     "Standard"
+    ],
+    [
+     "Pump end",
+     "Impeller",
+     "High-chrome cast iron",
+     "ASTM A532"
+    ],
+    [
+     null,
+     "Casing",
+     "Ductile iron",
+     "ASTM A536"
+    ],
+    [
+     null,
+     "Strainer",
+     "Stainless steel 304",
+     "ASTM A240"
+    ],
+    [
+     "Motor end",
+     "Shaft",
+     "Stainless steel 420",
+     "ASTM A276"
+    ],
+    [
+     null,
+     "Housing",
+     "Aluminum alloy, epoxy coated",
+     "ASTM B26"
+    ],
+    [
+     "Seals",
+     "O-rings",
+     "Nitrile rubber",
+     "ASTM D2000"
+    ],
+    [
+     null,
+     "Seal faces",
+     "Silicon carbide, carbon and ceramic",
+     ""
+    ]
+   ],
+   "merges": [
+    [
+     1,
+     0,
+     3,
+     1
+    ],
+    [
+     4,
+     0,
+     2,
+     1
+    ],
+    [
+     6,
+     0,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "caption": null,
+   "header_rows": 1,
+   "cells": [
+    [
+     "Part no.",
+     "Description",
+     "Fits"
+    ],
+    [
+     "KA-1102",
+     "Float switch with 33 ft cable, for automatic start and stop",
+     "All models"
+    ],
+    [
+     "KA-1120",
+     "Discharge hose, 2 in, 50 ft, with clamps",
+     "KD-40, KD-55, KD-55H"
+    ],
+    [
+     "KA-1131",
+     "Discharge hose, 3 in, 50 ft, with clamps",
+     "KD-80, KD-80H"
+    ],
+    [
+     "KA-1205",
+     "Seal and O-ring repair kit",
+     "All models, state the size when ordering"
+    ]
+   ],
+   "merges": []
+  }
+ ],
+ "checkboxes": [],
+ "fields": [
+  {
+   "key": "Liquid temperature:",
+   "value": "32 to 104 °F",
+   "kind": "text"
+  },
+  {
+   "key": "Maximum depth:",
+   "value": "65 ft",
+   "kind": "text"
+  },
+  {
+   "key": "pH range:",
+   "value": "5 to 9",
+   "kind": "text"
+  },
+  {
+   "key": "Protection class:",
+   "value": "IP68",
+   "kind": "text"
+  },
+  {
+   "key": "Insulation class:",
+   "value": "F",
+   "kind": "text"
+  },
+  {
+   "key": "Cable length:",
+   "value": "33 ft, 50 ft on request",
+   "kind": "text"
+  },
+  {
+   "key": "Sales office:",
+   "value": "(555) 555-0164",
+   "kind": "text"
+  },
+  {
+   "key": "Email:",
+   "value": "sales@kestrandpumps.example",
+   "kind": "text"
+  }
+ ]
+}

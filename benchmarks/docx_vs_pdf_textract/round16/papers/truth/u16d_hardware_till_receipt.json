@@ -1,0 +1,45 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "GRINDSTONE HARDWARE",
+  "VENDOR_ADDRESS": "3340 ORCHARD PIKE\nLANCASTER, PA 17603",
+  "VENDOR_PHONE": "717-555-0162",
+  "INVOICE_RECEIPT_DATE": "08/22/2026",
+  "INVOICE_RECEIPT_ID": "004-118263",
+  "SUBTOTAL": "102.33",
+  "TAX": "6.14",
+  "TOTAL": "$108.47"
+ },
+ "items": [
+  {
+   "ITEM": "CLAW HAMMER 16OZ",
+   "PRICE": "18.99"
+  },
+  {
+   "ITEM": "WOOD SCREWS #8 1LB",
+   "QUANTITY": "3",
+   "UNIT_PRICE": "9.49",
+   "PRICE": "28.47"
+  },
+  {
+   "ITEM": "PAINTERS TAPE 2IN",
+   "QUANTITY": "2",
+   "UNIT_PRICE": "7.29",
+   "PRICE": "14.58"
+  },
+  {
+   "ITEM": "SANDPAPER 120 GRIT",
+   "PRICE": "5.79"
+  },
+  {
+   "ITEM": "EXT CORD 25FT",
+   "PRICE": "21.50"
+  },
+  {
+   "ITEM": "WALL ANCHORS 50PK",
+   "QUANTITY": "4",
+   "UNIT_PRICE": "3.25",
+   "PRICE": "13.00"
+  }
+ ]
+}

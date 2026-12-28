@@ -1,0 +1,56 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "Tamarack Plumbing & Drain",
+  "VENDOR_ADDRESS": "2217 Quarry Bend Road\nDuluth, MN 55807",
+  "VENDOR_PHONE": "(218) 555-0143",
+  "INVOICE_RECEIPT_ID": "20418",
+  "INVOICE_RECEIPT_DATE": "10/06/2026",
+  "DUE_DATE": "11/05/2026",
+  "PAYMENT_TERMS": "Net 30",
+  "RECEIVER_NAME": "Marguerite Oyelaran",
+  "RECEIVER_ADDRESS": "918 Larkspur Hill Lane\nHermantown, MN 55811",
+  "SUBTOTAL": "$1,628.55",
+  "TAX": "$84.98",
+  "TOTAL": "$1,713.53",
+  "AMOUNT_DUE": "$1,413.53"
+ },
+ "items": [
+  {
+   "ITEM": "Service call and diagnosis",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "95.00",
+   "PRICE": "95.00"
+  },
+  {
+   "ITEM": "Labor, licensed plumber (hours)",
+   "QUANTITY": "4.5",
+   "UNIT_PRICE": "118.00",
+   "PRICE": "531.00"
+  },
+  {
+   "ITEM": "50 gal. gas water heater, 6-year\ntank warranty",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "864.00",
+   "PRICE": "864.00"
+  },
+  {
+   "ITEM": "Expansion tank, 2 gal.",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "58.75",
+   "PRICE": "58.75"
+  },
+  {
+   "ITEM": "Kitchen P-trap kit, 1-1/2 in.",
+   "QUANTITY": "2",
+   "UNIT_PRICE": "17.40",
+   "PRICE": "34.80"
+  },
+  {
+   "ITEM": "Haul away old water heater",
+   "QUANTITY": "1",
+   "UNIT_PRICE": "45.00",
+   "PRICE": "45.00"
+  }
+ ]
+}

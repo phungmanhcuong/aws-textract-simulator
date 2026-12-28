@@ -1,0 +1,20 @@
+{
+ "u16a_clinical_lab_results": "reportlab",
+ "u16a_construction_progress": "reportlab",
+ "u16a_council_agenda_minutes": "reportlab",
+ "u16a_packing_declaration": "reportlab",
+ "u16a_school_timetable_notices": "reportlab",
+ "u16a_utility_tariff": "reportlab",
+ "u16b_expense_claim": "pymupdf",
+ "u16b_food_safety_audit": "pymupdf",
+ "u16b_loan_amortisation": "pymupdf",
+ "u16b_maintenance_log": "pymupdf",
+ "u16b_research_newsletter": "pymupdf",
+ "u16b_vehicle_inspection": "pymupdf",
+ "u16c_apartment_lease_summary": "chrome",
+ "u16c_clinic_patient_intake": "chrome",
+ "u16c_fund_factsheet": "chrome",
+ "u16c_hockey_club_season_report": "chrome",
+ "u16c_pump_specification_sheet": "chrome",
+ "u16c_software_licence_quotation": "chrome"
+}

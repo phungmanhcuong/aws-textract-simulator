@@ -1,0 +1,68 @@
+{
+ "kind": "expense",
+ "summary": {
+  "VENDOR_NAME": "Brennhofer Großhandel GmbH",
+  "VENDOR_ADDRESS": "Mühlgasse 48\n70173 Stuttgart\nGermany",
+  "VENDOR_PHONE": "+49 711 5550 126",
+  "RECEIVER_NAME": "Harbour Lane Catering Ltd & Co. KG",
+  "RECEIVER_ADDRESS": "Speicherweg 9\n20457 Hamburg\nGermany",
+  "INVOICE_RECEIPT_ID": "RE-2026-03377",
+  "INVOICE_RECEIPT_DATE": "14.10.2026",
+  "PO_NUMBER": "HLC-7702",
+  "DUE_DATE": "13.11.2026",
+  "SUBTOTAL": "€3,981.30",
+  "TAX": "€756.45",
+  "TOTAL": "€4,737.75",
+  "PAYMENT_TERMS": "30 days net"
+ },
+ "items": [
+  {
+   "ITEM": "Gastronorm tray 1/1, 65 mm",
+   "QUANTITY": "60",
+   "UNIT_PRICE": "9.85",
+   "PRICE": "591.00"
+  },
+  {
+   "ITEM": "Gastronorm lid 1/1",
+   "QUANTITY": "60",
+   "UNIT_PRICE": "6.40",
+   "PRICE": "384.00"
+  },
+  {
+   "ITEM": "Chafing fuel, 200 g tin",
+   "QUANTITY": "288",
+   "UNIT_PRICE": "1.15",
+   "PRICE": "331.20"
+  },
+  {
+   "ITEM": "Dinner plate 27 cm, white",
+   "QUANTITY": "240",
+   "UNIT_PRICE": "4.32",
+   "PRICE": "1,036.80"
+  },
+  {
+   "ITEM": "Soup bowl 18 cm, white",
+   "QUANTITY": "180",
+   "UNIT_PRICE": "3.76",
+   "PRICE": "676.80"
+  },
+  {
+   "ITEM": "Table linen 130 x 130 cm",
+   "QUANTITY": "45",
+   "UNIT_PRICE": "11.90",
+   "PRICE": "535.50"
+  },
+  {
+   "ITEM": "Dishwasher detergent, 10 kg",
+   "QUANTITY": "12",
+   "UNIT_PRICE": "27.50",
+   "PRICE": "330.00"
+  },
+  {
+   "ITEM": "Pallet delivery",
+   "QUANTITY": "2",
+   "UNIT_PRICE": "48.00",
+   "PRICE": "96.00"
+  }
+ ]
+}
