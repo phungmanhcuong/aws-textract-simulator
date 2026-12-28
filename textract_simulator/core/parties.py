@@ -15,6 +15,7 @@ OTHERS = [re.compile(p) for p in (       # Germany, France ...; the United Kingd
     r"^(?P<city>Singapore)\s+(?P<zip>\d{6})$",
     r"(?:^|, )(?P<zip>\d{4} ?[A-Z]{2}) (?P<city>[A-Z][a-z]+(?:[ -][A-Z]?[a-z]+){0,3})$",                # the Netherlands
     r"^(?P<city>)(?P<zip>[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2})$",                                          # a UK postcode on a line of its own
+    r"^(?P<city>[A-Z][a-z]+(?: [A-Z][a-z]+)?) (?P<zip>\d{6})(?:, (?P<state>[A-Z][a-z]+(?: [A-Z][a-z]+)?))?$",             # India
     r"(?:^|, )(?P<city>(?!Invoice|Order|Receipt|January|February|March|April|May|June|July|August|September|October|November|December)"
     r"[A-Z][a-z]+(?: [A-Z][a-z]+){0,2}) (?P<zip>\d{4})$")]                                             # New Zealand, Australia, Denmark
 COUNTRY = re.compile(r"^(Germany|France|Spain|Italy|Austria|Switzerland|Netherlands|The Netherlands|Belgium|Ireland|United Kingdom|UK|USA|United States|Canada|"
@@ -118,6 +119,20 @@ def plain_block(sheet: Sheet, taken: set) -> Optional[list]:
             block.append(b)
         if 3 <= len(block) <= 6:
             return block
+    return None
+
+
+def by_phone(sheet: Sheet, taken: set) -> Optional[list]:
+    """A name over a street over a phone number, wherever they stand ("Swanbridge Dry Cleaners / 3 Weir Street, Ballycorrin / (020) 915 0162")."""
+    free = [b for b in sheet.lines if not {w["Id"] for w in b.words} & taken]
+    for at in free:
+        if not re.match(r"(?:(?:tel|phone|telephone|ph|t)\b[.:]*\s*)?[+(\d][+()\d .-]{8,}$", at.flat, re.I):
+            continue
+        up = sorted((b for b in free if 0 < at.box()[1] - b.box()[1] < 5 * (at.box()[3] - at.box()[1]) and _aligned(b, at)), key=lambda b: -b.box()[1])
+        street = [b for b in up[:3] if re.search(r"\d", b.flat) and re.search(r"[A-Za-z]{3}", b.flat)]
+        name = next((b for b in up[:4] if not re.search(r"\d", b.flat) and b.box()[1] < min([q.box()[1] for q in street] or [1.0])), None)
+        if street and name:
+            return [name, *reversed(street)]
     return None
 
 

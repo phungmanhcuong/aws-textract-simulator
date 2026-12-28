@@ -8,19 +8,31 @@ import uuid
 from typing import Optional
 
 from .items import AMOUNT, listed, number, receipt
-from .parties import CONTACT, COUNTRY, RECEIVER, SHIP, VENDOR, addresses, letterhead, one_line, place, plain_block
+from .parties import (
+    CONTACT,
+    COUNTRY,
+    RECEIVER,
+    SHIP,
+    VENDOR,
+    addresses,
+    by_phone,
+    letterhead,
+    one_line,
+    place,
+    plain_block,
+)
 from .queries import KINDS
 from .sheet import Bit, Sheet, geometry
 
 LABELS = [      # the first pattern that fits a label names the field
     ("DUE_DATE", r"\b(due date|payment due|date due|due on|due by|(please )?pay by)\b"), ("ORDER_DATE", r"\border date\b"), ("DELIVERY_DATE", r"\b(delivery|ship(ping|ment)?) date\b"),
     ("PO_NUMBER", r"\b(p\.?o\.?|purchase order|your (order|ref(erence)?)|customer (po|order))\b(?!.*date)"), ("PAYMENT_TERMS", r"\b(payment )?terms?\b(?!.*condition)"),
-    ("INVOICE_RECEIPT_DATE", r"\b(invoice date|date of issue|issue date|bill date|receipt date|date issued|(?<!service )date)\b(?!.*of birth)"),
+    ("INVOICE_RECEIPT_DATE", r"\b(invoice date|date of issue|issue date|bill date|receipt date|date issued|issued( on)?$|(?<!service )(?<!ready )date)\b(?!.*of birth)"),
     ("ACCOUNT_NUMBER", r"\b(account|acct)\.? (no|number|#)"), ("CUSTOMER_NUMBER", r"\b(customer|client) (no|number|id|#)"),
     ("INVOICE_RECEIPT_ID", r"\b(tax invoice|invoice|receipt|bill|folio|(fee|debit|credit) note|statement|order confirmation|confirmation|check|ticket|work order)( (no|number|id|#)\b\.?|\s*#|$)|^(no|number|check|receipt)\.?$"),
-    ("SUBTOTAL", r"\bsub-?\s?total\b|^net (amount|total)$|^total net$|\b(total|amount|charges?) (before|excl\w*\.?|without) (vat|gst|tax)\b"), ("GRATUITY", r"\b(tip|gratuity)\b"), ("DISCOUNT", r"\bdiscount\b"),
+    ("SUBTOTAL", r"\bsub-?\s?total\b|^net (amount|total)$|^total net$|^sum$|\b(total|amount|charges?) (before|excl\w*\.?|without) (vat|gst|tax)\b"), ("GRATUITY", r"\b(tip|gratuity)\b"), ("DISCOUNT", r"\bdiscount\b"),
     ("SHIPPING_HANDLING_CHARGE", r"^(shipping|freight|delivery|postage|shipping (&|and) handling)( (fee|charge|cost)s?)?$"),
-    ("TAX", r"^(?!.*(before|excl|total))(\w+ ){0,4}(tax|vat|gst|hst)\b(?! ?(id|no|number|reg|payer|invoice))"), ("AMOUNT_DUE", r"\b(amount|balance) (due|owing|payable)\b|^(to pay|total due)$"), ("AMOUNT_PAID", r"\b(amount paid|paid|cash|debit card|credit card)\b"),
+    ("TAX", r"^total (tax|vat|gst)$|^(?!.*(before|excl|total))(\w+ ){0,4}(tax|vat|gst|hst)\b(?! ?(id|no|number|reg|payer|invoice))"), ("AMOUNT_DUE", r"\b(net|amount|balance|total) (due|owing|payable)\b|^payable$|^(to pay|total due)$"), ("AMOUNT_PAID", r"\b(amount paid|paid|cash|debit card|credit card)\b"),
     ("TOTAL", r"\b(grand )?total\b(?!.*(quantity|qty|weight))"), ("TAX_PAYER_ID", r"^(abn|ein|vat (no|reg)|tax id|tin)\b"),
 ]
 MONEY = ("SUBTOTAL", "GRATUITY", "DISCOUNT", "SHIPPING_HANDLING_CHARGE", "TAX", "AMOUNT_DUE", "TOTAL")
@@ -35,7 +47,7 @@ COLUMNS = [("QUANTITY", r"\b(qty|quantity|nights|hours|hrs|days|units|pcs)\b"), 
 PLACE = re.compile(r"(?P<city>[A-Z][\w.'\- ]*?,?)\s+(?P<state>[A-Z]{2,3})\s+(?P<zip>\d{4,5}(?:-\d{4})?,?)(?:\s+(?P<country>[A-Z][A-Za-z. ]+))?$")
 CURRENCY = [("\u20ac", "EUR"), ("\u00a3", "GBP"), ("\u20b9", "INR"), ("\u00a5", "JPY")]
 PARTIES = [("RECEIVER_BILL_TO", r"^(bill(ed)?|invoice|sold)[ -]?to:?$"), ("RECEIVER_SHIP_TO", r"^(ship|deliver)[ -]?(to|address):?$"),
-           ("RECEIVER", r"^(customer|client):?$"), ("VENDOR", r"^(from|vendor|supplier|seller|remit to):?$")]
+           ("RECEIVER", r"^(customer|client):?$"), ("VENDOR", r"^(from|vendor|supplier|seller|remit to|issued by|billed by):?$")]
 
 
 def text_blocks(sheet: Sheet, word_page: Optional[int]) -> list:
@@ -195,7 +207,7 @@ class Expense:
                     found[role] = (b, block)
         for k, v in self.s.pairs:               # "Customer: Briarwood Medical Clinic" beside "Service Address: ..."
             if v.words and "RECEIVER_BILL_TO" not in found and "RECEIVER" not in found and re.match(r"(customer|client|guest|bill to)( name)?:?$", k.flat.lower()):
-                where = next((b for a, b in self.s.pairs if b.words and re.match(r"(service|customer|billing|mailing|street) address:?$", a.flat.lower())), None)
+                where = next((b for a, b in self.s.pairs if b.words and re.match(r"(service|customer|billing|mailing|street) address:?$|address:?$", a.flat.lower())), None)
                 found["RECEIVER"] = (k, [v] + ([where] if where else []))
         head, usual = letterhead(self.s, set()), sorted(b.box()[3] - b.box()[1] for b in self.s.lines)
         if "VENDOR" not in found and (head is None or head.box()[3] - head.box()[1] < 1.5 * usual[len(usual) // 2]):    # no name in large
@@ -203,6 +215,14 @@ class Expense:
             foot = next((a for a in addresses(self.s, set()) if a.name and a.lines[0].box()[1] > 0.85), None)
             if foot:
                 found["VENDOR"] = (None, foot.block)
+        if not {"RECEIVER", "RECEIVER_BILL_TO"} & set(found):       # "Customer   Orla Brannock", "Guest Name | Mr. Rohan Vaidyanath"
+            for row in self.s.rows():
+                for a, b in zip(row, row[1:]):
+                    if re.match(r"(customer|client|guest|patient|member)( name)?:?$", a.flat, re.I) and re.fullmatch(r"(?:[A-Z][\w.'-]*\s?){2,5}", b.flat) and "RECEIVER" not in found:
+                        x0, _, _, y1 = b.box()
+                        label = next((q for q in self.s.lines if re.match(r"address:?$", q.flat, re.I) and 0 <= q.box()[1] - y1 < 0.03), None)
+                        rest = [q for q in self.s.lines if label and abs(q.box()[0] - x0) < 0.012 and -0.006 < q.box()[1] - label.box()[1] < 0.03]
+                        found["RECEIVER"] = (a, [b, *rest])
         if "VENDOR" not in found:
             for b in self.s.lines[:5]:          # "Harborview Grand Hotel - 850 Embarcadero Way, Seattle, WA 98101"
                 m = re.match(r"([A-Z][^\d|]*?)\s+[-|]\s+(\d.*)$", b.flat)
@@ -214,6 +234,9 @@ class Expense:
             at = next((i for i, b in enumerate(top) if PLACE.search(b.flat.split(" - ")[-1])), None)
             if at:
                 name = next((b for b in top[:at] if not re.search(r"^(tax )?invoice|receipt|order|statement|quote|confirmation|\d", b.flat.lower())), None)
+                top_name = letterhead(self.s, set())
+                if name and top_name and name.words[0]["Id"] != top_name.words[0]["Id"]:
+                    name = None                     # the address under another name than the letterhead's is the customer's
                 if name:
                     street = [b for b in top[top.index(name) + 1:at] if re.search(r"\d", b.flat) and not self._labelled(b)]
                     found["VENDOR"] = (None, [name, *street, top[at]])
@@ -243,9 +266,12 @@ class Expense:
             elif not role:
                 free.append(a)
         if "VENDOR" not in found and free:
-            a = min(free, key=lambda a: (not a.contact, a.lines[0].box()[1]))
+            own = [a for a in free if self.head and (a.name is None or a.name.words[0]["Id"] == self.head.words[0]["Id"])]      # under the letterhead's name, or no name
+            a = min(own or free, key=lambda a: (not a.contact, a.lines[0].box()[1]))
             found["VENDOR"] = (None, a.block)
             free.remove(a)
+        if "VENDOR" not in found and (block := by_phone(self.s, taken)):
+            found["VENDOR"] = (None, block)
         if "VENDOR" not in found and self.head:
             line = min((b for b in self.s.lines if 0 <= b.box()[1] - self.head.box()[3] < 4 * (self.head.box()[3] - self.head.box()[1]) and "," in b.flat
                         and re.match(r"(\d|unit|suite|po box|level|shop)", b.flat, re.I) and not CONTACT.search(b.flat)), key=lambda b: b.box()[1], default=None)
@@ -268,8 +294,8 @@ class Expense:
             block = [Bit([]), *block]
         if not block[0].words:                  # an address without a name: a vendor's is on the letterhead
             name = self.head if side == "VENDOR" else None
-        inside = [b for b in block[1:] if not re.match(r"(attn|c/o|accounts payable)", b.flat.lower())]
-        at = next((i for i, b in enumerate(inside) if re.search(r"\d", b.flat)), None)
+        inside = [b for b in block[1:] if not re.match(r"(attn|accounts payable)", b.flat.lower())]
+        at = next((i for i, b in enumerate(inside) if re.search(r"\d|^c/o\b", b.flat)), None)
         address = inside[at:] if at is not None else inside if len(block) >= 3 and label is None else []
         whole = Bit([w for b in block for w in b.words])
         if address:
@@ -363,6 +389,8 @@ class Expense:
                 kind = None if kind != "TAX" else kind
                 if kind is None and not value.words:
                     continue
+            if kind is None and name == "payment" and re.search(r"\d+ days|\bnet\b", value.flat, re.I):
+                kind = "PAYMENT_TERMS"
             if kind == "AMOUNT_PAID" and value.words and not re.search(r"\d", value.flat):
                 continue
             if kind == "INVOICE_RECEIPT_ID" and value.words and not re.search(r"\d", value.flat):
@@ -412,6 +440,16 @@ class Expense:
     def _loose(self):
         """What stands without a label: the phone number under a shop's name, the date of a receipt."""
         have = {f["Type"]["Text"] for f in self.fields}
+        if "INVOICE_RECEIPT_DATE" not in have and "ORDER_DATE" not in have:                 # "Oberwilen, 3 November 2026"
+            b = next((b for b in self.s.lines if re.match(r"[A-Z]\w+(?: [A-Z]\w+)?, (.+)$", b.flat) and KINDS["date"].fullmatch(b.flat.split(", ", 1)[1])), None)
+            if b:
+                self.add("INVOICE_RECEIPT_DATE", None, b.cut(b.flat.index(", ") + 2, len(b.flat)))
+                have.add("INVOICE_RECEIPT_DATE")
+        for b in self.s.lines:
+            m = re.search(r"\b(?:call|phone|telephone|tel)\b[.:]?(?: us on| us at)? ([+(\d][+()\d -]{7,}\d)", b.flat, re.I)
+            if m and not {"VENDOR_PHONE", "RECEIVER_PHONE"} & have and not any(f["Type"]["Text"] == "VENDOR_PHONE" for f in self.fields) and b.box()[1] > 0.5:
+                self.add("VENDOR_PHONE", None, b.cut(*m.span(1)))
+                break
         for b in self.s.lines:                  # an order's own number and date stand for the receipt's when it has no other
             for want, p in (("INVOICE_RECEIPT_ID", r"(order (?:number|no\.?|#|id):?) (\S*\d\S*)$"), ("INVOICE_RECEIPT_DATE", r"(order date:?) (.*\d{4})$")):
                 m = re.match(p, b.flat, re.I)

@@ -61,7 +61,18 @@ def columns(rows: list, x0: float, x1: float) -> list:
         else:
             cover.append([a, b])
     need = 0.35 * size if len(full) >= 6 else 0.55 * size
-    return [x0] + [(a[1] + b[0]) / 2 for a, b in zip(cover, cover[1:]) if b[0] - a[1] >= need] + [x1]
+    xs = [x0] + [(a[1] + b[0]) / 2 for a, b in zip(cover, cover[1:]) if b[0] - a[1] >= need] + [x1]
+    # "On hand" over right-aligned figures: the strip between its two words has nothing below it on one side, so it is no column's edge
+    head = _runs(rows[0])
+    below = [(w.x0 + w.x1) / 2 for r in full if r is not rows[0] for w in r]
+    k = 1
+    while k < len(xs) - 1:
+        a, b, c = xs[k - 1], xs[k], xs[k + 1]
+        if any(p[0].x0 < b < p[-1].x1 for p in head) and (not any(a <= m < b for m in below) or not any(b <= m < c for m in below)):
+            del xs[k]
+        else:
+            k += 1
+    return xs
 
 
 def _records(rows: list, xs: list) -> list:
@@ -73,6 +84,13 @@ def _records(rows: list, xs: list) -> list:
     # lines of one wrapped row stand closer than rows do; a list set that tight throughout has several rows of many cells
     wide = sum(len({col(w) for w in r}) >= max(2, 0.6 * (len(xs) - 1)) for r in rows)
     dense = len(rows) >= 4 and wide >= 0.75 * len(rows)
+    # rows whose wrapped cells stand above and below the middle: every other line belongs to the full row next to it
+    whole = [k for k, r in enumerate(rows) if 0 in {col(w) for w in r} and len({col(w) for w in r}) >= max(2, 0.5 * (len(xs) - 1))]
+    if len(whole) >= 3 and len(whole) < len(rows) and all(min(abs(base(r) - base(rows[k])) for k in whole) <= 1.05 * max(w.size for w in r) for r in rows):
+        parts: dict = {k: [] for k in whole}
+        for r in rows:
+            parts[min(whole, key=lambda k: abs(base(r) - base(rows[k])))].append(r)
+        return [parts[k] for k in whole]
     for k, row in enumerate(rows):
         here = {col(w) for w in row}
         if out and not dense and step[k - 1] <= 1.35 * max(w.size for w in row):
@@ -113,16 +131,23 @@ def _same_columns(gaps: list, i: int, j: int, x0: float, x1: float) -> int:
     return j
 
 
+def _spacing(g: list) -> tuple:
+    """Stacks with their lines close together first: those are tables, lines far apart may only frame parts of the page."""
+    gaps = [b[0] - a[0] for a, b in zip(g, g[1:])]
+    return (len(g) < 3, statistics.median(gaps) if gaps else 0.0)
+
+
 def find(rules: list, fills: list, words: list, make_rows, gutters: list, taken: list, boxes: list = ()) -> list:
     """[(xs, ys, regions)] of the tables; `make_rows` groups words into visual rows, `taken` are boxes that are tables already."""
     out = []
-    for g in _stacks(rules, fills):
+    taken = list(taken)
+    for g in sorted(_stacks(rules, fills), key=_spacing):
         x0, x1 = g[0][1], g[0][2]
         ys = [y for y, _, _ in g]
         free = [w for w in words if not any(b[0] - 1 <= (w.x0 + w.x1) / 2 <= b[2] + 1 and b[1] - 1 <= (w.top + w.bottom) / 2 <= b[3] + 1 for b in taken)]
         inside = [w for w in free if x0 - 1.0 <= (w.x0 + w.x1) / 2 <= x1 + 1.0]
         rows_of = lambda a, b: make_rows([w for w in inside if a <= (w.top + w.bottom) / 2 < b])
-        gaps = [(a, b, rows_of(a, b)) for a, b in zip(ys, ys[1:])]
+        gaps = [(a, b, rows_of(a, b)) for a, b in zip(ys, ys[1:])] + [(ys[-1], ys[-1], [])]
 
         def listed(rows: list) -> bool:
             """Rows of a table: most have two pieces or more, and no line of running text is among them."""
@@ -167,8 +192,11 @@ def find(rules: list, fills: list, words: list, make_rows, gutters: list, taken:
             edge = ys[start]
             for r in reversed(rows_of(head_from, ys[start])):
                 pieces = _runs(r)
+                if above and all(w.bold for w in above[0]) and not all(w.bold for w in r):
+                    break
                 if not _tight(r, edge, 0.0 if above else room) or len(pieces) == 1 and (
-                        not above and r[0].x0 < x0 + 0.1 * (x1 - x0) or pieces[0][-1].x1 - pieces[0][0].x0 > 0.3 * (x1 - x0) or not r[0].bold):
+                        not above and r[0].x0 < x0 + 0.1 * (x1 - x0) or pieces[0][-1].x1 - pieces[0][0].x0 > 0.3 * (x1 - x0) or not r[0].bold or
+                        above and r[0].size > 1.1 * above[0][0].size):
                     break
                 above.insert(0, r)
                 edge = min(w.top for w in r)
@@ -180,13 +208,21 @@ def find(rules: list, fills: list, words: list, make_rows, gutters: list, taken:
             if not spans:
                 continue
             everything = [r for _, _, rows in spans for r in rows]
+            if j == start:                          # one rule, under a bold header: the rows below it have none
+                if not all(w.bold for r in above for w in r) or max(len(_runs(r)) for r in above) < 3:
+                    continue
+                open_rows = _open_rows(rows_of(ys[start], 1e9), above, x0, ys[start])
+                if len(open_rows) < 3:
+                    continue
+                spans.append((ys[start], max(w.bottom for r in open_rows for w in r) + 2.0, open_rows))
+                everything += open_rows
             xs = columns(everything, x0, x1)
             if len(xs) < 3:
                 continue
             # the last rows may have no rule below them
             end, extra = spans[-1][1], []
             last_y = end
-            for r in rows_of(end, end + 400.0):
+            for r in rows_of(end, end + 400.0) if j > start else []:
                 step = min(w.top for w in r) - last_y
                 p = _runs(r)
                 hit = {sum((q[0].x0 + q[-1].x1) / 2 >= x for x in xs[1:-1]) for q in p}
@@ -201,7 +237,9 @@ def find(rules: list, fills: list, words: list, make_rows, gutters: list, taken:
             lines, table = [spans[0][0]], []
             groups = _group_header(spans[0][2], xs)
             for a, b, rows in spans:
-                recs = [groups[0], groups[1]] if groups and rows is spans[0][2] else _records(rows, xs)
+                first = rows is spans[0][2]
+                recs = [groups[0], groups[1]] if groups and first else [rows] if first and len(rows) <= 3 and all(
+                    w.bold for r in rows for w in r) else _records(rows, xs)
                 for r, nxt in zip(recs, recs[1:] + [None]):
                     table.append([w for v in r for w in v])
                     lines.append(b if nxt is None else (max(w.bottom for v in r for w in v) + min(w.top for v in nxt for w in v)) / 2)
@@ -216,12 +254,13 @@ def find(rules: list, fills: list, words: list, make_rows, gutters: list, taken:
             if ticked >= 0.8 * len(pieces):
                 continue                        # checkbox options in columns
             label = sum(any(p[-1].text.endswith(":") or 0 < sum(w.text.endswith(":") for w in p[:5]) for p in _runs(r)) for r in everything)
-            if label >= 0.5 * len(everything):
+            named = all(w.bold for w in table[0]) and len(_runs(sorted(table[0], key=lambda w: w.x0))) >= 3
+            if label >= 0.5 * len(everything) and not named:
                 continue                        # "Label: value" lines of a form
             full = sum(len(_runs(sorted(r, key=lambda w: w.x0))) >= 2 or max(w.x1 for w in r) < x0 + 0.6 * (x1 - x0) and
                        r[0].x0 < xs[1] for r in table)
             count = sum(ys[start] - 1 <= y <= end + 1 for y in ys)
-            if len(table) < 2 or full < 0.7 * len(table) or count < 2 or count < 3 and (
+            if len(table) < 2 or full < 0.7 * len(table) or count < 2 and j > start or 1 < count < 3 and (
                     len(xs) < 4 or len(table) < 3 or not all(w.bold for w in table[0])):
                 continue
             middle = lambda x: any(a - 4 <= x <= b + 4 and min(d, lines[-1]) - max(c, lines[0]) >= 0.5 * (lines[-1] - lines[0]) for a, b, c, d in gutters)
@@ -237,6 +276,30 @@ def find(rules: list, fills: list, words: list, make_rows, gutters: list, taken:
             if groups:
                 regions = groups[2] + [r for r in regions if r[0] > 1]
             out.append((xs, lines, regions))
+            taken.append((xs[0], lines[0], xs[-1], lines[-1]))
+            free = [w for w in free if not (xs[0] - 1 <= (w.x0 + w.x1) / 2 <= xs[-1] + 1 and lines[0] <= (w.top + w.bottom) / 2 <= lines[-1])]
+            inside = [w for w in inside if w in free]
+    return out
+
+
+def _open_rows(rows: list, head: list, x0: float, top: float) -> list:
+    """The rows under a header's rule that go on at one distance: every one begins at the left with two pieces or more, or stands close
+    to one that does (a wrapped cell)."""
+    out: list = []
+    last, most = top, max(len(_runs(r)) for r in head)
+    for r in rows:
+        size = max(w.size for w in r)
+        if min(w.top for w in r) - last > 2.2 * size:
+            break
+        n = len(_runs(r))
+        if n < max(2, 0.4 * most) and (r[0].x0 < x0 + 12 and not r[0].bold or r[0].size > 1.1 * size):
+            break
+        if any(w.text.endswith(":") for w in r[:3]):
+            break
+        out.append(r)
+        last = max(last, max(w.bottom for w in r))
+    while out and len(_runs(out[-1])) < 2:
+        out.pop()
     return out
 
 
@@ -247,17 +310,29 @@ def _group_header(rows: list, xs: list):
     at = lambda p: sum((p[0].x0 + p[-1].x1) / 2 >= x for x in xs[1:-1])
     low, high = _runs(rows[-1]), [p for r in rows[:-1] for p in _runs(r)]
     under = {at(p): p for p in low}
-    over = [p for p in high if at(p) in under or any(p[0].x0 < x - 1 and p[-1].x1 > x + 1 for x in xs[1:-1])]
-    if not over or len(over) >= len(under) or not any(p[0].x0 < x - 1 and p[-1].x1 > x + 1 for p in over for x in xs[1:-1]):
-        return None
+    over = [p for p in high if any(p[0].x0 < x - 1 and p[-1].x1 > x + 1 for x in xs[1:-1])]
     middle = lambda p: (p[0].x0 + p[-1].x1) / 2
-    spans: dict = {}
-    for c, p in under.items():
-        spans.setdefault(min(range(len(over)), key=lambda k: abs(middle(over[k]) - middle(p))), []).append(c)
-    if any(len(v) < 2 or v != list(range(min(v), max(v) + 1)) for v in map(sorted, spans.values())) or len(spans) < len(over):
+    more = [p for p in high if p not in over and at(p) in under and at(p) + 1 in under and abs(middle(under[at(p)]) - middle(p)) > 6]
+    if not over:
         return None
+    spans: dict = {}
+    for k, p in enumerate(over + more):             # the neighbouring columns whose middle is nearest to that of the heading over them
+        some = [(a, b) for a in range(len(xs) - 1) for b in range(a + 1, len(xs) - 1) if all(c in under for c in range(a, b + 1))
+                and not any(c in v for v in spans.values() for c in range(a, b + 1))]
+        if not some:
+            continue
+        off = lambda q: abs((under[q[0]][0].x0 + under[q[1]][-1].x1) / 2 - middle(p))
+        a, b = min(some, key=lambda q: (off(q), q[1] - q[0]))
+        if off((a, b)) <= 0.25 * (xs[b + 1] - xs[a]):
+            spans[k] = list(range(a, b + 1))
+    if not spans or any(k not in spans for k in range(len(over))):
+        return None
+    grouped = {c for v in spans.values() for c in v}
+    over = [p for k, p in enumerate(over + more) if k in spans]
+    alone = [c for c in range(len(xs) - 1) if c not in grouped]
+    under = {c: p for c, p in under.items() if c in grouped}
     regions = [(0, 1, min(v), max(v) + 1) for v in spans.values()] + [(1, 2, c, c + 1) for c in under]
-    regions += [(0, 2, c, c + 1) for c in range(len(xs) - 1) if c not in under]
+    regions += [(0, 2, c, c + 1) for c in alone]
     top = [[w for w in r if any(w in p for p in over)] for r in rows[:-1]]
     side = [w for r in rows[:-1] for w in r if not any(w in p for p in over)]
     return [r for r in top if r], [rows[-1] + side], sorted(regions)

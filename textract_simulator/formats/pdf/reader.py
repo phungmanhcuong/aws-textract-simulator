@@ -32,6 +32,7 @@ class PdfWord:
     font: str           # font name without the subset prefix, e.g. "Calibri-Bold"
     bold: bool
     italic: bool
+    tone: tuple = ()    # its colour, rounded
     brk: bool = False   # starts a new LINE: the gap before it crosses a column gutter
 
     @property
@@ -127,7 +128,14 @@ def _word(chars: list) -> Optional[PdfWord]:
     return PdfWord(text, min(c["x0"] for c in chars), max(c["x1"] for c in chars), min(c["top"] for c in chars),
                    max(c["bottom"] for c in chars), _baseline(body[0]), size, font,
                    sum(_is_bold(_font_name(c["fontname"])) for c in body) * 2 > len(body),
-                   sum(_is_italic(_font_name(c["fontname"])) for c in body) * 2 > len(body))
+                   sum(_is_italic(_font_name(c["fontname"])) for c in body) * 2 > len(body), _tone(body[0].get("non_stroking_color")))
+
+
+def _tone(colour) -> tuple:
+    """A colour in steps of a tenth, () for black."""
+    vals = colour if isinstance(colour, (list, tuple)) else [colour]
+    vals = tuple(round(v, 1) for v in vals if isinstance(v, (int, float)))
+    return () if not vals or len(vals) < 4 and max(vals) < 0.15 or len(vals) == 4 and vals[3] > 0.85 else vals
 
 
 def _split_glued(chars: list) -> list:

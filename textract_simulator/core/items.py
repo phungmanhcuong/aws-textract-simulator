@@ -7,19 +7,22 @@ from dataclasses import dataclass
 
 from .sheet import Bit, Sheet
 
-KINDS = [("QUANTITY", r"\b(qty|quantity|nights|hours|hrs|days|units|pcs|pieces|number|usage|count|no\. of \w+)\b"),
+KINDS = [("QUANTITY", r"\b(qty|quantity|nights|hours|hrs|days|units|pcs|pieces|number|usage|count|copies|characters|words|persons|no\. of \w+)\b|^no\.?$"),
          ("UNIT_PRICE", r"\b(unit|price per|rate|each|per unit)\b"), ("PRICE", r"\b(amount|total|price|cost|charge|value|sum|fee)s?\b"),
          ("PRODUCT_CODE", r"\b(sku|code|part|item (no|code|number|#)|article|ref(erence)?|product no)\b"),
-         ("ITEM", r"\b(description|item|product|service|particulars|details|work|activity|treatment|goods|title|name|article|menu|task)s?\b")]
+         ("ITEM", r"\b(description|item|product|service|particulars|details|work|activity|treatment|goods|title|name|article|menu|task|garment|dish|service)s?\b")]
 STOP = re.compile(r"^\W*(sub-?\s?total|total|net (amount|total)|balance|amount (due|payable)|tax|vat|gst|sales tax|charges before|discount|shipping|delivery charge)\b|"
                   r"\b(sub-?\s?total|total (excl|incl|due|current)\w*|before tax|(sales |lodging )?tax,? \d|vat (at|@|\d)|gst \d)", re.I)
 SIGN = "$\u20ac\u00a3\u20b9\u00a5"
-AMOUNT = re.compile(rf"^-?\(?-?(?:US|A|C|NZ|CA)?[{SIGN}]?\s?-?(?:\d{{1,3}}(?:[, ]\d{{3}})+|\d+)\.\d{{2}}\)?-?$|^-?\(?[{SIGN}]?\s?-?(?:\d{{1,3}}(?:[. ]\d{{3}})+|\d+),\d{{2}}\)?-?$")
-FIGURE = re.compile(rf"^-?\(?[{SIGN}]?\s?\d[\d.,]*\)?(?: ?(?:kWh|x|h|hrs?|pcs|ea|kg|l|m|%))?$", re.I)
+_WHOLE = r"(?:\d{1,3}(?:[, '\u2019]\d{2,3})+|\d+)"          # 1,200  1 200  1'200  1,28,920
+AMOUNT = re.compile(rf"^-?\(?-?(?:US|A|C|NZ|CA)?[{SIGN}]?\s?-?{_WHOLE}\.\d{{2}}\)?-?$|^-?\(?[{SIGN}]?\s?-?(?:\d{{1,3}}(?:[. ]\d{{3}})+|\d+),\d{{2}}\)?-?$|^-?\u00a5\s?{_WHOLE}$")
+FIGURE = re.compile(rf"^-?\(?[{SIGN}]?\s?-?\d[\d.,'\u2019]*\)?(?: ?(?:kWh|x|h|hrs?|days?|pcs|ea|kg|km|l|m|%))?$", re.I)
 
 
 def number(text: str) -> float:
     t = re.sub(r"[^\d.,]", "", text)
+    if "\u00a5" in text:
+        t = t.replace(",", "")
     if re.search(r",\d{1,3}$", t) and not re.search(r"^\d{1,3}(,\d{3})+$", t):
         t = t.replace(".", "").replace(",", ".")
     else:
@@ -153,6 +156,15 @@ def _below(rows: list, h: int, letter: float) -> list:
         kinds[n - 1] = "PRICE"
     for c in [c for c, k in kinds.items() if k == "PRICE"][:-1]:
         kinds[c] = "UNIT_PRICE" if "UNIT_PRICE" not in kinds.values() else "OTHER"
+    if "QUANTITY" not in kinds.values() or "UNIT_PRICE" not in kinds.values():      # a column by another name, that multiplies to the amount
+        plain = [c for c in range(n - 1) if kinds[c] in ("OTHER", "QUANTITY", "UNIT_PRICE") and figures(c)]
+        for a in plain:
+            for b in plain:
+                rows_ab = [r for r in cells if r[a] and r[b] and r[n - 1]]
+                fit = [abs(number(_flat(r[a])) * number(_flat(r[b])) - number(_flat(r[n - 1]))) < 0.02 * max(1.0, number(_flat(r[n - 1]))) for r in rows_ab]
+                if a != b and len(fit) >= 2 and sum(fit) >= 0.8 * len(fit) and kinds[a] != "UNIT_PRICE" and kinds[b] != "QUANTITY" and (
+                        kinds[a] == "QUANTITY" or kinds[b] == "UNIT_PRICE" or a < b):
+                    kinds[a], kinds[b] = "QUANTITY", "UNIT_PRICE"
     words = {c: sum(len(re.findall(r"[^\W\d]", _flat(r[c]))) for r in cells) for c in range(n - 1) if not figures(c)}
     if not words:
         return []
@@ -206,8 +218,12 @@ def receipt(sheet: Sheet) -> list:
     """The lines of a till receipt: a name at the left and a price at the right, before the first total; "2 @ 3.95  7.90" may stand
     below the name, with the price or without it."""
     out: list = []
-    name = None                                         # a name whose price stands in the row below it
+    name: list = []                                     # a name whose price stands in the row below it
+    above = None
     for row in _rows(sheet):
+        bottom = max(w.bottom for w in row)
+        tight = above is not None and bottom - above <= 1.35 * max(w.size for w in row)
+        above = bottom
         text = _flat(row)
         if re.search(r"\b(sub-?\s?total|total|amount due|balance)\b", text, re.I):
             break
@@ -225,14 +241,18 @@ def receipt(sheet: Sheet) -> list:
                 out.append([("ITEM", None, bit(name)), ("PRICE", None, bit([last])), *parts])
             elif out and not last:
                 out[-1] += parts
-            name = None
+            name = []
             continue
         if last and rest and re.search("[A-Za-z]{2}", _flat(rest)):
             amount = []
             if re.fullmatch(r"\d{1,3}x?", rest[0].text) and len(rest) > 1:
                 amount, rest = rest[:1], rest[1:]
             out.append([("ITEM", None, bit(rest)), ("PRICE", None, bit([last]))] + ([("QUANTITY", None, bit(amount))] if amount else []))
-            name = None
+            name = []
+        elif not re.search("[A-Za-z]{2}", text) or ":" in text and not name:
+            name = []
+        elif out and tight and not name and (text[0].islower() or row[0].x0 > out[-1][0][2].box()[0] + 0.01):
+            out[-1][0] = ("ITEM", None, Bit(out[-1][0][2].words + [w.word for w in row]))      # "w/ rye toast" under its dish
         else:
-            name = row if re.search("[A-Za-z]{2}", text) and not text.endswith(":") else None
+            name = name + row if tight and name else row
     return out

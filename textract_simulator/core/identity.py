@@ -12,7 +12,7 @@ FIELDS = ("FIRST_NAME", "LAST_NAME", "MIDDLE_NAME", "SUFFIX", "CITY_IN_ADDRESS",
 LABELS = [("DOCUMENT_NUMBER", r"(4d\s*)?((dl|id) ?no\b\.?|dl\s?#?|lic(ense)?\.? ?(no|#|number)|id ?(no|#|number)|passport no\.?|dln|dl ?no)\b\.?#?"),
           ("EXPIRATION_DATE", r"(4b\s*)?(exp(ires|iry)?( date)?|date of expir(ation|y)|expiration date)\b"), ("DATE_OF_ISSUE", r"(4a\s*)?(iss(ued)?|date of issue|issue date)\b"),
           ("DATE_OF_BIRTH", r"(3\s*)?(dob|date of birth|birth date)\b"), ("PLACE_OF_BIRTH", r"place of birth\b"),
-          ("LAST_NAME", r"(1\s*)?(ln|surname|last name|family name)\b"), ("MIDDLE_NAME", r"middle( name| initial)?\b"), ("SUFFIX", r"suffix\b"), ("FULL", r"(full )?name\b"), ("GIVEN", r"(2\s*)?(fn|given names?|first name)\b"),
+          ("LAST_NAME", r"(1\s*)?(ln|surname|last name|family name)\b"), ("MIDDLE_NAME", r"middle( name| initial)?\b"), ("SUFFIX", r"suffix\b"), ("FULL", r"(full )?name\b"), ("GIVEN", r"(2\s*)?(fn|given names?|first and middle names?|first name)\b"),
           ("CLASS", r"(9a?\s*)?class\b"), ("RESTRICTIONS", r"(12\s*)?(rest(r|rictions)?)\b"), ("ENDORSEMENTS", r"(9a\s*)?end(orsements)?\b"),
           ("ADDRESS", r"(8\s*)?add(ress)?\b"), ("COUNTY", r"county\b"), ("VETERAN", r"veteran\b"),
           ("", r"(15\s*)?sex\b|nationality\b|authority\b|(16\s*)?hgt\b|(17\s*)?wgt\b|(18\s*)?eyes\b|specimen\b|photo\b|passport\b|type\b|code\b")]
@@ -74,6 +74,20 @@ def read(sheet: Sheet) -> dict:
                 got["MIDDLE_NAME"] = " ".join(parts[1:])
         elif value:
             got[name] = value
+    for b in lines:                             # "1 SANDOVERRE", "2 MARISOL ITZEL", "8 4182 W OCOTILLO WASH DR": the numbers of the card standard alone
+        m = re.match(r"([128]) ((?:[A-Z][A-Z'-]+ ?)+|\d+ .+)$", b.flat)
+        if not m or _label(b.flat)[0]:
+            m2 = re.fullmatch(r"([128])", b.flat)
+            value = _beside(b, lines) if m2 else ""
+            code = m2[1] if m2 and value and value.isupper() else ""
+        else:
+            code, value = m[1], m[2]
+        if code == "1" and not got.get("LAST_NAME"):
+            got["LAST_NAME"] = value
+        elif code == "2" and not got.get("FIRST_NAME"):
+            got["FIRST_NAME"], got["MIDDLE_NAME"] = value.split()[0], " ".join(value.split()[1:])
+        elif code == "8" and not got.get("ADDRESS"):
+            _address(got, value, _next(value, lines) or next((o.flat for o in lines if re.search(r", [A-Z]{2} \d{5}", o.flat)), ""))
     if last := got.get("LAST_NAME"):
         parts = last.split()
         if len(parts) > 1 and SUFFIX.match(parts[-1]):

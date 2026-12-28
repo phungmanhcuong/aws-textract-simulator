@@ -161,7 +161,7 @@ def _segments(row: list) -> list:
                 head = w.text[:lead]
                 frac = len(head) / len(w.text)
                 w = PdfWord(head, w.x0, w.x0 + (w.x1 - w.x0) * frac, w.top, w.bottom, w.base, w.size, w.font, w.bold,
-                            w.italic)
+                            w.italic, w.tone)
             else:
                 last_end, cur, after_leader = None, None, lead_end
                 continue
@@ -171,7 +171,7 @@ def _segments(row: list) -> list:
                         or w.x0 - last_end > GAP * max(w.size, last_size):
                     cur = _Seg([])
                     segs.append(cur)
-                cur.words.append(PdfWord(text, w.x0, w.x1, w.top, w.bottom, w.base, w.size, w.font, w.bold, w.italic))
+                cur.words.append(PdfWord(text, w.x0, w.x1, w.top, w.bottom, w.base, w.size, w.font, w.bold, w.italic, w.tone))
             last_end, cur, after_leader = None, None, lead_end
             continue
         kind, text = reading_kind(w.text)
@@ -195,7 +195,7 @@ def _segments(row: list) -> list:
                 cur.marks.append(pending_bullet)
                 cur.bullet = True
                 pending_bullet = None
-        cur.words.append(PdfWord(text, w.x0, w.x1, w.top, w.bottom, w.base, w.size, w.font, w.bold, w.italic))
+        cur.words.append(PdfWord(text, w.x0, w.x1, w.top, w.bottom, w.base, w.size, w.font, w.bold, w.italic, w.tone))
         last_end, last_size = w.x1, w.size
     return [s for s in segs if s.words]
 
@@ -208,7 +208,7 @@ def _line(seg: _Seg) -> _LineOut:
         words.append(_WordOut(w.text, w.x0, w.top, w.x1 - w.x0, w.bottom - w.top, ink=(w.base - up, up + down)))
     out = _LineOut(words)
     out.marks = [(m[0], m[1], m[2] - m[0], m[3] - m[1]) for m in seg.marks]     # (x, y, w, h), as core expects
-    out.style = (seg.bold, re.split(r"[-,]", seg.words[0].font)[0], round(seg.size))
+    out.style = (seg.bold, re.split(r"[-,]", seg.words[0].font)[0], round(seg.size), seg.words[0].tone)
     seg.out = out
     return out
 
