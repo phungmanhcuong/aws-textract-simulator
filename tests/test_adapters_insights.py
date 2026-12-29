@@ -70,8 +70,10 @@ def test_every_operation_of_boto3_is_simulated(story):
     """No operation of the installed boto3 is missing, and each answer has the form boto3 defines."""
     story.given("the operations of the installed boto3")
     model = client().meta.service_model
-    with story.then("each one has a simulator"):
-        assert [n for n in model.operation_names if not hasattr(Simulator, f"_op_{n}")] == []
+    with story.when("each is looked for in the simulator"):
+        missing = [n for n in model.operation_names if not hasattr(Simulator, f"_op_{n}")]
+    with story.then("each one is there"):
+        assert missing == [] and model.operation_names
     asked: dict = {}
     with story.when("the recorded calls of all families are asked"):
         for family in ("core", "documents", "papers", "adapters", "insights"):
@@ -104,18 +106,21 @@ def test_an_adapter_lives_from_creation_to_use(story, textract):
     ask = lambda v: textract.analyze_document(Document={"Bytes": document("invoice")}, FeatureTypes=["QUERIES"],
                                               QueriesConfig={"Queries": [{"Text": "What is the invoice number?"}]},
                                               AdaptersConfig={"Adapters": [{"AdapterId": ident, "Version": v}]})
-    with story.then("a document can be read with it, and the answer is the one without it"):
-        assert [b["Text"] for b in ask(version)["Blocks"] if b["BlockType"] == "QUERY_RESULT"] == ["INV-2025-0318"]
-    with story.then("a version that does not exist is refused"):
-        with pytest.raises(ClientError):
-            ask("9")
+    read = story.when("a document is read with it", ask, version)
+    with story.then("the answer is the one without it"):
+        assert [b["Text"] for b in read.value["Blocks"] if b["BlockType"] == "QUERY_RESULT"] == ["INV-2025-0318"]
+    read = story.when("a version is named that does not exist", ask, "9")
+    with story.then("it is refused"):
+        assert read.raised(ClientError)
 
 
 @pytest.mark.parametrize("job", sorted(p.name for p in REAL.iterdir() if p.is_dir()))
-def test_insights_files_have_the_form_of_the_real_ones(story, insights, job):
+def test_insights_files_have_the_form_of_the_real_ones(story, request, job):
     """Every file a job writes has the name, fields and types of the file real Textract wrote."""
     story.given(f"the files real Textract wrote for {job!r}")
-    ours, names = insights[1][job], [str(p.relative_to(REAL / job)) for p in (REAL / job).rglob("*") if p.is_file()]
+    with story.when("the simulator runs the same job"):
+        ours = request.getfixturevalue("insights")[1][job]
+    names = [str(p.relative_to(REAL / job)) for p in (REAL / job).rglob("*") if p.is_file()]
     plain = lambda n: "table.csv" if n.endswith(".csv") else n
     with story.then("the simulator wrote each of them"):
         assert {plain(n) for n in names} <= {plain(n) for n in ours}
@@ -127,8 +132,9 @@ def test_insights_files_have_the_form_of_the_real_ones(story, insights, job):
 
 def test_insights_values_are_the_real_ones(story, insights):
     """The fields of a blueprint get the values real Textract gave them."""
+    story.given("eight results real Textract wrote for blueprints, with 63 fields")
     total, other = 0, {}
-    with story.when("the values of the eight recorded results are compared"):
+    with story.when("the simulator's values are compared with them"):
         for job, n in (("job_full", 0), ("job_split", 0), ("job_split", 1), ("job_public", 0), ("job_no_match", 0),
                        ("job_licence_oregon", 0), ("job_passport", 0), ("job_receipt_diner", 0)):
             f = f"0/custom/{n}/result.json"
@@ -139,11 +145,13 @@ def test_insights_values_are_the_real_ones(story, insights):
         assert (total, other) == (63, {"authority": ("United States Department of S", "United States Department of State")})
 
 
-def test_sensitive_data_is_found_and_masked(story, insights):
+def test_sensitive_data_is_found_and_masked(story, request):
     """The redacted copy holds no address, email, phone or bank number."""
+    story.given("a document with addresses, emails, phone and bank numbers, and real Textract's redacted copy")
     page = lambda text: json.loads(text)["pages"][0]["representation"]["markdown"]
     f = "0/extraction/0/redacted/result.json"
-    ours = page(insights[1]["job_full"][f])
+    with story.when("the simulator writes its redacted copy"):
+        ours = page(request.getfixturevalue("insights")[1]["job_full"][f])
     with story.then("as many of each kind are masked as in the real file"):
         real = page((REAL / "job_full" / f).read_text())
         for kind in ("ADDRESS", "EMAIL", "PHONE", "US_BANK_ROUTING_NUMBER", "US_BANK_ACCOUNT_NUMBER", "SWIFT_CODE"):
@@ -155,7 +163,9 @@ def test_sensitive_data_is_found_and_masked(story, insights):
 def test_kinds_of_sensitive_data(story):
     """Numbers are told apart by their form, a card number by its check digit."""
     text = "SSN 078-05-1120, card 4111 1111 1111 1111, not a card 4111 1111 1111 1112, Employee name: Dana Whitfield, Attn: Accounts Payable"
-    found = [(kind, text[a:b]) for a, b, kind in pii.find(text, ["ALL"])]
+    story.given("a text with a social security number, a card number, one with a wrong check digit, a person and a department")
+    with story.when("sensitive data is looked for"):
+        found = [(kind, text[a:b]) for a, b, kind in pii.find(text, ["ALL"])]
     with story.then("each is found once, and a department is not a person"):
         assert found == [("US_SOCIAL_SECURITY_NUMBER", "078-05-1120"), ("CREDIT_DEBIT_CARD_NUMBER", "4111 1111 1111 1111"), ("NAME", "Dana Whitfield")]
 
@@ -194,13 +204,17 @@ def test_a_field_takes_one_of_its_fixed_values(story):
     """A field with "enum" is answered with one of its values, or left empty."""
     read = blueprint.Extract({"class": "Note", "fields": {}, "types": {}}, [], 0, 99.0, {})
     kind = {"enum": ["Single", "Married filing jointly", "M"]}
+    story.given("a field that is Single, Married filing jointly or M")
+    with story.when("it is read from four texts"):
+        got = [read._typed(kind, t) for t in ("single", "status: married filing jointly", "m", "home")]
     with story.then("the value is found in the text, in its own spelling; a single letter must stand alone"):
-        assert [read._typed(kind, t) for t in ("single", "status: married filing jointly", "m", "home")] == ["Single", "Married filing jointly", "M", ""]
+        assert got == ["Single", "Married filing jointly", "M", ""]
 
 
 def test_the_public_blueprints_are_there(story, textract):
     """The 35 blueprints AWS offers can be listed and read."""
-    with story.when("they are listed"):
+    story.given("a new simulator")
+    with story.when("the blueprints of the service are listed"):
         some = textract.list_blueprints(ResourceOwner="SERVICE", MaxResults=100)["Blueprints"]
     with story.then("there are 35, and each has a schema that keeps the rules"):
         assert len(some) == 35

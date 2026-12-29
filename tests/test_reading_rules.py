@@ -56,7 +56,8 @@ def staggered(put, c):
 def test_two_columns_whose_lines_are_not_level(story):
     """Columns are found when their lines stand at different heights, and a list in one of them is read whole."""
     story.given("a notice in two columns with different line heights and a bulleted list on the right")
-    out, texts = blocks(pdf(staggered))
+    with story.when("it is analysed"):
+        out, texts = blocks(pdf(staggered))
     with story.then("the left column is one paragraph"):
         assert " ".join(LEFT) in texts("LAYOUT_TEXT")
     with story.then("the list has its three items, each with its second line"):
@@ -77,7 +78,8 @@ def test_a_label_and_a_value_without_a_space_between(story):
     def draw(put, c):
         put(60, 100, "Full Name:", 9.5, True)
         put(60 + stringWidth("Full Name:", "Helvetica-Bold", 9.5) + 2.6, 100, "Catherine Morales", 9.5)
-    out, texts = blocks(pdf(draw), ("FORMS",))
+    with story.when("it is analysed for forms"):
+        out, texts = blocks(pdf(draw), ("FORMS",))
     with story.then("the words are apart"):
         assert [b["Text"] for b in out if b["BlockType"] == "WORD"] == ["Full", "Name:", "Catherine", "Morales"]
     with story.then("the form field has its value"):
@@ -94,7 +96,8 @@ def test_letter_spaced_headings_stay_whole(story):
         t.setCharSpace(2.6)
         t.textOut("OVERVIEW")
         c.drawText(t)
-    out, _ = blocks(pdf(draw), ("LAYOUT",))
+    with story.when("it is analysed"):
+        out, _ = blocks(pdf(draw), ("LAYOUT",))
     with story.then("it is one word"):
         assert [b["Text"] for b in out if b["BlockType"] == "WORD"] == ["OVERVIEW"]
 
@@ -110,7 +113,8 @@ def test_checkbox_labels_under_each_other(story):
         put(60, 112, "complete to the best of my knowledge.")
         put(72, 140, "Adult literacy tutoring in the evening")
         put(72, 154, "Event setup and registration of guests")
-    out, _ = blocks(pdf(draw), ("FORMS",))
+    with story.when("the page is analysed for forms"):
+        out, _ = blocks(pdf(draw), ("FORMS",))
     with story.then("there are three fields with their whole labels"):
         assert form_pairs(out) == [
             ("I confirm that all the details that are listed above are accurate and complete to the best of my knowledge.", "[ ]"),
@@ -125,7 +129,8 @@ def test_a_reference_at_the_start_of_a_line_is_no_list_item(story):
         put(60, 60, "Service report", 16, True)
         put(60, 100, "All credits are granted within thirty days, as it is set out in full in the section")
         put(60, 113, "6.2 of the agreement between the two parties.")
-    out, texts = blocks(pdf(draw))
+    with story.when("the page is analysed"):
+        out, texts = blocks(pdf(draw))
     with story.then("it is one paragraph and no list"):
         assert texts("LAYOUT_LIST") == [] and len(texts("LAYOUT_TEXT")) == 1
 
@@ -142,7 +147,8 @@ def test_a_checklist_with_rules_is_no_text_in_columns(story):
             put(60, 122 + 22 * i, f"Front and rear lamps number {i + 1}")
             put(320, 122 + 22 * i, "All of them light up when tested today.")
             c.line(56, 792 - 128 - 22 * i, 540, 792 - 128 - 22 * i)
-    out, _ = blocks(pdf(draw))
+    with story.when("it is analysed"):
+        out, _ = blocks(pdf(draw))
     with story.then("it has 13 rows and 2 columns"):
         cells = [b for b in out if b["BlockType"] == "CELL"]
         assert (max(c["RowIndex"] for c in cells), max(c["ColumnIndex"] for c in cells)) == (13, 2)

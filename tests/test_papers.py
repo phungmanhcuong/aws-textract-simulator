@@ -54,8 +54,11 @@ def items(answer: dict) -> list:
 
 def test_there_are_invoices_and_ids(story):
     """The recordings the tests below run on are there."""
-    with story.then("nine invoices and receipts, four identity papers"):
-        assert (len(INVOICES), len(IDS)) == (9, 4)
+    story.given("the recordings of real Textract")
+    with story.when("they are counted by kind"):
+        count = len(INVOICES), len(IDS)
+    with story.then("there are nine invoices and receipts, and four identity papers"):
+        assert count == (9, 4)
 
 
 @pytest.mark.parametrize("name", INVOICES)

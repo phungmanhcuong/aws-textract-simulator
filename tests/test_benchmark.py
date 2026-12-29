@@ -89,7 +89,7 @@ def test_truth_scores_full_marks(story, doc):
     """The scorer gives 100% to a response that says what the document says."""
     story.given(f"a response made from the ground truth of {doc[1]}")
     truth, layer = load(doc)
-    m = score.measure(truth_response(truth, layer), layer, truth)
+    m = story.when("it is scored", score.measure, truth_response(truth, layer), layer, truth).value
     with story.then("every measure is 100% and no word is out of place"):
         for k in CONTENT + ["page_count", "page_text_f1"]:
             assert m[k] in (None, 1.0), (k, m[k])
@@ -137,7 +137,7 @@ def test_planted_error_lowers_only_its_measure(story, kind):
     ok = {"tables": lambda t: len(t["cells"]) >= 3, "checkboxes": lambda c: c.get("in_table")}.get(need, lambda x: True)
     doc = next(d for d in DOCS if not need or any(ok(x) for x in load(d)[0].get(need) or []))
     truth, layer = load(doc)
-    m = score.measure(_plant(truth_response(truth, layer), kind), layer, truth)
+    m = story.when("it is scored", score.measure, _plant(truth_response(truth, layer), kind), layer, truth).value
     with story.then("its measure is below 100%"):
         may, target = PLANTS[kind]
         assert m[target] < 1.0
@@ -151,9 +151,9 @@ def test_planted_error_lowers_only_its_measure(story, kind):
                          ids=lambda rd: rd.name)
 def test_reported_wins_still_hold(story, rd):
     """What the benchmark claims is still true with today's code."""
-    story.given(f"the claims of {rd.name}, and its documents scored again")
+    story.given(f"the claims of {rd.name}")
     first = json.loads((rd / "first_measured.json").read_text())
-    rows = score.score_round(rd, pdf=HAVE_PDF)
+    rows = story.when("its documents are scored again", score.score_round, rd, pdf=HAVE_PDF).value
     with story.then("each claim still holds, with its whole 95% interval"):
         for vkey, route in (("verdicts", "simulator"), ("verdicts_pdf", "pdf_simulator")):
             claimed = [k for k, v in (first.get(vkey) or {}).items() if v["verdict"] == "simulator better"]

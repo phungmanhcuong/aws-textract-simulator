@@ -42,8 +42,11 @@ def by_id(resp):
 
 def test_simulated_responses_are_well_formed(story, good, merged):
     """The responses that are damaged below are good at first."""
+    story.given("the responses for an invoice and for a document with merged cells")
+    with story.when("both are checked"):
+        errors = structure_errors(good), structure_errors(merged)
     with story.then("both have no error"):
-        assert structure_errors(good) == [] and structure_errors(merged) == []
+        assert errors == ([], [])
     with story.then("they have merged cells and fields"):
         assert any(b["BlockType"] == "MERGED_CELL" for b in merged["Blocks"])
         assert any(b["BlockType"] == "KEY_VALUE_SET" for b in good["Blocks"])
@@ -175,8 +178,9 @@ def test_merged_cell_damage_is_reported(story, merged, damage):
     story.given(f"a good response with one damage: {damage}")
     resp = copy.deepcopy(merged)
     globals()[damage](resp)
-    with story.then("it is reported"):
-        assert "MERGED_CELL children do not match its span" in structure_errors(resp)
+    errors = story.when("it is checked", structure_errors, resp)
+    with story.then("the damage is reported"):
+        assert "MERGED_CELL children do not match its span" in errors.value
 
 
 def test_missing_merged_cell_is_reported_once_as_a_missing_block(story, merged):
@@ -205,13 +209,15 @@ def test_list_children_must_be_text_regions(story):
 
 def test_sync_shape_has_no_page_field(story, good):
     """Whether blocks name their page depends on the kind of response."""
-    story.given("a direct response")
+    story.given("a direct response and a job's response")
     sync = analyze_document(INVOICE, ["LAYOUT", "TABLES", "FORMS"], "sync")
-    with story.then("it is good as such, and wrong as a job's: every block lacks its page"):
-        assert structure_errors(sync, async_shape=False) == []
-        assert len(structure_errors(sync)) == len(sync["Blocks"])                # read as async: every block lacks Page
-    with story.then("a job's response is wrong as a direct one"):
+    with story.when("the direct one is checked as such and as a job's, and the job's as a direct one"):
+        right, no_page = structure_errors(sync, async_shape=False), structure_errors(sync)
         with_page = structure_errors(good, async_shape=False)
+    with story.then("the direct one is good as such, and wrong as a job's: every block lacks its page"):
+        assert right == []
+        assert len(no_page) == len(sync["Blocks"])                               # read as async: every block lacks Page
+    with story.then("a job's response is wrong as a direct one"):
         assert len(with_page) == len(good["Blocks"]) and with_page[0] == "PAGE with Page"
 
 
@@ -237,7 +243,8 @@ def test_field_orders_not_seen_in_real_responses_are_reported(story, good):
 
 def test_without_forms_removes_the_pairs_and_every_link_to_them(story, good):
     """A response with FORMS can be compared with one without."""
-    with story.when("the fields are taken out of a response"):
+    story.given("the response for an invoice, with its form fields")
+    with story.when("the fields are taken out of it"):
         plain = without_forms(good)
     with story.then("the original is unchanged, and the copy has no fields and no error"):
         assert plain is not good and good["Blocks"] != plain["Blocks"]
@@ -255,7 +262,7 @@ def test_by_page_and_text_of(story, good):
     """Two helpers: blocks by page, and the text of a block."""
     story.given("a document of two pages")
     two = analyze_document(HERE / "fixtures" / "docx" / "documents" / "meeting_minutes.docx")
-    pages = by_page(two)
+    pages = story.when("its blocks are sorted by page", by_page, two).value
     with story.then("each page starts with its PAGE block, and no block is lost"):
         assert len(pages) == 2 and all(p[0]["BlockType"] == "PAGE" for p in pages)
         assert sum(len(p) for p in pages) == len(two["Blocks"])

@@ -55,7 +55,8 @@ MIN = {"words": 0.98, "lines": 0.97, "layout": 0.90, "table_shape": 0.88, "table
 @pytest.mark.parametrize("doc", DOCS, ids=IDS)
 def test_pdf_well_formed_with_real_field_order(story, doc, mode, field_orders):
     """Every PDF gives a response built like a real one."""
-    with story.when(f"{doc[0]}.pdf is analysed ({mode})"):
+    story.given(f"{doc[0]}.pdf, and the order of fields in real responses")
+    with story.when(f"it is analysed ({mode})"):
         resp = analyze_document(doc[1], response=mode)
     with story.then("the response has no structural error"):
         assert structure_errors(resp, async_shape=(mode == "async"), field_orders=field_orders) == []
@@ -74,17 +75,23 @@ def totals():
     return tot, ok, n
 
 
-def test_pdf_page_count_matches_real(story, totals):
+def test_pdf_page_count_matches_real(story, request):
     """Every PDF has as many pages as real Textract counted."""
-    with story.then("all 145 documents agree"):
-        assert totals[1] == totals[2] == 145
+    story.given("145 PDFs, and real Textract's answer for every page")
+    with story.when("they are analysed and compared"):
+        _, agree, documents = request.getfixturevalue("totals")
+    with story.then("the page counts of all of them agree"):
+        assert agree == documents == 145
 
 
 @pytest.mark.parametrize("metric", sorted(MIN))
-def test_pdf_agreement_at_least(story, totals, metric):
+def test_pdf_agreement_at_least(story, request, metric):
     """PDFs are read as real Textract reads them, as measured."""
+    story.given("145 PDFs, and real Textract's answer for every page")
+    with story.when("they are analysed and compared"):
+        measured = rates(request.getfixturevalue("totals")[0])
     with story.then(f"{metric} is at least {MIN[metric]:.0%}"):
-        assert rates(totals[0])[metric] >= MIN[metric]
+        assert measured[metric] >= MIN[metric]
 
 
 def test_pdf_is_a_supported_format(story):
@@ -97,9 +104,9 @@ def test_pdf_is_a_supported_format(story):
         b = analyze_document(FIX / "pdf" / "invoice.pdf")
     with story.then("both answers are the same"):
         assert json.dumps(a) == json.dumps(b)
-    with story.then("a damaged image is refused"):
-        with pytest.raises(UnsupportedFormatError):
-            analyze_document(b"\x89PNG\r\n\x1a\n" + b"\0" * 32)
+    asked = story.when("a damaged image is analysed", analyze_document, b"\x89PNG\r\n\x1a\n" + b"\0" * 32)
+    with story.then("it is refused"):
+        assert asked.raised(UnsupportedFormatError)
 
 
 def test_pdf_feature_switch(story):
@@ -107,21 +114,22 @@ def test_pdf_feature_switch(story):
     story.given("a report with a table")
     kinds = lambda r: {b["BlockType"] for b in r["Blocks"]}
     pdf = FIX / "pdf" / "s1_report.pdf"
+    with story.when("it is analysed with TABLES, with LAYOUT, and without features"):
+        t, lay, none = (analyze_document(pdf, features) for features in (["TABLES"], ["LAYOUT"], []))
     with story.then("TABLES gives tables and no layout"):
-        t = analyze_document(pdf, ["TABLES"])
         assert "TABLE" in kinds(t) and not any(k.startswith("LAYOUT_") for k in kinds(t))
     with story.then("LAYOUT gives layout and no tables"):
-        lay = analyze_document(pdf, ["LAYOUT"])
         assert "LAYOUT_TABLE" in kinds(lay) and "TABLE" not in kinds(lay) and "CELL" not in kinds(lay)
     with story.then("without features there are pages, lines and words"):
-        assert kinds(analyze_document(pdf, [])) == {"PAGE", "LINE", "WORD"}
+        assert kinds(none) == {"PAGE", "LINE", "WORD"}
 
 
 def test_scanned_page_needs_an_ocr_function(no_ocr, story):
     """A scan is not silently read as an empty page."""
-    with story.then("a scanned PDF is refused: it has no text layer"):
-        with pytest.raises(UnsupportedFormatError, match="no text layer"):
-            analyze_document(PDFS / "scanned.pdf")
+    story.given("a scanned PDF, on a machine without the OCR extra")
+    asked = story.when("it is analysed without an OCR function", analyze_document, PDFS / "scanned.pdf")
+    with story.then("it is refused: it has no text layer"):
+        assert asked.raised(UnsupportedFormatError, match="no text layer")
 
 
 def test_scanned_page_goes_to_the_ocr_function_and_is_merged(story):

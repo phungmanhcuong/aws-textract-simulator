@@ -2,13 +2,13 @@
 recorded with tools/record_textract_api.py on 2026-12-07). Throttled answers in that file are left out.
 
 Written as stories (mockkit): Given / When / Then."""
-import io
 import json
 import re
 import sys
 from pathlib import Path
 
 import pytest
+from aws_facts import in_s3, not_in_s3, s3_is_unreachable
 from mockkit.story import feature
 
 boto3 = pytest.importorskip("boto3")
@@ -23,15 +23,6 @@ REAL = json.loads((HERE / "fixtures/api/real_textract_api.json").read_text())
 PDF = (HERE / "fixtures/pdf/mixed.pdf").read_bytes()          # what real Textract read: 2 pages, one scanned
 TWO = (HERE / "fixtures/docx/documents/meeting_minutes.docx").read_bytes()   # 2 printed pages, read without OCR
 DOCX = (HERE.parent / "examples/invoice.docx").read_bytes()
-
-
-class FakeS3:
-    """Stands in for an S3 client: one object, a two-page document (real Textract read mixed.pdf, also two pages; the
-    simulator has no OCR for its scanned page, so a two-page .docx takes its place)."""
-    def get_object(self, Bucket, Key, **kw):
-        if Key != "mixed.pdf":
-            raise KeyError(Key)
-        return {"Body": io.BytesIO(TWO)}
 
 
 def client():
@@ -53,9 +44,18 @@ def same(name, got):
     return {k: real.get(k) for k in keys} == {k: got.get(k) for k in keys}
 
 
+def two_pages(**more):
+    """The two-page document in S3 (real Textract read mixed.pdf, also two pages; the simulator has no OCR for its
+    scanned page, so a two-page .docx takes its place)."""
+    return in_s3("a two-page document in S3", "mixed.pdf", TWO, **more)
+
+
 @pytest.fixture()
-def tx():
-    with Simulator(s3=FakeS3()) as sim:
+def tx(aws_by_http):
+    """A client and a simulator, with the two-page document in S3 and no missing.pdf. Not every test reads them."""
+    for fact in (two_pages(lenient=True), not_in_s3("no missing.pdf", "missing.pdf", lenient=True)):
+        aws_by_http.load_doc(fact.stub, fact.text)
+    with Simulator() as sim:
         yield client(), sim
 
 
@@ -67,12 +67,13 @@ def test_errors_and_shapes_match_the_recording(story, tx):
     """Errors and response fields are those of real Textract, call by call."""
     story.given("a two-page document in S3, and the answers real Textract gave to nine calls")
     t, sim = tx
-    with story.then("with strict=True a .docx is refused as real Textract refuses it"):
-        strict = Simulator(strict=True, s3=FakeS3())
+    with story.when("a .docx is sent to a simulator with strict=True") as strict:
         sim.stop()
-        with strict:
-            assert same("analyze_docx_bytes", outcome(lambda: t.analyze_document(Document={"Bytes": DOCX}, FeatureTypes=["TABLES"])))
+        with Simulator(strict=True):
+            strict.value = outcome(lambda: t.analyze_document(Document={"Bytes": DOCX}, FeatureTypes=["TABLES"]))
         sim.start()
+    with story.then("it is refused as real Textract refuses it"):
+        assert same("analyze_docx_bytes", strict.value)
     cases = {
         "analyze_empty_features": lambda: t.analyze_document(Document={"Bytes": PDF}, FeatureTypes=[]),
         "analyze_bad_feature": lambda: t.analyze_document(Document={"Bytes": PDF}, FeatureTypes=["NOPE"]),
@@ -83,9 +84,10 @@ def test_errors_and_shapes_match_the_recording(story, tx):
         "get_bad_job_id_text": lambda: t.get_document_text_detection(JobId="0" * 64),
         "start_missing_object": lambda: t.start_document_analysis(DocumentLocation=MISSING, FeatureTypes=["TABLES"]),
     }
-    with story.then("every other call gives the recorded error or the recorded fields"):
-        for name, fn in cases.items():
-            assert same(name, outcome(fn)), name
+    with story.when("the other eight calls are made"):
+        got = {name: outcome(fn) for name, fn in cases.items()}
+    with story.then("each gives the recorded error or the recorded fields"):
+        assert len(got) == 8 and [name for name in got if not same(name, got[name])] == []
 
 
 def test_job_life_cycle_matches_the_recording(story, tx):
@@ -94,12 +96,14 @@ def test_job_life_cycle_matches_the_recording(story, tx):
     t, sim = tx
     start = lambda: t.start_document_analysis(DocumentLocation=LOC, FeatureTypes=["TABLES", "LAYOUT"],  # noqa: E731
                                               ClientRequestToken="simtest-token-1")
-    with story.then("starting twice with one token gives one job"):
-        job = start()["JobId"]
-        assert start()["JobId"] == job and REAL["same_token_same_job"]
+    with story.when("it is started twice with one token"):
+        job, again = start()["JobId"], start()["JobId"]
+    with story.then("there is one job"):
+        assert again == job and REAL["same_token_same_job"]
+    with story.when("it is polled twice"):
+        polls = [outcome(lambda: t.get_document_analysis(JobId=job)) for _ in range(2)]
     with story.then("the first poll says IN_PROGRESS and the next one is done"):
-        assert same("get_in_progress", outcome(lambda: t.get_document_analysis(JobId=job)))
-        assert same("get_done", outcome(lambda: t.get_document_analysis(JobId=job)))
+        assert same("get_in_progress", polls[0]) and same("get_done", polls[1])
     with story.then("pages, tokens and a wrong token are as recorded"):
         first = t.get_document_analysis(JobId=job, MaxResults=2)
         assert same("get_page_maxresults_2", outcome(lambda: t.get_document_analysis(JobId=job, MaxResults=2)))
@@ -131,10 +135,11 @@ def test_failures_and_job_outcomes(story, tx):
     """Throttling, a failed job and a reused token can be tested without AWS."""
     story.given("a client and a simulator")
     t, sim = tx
-    with story.then("a planned failure is a throttling error"):
+    with story.when("the next call is planned to fail, and is made") as planned:
         sim.fail_next("AnalyzeDocument")
-        with pytest.raises(t.exceptions.ProvisionedThroughputExceededException):
-            t.analyze_document(Document={"Bytes": DOCX}, FeatureTypes=["TABLES"])
+        t.analyze_document(Document={"Bytes": DOCX}, FeatureTypes=["TABLES"])
+    with story.then("it is a throttling error"):
+        assert planned.raised(t.exceptions.ProvisionedThroughputExceededException)
     with story.when("the next job is planned to fail, and is polled twice"):
         sim.fail_next_job("FAILED", "Unable to process the document.")
         job = t.start_document_text_detection(DocumentLocation=LOC)["JobId"]
@@ -142,10 +147,11 @@ def test_failures_and_job_outcomes(story, tx):
         got = t.get_document_text_detection(JobId=job)
     with story.then("it is FAILED, with the message"):
         assert got["JobStatus"] == "FAILED" and got["StatusMessage"] == "Unable to process the document."
-    with story.then("one token for two different requests is a mismatch"):
-        with pytest.raises(t.exceptions.IdempotentParameterMismatchException):
-            t.start_document_analysis(DocumentLocation=LOC, FeatureTypes=["TABLES"], ClientRequestToken="x")
-            t.start_document_analysis(DocumentLocation=LOC, FeatureTypes=["FORMS"], ClientRequestToken="x")
+    t.start_document_analysis(DocumentLocation=LOC, FeatureTypes=["TABLES"], ClientRequestToken="x")
+    with story.when("a token is used again for a different request") as reused:
+        t.start_document_analysis(DocumentLocation=LOC, FeatureTypes=["FORMS"], ClientRequestToken="x")
+    with story.then("it is a mismatch"):
+        assert reused.raised(t.exceptions.IdempotentParameterMismatchException)
 
 
 def test_fixtures(story, textract_client, textract_simulator):
@@ -161,13 +167,15 @@ def test_review_fixes(story, tx):
     """Bytes win over an S3 object, a long PDF is refused; a finished job is announced once."""
     story.given("a client and a document in S3")
     t, sim = tx
-    with story.then("with bytes and an S3 object in one call the bytes are read, as on real Textract"):
+    with story.when("one call has both bytes and an S3 object"):
         out = t.analyze_document(Document={"Bytes": DOCX, "S3Object": {"Bucket": "bkt", "Name": "mixed.pdf"}},
                                  FeatureTypes=["TABLES"])
+    with story.then("the bytes are read, as on real Textract"):
         assert out["DocumentMetadata"] == {"Pages": 1}            # the object has two pages
-    with story.then("a PDF of two pages is refused in a direct call"):
-        with pytest.raises(t.exceptions.UnsupportedDocumentException):            # two pages, one scanned: refused first
-            t.analyze_document(Document={"Bytes": PDF}, FeatureTypes=["TABLES"])
+    with story.when("a PDF of two pages is sent in a direct call") as direct:
+        t.analyze_document(Document={"Bytes": PDF}, FeatureTypes=["TABLES"])
+    with story.then("it is refused"):
+        assert direct.raised(t.exceptions.UnsupportedDocumentException)            # two pages, one scanned: refused first
     with story.when("a job with a tag and a notification channel is polled until it is done"):
         job = t.start_document_analysis(DocumentLocation=LOC, FeatureTypes=["TABLES"], JobTag="batch-7",
                                         NotificationChannel={"SNSTopicArn": "arn:aws:sns:us-east-1:123456789012:done",
@@ -209,16 +217,6 @@ PNG = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108000000003
                     "1bb6ee560000000049454e44ae426082")
 
 
-class VersionedS3:
-    """Records what get_object was asked for."""
-    def __init__(self):
-        self.asked = []
-
-    def get_object(self, **kw):
-        self.asked.append(kw)
-        return {"Body": io.BytesIO(DOCX)}
-
-
 def test_options_outside_the_simulator_raise_not_simulated(story, tx, no_ocr, monkeypatch):
     """An option that is not simulated never returns a guess."""
     story.given("an operation a newer boto3 could have, and an image without the OCR package")
@@ -228,10 +226,11 @@ def test_options_outside_the_simulator_raise_not_simulated(story, tx, no_ocr, mo
         "textract.ListAdapters is not simulated": lambda: t.list_adapters(),
         "Pictures and scanned pages need ocr_images=": lambda: t.detect_document_text(Document={"Bytes": PNG}),
     }
-    with story.then("each one raises NotSimulated and names what is missing"):
-        for message, call in cases.items():
-            with pytest.raises(NotSimulated, match=re.escape(message)):
-                call()
+    for message, call in cases.items():
+        with story.when(f"the call is made that ends in: {message}") as asked:
+            call()
+        with story.then("it raises NotSimulated and names what is missing"):
+            assert asked.raised(NotSimulated, match=re.escape(message))
     with story.then("NotSimulated is a NotImplementedError"):
         assert issubclass(NotSimulated, NotImplementedError)
     with story.then("the calls are kept, and none started a job"):
@@ -243,70 +242,73 @@ def test_parameter_checks_of_queries_documents_and_job_names(story, tx):
     story.given("a client")
     t, sim = tx
     invalid = t.exceptions.InvalidParameterException
-    with story.then("queries need the feature QUERIES, and the feature needs queries"):
-        with pytest.raises(invalid, match="QueriesConfig must be used with QUERIES FeatureType"):
-            t.analyze_document(Document={"Bytes": DOCX}, FeatureTypes=["TABLES"],
-                               QueriesConfig={"Queries": [{"Text": "Total?"}]})
-        with pytest.raises(invalid, match="QueriesConfig must be used with QUERIES FeatureType"):
-            t.analyze_document(Document={"Bytes": DOCX}, FeatureTypes=["QUERIES"])
-    with story.then("a document needs bytes or a complete S3 object"):
-        with pytest.raises(invalid, match="Requested document should either contain bytes or s3 object"):
-            t.detect_document_text(Document={})
-        with pytest.raises(invalid, match="Document Location parameter must contain valid bucket/name values"):
-            t.start_document_text_detection(DocumentLocation={"S3Object": {"Bucket": "bkt"}})
-        with pytest.raises(invalid, match="Document Location parameter must contain valid bucket/name values"):
-            t.start_document_text_detection(DocumentLocation={})
-    with story.then("a token or tag with other characters is refused"):
-        for bad in ({"ClientRequestToken": "has space"}, {"JobTag": "no/slash"}):
-            with pytest.raises(invalid, match="Request has invalid parameters"):
-                t.start_document_text_detection(DocumentLocation=LOC, **bad)
+    start = t.start_document_text_detection
+    both, place = "QueriesConfig must be used with QUERIES FeatureType", "Document Location parameter must contain valid bucket/name values"
+    for what, message, call in (
+        ("queries come without the feature QUERIES", both, lambda: t.analyze_document(
+            Document={"Bytes": DOCX}, FeatureTypes=["TABLES"], QueriesConfig={"Queries": [{"Text": "Total?"}]})),
+        ("the feature QUERIES comes without queries", both, lambda: t.analyze_document(Document={"Bytes": DOCX}, FeatureTypes=["QUERIES"])),
+        ("a document has neither bytes nor an S3 object", "Requested document should either contain bytes or s3 object",
+         lambda: t.detect_document_text(Document={})),
+        ("an S3 object has no name", place, lambda: start(DocumentLocation={"S3Object": {"Bucket": "bkt"}})),
+        ("a location is empty", place, lambda: start(DocumentLocation={})),
+        ("a token has a space", "Request has invalid parameters", lambda: start(DocumentLocation=LOC, ClientRequestToken="has space")),
+        ("a tag has a slash", "Request has invalid parameters", lambda: start(DocumentLocation=LOC, JobTag="no/slash")),
+    ):
+        with story.when(what) as asked:
+            call()
+        with story.then(f"the answer is: {message}"):
+            assert asked.raised(invalid, match=message)
     with story.then("no job was started"):
         assert not sim.jobs
-    with story.then("something that is no document is unsupported"):
-        with pytest.raises(t.exceptions.UnsupportedDocumentException):
-            t.detect_document_text(Document={"Bytes": b"neither a document nor a picture"})
+    with story.when("something is sent that is no document") as asked:
+        t.detect_document_text(Document={"Bytes": b"neither a document nor a picture"})
+    with story.then("it is unsupported"):
+        assert asked.raised(t.exceptions.UnsupportedDocumentException)
 
 
-def test_s3_object_version_is_passed_on_and_any_s3_failure_is_one_answer(story):
-    """The version of an S3 object is read, and every S3 problem is one Textract error."""
-    story.given("an S3 client that records what it is asked for")
-    s3 = VersionedS3()
-    with story.when("a document is read with and without a version"):
-        with Simulator(s3=s3):
-            t = client()
-            t.detect_document_text(Document={"S3Object": {"Bucket": "bkt", "Name": "a.docx", "Version": "v7"}})
+def test_s3_object_version_is_passed_on(story, aws_by_http):
+    """The version of an S3 object that a request names is the one that is read."""
+    story.given(in_s3("version v7 of a document in S3 has one page", "a.docx", DOCX, version="v7", times=1))
+    story.given(in_s3("its latest version has two", "a.docx", TWO, times=1))
+    with Simulator(in_progress=0):
+        t = client()
+        with story.when("a document is read with and without a version") as read:
+            old = t.detect_document_text(Document={"S3Object": {"Bucket": "bkt", "Name": "a.docx", "Version": "v7"}})
+            job = t.start_document_text_detection(DocumentLocation={"S3Object": {"Bucket": "bkt", "Name": "a.docx"}})["JobId"]
+            read.value = [old, t.get_document_text_detection(JobId=job)]
+    with story.then("each read got its version"):
+        assert [r["DocumentMetadata"]["Pages"] for r in read.value] == [1, 2]
+    with story.then("S3 was asked twice, once for each"):
+        assert [c.request["query"].get("versionId") for c in aws_by_http.verify("GET /bkt/a.docx", times=2)] == ["v7", None]
+
+
+@pytest.mark.parametrize("problem", [not_in_s3("the object is not in S3", "a.docx"), s3_is_unreachable("S3 cannot be reached")],
+                         ids=["no such object", "network down"])
+def test_any_s3_failure_is_one_answer(story, aws_by_http, problem):
+    """Every S3 problem is one Textract error."""
+    story.given(problem)
+    with Simulator():
+        t = client()
+        with story.when("a document there is read") as read:
             t.detect_document_text(Document={"S3Object": {"Bucket": "bkt", "Name": "a.docx"}})
-    with story.then("both reads reached S3 as given"):
-        assert s3.asked == [{"Bucket": "bkt", "Key": "a.docx", "VersionId": "v7"}, {"Bucket": "bkt", "Key": "a.docx"}]
-    class Broken:
-        def get_object(self, **kw):
-            raise RuntimeError("network down")
-    with story.then("when S3 fails, Textract cannot get the object"):
-        with Simulator(s3=Broken()):
-            t = client()
-            with pytest.raises(t.exceptions.InvalidS3ObjectException, match="Unable to get object metadata from S3"):
-                t.detect_document_text(Document={"S3Object": {"Bucket": "bkt", "Name": "a.docx"}})
+        with story.then("Textract cannot get the object"):
+            assert read.raised(t.exceptions.InvalidS3ObjectException, match="Unable to get object metadata from S3")
 
 
-def test_default_s3_client_is_made_at_the_time_of_the_call(story, monkeypatch):
+def test_default_s3_client_is_made_at_the_time_of_the_call(story, aws_by_http, monkeypatch):
     """Without a setting, documents are read through boto3's S3, for example from aws-s3-simulator."""
-    story.given("boto3 whose S3 client is a fake")
-    made = []
-    real_client = boto3.client
-
-    def fake_client(service, *a, **kw):
-        if service != "s3":
-            return real_client(service, *a, **kw)
-        made.append(service)
-        return VersionedS3()
-    monkeypatch.setattr(boto3, "client", fake_client)
-    with story.when("a document in S3 is read"):
-        with Simulator() as sim:
-            t = client()
-            assert made == []
+    story.given(in_s3("a document in S3", "a.docx", DOCX))
+    monkeypatch.setenv("AWS_ENDPOINT_URL_S3", "http://127.0.0.1:9")            # nothing answers there
+    with Simulator() as sim:
+        t = client()
+        story.given("the address of S3 is known only after the simulator has started")
+        monkeypatch.setenv("AWS_ENDPOINT_URL_S3", aws_by_http.url)
+        with story.when("the document is read"):
             out = t.detect_document_text(Document={"S3Object": {"Bucket": "bkt", "Name": "a.docx"}})
     with story.then("the S3 client was made then, not before, and the answer is that of the document"):
-        assert made == ["s3"] and sim.s3 is None and view(out).lines == view(_direct("sync")).lines
+        aws_by_http.verify("GET /bkt/a.docx", times=1)
+        assert sim.s3 is None and view(out).lines == view(_direct("sync")).lines
 
 
 def _direct(response):
@@ -320,33 +322,37 @@ def test_fail_next_any_operation_a_number_of_times_with_a_chosen_error(story, tx
     t, sim = tx
     sim.fail_next(code="InternalServerError", message="try again", status=500, times=2)
     sim.fail_next("GetDocumentAnalysis", code="ThrottlingException", message="slow down")
-    with story.when("a document is read twice"):
-        errors = []
-        for _ in range(2):
-            with pytest.raises(boto3.exceptions.botocore.exceptions.ClientError) as e:
-                t.detect_document_text(Document={"Bytes": DOCX})
-            errors.append((e.value.response["Error"]["Code"], e.value.response["Error"]["Message"],
-                           e.value.response["ResponseMetadata"]["HTTPStatusCode"]))
-    with story.then("both calls fail with the chosen error"):
-        assert errors == [("InternalServerError", "try again", 500)] * 2
-    with story.then("another operation is not hit by the third failure"):
-        job = t.start_document_analysis(DocumentLocation=LOC, FeatureTypes=["TABLES"])["JobId"]   # not the failing one
+    for nth in ("first", "second"):
+        with story.when(f"a document is read for the {nth} time") as read:
+            t.detect_document_text(Document={"Bytes": DOCX})
+        with story.then("it fails with the chosen error"):
+            assert read.raised(boto3.exceptions.botocore.exceptions.ClientError)
+            answer = read.error.response
+            assert (answer["Error"]["Code"], answer["Error"]["Message"], answer["ResponseMetadata"]["HTTPStatusCode"]) == \
+                ("InternalServerError", "try again", 500)
+    with story.when("a job is started"):
+        started = t.start_document_analysis(DocumentLocation=LOC, FeatureTypes=["TABLES"])
+    with story.then("it is not hit by the third failure"):
+        job = started["JobId"]                                                       # not the failing operation
+    with story.when("the job is polled") as poll:
+        t.get_document_analysis(JobId=job)
     with story.then("the poll is throttled once, and that poll does not count"):
-        with pytest.raises(t.exceptions.ThrottlingException, match="slow down"):
-            t.get_document_analysis(JobId=job)
+        assert poll.raised(t.exceptions.ThrottlingException, match="slow down")
         assert t.get_document_analysis(JobId=job)["JobStatus"] == "IN_PROGRESS"      # the failed poll did not count
 
 
-def test_partial_success_job_with_warnings_and_its_notification(story):
+def test_partial_success_job_with_warnings_and_its_notification(story, aws_by_http):
     """A job can end as PARTIAL_SUCCESS or FAILED, and each job is announced once."""
+    story.given(two_pages())
     story.given("warnings about page 2, a notification channel, and a simulator whose jobs finish at once")
     channel = {"SNSTopicArn": "arn:aws:sns:us-east-1:123456789012:done", "RoleArn": "arn:aws:iam::123456789012:role/t"}
     warnings = [{"ErrorCode": "PAGE_UNREADABLE", "Pages": [2]}]
-    with Simulator(s3=FakeS3(), in_progress=0) as sim:
+    with Simulator(in_progress=0) as sim:
         t = client()
-        with story.then("SUCCEEDED cannot be planned: it is the normal outcome"):
-            with pytest.raises(ValueError, match="status must be FAILED or PARTIAL_SUCCESS"):
-                sim.fail_next_job("SUCCEEDED")
+        with story.when("SUCCEEDED is planned") as planned:
+            sim.fail_next_job("SUCCEEDED")
+        with story.then("that is refused: it is the normal outcome"):
+            assert planned.raised(ValueError, match="status must be FAILED or PARTIAL_SUCCESS")
         with story.when("a job is planned to end as PARTIAL_SUCCESS"):
             sim.fail_next_job("PARTIAL_SUCCESS", "One page could not be read.", warnings)
             partial = t.start_document_text_detection(DocumentLocation=LOC, NotificationChannel=channel)["JobId"]
@@ -377,24 +383,25 @@ def test_partial_success_job_with_warnings_and_its_notification(story):
             assert sim.notifications[0]["Message"]["API"] == "StartDocumentTextDetection"
 
 
-def test_unreadable_document_fails_the_job_not_the_start_call(story):
+def test_unreadable_document_fails_the_job_not_the_start_call(story, aws_by_http):
     """As on Textract, a broken document shows when the job is read."""
-    story.given("a file in S3 that is no document")
-    class Garbage:
-        def get_object(self, **kw):
-            return {"Body": io.BytesIO(b"PK\x03\x04 not really a zip")}
-    with story.then("the job starts and ends as FAILED, with the reason"):
-        with Simulator(s3=Garbage()):
-            t = client()
+    story.given(in_s3("a file in S3 that is no document", "broken.docx", b"PK\x03\x04 not really a zip"))
+    story.given(two_pages())
+    with Simulator():
+        t = client()
+        with story.when("a job on the broken file is started and polled twice"):
+            job = t.start_document_text_detection(DocumentLocation={"S3Object": {"Bucket": "bkt", "Name": "broken.docx"}})["JobId"]
+            first, got = t.get_document_text_detection(JobId=job), t.get_document_text_detection(JobId=job)
+    with story.then("it starts and ends as FAILED, with the reason"):
+        assert first["JobStatus"] == "IN_PROGRESS"
+        assert (got["JobStatus"], got["StatusMessage"]) == ("FAILED", "INVALID_IMAGE_TYPE")
+    with Simulator(strict=True, in_progress=0):
+        t = client()
+        with story.when("a job on a good .docx runs with strict=True"):
             job = t.start_document_text_detection(DocumentLocation=LOC)["JobId"]
-            assert t.get_document_text_detection(JobId=job)["JobStatus"] == "IN_PROGRESS"
             got = t.get_document_text_detection(JobId=job)
-            assert (got["JobStatus"], got["StatusMessage"]) == ("FAILED", "INVALID_IMAGE_TYPE")
-    with story.then("with strict=True a job on a .docx fails the same way, as on real Textract"):
-        with Simulator(s3=FakeS3(), strict=True, in_progress=0):
-            t = client()
-            job = t.start_document_text_detection(DocumentLocation=LOC)["JobId"]
-            assert t.get_document_text_detection(JobId=job)["StatusMessage"] == "INVALID_IMAGE_TYPE"
+    with story.then("it fails the same way, as on real Textract"):
+        assert got["StatusMessage"] == "INVALID_IMAGE_TYPE"
 
 
 def test_reset_drops_jobs_tokens_failures_and_calls(story, tx):
@@ -411,10 +418,12 @@ def test_reset_drops_jobs_tokens_failures_and_calls(story, tx):
     assert sim.calls and sim.jobs and sim.notifications
     with story.when("it is reset"):
         sim.reset()
-    with story.then("calls, jobs and messages are gone, and the job id is unknown"):
+    with story.then("calls, jobs and messages are gone"):
         assert (sim.calls, sim.jobs, sim.notifications) == ([], {}, [])
-        with pytest.raises(t.exceptions.InvalidJobIdException):
-            t.get_document_analysis(JobId=job)
+    with story.when("the old job is read") as old:
+        t.get_document_analysis(JobId=job)
+    with story.then("its id is unknown"):
+        assert old.raised(t.exceptions.InvalidJobIdException)
     with story.then("the token starts a new job, which succeeds"):
         again = t.start_document_analysis(DocumentLocation=LOC, FeatureTypes=["TABLES"], ClientRequestToken="tok")["JobId"]
         assert again != job                                           # the token is forgotten, as is the failure
@@ -452,21 +461,24 @@ def test_pdf_page_count_with_and_without_pdfplumber(story, monkeypatch):
     two_pages = b"%PDF-1.4\n1 0 obj<</Type /Pages /Kids [2 0 R 3 0 R] /Count 2>>endobj\n" \
                 b"2 0 obj<</Type /Page>>endobj\n3 0 obj<</Type /Page>>endobj\n"
     monkeypatch.setitem(sys.modules, "pdfplumber", None)           # as if pdfplumber were not installed
+    no_count = b"%PDF-1.4\n2 0 obj<</Type /Page>>endobj\n3 0 obj<</Type/Page /Rotate 0>>endobj\n4 0 obj<</Type /Page>>endobj\n"
+    with story.when("PDFs with a page tree, without a count in it, and without pages are looked at"):
+        pages = [look(data).pages for data in (PDF, two_pages, no_count, b"%PDF-1.4\n")]
     with story.then("pages are counted from the page tree"):
-        assert look(PDF).pages == 2
-        assert look(two_pages).pages == 2
+        assert pages[:2] == [2, 2]
     with story.then("without a count in the tree the page objects are counted"):
-        assert look(b"%PDF-1.4\n2 0 obj<</Type /Page>>endobj\n3 0 obj<</Type/Page /Rotate 0>>endobj\n"
-                    b"4 0 obj<</Type /Page>>endobj\n").pages == 3      # no /Count: the page objects are counted
+        assert pages[2] == 3
     with story.then("an empty PDF has none"):
-        assert look(b"%PDF-1.4\n").pages == 0
+        assert pages[3] == 0
 
 
 def test_an_unreadable_pdf_is_known_as_broken(story):
     """A PDF that is cut off is reported as broken before any text is read."""
-    story.given("pdfplumber is installed")
     pytest.importorskip("pdfplumber")
-    with story.then("a good PDF has its 2 pages"):
-        assert (look(PDF).pages, look(PDF).problem) == (2, "")
-    with story.then("one that is cut off is broken"):
-        assert look(b"%PDF-1.4 cut off").problem == "broken"
+    story.given("a good PDF and one that is cut off, and pdfplumber is installed")
+    with story.when("both are looked at"):
+        good, cut = look(PDF), look(b"%PDF-1.4 cut off")
+    with story.then("the good one has its 2 pages"):
+        assert (good.pages, good.problem) == (2, "")
+    with story.then("the one that is cut off is broken"):
+        assert cut.problem == "broken"

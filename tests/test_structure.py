@@ -26,7 +26,8 @@ pytestmark = feature("The structure of a response")
 @pytest.mark.parametrize("name", DOCS)
 def test_well_formed_with_real_field_order(story, name, mode, field_orders):
     """Every sample gives a response built like a real one."""
-    with story.when(f"{name}.docx is analysed ({mode})"):
+    story.given(f"the sample {name}.docx, and the order of fields in real responses")
+    with story.when(f"it is analysed ({mode})"):
         resp = analyze_document(doc_path(name), response=mode)
     with story.then("the response has no structural error"):
         assert structure_errors(resp, async_shape=(mode == "async"), field_orders=field_orders) == []
@@ -37,9 +38,12 @@ def test_geometry_like_real(story):
     story.given("every sample document")
     import struct
     f32 = lambda v: struct.unpack("<f", struct.pack("<f", v))[0] == v
+    with story.when("each is analysed"):
+        blocks = {name: analyze_document(doc_path(name), response="sync")["Blocks"] for name in DOCS}
     with story.then("all coordinates are float32, and only words have an angle"):
+        assert blocks and all(blocks.values())
         for name in DOCS:
-            for b in analyze_document(doc_path(name), response="sync")["Blocks"]:
+            for b in blocks[name]:
                 g = b["Geometry"]
                 values = list(g["BoundingBox"].values()) + [v for p in g["Polygon"] for v in p.values()]
                 assert all(f32(v) for v in values), (name, b["BlockType"])
@@ -50,7 +54,8 @@ def test_geometry_like_real(story):
 
 def test_deterministic(story):
     """The same document gives the same response, down to the ids."""
-    with story.when("an invoice is read as a file and as bytes"):
+    story.given("an invoice as .docx")
+    with story.when("it is read as a file and as bytes"):
         a = analyze_document(doc_path("invoice"))
         b = analyze_document(doc_path("invoice").read_bytes(), filename="invoice.docx")
     with story.then("both responses are the same"):
@@ -59,7 +64,8 @@ def test_deterministic(story):
 
 def test_response_shapes(story):
     """A job's answer and a direct answer have the fields of real ones."""
-    with story.when("a report is analysed as a job"):
+    story.given("a report as .docx")
+    with story.when("it is analysed as a job"):
         a = analyze_document(doc_path("s1_report"))
     with story.then("the fields are those of GetDocumentAnalysis, and blocks name their page"):
         assert list(a) == ["DocumentMetadata", "JobStatus", "Blocks", "AnalyzeDocumentModelVersion", "ResponseMetadata"]
@@ -75,18 +81,18 @@ def test_feature_switch(story):
     """Only the features asked for are in the answer."""
     story.given("a report with a table")
     kinds = lambda r: {b["BlockType"] for b in r["Blocks"]}
+    with story.when("it is analysed with TABLES, with LAYOUT, and for its text only"):
+        t, lay = (analyze_document(doc_path("s1_report"), [feature]) for feature in ("TABLES", "LAYOUT"))
+        d = detect_document_text(doc_path("s1_report"))
     with story.then("TABLES gives tables and no layout"):
-        t = analyze_document(doc_path("s1_report"), ["TABLES"])
         assert "TABLE" in kinds(t) and not any(k.startswith("LAYOUT_") for k in kinds(t))
     with story.then("LAYOUT gives layout and no tables"):
-        lay = analyze_document(doc_path("s1_report"), ["LAYOUT"])
         assert "LAYOUT_TABLE" in kinds(lay) and not kinds(lay) & {"TABLE", "CELL", "MERGED_CELL", "TABLE_TITLE"}
     with story.then("DetectDocumentText gives pages, lines and words"):
-        d = detect_document_text(doc_path("s1_report"))
         assert kinds(d) == {"PAGE", "LINE", "WORD"} and "DetectDocumentTextModelVersion" in d
-    with story.then("a feature that is not simulated is refused"):
-        with pytest.raises(ValueError):
-            analyze_document(doc_path("s1_report"), ["QUERIES"])
+    asked = story.when("QUERIES is asked for without a question", analyze_document, doc_path("s1_report"), ["QUERIES"])
+    with story.then("it is refused"):
+        assert asked.raised(ValueError, match="queries must be given together with")
 
 
 def test_paginate(story):
@@ -104,17 +110,17 @@ def test_paginate(story):
 
 def test_format_detection(story):
     """A Word document is recognised from its bytes; damaged images are refused."""
-    story.given("the formats there are")
-    assert "docx" in supported_formats()
-    with story.then("bytes are read as the file is"):
-        data = doc_path("invoice").read_bytes()
-        assert json.dumps(analyze_document(data)) == json.dumps(analyze_docx(doc_path("invoice")))
-    with story.then("damaged images and unknown files are refused"):
-        for payload, filename in ((b"\x89PNG\r\n", None), (b"abc", "scan.tiff"), (b"abc", "photo.jpg"), (b"abc", None)):
-            with pytest.raises(UnsupportedFormatError):
-                analyze_document(payload, filename=filename)
-    with story.then("PDF is a format of its own"):
-        assert "pdf" in supported_formats()
+    story.given("an invoice as .docx, and the formats there are, Word and PDF among them")
+    assert {"docx", "pdf"} <= set(supported_formats())
+    with story.when("its bytes are analysed without a name"):
+        got = analyze_document(doc_path("invoice").read_bytes())
+    with story.then("they are read as the file is"):
+        assert json.dumps(got) == json.dumps(analyze_docx(doc_path("invoice")))
+    for what, payload, filename in (("a PNG that is cut off", b"\x89PNG\r\n", None), ("a damaged TIFF", b"abc", "scan.tiff"),
+                                    ("a damaged JPEG", b"abc", "photo.jpg"), ("an unknown file", b"abc", None)):
+        asked = story.when(f"{what} is analysed", analyze_document, payload, filename=filename)
+        with story.then("it is refused"):
+            assert asked.raised(UnsupportedFormatError)
 
 
 def test_must_fail_checks_are_caught(story):
@@ -129,9 +135,10 @@ def test_must_fail_checks_are_caught(story):
     bad3 = copy.deepcopy(base)
     next(b for b in bad3["Blocks"] if b["BlockType"] == "LINE" and len(b["Relationships"][0]["Ids"]) > 1)[
         "Relationships"][0]["Ids"].pop()
+    with story.when("each is checked"):
+        found = [structure_errors(bad) for bad in (bad1, bad2, bad3)]
     with story.then("each is reported"):
-        for bad in (bad1, bad2, bad3):
-            assert structure_errors(bad)
+        assert len(found) == 3 and all(found)
 
 
 @pytest.mark.parametrize("name", ["s1_report", "s2_long_table", "s3_plain", "s4_tables"])
@@ -139,7 +146,8 @@ def test_expected_content(story, name, expected):
     """What a person sees in the sample is in the response."""
     story.given(f"{name}.docx and what is expected of it")
     exp = expected[name]
-    resp = analyze_document(doc_path(name))
+    with story.when("it is analysed"):
+        resp = analyze_document(doc_path(name))
     B = {b["Id"]: b for b in resp["Blocks"]}
     lines = " ".join(b["Text"] for b in resp["Blocks"] if b["BlockType"] == "LINE")
     with story.then("text that must be there is, and text that must not is not"):
@@ -194,24 +202,25 @@ def test_textract_parsers_load_it(story, name):
     response_parser = pytest.importorskip("textractor.parsers.response_parser")
     trp = pytest.importorskip("trp")
     resp = analyze_document(doc_path(name))
+    with story.when("both read it"):
+        doc, tdoc = response_parser.parse(copy.deepcopy(resp)), trp.Document(copy.deepcopy(resp))
     with story.then("textractor finds all pages and text"):
-        doc = response_parser.parse(copy.deepcopy(resp))
         assert len(doc.pages) == resp["DocumentMetadata"]["Pages"]
         assert len(doc.get_text()) > 0
         pytest.importorskip("pandas")
         assert len(doc.to_markdown()) > 0
     with story.then("trp finds the same pages, and all tables"):
-        tdoc = trp.Document(copy.deepcopy(resp))
         assert len(tdoc.pages) == len(doc.pages)
         assert sum(len(p.tables) for p in tdoc.pages) == sum(1 for b in resp["Blocks"] if b["BlockType"] == "TABLE")
 
 
 def test_textractor_reads_the_s1_table(story, expected):
     """The table that textractor reads is the one in the document."""
-    story.given("the report, read by textractor")
+    story.given("the response for a report with a table")
     response_parser = pytest.importorskip("textractor.parsers.response_parser")
     exp = expected["s1_report"]["tables"][0]
-    doc = response_parser.parse(analyze_document(doc_path("s1_report")))
+    with story.when("textractor reads it"):
+        doc = response_parser.parse(analyze_document(doc_path("s1_report")))
     t = doc.tables[0]
     rows = collections.defaultdict(list)
     for c in sorted(t.table_cells, key=lambda c: (c.row_index, c.col_index)):

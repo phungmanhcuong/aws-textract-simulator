@@ -35,7 +35,8 @@ def real_orders():
 def test_docx_fields_are_read(story):
     """Fields and checkboxes of a form are pairs of key and value."""
     story.given("the HR form")
-    resp = analyze_document(doc_path("hr_form"), ALL, response="sync")
+    with story.when("it is analysed"):
+        resp = analyze_document(doc_path("hr_form"), ALL, response="sync")
     pairs = dict(p for blocks in by_page(resp) for p in form_pairs(blocks))
     with story.then("the name and two checkboxes are read"):
         assert pairs["Employee Name:"] == "Daniel K. Chen"
@@ -48,9 +49,12 @@ def test_forms_response_is_well_formed_with_real_field_order(story, feats, mode,
     """FORMS answers are built as real ones, with every mix of features."""
     story.given(f"the features {feats}, a .docx and a PDF")
     pytest.importorskip("pdfplumber")
-    with story.then(f"every {mode} answer is well-formed and has as many keys as values"):
-        for doc in (doc_path("hr_form"), ROOT / "benchmarks/docx_vs_pdf_textract/round8/pdf/travel_expense_claim.pdf"):
-            resp = analyze_document(doc, feats, response=mode)
+    with story.when(f"both are analysed ({mode})"):
+        answers = [analyze_document(doc, feats, response=mode) for doc in (
+            doc_path("hr_form"), ROOT / "benchmarks/docx_vs_pdf_textract/round8/pdf/travel_expense_claim.pdf")]
+    with story.then("each answer is well-formed and has as many keys as values"):
+        assert len(answers) == 2
+        for resp in answers:
             orders = real_orders if mode == "sync" else None      # the real FORMS responses are synchronous ones
             assert structure_errors(resp, async_shape=(mode == "async"), field_orders=orders) == []
             kinds = collections.Counter(b["BlockType"] for b in resp["Blocks"])
@@ -64,8 +68,10 @@ def test_forms_adds_the_checkboxes_outside_tables(story):
     pytest.importorskip("pdfplumber")
     pdf = ROOT / "benchmarks/docx_vs_pdf_textract/round10/pdf/maintenance_request.pdf"
     count = lambda feats: sum(b["BlockType"] == "SELECTION_ELEMENT" for b in analyze_document(pdf, feats)["Blocks"])
+    with story.when("it is analysed without FORMS and with it"):
+        without, with_forms = count(["TABLES", "LAYOUT"]), count(ALL)
     with story.then("there are 0 without FORMS and 3 with it"):
-        assert count(["TABLES", "LAYOUT"]) == 0 and count(ALL) == 3        # as the real responses: 0 and 3
+        assert (without, with_forms) == (0, 3)                             # as the real responses: 0 and 3
 
 
 def test_default_feature_types_are_unchanged(story):
@@ -90,8 +96,9 @@ def seed_totals():
 def test_forms_agreement_at_least(story, seed_totals, metric):
     """How well the pairs agree with real Textract does not get worse."""
     story.given("the pairs of the seed documents, simulated and real")
+    rates = story.when("they are compared", forms_report.rates, seed_totals)
     with story.then(f"{metric} is at least {MIN[metric]:.0%}"):
-        assert forms_report.rates(seed_totals)[metric] >= MIN[metric]
+        assert rates.value[metric] >= MIN[metric]
 
 
 def test_forms_agreement_measure_itself(story):
@@ -114,16 +121,17 @@ def test_forms_agreement_measure_itself(story):
 
 def test_parsers_read_the_fields(story):
     """The libraries for Textract responses read the fields."""
-    story.given("textractor and trp are installed")
+    story.given("the HR form, and the libraries textractor and trp")
     textractor = pytest.importorskip("textractor.parsers.response_parser")
     trp = pytest.importorskip("trp")
-    with story.then("textractor finds the name and the checkboxes"):
+    with story.when("both read the response for it"):
         doc = textractor.parse(analyze_document(doc_path("hr_form"), ALL))
+        form = trp.Document(analyze_document(doc_path("hr_form"), ["FORMS"], response="sync")).pages[0].form
+    with story.then("textractor finds the name and the checkboxes"):
         assert any(kv.key.text.strip() == "Employee Name:" and kv.value.text.strip() == "Daniel K. Chen"
                    for kv in doc.key_values)
         assert len(doc.checkboxes) >= 10
     with story.then("trp finds the name"):
-        form = trp.Document(analyze_document(doc_path("hr_form"), ["FORMS"], response="sync")).pages[0].form
         assert form.getFieldByKey("Employee Name:").value.text == "Daniel K. Chen"
 
 
@@ -136,9 +144,11 @@ def test_realistic_confidence_follows_the_real_distribution_per_block_type(story
     from textract_simulator.core.confidence_data import POINTS, QUANTILES
     pytest.importorskip("pdfplumber")
     pdf = ROOT / "benchmarks/docx_vs_pdf_textract/round8/pdf/travel_expense_claim.pdf"
-    resp = analyze_document(pdf, ALL, confidence="realistic")
+    with story.when('it is analysed twice with confidence="realistic", and once without'):
+        resp, again = (analyze_document(pdf, ALL, confidence="realistic") for _ in range(2))
+        default = analyze_document(pdf, ALL)
     with story.then("the values are the same on every call"):
-        assert resp == analyze_document(pdf, ALL, confidence="realistic")
+        assert resp == again
     with story.then("words, lines and cells have the medians of real ones, and cells are lower than words"):
         by_type = collections.defaultdict(list)
         for b in resp["Blocks"]:
@@ -153,5 +163,5 @@ def test_realistic_confidence_follows_the_real_distribution_per_block_type(story
         keys = [b for b in resp["Blocks"] if b["BlockType"] == "KEY_VALUE_SET" and b["EntityTypes"] == ["KEY"]]
         assert keys and all(blocks[b["Relationships"][0]["Ids"][0]]["Confidence"] == b["Confidence"] for b in keys)
     with story.then("the default is 99 everywhere"):
-        flat = {b["Confidence"] for b in analyze_document(pdf, ALL)["Blocks"] if "Confidence" in b}
+        flat = {b["Confidence"] for b in default["Blocks"] if "Confidence" in b}
         assert flat == {99.0}

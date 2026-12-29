@@ -88,9 +88,9 @@ def test_a_scan_between_typed_pages(story):
 
 def test_a_tiff_with_two_pages(story):
     """Each picture of a TIFF is a page."""
-    with story.when("a TIFF of two pages is read") as answer:
+    story.given("a TIFF of two pages")
+    with story.when("it is read"):
         r = analyze_document(document("tiff_two"), [])
-        answer.pages = r["DocumentMetadata"]["Pages"]
     with story.then("there are two pages, in order"):
         assert r["DocumentMetadata"]["Pages"] == 2
         assert [b["Text"] for b in r["Blocks"] if b["BlockType"] == "LINE"][::2] == ["Delivery note 1", "Delivery note 2"]
@@ -98,21 +98,27 @@ def test_a_tiff_with_two_pages(story):
 
 def test_an_empty_picture(story):
     """A white picture is a page without text, as on real Textract."""
+    story.given("a white picture")
+    with story.when("it is read with every feature"):
+        blocks = analyze_document(document("png_blank"), ["TABLES", "FORMS", "LAYOUT"])["Blocks"]
     with story.then("there is a page and nothing on it"):
-        assert [b["BlockType"] for b in analyze_document(document("png_blank"), ["TABLES", "FORMS", "LAYOUT"])["Blocks"]] == ["PAGE"]
+        assert [b["BlockType"] for b in blocks] == ["PAGE"]
 
 
 def test_without_the_extra_the_message_says_what_to_install(story, no_ocr):
     """Without the OCR extra a scan is refused, not returned empty."""
     story.given("a machine without the OCR engine")
-    with story.then("a picture and a scanned PDF are refused, naming the extra"):
-        for data in (document("png"), scan(INVOICE.read_bytes(), 0, "dpi_100")):
-            with pytest.raises(UnsupportedFormatError, match=r"aws-textract-simulator\[ocr\]"):
-                analyze_document(data)
+    for what, data in (("a picture", document("png")), ("a scanned PDF", scan(INVOICE.read_bytes(), 0, "dpi_100"))):
+        asked = story.when(f"{what} is analysed", analyze_document, data)
+        with story.then("it is refused, naming the extra"):
+            assert asked.raised(UnsupportedFormatError, match=r"aws-textract-simulator\[ocr\]")
 
 
 def test_scans_are_made_the_same_every_time(story):
     """The benchmark's scans can be made again: a seed gives the same picture."""
-    with story.then("two scans with one seed are equal, with another seed they are not"):
-        make = lambda seed: picture(INVOICE.read_bytes(), 0, "worst", seed)[0].tobytes()
-        assert make(3) == make(3) != make(4)
+    story.given("an invoice, and the worst of the scanner settings")
+    make = lambda seed: picture(INVOICE.read_bytes(), 0, "worst", seed)[0].tobytes()
+    with story.when("it is scanned twice with one seed and once with another"):
+        first, again, other = make(3), make(3), make(4)
+    with story.then("the two are equal, and the third is not"):
+        assert first == again != other

@@ -35,24 +35,33 @@ def totals():
     return tot, pages_ok
 
 
-def test_page_count_matches_real(story, totals):
+def test_page_count_matches_real(story, request):
     """Every document has as many pages as real Textract counted."""
-    with story.then("the page counts of all documents agree"):
-        assert totals[1] == len(DOCS)
+    story.given("the Word documents of the repository, and real Textract's answers for them")
+    with story.when("they are analysed and compared"):
+        agree = request.getfixturevalue("totals")[1]
+    with story.then("the page counts of all of them agree"):
+        assert agree == len(DOCS) > 0
 
 
 @pytest.mark.parametrize("metric", sorted(MIN))
-def test_agreement_at_least(story, totals, metric):
+def test_agreement_at_least(story, request, metric):
     """Text, tables, layout and boxes agree with real output as measured."""
+    story.given("the Word documents of the repository, and real Textract's answers for them")
+    with story.when("they are analysed and compared"):
+        measured = rates(request.getfixturevalue("totals")[0])
     with story.then(f"{metric} is at least {MIN[metric]:.0%}"):
-        assert rates(totals[0])[metric] >= MIN[metric]
+        assert measured[metric] >= MIN[metric]
 
 
 @pytest.mark.parametrize("metric", sorted(MAX))
-def test_box_error_at_most(story, totals, metric):
+def test_box_error_at_most(story, request, metric):
     """Word boxes are where real Textract sees them."""
+    story.given("the Word documents of the repository, and real Textract's answers for them")
+    with story.when("they are analysed and compared"):
+        measured = rates(request.getfixturevalue("totals")[0])
     with story.then(f"{metric} is at most {MAX[metric]} of the page"):
-        assert rates(totals[0])[metric] <= MAX[metric]
+        assert measured[metric] <= MAX[metric]
 
 
 def test_async_shape_matches_the_real_async_job(story):

@@ -32,15 +32,19 @@ def test_links_and_images_resolve(story, page):
     story.given(f"the links and images of {page.name}")
     text = page.read_text()
     targets = re.findall(r"\]\(([^)\s]+)\)", text) + re.findall(r'(?:src|srcset|href)="([^"]+)"', text)
-    with story.then("each names a file, and a heading that exists"):
+    broken = []
+    with story.when("each that leads into the repository is followed"):
         for t in targets:
             if t.startswith(("http://", "https://", "mailto:")):
                 continue
             path, _, frag = t.partition("#")
             target = (page.parent / path).resolve() if path else page
-            assert target.exists(), f"{page.name}: broken link {t}"
-            if frag and target.suffix == ".md":
-                assert frag in anchors(target), f"{page.name}: no anchor #{frag} in {target.name}"
+            if not target.exists():
+                broken.append(f"broken link {t}")
+            elif frag and target.suffix == ".md" and frag not in anchors(target):
+                broken.append(f"no anchor #{frag} in {target.name}")
+    with story.then("each names a file, and a heading that exists"):
+        assert broken == [], page.name
 
 
 def test_readme_example_is_the_file_and_prints_what_the_readme_shows(story):
@@ -63,14 +67,17 @@ def test_readme_short_calls_run(story):
     story.given("an invoice")
     from textract_simulator import analyze_document, detect_document_text, paginate
     docx = ROOT / "examples" / "invoice.docx"
-    with story.then("a direct answer has no job fields"):
+    with story.when("each call of the README is made"):
         resp = analyze_document(docx, response="sync")
+        tables, text = analyze_document(docx, ["TABLES"]), detect_document_text(docx)
+        last = paginate(analyze_document(docx))[-1]
+    with story.then("a direct answer has no job fields"):
         assert all("Page" not in b for b in resp["Blocks"]) and "JobStatus" not in resp
     with story.then("features and DetectDocumentText give their blocks"):
-        assert {b["BlockType"] for b in analyze_document(docx, ["TABLES"])["Blocks"]} >= {"TABLE", "CELL"}
-        assert {b["BlockType"] for b in detect_document_text(docx)["Blocks"]} == {"PAGE", "LINE", "WORD"}
+        assert {b["BlockType"] for b in tables["Blocks"]} >= {"TABLE", "CELL"}
+        assert {b["BlockType"] for b in text["Blocks"]} == {"PAGE", "LINE", "WORD"}
     with story.then("the last page has no token"):
-        assert paginate(analyze_document(docx))[-1].get("NextToken") is None
+        assert last.get("NextToken") is None
 
 
 def test_reference_lists_the_block_types_the_simulator_emits(story):
@@ -91,21 +98,24 @@ def test_reference_lists_the_block_types_the_simulator_emits(story):
 
 def test_limits_page_matches_the_refusals(story):
     """What the limits page calls missing is refused."""
-    story.given("an invoice and an image")
+    story.given("an invoice and a damaged image")
     from textract_simulator import UnsupportedFormatError, analyze_document
-    with story.then("QUERIES without a question is refused"):
-        with pytest.raises(ValueError):
-            analyze_document(ROOT / "examples" / "invoice.docx", ["QUERIES"])
-    with story.then("a damaged image is refused"):
-        with pytest.raises(UnsupportedFormatError):
-            analyze_document(b"\x89PNG\r\n\x1a\n", filename="scan.png")
+    asked = story.when("QUERIES is asked for without a question", analyze_document, ROOT / "examples" / "invoice.docx", ["QUERIES"])
+    with story.then("it is refused"):
+        assert asked.raised(ValueError, match="queries must be given together with")
+    asked = story.when("the image is analysed", analyze_document, b"\x89PNG\r\n\x1a\n", filename="scan.png")
+    with story.then("it is refused"):
+        assert asked.raised(UnsupportedFormatError)
 
 
 @pytest.mark.parametrize("path", list(gen_docs.outputs()), ids=lambda p: p.relative_to(ROOT).as_posix())
 def test_generated_docs_are_up_to_date(story, path):
     """A generated page shows the current numbers."""
-    with story.then(f"{path.name} is what tools/gen_docs.py writes now"):
-        assert path.read_text() == gen_docs.outputs()[path], f"run: python tools/gen_docs.py ({path.name})"
+    story.given(f"the generated file {path.name}")
+    with story.when("tools/gen_docs.py makes it again"):
+        now = gen_docs.outputs()[path]
+    with story.then("it is the same"):
+        assert path.read_text() == now, f"run: python tools/gen_docs.py ({path.name})"
 
 
 def test_readme_numbers_are_the_measured_ones(story):
@@ -113,9 +123,13 @@ def test_readme_numbers_are_the_measured_ones(story):
     story.given("the measured data")
     import json
     d = json.loads(gen_docs.DATA.read_text())
-    with story.then("the numbers of documents and pages are in the README"):
+    with story.when("the README is read"):
         text = (ROOT / "README.md").read_text()
-        assert f"{d['pdf']['documents']} PDFs / {d['pdf']['pages']} pages" in text
+    with story.then("the numbers of documents and pages are in it"):
+        documents, pages = (d["pdf"][k] + d["pdf_later"][k] for k in ("documents", "pages"))
+        assert text.count(f"{documents} PDFs / {pages} pages") == 2                # in the highlights and the formats
+        recorded = [json.loads(p.read_text()) for p in (ROOT / "tests/fixtures/api/recorded").glob("*.json")]
+        assert f"{sum(not name.startswith('_') for calls in recorded for name in calls)} recorded API calls" in text
         assert f"{d['docx']['documents']} documents / {d['docx']['pages']} pages" in text
 
 
@@ -131,7 +145,8 @@ def test_every_python_block_runs(story, page, tmp_path, monkeypatch):
     pytest.importorskip("boto3")
     monkeypatch.chdir(ROOT)
     shared: dict = {}
-    with story.then("they run in order, test blocks with pytest"):
+    failed, ran = [], 0
+    with story.when("they run in order, test blocks with pytest"):
         for i, code in enumerate(re.findall(r"^```python\n(.*?)\n```", (ROOT / page).read_text(), re.S | re.M)):
             if "textractor" in code and importlib.util.find_spec("textractor") is None:
                 continue
@@ -142,14 +157,19 @@ def test_every_python_block_runs(story, page, tmp_path, monkeypatch):
                 plugin = [] if PLUGIN_INSTALLED else ["-p", "textract_simulator.pytest_plugin"]
                 run = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *plugin, str(path)],
                                      capture_output=True, text=True, cwd=ROOT, env={**os.environ, "PYTHONPATH": str(ROOT)})
-                assert run.returncode == 0, f"{page} block {i}:\n{run.stdout[-1500:]}"
-                continue
-            exec(compile(code, f"{page}#block{i}", "exec"), shared)
+                failed += [f"{page} block {i}:\n{run.stdout[-1500:]}"] if run.returncode else []
+            else:
+                exec(compile(code, f"{page}#block{i}", "exec"), shared)
+            ran += 1
+    with story.then("every one works"):
+        assert failed == [] and ran
 
 
 def test_no_document_shows_a_folder_of_somebodys_computer(story):
     """Generated pages must not hold absolute paths of the computer that made them."""
     pages = [p for p in ROOT.rglob("*.md") if not {".git", ".venv", "node_modules"} & set(p.parts)]
     story.given(f"the {len(pages)} documents of the repository")
-    with story.then("none has a path into a home or temporary folder"):
-        assert [str(p.relative_to(ROOT)) for p in pages if re.search(r"/(?:Users|home)/\w+/|/private/tmp|/var/folders", p.read_text(encoding="utf-8"))] == []
+    with story.when("paths into a home or temporary folder are looked for"):
+        found = [str(p.relative_to(ROOT)) for p in pages if re.search(r"/(?:Users|home)/\w+/|/private/tmp|/var/folders", p.read_text(encoding="utf-8"))]
+    with story.then("there are none"):
+        assert found == [] and len(pages) > 10

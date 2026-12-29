@@ -1,0 +1,18 @@
+{
+  "description": "One run of a recorder: STS names the account, a bucket is made, one object put, listed and deleted, the bucket deleted. Every S3 call after the first must name that account as ExpectedBucketOwner. Each stub answers once, and one that is not used fails the test, so a bucket that stays behind does too.",
+  "http": [
+    {"name": "account", "method": "POST", "path": "/", "times": 1, "match": {"body_contains": "Action=GetCallerIdentity"},
+     "text": "<GetCallerIdentityResponse xmlns=\"https://sts.amazonaws.com/doc/2011-06-15/\"><GetCallerIdentityResult><Account>123456789012</Account></GetCallerIdentityResult></GetCallerIdentityResponse>"},
+    {"name": "make the bucket", "method": "PUT", "path": "/{bucket}", "times": 1,
+     "match": {"body_contains": "<LocationConstraint>ap-southeast-1</LocationConstraint>"}},
+    {"name": "put the PDF", "method": "PUT", "path": "/{bucket}/mixed.pdf", "times": 1,
+     "match": {"headers": {"x-amz-expected-bucket-owner": "123456789012"}}},
+    {"name": "list the bucket", "method": "GET", "path": "/{bucket}", "times": 1,
+     "match": {"query": {"list-type": "2"}, "headers": {"x-amz-expected-bucket-owner": "123456789012"}},
+     "text": "<ListBucketResult><Contents><Key>mixed.pdf</Key></Contents></ListBucketResult>"},
+    {"name": "delete the PDF", "method": "DELETE", "path": "/{bucket}/mixed.pdf", "times": 1, "status": 204,
+     "match": {"headers": {"x-amz-expected-bucket-owner": "123456789012"}}},
+    {"name": "delete the bucket", "method": "DELETE", "path": "/{bucket}", "times": 1, "status": 204,
+     "match": {"headers": {"x-amz-expected-bucket-owner": "123456789012"}}}
+  ]
+}

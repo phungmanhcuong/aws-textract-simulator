@@ -35,12 +35,13 @@ LONG = HERE / "fixtures" / "docx" / "documents" / "s3_plain.docx"
 
 def test_cli_writes_the_async_response_to_stdout(story, capsys):
     """The command prints the response of a job as one line of JSON."""
-    with story.then("the command succeeds on an invoice"):
-        assert main([str(INVOICE)]) == 0
-    with story.when("its output is read"):
+    story.given("an invoice as .docx")
+    done = story.when("the command reads it", main, [str(INVOICE)])
+    with story.then("it succeeds"):
+        assert done.value == 0
+    with story.then("its output is the response the Python function gives"):
         out = capsys.readouterr().out
         resp = json.loads(out)
-    with story.then("it is the response the Python function gives"):
         assert resp == analyze_document(INVOICE)
         assert resp["JobStatus"] == "SUCCEEDED"
     with story.then("it is one line"):
@@ -51,8 +52,10 @@ def test_cli_output_file_indent_sync_and_no_features(story, tmp_path, capsys):
     """Output file, indentation, shape and features are options."""
     story.given("a file to write to")
     target = tmp_path / "out.json"
-    with story.then("the command succeeds and prints nothing"):
-        assert main([str(INVOICE), "-o", str(target), "--indent", "2", "--response", "sync", "--features", ""]) == 0
+    done = story.when("the command writes there, indented, as a direct answer without features", main,
+                      [str(INVOICE), "-o", str(target), "--indent", "2", "--response", "sync", "--features", ""])
+    with story.then("it succeeds and prints nothing"):
+        assert done.value == 0
         assert capsys.readouterr().out == ""
     with story.then("the file has indented JSON"):
         text = target.read_text(encoding="utf-8")
@@ -66,8 +69,10 @@ def test_cli_output_file_indent_sync_and_no_features(story, tmp_path, capsys):
 
 def test_cli_features_are_split_on_commas_and_trimmed(story, capsys):
     """Features may be written in lower case with blanks."""
-    with story.then("the command takes ' tables , forms '"):
-        assert main([str(INVOICE), "--features", " tables , forms "]) == 0
+    story.given("an invoice as .docx")
+    done = story.when("the features are given as ' tables , forms '", main, [str(INVOICE), "--features", " tables , forms "])
+    with story.then("the command succeeds"):
+        assert done.value == 0
     with story.then("the answer has those two and no layout"):
         kinds = {b["BlockType"] for b in json.loads(capsys.readouterr().out)["Blocks"]}
         assert "TABLE" in kinds and "KEY_VALUE_SET" in kinds
@@ -76,12 +81,13 @@ def test_cli_features_are_split_on_commas_and_trimmed(story, capsys):
 
 def test_cli_paginate_writes_a_list_of_pages(story, capsys):
     """A long response can be written as the pages a job returns."""
-    with story.then("the command succeeds on a long document"):
-        assert main([str(LONG), "--paginate"]) == 0
-    with story.when("the pages are read"):
+    story.given("a long document")
+    done = story.when("the command reads it with --paginate", main, [str(LONG), "--paginate"])
+    with story.then("it succeeds"):
+        assert done.value == 0
+    with story.then("its output has the pages of paginate()"):
         pages = json.loads(capsys.readouterr().out)
         whole = analyze_document(LONG)
-    with story.then("they are those of paginate()"):
         assert pages == paginate(whole)
     with story.then("each has at most 1000 blocks, and all but the last a token"):
         assert len(pages) > 1 and all(len(p["Blocks"]) <= 1000 for p in pages)
@@ -92,8 +98,10 @@ def test_cli_paginate_writes_a_list_of_pages(story, capsys):
 
 def test_cli_realistic_confidence(story, capsys):
     """Confidence values can look like real ones."""
-    with story.then("the command takes --confidence realistic"):
-        assert main([str(INVOICE), "--confidence", "realistic"]) == 0
+    story.given("an invoice as .docx")
+    done = story.when("the command reads it with --confidence realistic", main, [str(INVOICE), "--confidence", "realistic"])
+    with story.then("it succeeds"):
+        assert done.value == 0
     with story.then("the values are those of the Python function, and differ"):
         resp = json.loads(capsys.readouterr().out)
         assert resp == json.loads(json.dumps(analyze_document(INVOICE, confidence="realistic")))
@@ -102,8 +110,10 @@ def test_cli_realistic_confidence(story, capsys):
 
 def test_cli_number_confidence(story, capsys):
     """Confidence can be one number."""
-    with story.then("the command takes --confidence 42.5"):
-        assert main([str(INVOICE), "--confidence", "42.5"]) == 0
+    story.given("an invoice as .docx")
+    done = story.when("the command reads it with --confidence 42.5", main, [str(INVOICE), "--confidence", "42.5"])
+    with story.then("it succeeds"):
+        assert done.value == 0
     with story.then("every block has it"):
         resp = json.loads(capsys.readouterr().out)
         assert {b["Confidence"] for b in resp["Blocks"] if "Confidence" in b} == {42.5}
@@ -112,11 +122,13 @@ def test_cli_number_confidence(story, capsys):
 @pytest.mark.parametrize("args, message", [
     (["--confidence", "high"], "could not convert string to float"),
     (["--features", "QUERIES"], "queries must be given together with"),
-])
+], ids=["confidence that is no number", "queries without a question"])
 def test_cli_bad_values_exit_2_with_a_message(story, args, message, capsys):
     """A wrong value gives a message instead of a traceback."""
-    with story.then(f"the command ends with 2 for {args}"):
-        assert main([str(INVOICE), *args]) == 2
+    story.given("an invoice as .docx")
+    done = story.when(f"the command gets {' '.join(args)}", main, [str(INVOICE), *args])
+    with story.then("it ends with 2"):
+        assert done.value == 2
     with story.then("the message is on stderr and says what is wrong"):
         captured = capsys.readouterr()
         assert captured.out == ""
@@ -125,11 +137,12 @@ def test_cli_bad_values_exit_2_with_a_message(story, args, message, capsys):
 
 def test_cli_unsupported_format_exits_2(story, tmp_path, capsys, no_ocr):
     """An image is refused without the OCR extra, and the message says what to install."""
-    story.given("a PNG file")
+    story.given("a PNG file, on a machine without the OCR extra")
     picture = tmp_path / "scan.png"
     picture.write_bytes(b"\x89PNG\r\n\x1a\n")
-    with story.then("the command ends with 2 and says so"):
-        assert main([str(picture)]) == 2
+    done = story.when("the command reads it", main, [str(picture)])
+    with story.then("it ends with 2 and says so"):
+        assert done.value == 2
         assert "aws-textract-simulator[ocr]" in capsys.readouterr().err
 
 
@@ -138,9 +151,10 @@ def test_python_dash_m_runs_the_command_line(story, monkeypatch, capsys):
     story.given("the arguments of a command line")
     monkeypatch.setattr(sys, "argv", ["textract-simulator", str(INVOICE), "--features", ""])
     monkeypatch.delitem(sys.modules, "textract_simulator.__main__", raising=False)
-    with story.then("the module runs it and ends with 0"):
-        with pytest.raises(SystemExit) as stop:
-            importlib.import_module("textract_simulator.__main__")         # what `python -m textract_simulator` runs
+    with story.when("the module is run"):                                      # as `python -m textract_simulator` does
+        with pytest.raises(SystemExit) as stop:                                # not an Exception: `when` lets it through
+            importlib.import_module("textract_simulator.__main__")
+    with story.then("it ends with 0"):
         assert stop.value.code == 0
     with story.then("the response was printed"):
         assert json.loads(capsys.readouterr().out)["DocumentMetadata"]["Pages"] == 1
@@ -180,7 +194,8 @@ TABLE_BLOCKS = [
 def test_view_fills_merged_cells_and_renders_checkboxes(story):
     """view() gives tables as rows of text."""
     story.given("a table with a merged header and checkboxes")
-    v = view({"Blocks": TABLE_BLOCKS})
+    with story.when("it is read with view()"):
+        v = view({"Blocks": TABLE_BLOCKS})
     with story.then("the merged text is in both cells, and boxes are [X] and [ ]"):
         assert v.tables == [[["Region", "Region"], ["North", "7"], ["[X] Total", "[ ]"]]]
     with story.then("lines, words and pages are there too"):
@@ -196,24 +211,27 @@ def test_view_spanning_cell_repeats_its_text_and_merged_cell_outside_the_grid_is
               {"BlockType": "TABLE", "Id": "t", "Relationships": [_child("c"), {"Type": "MERGED_CELL", "Ids": ["m"]}]},
               _cell("c", 1, 1, "w", RowSpan=2, ColumnSpan=2),
               {"BlockType": "MERGED_CELL", "Id": "m", "RowIndex": 3, "ColumnIndex": 3, "Relationships": [_child("c")]}]
+    read = story.when("they are read with view()", view, blocks)
     with story.then("all four places have the text and nothing is added"):
-        assert view(blocks).tables == [[["Wide", "Wide"], ["Wide", "Wide"]]]
+        assert read.value.tables == [[["Wide", "Wide"], ["Wide", "Wide"]]]
 
 
 def test_view_accepts_a_response_pages_blocks_and_nothing(story):
     """view() takes whatever a program has at hand."""
     story.given("a response of several pages")
     whole = analyze_document(LONG)
-    one, paged, raw = view(whole), view(paginate(whole)), view(whole["Blocks"])
-    with story.then("the response, its pages, its blocks and an iterator give the same"):
-        assert one.lines and one.pages > 1
-        for other in (paged, raw, view(iter(whole["Blocks"]))):
+    with story.when("view() gets the response, its pages, its blocks and an iterator"):
+        one, *others = view(whole), view(paginate(whole)), view(whole["Blocks"]), view(iter(whole["Blocks"]))
+    with story.then("all give the same"):
+        assert one.lines and one.pages > 1 and len(others) == 3
+        for other in others:
             assert (other.lines, other.words, other.tables, other.pages) == (one.lines, one.words, one.tables, one.pages)
     with story.then("the page count is that of the document"):
         assert one.pages == whole["DocumentMetadata"]["Pages"]
-    with story.then("nothing gives an empty view"):
-        for empty in (None, [], {}, {"Blocks": None}, [{"Blocks": None}]):
-            v = view(empty)
+    with story.when("view() gets nothing, in five ways"):
+        views = [view(empty) for empty in (None, [], {}, {"Blocks": None}, [{"Blocks": None}])]
+    with story.then("it is an empty view"):
+        for v in views:
             assert (v.blocks, v.lines, v.tables, v.forms, v.form_pairs, v.pages, v.text()) == ([], [], [], {}, [], 0, "")
 
 
@@ -228,7 +246,8 @@ def test_view_forms_keep_the_last_of_a_repeated_key_and_form_pairs_keep_all(stor
     blocks = [_word("name", "Name:"), _word("a", "Ann"), _word("b", "Bo"), _word("lee", "Lee"), _word("ok", "Agree"),
               {"BlockType": "SELECTION_ELEMENT", "Id": "box", "SelectionStatus": "SELECTED"}]
     blocks += pair(1, "name", ["a"]) + pair(2, "name", ["b", "lee"]) + pair(3, "ok", ["box"]) + pair(4, "lee", [])
-    v = view({"Blocks": blocks})
+    with story.when("the form is read with view()"):
+        v = view({"Blocks": blocks})
     with story.then("form_pairs has all four, in order"):
         assert v.form_pairs == [("Name:", "Ann"), ("Name:", "Bo Lee"), ("Agree", "[X]"), ("Lee", "")]
     with story.then("forms has the last value of each key"):
@@ -239,8 +258,9 @@ def test_view_forms_keep_the_last_of_a_repeated_key_and_form_pairs_keep_all(stor
 
 def test_view_reads_the_forms_of_a_simulated_document(story):
     """view() reads the fields of a real document."""
-    story.given("an invoice analysed for forms")
-    v = view(analyze_document(INVOICE, ["FORMS"]))
+    story.given("an invoice as .docx")
+    with story.when("it is analysed for forms and read with view()"):
+        v = view(analyze_document(INVOICE, ["FORMS"]))
     with story.then("it has pairs, each with a key"):
         assert v.form_pairs and dict(v.form_pairs) == v.forms
         assert all(key for key, _ in v.form_pairs)
@@ -256,51 +276,61 @@ def clean_registry(monkeypatch):
 
 def test_get_format_by_name_or_extension_in_any_case(story):
     """A format is found by its name or file extension."""
+    story.given("the formats of the package")
+    with story.when("docx, html and pdf are asked for by name and extension, in any case"):
+        found = {name: get_format(name) for name in ("docx", ".DOCX", "Docx", ".htm", "html", "PDF")}
     with story.then("docx is found by its name"):
-        docx = get_format("docx")
+        docx = found["docx"]
         assert docx.name == "docx" and ".docx" in docx.extensions
     with story.then("upper case and extensions work as well"):
-        assert get_format(".DOCX") is docx and get_format("Docx") is docx
-        assert get_format(".htm") is get_format("html") and get_format("PDF").name == "pdf"
+        assert found[".DOCX"] is docx and found["Docx"] is docx
+        assert found[".htm"] is found["html"] and found["PDF"].name == "pdf"
 
 
 def test_get_format_unknown_name_lists_the_registered_ones(story):
     """An unknown format is an error that helps."""
+    story.given("the formats of the package, without odt")
+    asked = story.when("odt is asked for", get_format, "odt")
     with story.then("the message lists the formats there are"):
-        with pytest.raises(UnsupportedFormatError, match=r"no simulator for format 'odt'; registered: \['docx'"):
-            get_format("odt")
+        assert asked.raised(UnsupportedFormatError, match=r"no simulator for format 'odt'; registered: \['docx'")
     with story.then("it is a ValueError"):
         assert issubclass(UnsupportedFormatError, ValueError)
 
 
-@pytest.mark.parametrize("magic", [b"\x89PNG\r\n\x1a\n", b"II*\x00....", b"MM\x00*....", b"\xff\xd8\xff\xe0JFIF"])
+@pytest.mark.parametrize("magic", [b"\x89PNG\r\n\x1a\n", b"II*\x00....", b"MM\x00*....", b"\xff\xd8\xff\xe0JFIF"],
+                         ids=["PNG", "TIFF, little-endian", "TIFF, big-endian", "JPEG"])
 def test_detect_format_knows_images_by_their_first_bytes(story, magic):
     """PNG, TIFF and JPEG are recognised without a name."""
-    with story.then(f"bytes that start with {magic!r} are an image"):
-        assert detect_format(magic).name == "image"
+    story.given(f"bytes that start with {magic!r}")
+    found = story.when("their format is looked for", detect_format, magic)
+    with story.then("they are an image"):
+        assert found.value.name == "image"
 
 
 @pytest.mark.parametrize("name", ["scan.png", "photo.JPG", "photo.jpeg", "fax.tif", "fax.TIFF"])
 def test_detect_format_knows_images_by_their_names(story, name):
     """The name of an image is enough to know it."""
-    with story.then(f"{name} is an image"):
-        assert detect_format(INVOICE.read_bytes(), name).name == "image"
+    story.given(f"a file named {name}")
+    found = story.when("its format is looked for", detect_format, INVOICE.read_bytes(), name)
+    with story.then("it is an image, whatever its bytes"):
+        assert found.value.name == "image"
 
 
 def test_detect_format_uses_the_name_then_the_bytes(story):
     """The file name decides, then the content."""
     story.given("the bytes of a Word document")
     data = INVOICE.read_bytes()
-    with story.then("a known extension decides"):
-        assert detect_format(b"anything", "letter.DOCX").name == "docx"
-    with story.then("without one, the bytes do"):
-        assert detect_format(data).name == "docx"
-        assert detect_format(data, "upload.bin").name == "docx"          # unknown extension: the bytes decide
-        assert detect_format(b"  %PDF-1.7\n").name == "pdf"
-        assert detect_format(b"<!doctype html><html><body><p>x</p></body></html>").name == "html"
-    with story.then("text without a format is refused"):
-        with pytest.raises(UnsupportedFormatError, match="unrecognised document format"):
-            detect_format(b"plain words", "notes.txt")
+    named = story.when("other bytes are named letter.DOCX", detect_format, b"anything", "letter.DOCX")
+    with story.then("the known extension decides"):
+        assert named.value.name == "docx"
+    with story.when("there is no name, or one with an unknown extension"):
+        found = [detect_format(*given).name for given in (
+            (data,), (data, "upload.bin"), (b"  %PDF-1.7\n",), (b"<!doctype html><html><body><p>x</p></body></html>",))]
+    with story.then("the bytes decide"):
+        assert found == ["docx", "docx", "pdf", "html"]
+    text = story.when("the bytes are plain words", detect_format, b"plain words", "notes.txt")
+    with story.then("they are refused"):
+        assert text.raised(UnsupportedFormatError, match="unrecognised document format")
 
 
 def test_docx_is_recognised_by_its_package_contents(story, tmp_path):
@@ -311,22 +341,19 @@ def test_docx_is_recognised_by_its_package_contents(story, tmp_path):
 
     from textract_simulator.formats.docx import sniff
     data = INVOICE.read_bytes()
-    with story.then("it is recognised"):
-        assert sniff(data)
-    with story.then("a PDF, nothing, and a zip that is cut off are not"):
-        assert not sniff(b"%PDF-1.7") and not sniff(b"")
-        assert not sniff(data[:200])                                       # starts like a zip, cut off
-    with story.when("a zip holds a spreadsheet instead"):
-        other = io.BytesIO()
-        with zipfile.ZipFile(other, "w") as z:                             # a zip that is not a Word document
-            z.writestr("xl/workbook.xml", "<workbook/>")
-    with story.then("it is not taken for a document"):
-        assert not sniff(other.getvalue())
-    with story.then("both are refused"):
-        with pytest.raises(UnsupportedFormatError, match="unrecognised document format"):
-            detect_format(other.getvalue())
-        with pytest.raises(UnsupportedFormatError, match="unrecognised document format"):
-            analyze_document(data[:200])
+    story.given("a zip that holds a spreadsheet instead")
+    other = io.BytesIO()
+    with zipfile.ZipFile(other, "w") as z:
+        z.writestr("xl/workbook.xml", "<workbook/>")
+    with story.when("both are looked at, and a PDF, nothing, and a zip that is cut off"):
+        word, *rest = [sniff(b) for b in (data, other.getvalue(), b"%PDF-1.7", b"", data[:200])]
+    with story.then("only the Word document is recognised"):
+        assert word and not any(rest) and len(rest) == 4
+    for what, call, given in (("the format of the spreadsheet is looked for", detect_format, other.getvalue()),
+                              ("the zip that is cut off is analysed", analyze_document, data[:200])):
+        asked = story.when(what, call, given)
+        with story.then("it is refused"):
+            assert asked.raised(UnsupportedFormatError, match="unrecognised document format")
 
 
 def test_register_format_adds_and_replaces(story, clean_registry):
@@ -347,9 +374,9 @@ def test_register_format_adds_and_replaces(story, clean_registry):
     with story.then("it answers for .docx files"):
         assert analyze_document(INVOICE)["Blocks"] == []                       # the replacement answers for .docx
         assert registry.supported_formats()["docx"] == ((".docx",), "replaced")
-    with story.then("without a function for the bytes they are not recognised"):
-        with pytest.raises(UnsupportedFormatError):                            # no sniff function: bytes are not matched
-            detect_format(INVOICE.read_bytes())
+    asked = story.when("the format is looked for by bytes alone", detect_format, INVOICE.read_bytes())
+    with story.then("it is not found: the replacement has no function for the bytes"):
+        assert asked.raised(UnsupportedFormatError)
 
 
 def test_analyze_document_reads_paths_bytes_and_file_objects(story):
@@ -357,21 +384,22 @@ def test_analyze_document_reads_paths_bytes_and_file_objects(story):
     story.given("an invoice")
     expected = analyze_document(INVOICE)
     data = INVOICE.read_bytes()
-    with story.then("path, bytes and bytearray give the same response"):
-        assert analyze_document(str(INVOICE)) == analyze_document(data) == analyze_document(bytearray(data)) == expected
-    with story.then("an open file does too"):
+    with story.when("it is given as text path, bytes, bytearray and open file"):
         with INVOICE.open("rb") as fh:
-            assert analyze_document(fh) == expected
-    with story.then("an unknown shape of response is refused"):
-        with pytest.raises(ValueError, match='response must be "async" or "sync"'):
-            analyze_document(data, response="stream")
+            got = [analyze_document(given) for given in (str(INVOICE), data, bytearray(data), fh)]
+    with story.then("each gives the same response"):
+        assert got == [expected] * 4
+    asked = story.when("an unknown shape of response is asked for", analyze_document, data, response="stream")
+    with story.then("it is refused"):
+        assert asked.raised(ValueError, match='response must be "async" or "sync"')
 
 
 # --- realistic confidence ---------------------------------------------------------------------------------------
 
 def test_realistic_confidence_is_the_same_every_time_and_differs_by_block(story):
     """Realistic values can be compared in a test: they do not change from call to call."""
-    with story.when("an invoice is analysed twice with realistic confidence"):
+    story.given("an invoice as .docx")
+    with story.when("it is analysed twice with realistic confidence"):
         first = analyze_document(INVOICE, ["LAYOUT", "TABLES", "FORMS"], confidence="realistic")
         again = analyze_document(INVOICE, ["LAYOUT", "TABLES", "FORMS"], confidence="realistic")
     with story.then("both responses are equal"):
@@ -392,8 +420,9 @@ def test_realistic_confidence_is_the_same_every_time_and_differs_by_block(story)
 
 def test_realistic_confidence_is_shared_by_a_key_and_its_value(story):
     """A field has one confidence."""
-    story.given("the form fields of an invoice, with realistic confidence")
-    resp = analyze_document(INVOICE, ["FORMS"], confidence="realistic")
+    story.given("an invoice as .docx")
+    with story.when("its form fields are read with realistic confidence"):
+        resp = analyze_document(INVOICE, ["FORMS"], confidence="realistic")
     by_id = {b["Id"]: b for b in resp["Blocks"]}
     keys = [b for b in resp["Blocks"] if b["BlockType"] == "KEY_VALUE_SET" and b["EntityTypes"] == ["KEY"]]
     with story.then("each value has the number of its key"):
@@ -434,11 +463,14 @@ def test_realistic_leaves_other_confidences_and_handles_unknown_types(story):
 
 def test_draw_stays_on_the_curve_of_the_block_type(story):
     """Drawn values are possible values."""
-    with story.then("200 values of each type are in its range, and the same every time"):
+    story.given("the range real Textract gives for each type of block")
+    with story.when("200 values of each type are drawn, twice"):
+        first, again = ({kind: [_draw(kind, f"{kind}-{n}") for n in range(200)] for kind in QUANTILES} for _ in range(2))
+    with story.then("they are in the range of their type"):
         for kind, curve in QUANTILES.items():
-            draws = [_draw(kind, f"{kind}-{n}") for n in range(200)]
-            assert min(draws) >= curve[0] - 1e-3 and max(draws) <= curve[-1] + 1e-3
-            assert draws == [_draw(kind, f"{kind}-{n}") for n in range(200)]
+            assert min(first[kind]) >= curve[0] - 1e-3 and max(first[kind]) <= curve[-1] + 1e-3
+    with story.then("they are the same every time"):
+        assert first == again and first
 
 
 # --- pytest fixtures --------------------------------------------------------------------------------------------
@@ -452,6 +484,7 @@ def real_looking_aws_env(monkeypatch):
 
 def test_fixtures_replace_the_aws_environment(story, real_looking_aws_env, textract_simulator, textract_client):
     """A test never uses the profile or credentials of the developer's shell."""
+    story.given("a shell with a profile, a session token, an endpoint and another region, and the two fixtures")
     with story.then("profile, session token and endpoint of the shell are gone"):
         for name in ("AWS_PROFILE", "AWS_DEFAULT_PROFILE", "AWS_SESSION_TOKEN", "AWS_ENDPOINT_URL"):
             assert name not in os.environ
@@ -467,10 +500,11 @@ def test_fixtures_replace_the_aws_environment(story, real_looking_aws_env, textr
     with story.then("the answer is the simulator's"):
         assert view(out).tables == view(analyze_document(INVOICE, ["TABLES"], "sync")).tables
         assert [call[0] for call in textract_simulator.calls] == ["AnalyzeDocument"]
-    with story.then("a client made by the code under test is answered too"):
+    with story.when("the code under test makes a client of its own"):
         boto3 = pytest.importorskip("boto3")
-        own = boto3.client("textract")                                     # code under test making its own client
-        assert own.detect_document_text(Document={"Bytes": INVOICE.read_bytes()})["DocumentMetadata"]["Pages"] == 1
+        own = boto3.client("textract").detect_document_text(Document={"Bytes": INVOICE.read_bytes()})
+    with story.then("it is answered too"):
+        assert own["DocumentMetadata"]["Pages"] == 1
         assert [call[0] for call in textract_simulator.calls] == ["AnalyzeDocument", "DetectDocumentText"]
 
 
@@ -490,7 +524,9 @@ def test_fixture_teardown_stops_the_simulator_and_restores_the_environment(story
     story.given("the original boto3, and a running simulator")
     import botocore.client
     after_teardown["sim"] = textract_simulator
-    with story.then("during the test the simulator answers, with dummy credentials"):
+    with story.when("the test runs"):
+        during = botocore.client.BaseClient._make_api_call
+    with story.then("the simulator answers, with dummy credentials"):
         assert textract_simulator._original is after_teardown["call"]
-        assert botocore.client.BaseClient._make_api_call is not after_teardown["call"]
+        assert during is not after_teardown["call"]
         assert "AWS_PROFILE" not in os.environ and os.environ["AWS_ACCESS_KEY_ID"] == "testing"
