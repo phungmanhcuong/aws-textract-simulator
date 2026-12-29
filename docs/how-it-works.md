@@ -8,10 +8,12 @@ flowchart LR
     D[".docx"] --> DR["read<br/>python-docx + XML"] --> DL["lay out like Word<br/>line breaks, pagination"]
     H["HTML"] --> HB["build a Word document<br/>python-docx"] --> DR
     P["PDF"] --> PR["read text layer<br/>pdfplumber"] --> PL["infer structure<br/>tables, columns, headings"]
-    P -. "page without text layer" .-> O(["OCR extra, or your<br/>ocr_images function"])
+    I["scan, photo"] --> O
+    P -. "page without text layer" .-> O(["OCR extra: clean, straighten, read<br/>or your ocr_images function"])
     DL --> M[("page model<br/>core/model.py")]
     PL --> M
-    O -. "that page's blocks" .-> E
+    O -- "words, rulings, boxes" --> PL
+    O -. "blocks of your function" .-> E
     M --> E["emit<br/>core/emit.py"] --> J["Textract-shaped JSON"]
 ```
 
@@ -45,8 +47,14 @@ flowchart LR
    - text columns from gutters, so LINEs never run across them;
    - running headers, footers and page numbers from repetition and position;
    - paragraphs, headings, lists, key/value groups and figures.
-3. **Scanned pages:** a page without a text layer is rendered at 200 dpi and sent to `ocr_images`; that page of its
-   response is spliced in unchanged.
+3. **Scanned pages:** a page without a text layer is read as a picture (next section). With an `ocr_images` function it is
+   rendered at 200 dpi and sent there instead, and that page of its response is spliced in unchanged.
+
+## Scans and photos
+
+1. **Clean** the picture: even light, show-through and specks removed, tilt, quarter turns and camera angles straightened.
+2. **Read** it with RapidOCR, and find rulings, shading, bullets and checkboxes.
+3. **Infer the structure** with the PDF rules, and give every box on the picture as it came.
 
 ## Emit: the conventions of real output
 
@@ -64,8 +72,9 @@ flowchart LR
 
 `textract_simulator/hook.py` holds `Simulator`: it registers a `before-call` handler on every Textract client, reads
 the document (bytes, or an S3 object through a boto3 S3 client), runs `analyze_document`, and answers as the operation
-would, with the errors and job states recorded on real Textract (`tests/fixtures/api/real_textract_api.json`,
-`tools/record_textract_api.py`). `textract_simulator/reader.py` holds `view()`.
+would, with the errors and job states recorded on real Textract (424 calls in `tests/fixtures/api/recorded`, made with
+`tools/recorder`). The operations themselves are in `textract_simulator/api/`, one file per family.
+`textract_simulator/reader.py` holds `view()`.
 
 Every convention, with the count of real cases that show it, is in
 [real Textract findings](real-textract-findings.md).
@@ -76,12 +85,17 @@ Every convention, with the count of real cases that show it, is in
 textract_simulator/
   __init__.py, cli.py      public API and command line
   registry.py              format registry (one simulator per format)
-  core/                    shared: page model, response assembly, reading conventions, font metrics
+  hook.py, pytest_plugin.py  Simulator for boto3, and the pytest fixtures
+  reader.py                view()
+  api/                     the 38 operations: documents, jobs, papers, adapters, Insights, errors, limits
+  core/                    shared: page model, response assembly, forms, queries, signatures, invoices, IDs, loan papers
   formats/docx/            the .docx simulator (reader + Word-like layout)
   formats/pdf/             the PDF simulator (text-layer reader + layout inference)
   formats/html/            the HTML simulator (HTML and CSS reader, builds a .docx for the .docx simulator)
+  formats/image/           scans and photos (cleaning, OCR, rulings, then the PDF rules)
   evaluation.py            structure checks and agreement with real responses
 tests/fixtures/            documents, PDFs, REAL Textract responses, generators
 benchmarks/                rounds of generated documents with ground truth
+tests/aws_facts.py, tests/mocks/  what S3, SNS and STS answer in the tests (mockkit stubs)
 tools/                     collect real responses (AWS CLI), compare, export with Word, generate docs
 ```

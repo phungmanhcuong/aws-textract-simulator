@@ -34,7 +34,9 @@ by held-out rounds; the last one ([round 17](../benchmarks/docx_vs_pdf_textract/
 | headings found | 93.6% | 92.6% |
 | list items found | 92.3% | 92.3% |
 
-The code was improved with these documents afterwards; that version has not been scored on new ones.
+The code was improved with these documents afterwards. Version 0.4.0 gives on the same 14: cells 88.6%, right rows and
+columns 96.4%, form fields 99.4%, headings 98.3%, list items 100%. It has not been scored on new documents, so the
+table above is the last evidence of how it does on them.
 
 ## Not simulated
 
@@ -42,7 +44,7 @@ The code was improved with these documents afterwards; that version has not been
 |---|---|
 | `QUERIES` | answered by searching the page, not by a language model: a question that shares no word with the page gets no answer ([how well](../benchmarks/questions/README.md)); `sim.answer(question, text)` sets an answer |
 | `SIGNATURES` | drawn and scanned signatures; pasted pictures need the `[ocr]` extra. Written on 11 drawn pages, not on real handwriting |
-| `FORMS`: a heading paired with the paragraph below it, and pairs no rule predicts | not simulated (about 10% of the pairs real Textract returns); see [accuracy](accuracy.md) |
+| `FORMS`: a heading paired with the paragraph below it, and pairs no rule predicts | not simulated (12.9% of the 426 pairs real Textract returns on the forms seed set, `tools/forms_report.py`); see [accuracy](accuracy.md) |
 | AnalyzeExpense | fields and line items by rules, where Textract uses a trained model. Expect it to be weaker on a layout it has not met: on three sets of new papers, each scored before the simulator was changed for it, 60%, 70% and 72% of the fields were right (real Textract 95%, 91%, 94%) and 53%, 43% and 82% of the line item cells (100%, 98%, 98%). On the same 32 papers it now gives 98% and 99%. English papers only. `sim.field(name, text)` sets a field |
 | AnalyzeID | US driver's licences, identity cards and passports, as on Textract; compared on ten plain specimens, not on photographs of real cards |
 | AnalyzeLending | 35 kinds of page are told apart by their titles; eight were compared with real answers. W-2, payslip, bank statement and utility bill give Textract's field lists, the others their own labels as `OTHER` |
@@ -53,7 +55,7 @@ The code was improved with these documents afterwards; that version has not been
 
 By default one value for all blocks (99.0). Real Textract varies it per block: WORD and LINE about 100, CELL about
 93, checkboxes about 74, layout blocks 82 to 99. `confidence="realistic"` draws each block's value from the
-distribution of its block type in the real responses of this repository (186 documents; fitted on one half of them,
+distribution of its block type in real responses (of 186 documents in this repository; fitted on one half of them,
 the medians of the other half are within 2 points for WORD, LINE, CELL, tables and most layout blocks, and 13 points
 apart for checkboxes). The distribution is right per block type; which block gets a low value is not predicted, so a
 simulated low value does not point at a block Textract would doubt.
@@ -74,26 +76,26 @@ simulated low value does not point at a block Textract would doubt.
 
 ## HTML
 
-- Labels and values set in columns of a CSS grid are often not found as form fields: 60% of them on the six HTML documents of
-  round 17, against 98% on the documents before.
-The HTML simulator turns the page into a Word document in memory and lays that out like `.docx`. On the 35 HTML
-documents of the benchmark, against ground truth (real Textract on the PDF Chrome prints, in brackets):
+The HTML simulator turns the page into a Word document in memory and lays that out like `.docx`. On the 52 HTML
+documents of the benchmark, against ground truth:
 
 | Measure | HTML simulator | Real Textract on Chrome's PDF |
 |---|---|---|
-| Printed words, F1 | 99.7% | 99.8% |
-| Table cell texts, F1 | 99.9% | 94.6% |
-| Tables with the right rows and columns | 100% | 88.7% |
-| Header rows, merged cells, checkbox states | 100% | 97.1%, 95.8%, 100% |
-| Headings found / heading blocks that are headings | 100% / 93.0% | 97.6% / 97.9% |
-| List items found | 100% | 99.1% |
-| Page count right | 82.9% (29 of 35) | 100% |
+| Printed words, F1 | 99.3% | 99.8% |
+| Table cell texts, F1 | 96.5% | 92.8% |
+| Tables with the right rows and columns | 100% | 92.5% |
+| Header rows, merged cells, checkbox states | 100% | 98.0%, 92.9%, 100% |
+| Headings found / heading blocks that are headings | 100% / 93.3% | 97.3% / 97.6% |
+| List items found | 100% | 99.4% |
+| Form fields with the right value (18 documents) | 87.3% | 97.3% |
+| Page count right | 88.5% (46 of 52) | 100% |
 
-- **Positions are approximate.** The layout is Word's, not a browser's: there is no systematic shift (median offset
-  3 pt left, 8 pt down on first pages), but a word can sit up to about 50 pt from where Chrome prints it, and 6 of 35
-  documents break onto a different number of pages. Boxes are not comparable with real output; text, tables, lists,
-  headings and form fields are.
-- These 35 documents are the ones the simulator was developed on. On 5 unseen HTML documents (held-out round 15):
+- **Form fields in columns:** labels and values set in columns of a CSS grid are often not found: 58% of the fields of round
+  17 (real Textract 100%), against 97% to 100% in the rounds before.
+- **Positions are approximate.** The layout is Word's, not a browser's: the median word is 50 pt from where Chrome prints
+  it, and 6 of 52 documents break onto a different number of pages. Boxes are not comparable with real output; text,
+  tables, lists and headings are.
+- These documents were used to develop the simulator. On 5 HTML documents it had not seen then (held-out round 15):
   cell texts, tables, headings and lists 100%, page count right 5 of 5, form fields 95.1%, median word distance
   42.9 pt.
 - Read: the document's own `<style>` rules (tag, class and id selectors, descendants), inline styles, `@page` size,
@@ -106,12 +108,13 @@ documents of the benchmark, against ground truth (real Textract on the PDF Chrom
 
 Tested on PDFs from Word for Mac and Apple Pages (Quartz), Chrome (Skia), ReportLab and PyMuPDF.
 
-- Pages set in two or three text columns: the columns are no longer read as a table, but a bulleted or numbered
-  list inside a column is often missed, and so are some headings above the columns (held-out round 15: list items
-  found 68.4% against 100% for real Textract).
-- Form fields set in two columns side by side can be missed (round 15: one ReportLab form 50%).
-- A Word table drawn with horizontal rules only and shaded header cells can be split into several tables (one
-  document of round 13).
+- Pages set in two or three text columns were the weak point of held-out round 15 (list items 68.4%, form fields 88.7%;
+  real Textract 100% and 98.2%). Version 0.4.0 finds 94.4% and 100% on the same documents; two of its eight documents
+  with lists still lose items (`site_access_policy` 75%, `company_newsletter` 80%).
+- A Word table drawn with horizontal rules only and shaded header cells can be split into several tables (round 13
+  `expense_reimbursement`, still so).
+- Merged cells are found less surely than by real Textract on layouts of a new kind: 69% against 100% on the unseen documents
+  of round 17, 85.7% after they were used.
 - Characters that a PDF gives no Unicode mapping for come out as `(cid:N)` (ReportLab's bullet is mapped).
 - An OCR'd PDF is read as its invisible text layer.
 - Rotated and vertical text are not handled.

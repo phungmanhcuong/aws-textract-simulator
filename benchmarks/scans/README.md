@@ -42,6 +42,11 @@ words, this package 99.8%.
 - `results/unseen_built_in_model_only.txt`: without `textract-simulator --get-ocr-model`.
 - `results/dev.txt`: the 136 scans the reader was written on. Its numbers are higher and say less.
 
+Scored again with version 0.4.0 and the larger model on 2026-12-29: words 98.0, words with a digit 97.0, cells 90.1, right rows
+and columns 80.9, header rows 81.6, headings 95.7, list items 94.4, checkbox states 57.8, form fields 74.3
+(`results/unseen_version_0.4.0.txt`). That is the same as the first run for headings, lists, header rows and checkboxes, and 0.1
+to 3 points lower for words, cells, table shapes and form fields. Which change since then lowered them was not looked into.
+
 ## Limits of this comparison
 
 - The scans are made by a program from clean pages; no real paper went through a scanner.

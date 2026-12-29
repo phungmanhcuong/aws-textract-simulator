@@ -12,38 +12,41 @@ the two is *right* against ground truth, see the [benchmark](benchmark.md).
   </picture>
 </p>
 
-| | `.docx` | PDF |
-|---|---|---|
-| Documents / pages | 10 / 27 | 145 / 278 |
-| Real output of | the PDF Microsoft Word exports from each document | the same PDF |
-| Page count equal | 10 of 10 documents | 145 of 145 documents |
+The 218 PDFs (403 pages) are shown in two sets: the fixed set the tests hold to a floor
+(fixtures and benchmark rounds 1 to 12), and the later rounds 13 to 17, whose pages are harder.
+
+| | `.docx` | PDF, fixed set | PDF, rounds 13 to 17 |
+|---|---|---|---|
+| Documents / pages | 10 / 27 | 145 / 278 | 73 / 125 |
+| Real output of | the PDF Microsoft Word exports from each document | the same PDF | the same PDF |
+| Page count equal | 10 of 10 documents | 145 of 145 documents | 73 of 73 documents |
 
 ## Text and structure
 
-| Measure | `.docx` | PDF |
-|---|---|---|
-| WORD texts, in order | 98.2% | 98.7% |
-| LINE texts identical | 96.3% | 97.4% |
-| Layout class of each real LAYOUT block | 94.7% | 91.6% |
-| Tables: rows and columns | 77.8% | 88.7% |
-| Tables: structured / semi-structured | 83.3% | 94.0% |
-| Tables: title | 83.3% | 72.2% |
-| Tables: footer | 77.8% | 89.1% |
-| Table cells: text | 84.2% | 96.0% |
-| Table cells: entity types | 96.6% | 95.9% |
-| Checkboxes: found, with status | 100.0% | 100.0% |
+| Measure | `.docx` | PDF, fixed set | PDF, rounds 13 to 17 |
+|---|---|---|---|
+| WORD texts, in order | 98.2% | 98.7% | 98.9% |
+| LINE texts identical | 96.3% | 97.4% | 97.5% |
+| Layout class of each real LAYOUT block | 94.7% | 91.6% | 84.5% |
+| Tables: rows and columns | 77.8% | 88.7% | 70.9% |
+| Tables: structured / semi-structured | 83.3% | 94.0% | 87.8% |
+| Tables: title | 83.3% | 72.2% | 61.0% |
+| Tables: footer | 77.8% | 89.1% | 82.6% |
+| Table cells: text | 84.2% | 96.0% | 87.4% |
+| Table cells: entity types | 96.6% | 95.9% | 87.4% |
+| Checkboxes: found, with status | 100.0% | 100.0% | 83.9% |
 
 ## Boxes
 
 Share of matched blocks whose box has an intersection over union (IoU) of at least 0.75 with the real box.
 
-| Block | `.docx` | PDF |
-|---|---|---|
-| WORD | 85.6% | 98.7% |
-| LINE | 86.5% | 99.7% |
-| CELL | 85.2% | 98.9% |
-| Layout blocks | 91.8% | 96.2% |
-| Checkbox | 86.4% | 99.2% |
+| Block | `.docx` | PDF, fixed set | PDF, rounds 13 to 17 |
+|---|---|---|---|
+| WORD | 85.6% | 98.7% | 97.7% |
+| LINE | 86.5% | 99.7% | 98.1% |
+| CELL | 85.2% | 98.9% | 96.9% |
+| Layout blocks | 91.8% | 96.2% | 96.5% |
+| Checkbox | 86.4% | 99.2% | 100.0% |
 
 Mean WORD box error for `.docx` (6,607 matched words, points on a 612 x 792 page): left 1.85, top 0.64, width 0.40, height 0.18.
 
@@ -55,9 +58,10 @@ Mean WORD box error for `.docx` (6,607 matched words, points on a 612 x 792 page
 
 - Agreement is not correctness. Where real Textract reads a page differently from the document (a grid of
   KPI cards as one key/value block, a menu without its tables), the simulator follows the document, which
-  lowers agreement.
-- The PDF set includes the documents the rules were developed on. On the 25 held-out PDFs agreement is
-  lower: words 98.3%, lines 97.3%, layout 87.7%, cell texts 84.1%, table titles 52.8%.
+  lowers agreement. In rounds 13 to 17 the two agree less on tables, while the [benchmark](benchmark.md) finds
+  the simulator's tables right about as often as real Textract's.
+- Every document here has been used to improve the rules by now, also those that were new when they were first
+  scored. What to expect on a document of a new kind is in [limits](limits.md#pdf-documents-of-a-new-kind).
 - The differences left for `.docx` are mostly decisions of Textract's model that nothing in the file
   predicts; see [real Textract findings](real-textract-findings.md).
 
@@ -65,7 +69,7 @@ Mean WORD box error for `.docx` (6,607 matched words, points on a 612 x 792 page
 
 ```bash
 python tools/real_report.py          # per document, .docx fixtures
-python tools/gen_docs.py --measure   # both sets, then rewrite this page
+python tools/gen_docs.py --measure   # all sets, then rewrite this page
 ```
 
 `tests/test_real_textract.py` and `tests/test_pdf.py` fail when a number drops below its measured floor.

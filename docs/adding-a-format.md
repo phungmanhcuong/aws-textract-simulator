@@ -7,7 +7,7 @@ Amazon Textract reads PDF, PNG, JPEG and TIFF. Each other format becomes one sub
 
 ```python
 def simulate(data: bytes, feats: set, response: str, confidence: float, ocr_images=None) -> dict:
-    """feats: subset of {"LAYOUT", "TABLES", "FORMS"}; response: "async" or "sync"; confidence: a number (the package
+    """feats: subset of {"LAYOUT", "TABLES", "FORMS", "SIGNATURES"} (questions are answered from the finished response); response: "async" or "sync"; confidence: a number (the package
     turns "realistic" into a placeholder number and replaces it afterwards, so a format never sees the string)."""
 ```
 

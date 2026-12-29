@@ -12,7 +12,8 @@ did better. There were 23 such cases in 135 PDFs. Each was checked against the p
 
 Over all 135 PDFs the four fixes made 12 per-document measures better and none worse. Round 12 was the held-out round
 of the earlier benchmark; two of the fixes come from its documents, so the simulator's round 12 column above is no
-longer a result on unseen documents. The fixes still have to be confirmed on new documents.
+longer a result on unseen documents. Two of the four were confirmed on the unseen documents of
+[round 15](benchmark.md#second-held-out-round-round-15).
 
 Checked and **not** changed:
 
@@ -26,7 +27,7 @@ Checked and **not** changed:
   per document against 0.1 to 0.2; on these born-digital documents none is clearly better than the rules on any
   measure.
 
-Still open, where another parser is better: a numbered list set in two columns under a full-width title (round 10
-`house_rules_notice`), numbered section headings read as list items (round 11 `safety_data_sheet_excerpt`), and a
-Word table drawn with horizontal rules and shaded header cells that is split into three (round 13
-`expense_reimbursement`; a detector built for it made two other documents worse and was not kept).
+Still open, where another parser is better: a Word table drawn with horizontal rules and shaded header cells that is
+split (round 13 `expense_reimbursement`; a detector built for it made two other documents worse and was not kept).
+Solved since: a numbered list set in two columns under a full-width title (round 10 `house_rules_notice`) and numbered
+section headings read as list items (round 11 `safety_data_sheet_excerpt`); both now find every list item and heading.

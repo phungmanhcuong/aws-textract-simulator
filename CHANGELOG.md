@@ -3,10 +3,24 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Tests
+- Every test is a [mockkit](https://github.com/phungmanhcuong/mockkit) story with Given, When and Then, and
+  `tests/test_stories.py` keeps it so. S3, SNS and STS are real boto3 clients answered by mockkit stubs over HTTP
+  (`tests/aws_facts.py`, `tests/mocks/`) in place of eight hand-made clients and botocore's `Stubber`.
+- mockkit 0.10.0. The held-out API calls may differ from real Textract in one case (a `.docx` is read), no longer in four.
+
+### Documentation
+- Every number measured again with version 0.4.0: agreement on 218 PDFs (403 pages) in place of 145, the benchmark's 17
+  rounds, the last held-out rounds, HTML, scans, speed, and the simulator's column in the comparison with other parsers,
+  which was still that of round 14.
+- The reference has the arguments, options, block types and members added in 0.4.0.
+
 ## [0.4.0] - 2026-12-28
 
 ### Added
-- 170 calls recorded on real Textract (`tools/recorder`, `tests/fixtures/api/recorded`), replayed by
+- 424 calls recorded on real Textract (`tools/recorder`, `tests/fixtures/api/recorded`), replayed by
   `tests/test_recorded.py`: limits, broken and locked files, queries, adapters, tokens, S3 output, paging.
 - `OutputConfig`: results are written to S3, with the names and fields of real result files.
 - `Simulator(sns=, kms=, job_limit=, retries=, clock=)`: completion messages published to SNS, keys checked, a limit of open
