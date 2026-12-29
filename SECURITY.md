@@ -2,13 +2,16 @@
 
 ## Documents and the OCR callback
 
-The simulator reads documents locally and makes no network call. The one exception is the `ocr_images` function you
-pass: pictures and scanned PDF pages are handed to it, and it sends them wherever you wrote it to send them (for
-example Amazon Textract). Leave it out to keep every byte on the machine; a PDF with scanned pages then raises
-`UnsupportedFormatError` instead of being sent anywhere.
+The simulator reads documents locally and sends them nowhere. Pictures and scanned pages are read on your computer too,
+with the `[ocr]` extra. What leaves the computer is only what you ask for:
 
-Documents from untrusted sources are parsed by `python-docx` (which uses `lxml`) and `pdfplumber` (`pdfminer.six`,
-`pypdfium2`). Keep those packages up to date and apply your usual limits on file size and processing time.
+- the `ocr_images` function you pass: pictures and scanned PDF pages are handed to it, and it sends them wherever you
+  wrote it to send them (for example Amazon Textract);
+- the S3, SNS and KMS clients of `Simulator`: documents are read with them, results and messages written;
+- `textract-simulator --get-ocr-model`, which downloads a model and sends no document.
+
+Documents from untrusted sources are parsed by `python-docx` (which uses `lxml`), `pdfplumber` (`pdfminer.six`,
+`pypdfium2`) and, for pictures, Pillow, OpenCV and ONNX Runtime. Keep those packages up to date and apply your usual limits on file size and processing time.
 
 ## Fixtures
 

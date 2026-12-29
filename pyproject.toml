@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "aws-textract-simulator"
 version = "0.4.0"
-description = "Amazon Textract-shaped JSON (AnalyzeDocument LAYOUT, TABLES, FORMS) for .docx and HTML, and for PDFs read from their text layer instead of OCR"
+description = "Amazon Textract on your own computer: all 38 boto3 operations and the same JSON for PDF, scans, .docx and HTML, checked against real Textract"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
@@ -19,7 +19,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=7", "pytest-xdist>=3", "mockkit @ git+https://github.com/phungmanhcuong/mockkit@v0.8.0", "boto3>=1.42", "reportlab>=4", "pypdf>=5", "Pillow>=10", "amazon-textract-textractor>=1.7", "amazon-textract-response-parser>=1.0", "pandas", "tabulate",
+test = ["pytest>=7", "pytest-xdist>=3", "mockkit @ git+https://github.com/phungmanhcuong/mockkit@df5b4c68016a96d48c811f32ce8f4ddf9618df4a", "boto3>=1.42", "reportlab>=4", "pypdf>=5", "Pillow>=10", "amazon-textract-textractor>=1.7", "amazon-textract-response-parser>=1.0", "pandas", "tabulate",
     "aws-s3-simulator @ git+https://github.com/phungmanhcuong/aws-s3-simulator@v0.5.0",
     "aws-sqs-simulator @ git+https://github.com/phungmanhcuong/aws-sqs-simulator@v0.3.1",
     "aws-sns-simulator @ git+https://github.com/phungmanhcuong/aws-sns-simulator@v0.1.0"]

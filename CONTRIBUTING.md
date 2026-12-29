@@ -8,18 +8,40 @@ with the real response attached.
 ```bash
 git clone https://github.com/phungmanhcuong/aws-textract-simulator && cd aws-textract-simulator
 python -m venv .venv && . .venv/bin/activate
-pip install -e ".[test,pdf,tools]" ruff
+pip install -e ".[test,pdf,ocr,tools]" ruff
 ```
 
 ## Check your change
 
 ```bash
 ruff check .        # lint
-pytest              # structure, parser compatibility, agreement with real Textract, docs checks
+pytest -n auto      # structure, parser compatibility, agreement with real Textract, docs checks (about a minute)
 ```
 
 CI runs the same on Python 3.10, 3.13 and 3.14. No AWS account and no Microsoft Word are needed: the real Textract
-responses and the PDFs are fixtures.
+responses and the PDFs are fixtures. Without the `ocr` extra the tests of scans are skipped.
+
+## How the tests are written
+
+Every test is a story of [mockkit](https://github.com/phungmanhcuong/mockkit); `tests/test_stories.py` fails when one is not.
+
+```mermaid
+flowchart LR
+    T["test"] -->|Textract calls| S["Simulator<br/>what is tested"]
+    S -->|"boto3: S3, SNS"| M["mockkit's HTTP server"]
+    R["recorders in tools/"] -->|"boto3: S3, STS"| M
+    F["tests/aws_facts.py<br/>tests/mocks/*.json"] -->|stubs| M
+    M -.->|"at the end"| C(["unused stub or unknown call:<br/>the test fails"])
+```
+
+- **Given** what is there, **When** something happens, **Then** what a user can rely on. The docstring is the title.
+- An expected error is read from the When: `asked = story.when("...", call)`, then `asked.raised(Kind, match="...")`.
+- S3, SNS and STS are never faked by hand. Ask for the fixture `aws_by_http` and give the test a fact:
+  `story.given(in_s3("an invoice in S3", "invoice.pdf", data))`. The real boto3 client then gets its answer from
+  mockkit, over HTTP. mockkit's own AWS stubs are off (`mockkit_aws = false`), because they would answer the Textract
+  calls instead of the simulator.
+- `tests/test_together.py` uses the S3, SNS and SQS simulators of the same family, to test them together.
+- After a change write the document again: `pytest -n auto --mockkit-stories=docs/stories.md`.
 
 ## Rules for changes
 
@@ -30,8 +52,6 @@ responses and the PDFs are fixtures.
 - **New documents are scored once before any fix.** For a benchmark round, commit the first-run scores before changing
   the code, then fix, then check that no earlier round got worse
   ([benchmark method](docs/benchmark.md#method)).
-- **New tests are stories.** Each tells what a user can rely on, with mockkit's `story` fixture: a one-line docstring, then
-  Given, When and Then. After a change write the document again: `pytest --mockkit-stories=docs/stories.md`.
 - **No private documents.** Fixtures are generated documents with invented data. Do not add real contracts, invoices
   or personal data.
 
@@ -42,10 +62,11 @@ compared with real Textract output.
 
 ## Docs
 
-`docs/accuracy.md` and the chart in `docs/assets/` are generated. After a change that moves the numbers, run:
+`docs/accuracy.md`, `docs/comparison.md` and the chart in `docs/assets/` are generated, and so are
+`benchmarks/docx_vs_pdf_textract/RESULTS.md` (`score.py --write`) and `docs/stories.md`. After a change that moves the numbers, run:
 
 ```bash
-python tools/gen_docs.py --measure     # re-measure (about a minute), then rewrite the generated pages
+python tools/gen_docs.py --measure     # re-measure (under a minute), then rewrite the generated pages
 ```
 
 `tests/test_docs.py` fails when a generated file is out of date, a link is broken, or the README example no longer

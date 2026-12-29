@@ -62,5 +62,37 @@
    "words": 0.987166
   },
   "word_boxes": 63995
+ },
+ "pdf_later": {
+  "documents": 73,
+  "page_count_ok": 73,
+  "pages": 125,
+  "rates": {
+   "cell_box_iou50": 0.994168,
+   "cell_box_iou75": 0.968782,
+   "cell_entities": 0.87425,
+   "cell_text": 0.8744,
+   "checkbox_box_iou50": 1.0,
+   "checkbox_box_iou75": 1.0,
+   "layout": 0.844807,
+   "layout_box_iou50": 0.97721,
+   "layout_box_iou75": 0.96547,
+   "line_box_iou50": 0.998911,
+   "line_box_iou75": 0.981,
+   "lines": 0.975446,
+   "mean_height_error": 0.000427,
+   "mean_left_error": 0.000334,
+   "mean_top_error": 0.000397,
+   "mean_width_error": 0.000536,
+   "selection": 0.839474,
+   "table_footer": 0.826291,
+   "table_shape": 0.70892,
+   "table_title": 0.610329,
+   "table_type": 0.877934,
+   "word_box_iou50": 0.997184,
+   "word_box_iou75": 0.977141,
+   "words": 0.988501
+  },
+  "word_boxes": 26992
  }
 }

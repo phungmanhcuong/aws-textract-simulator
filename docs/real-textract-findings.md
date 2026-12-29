@@ -22,8 +22,8 @@ column counts the real cases seen.
 
 ## Requests, errors and jobs
 
-Recorded on 2026-12-28 in us-east-1 with `tools/recorder` (170 calls, `tests/fixtures/api/recorded/core.json`). Every
-expectation was written down before the first run; 34 of them were wrong. What the documentation does not say, or says
+Recorded on 2026-12-28 in us-east-1 with `tools/recorder` (173 calls, `tests/fixtures/api/recorded/core.json`; with the other
+families 424). Every expectation was written down before the first run; 34 of them were wrong. What the documentation does not say, or says
 differently:
 
 | Real behaviour | Case |

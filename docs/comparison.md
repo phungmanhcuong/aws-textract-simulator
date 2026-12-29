@@ -7,9 +7,9 @@ and lists in a PDF or a `.docx`. Each was run on this repository's benchmark doc
 benchmark's own scorer against the same ground truth as the simulator.
 
 > [!NOTE]
-> These tools have other goals than imitating Textract: most target Markdown for language models, and several
-> read scans, which the simulator does not. The table says how they do on *this* task, on born-digital
-> documents, with default settings. A dash means the tool does not report that structure at all.
+> These tools have other goals than imitating Textract: most target Markdown for language models. The table says
+> how they do on *this* task, on born-digital documents, with default settings. Scans were not compared. A dash
+> means the tool does not report that structure at all.
 
 ## Method
 
@@ -22,9 +22,11 @@ benchmark's own scorer against the same ground truth as the simulator.
 - **Verdict:** ▲ the tool is clearly better than the simulator, ▼ the simulator is clearly better (the whole
   bootstrap 95% interval over documents is on one side); no mark means no clear difference.
 - **Failures count:** a document a tool fails on scores 0 for that tool.
-- **The simulator's column is the current code**, after the four fixes this comparison led to (listed at the
-  end). Before them it scored 95.0% on cell texts and 92.0% on table shapes for the PDFs of round 12, which
-  was then a round it had not seen. The other tools never saw any of the documents.
+- **The simulator's column is version 0.4.0**, after the four fixes this comparison led to (listed at the end) and
+  later work. Before them it scored 95.0% on cell texts and 92.0% on table shapes for the PDFs of round 12, which
+  was then a round it had not seen. The other tools never saw any of the documents, and were not run again.
+- **Seconds** of all tools, the simulator's too, are those of the first comparison, on one computer. Version 0.4.0
+  is faster than shown ([time](benchmark.md#cost-and-time)).
 - Run it: `python benchmarks/competitors/run.py TOOL` and `python benchmarks/competitors/summary.py --write`.
 
 ## PDF: round 12 (25)
@@ -36,9 +38,9 @@ benchmark's own scorer against the same ground truth as the simulator.
 | Tables with the right rows and columns | 100.0 | 76.7 ▼ | 0.0 ▼ | 96.7 | 86.0 ▼ | 74.7 ▼ | 60.7 ▼ | 0.0 ▼ | 72.7 ▼ | 86.7 ▼ | 58.0 ▼ | - | 36.0 ▼ |
 | Merged cells found | 100.0 | - | - | 72.2 | - | 88.9 | - | - | - | - | - | - | 11.1 ▼ |
 | Tables with the right header rows | 100.0 | - | - | 96.7 | 92.7 | - | - | - | 92.7 | 92.7 | - | - | - |
-| Headings found | 99.6 | - | - | 100.0 | 99.6 | 94.3 | - | - | - | 96.0 | - | 96.8 | 98.7 |
+| Headings found | 100.0 | - | - | 100.0 | 99.6 | 94.3 | - | - | - | 96.0 | - | 96.8 | 98.7 |
 | Heading blocks that are headings | 96.8 | - | - | 95.5 | 95.9 | 81.6 ▼ | - | - | - | 92.4 ▼ | - | 13.1 ▼ | 88.9 ▼ |
-| List items found | 97.8 | - | - | 100.0 | 44.8 ▼ | 71.4 ▼ | - | - | - | 93.3 | - | 35.6 ▼ | 98.9 |
+| List items found | 100.0 | - | - | 100.0 | 44.8 ▼ | 71.4 ▼ | - | - | - | 93.3 | - | 35.6 ▼ | 98.9 |
 | Median seconds per document | 0.13 | 0.50 | 0.04 | 1.98 | 0.39 | 0.40 | 0.08 | 0.12 | 0.22 | 0.35 | 1.76 | 0.14 | 6.36 |
 | Documents the tool failed on | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -51,9 +53,9 @@ benchmark's own scorer against the same ground truth as the simulator.
 | Tables with the right rows and columns | 99.1 | 68.9 ▼ | 1.3 ▼ | 84.0 ▼ | 77.4 ▼ | 65.8 ▼ | 53.0 ▼ | 0.0 ▼ | 65.0 ▼ | 60.6 ▼ | 43.2 ▼ | - | 23.6 ▼ |
 | Merged cells found | 100.0 | - | - | 60.4 ▼ | - | 82.6 ▼ | - | - | - | - | - | - | 21.8 ▼ |
 | Tables with the right header rows | 98.3 | - | - | 86.6 ▼ | 74.4 ▼ | - | - | - | 76.7 ▼ | 75.1 ▼ | - | - | - |
-| Headings found | 99.5 | - | - | 99.5 | 91.0 ▼ | 87.7 ▼ | - | - | - | 94.8 ▼ | - | 77.9 ▼ | 96.1 ▼ |
-| Heading blocks that are headings | 98.8 | - | - | 92.3 ▼ | 89.2 ▼ | 82.7 ▼ | - | - | - | 92.7 ▼ | - | 12.8 ▼ | 87.6 ▼ |
-| List items found | 98.8 | - | - | 98.8 | 37.1 ▼ | 77.7 ▼ | - | - | - | 91.6 ▼ | - | 18.7 ▼ | 96.7 |
+| Headings found | 99.7 | - | - | 99.5 | 91.0 ▼ | 87.7 ▼ | - | - | - | 94.8 ▼ | - | 77.9 ▼ | 96.1 ▼ |
+| Heading blocks that are headings | 99.1 | - | - | 92.3 ▼ | 89.2 ▼ | 82.7 ▼ | - | - | - | 92.7 ▼ | - | 12.8 ▼ | 87.6 ▼ |
+| List items found | 99.7 | - | - | 98.8 | 37.1 ▼ | 77.7 ▼ | - | - | - | 91.6 ▼ | - | 18.7 ▼ | 96.7 ▼ |
 | Median seconds per document | 0.16 | 0.51 | 0.05 | 2.35 | 0.55 | 0.43 | 0.11 | 0.17 | 0.31 | 0.39 | 1.79 | 0.20 | 7.17 |
 | Documents the tool failed on | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -122,7 +124,8 @@ did better. There were 23 such cases in 135 PDFs. Each was checked against the p
 
 Over all 135 PDFs the four fixes made 12 per-document measures better and none worse. Round 12 was the held-out round
 of the earlier benchmark; two of the fixes come from its documents, so the simulator's round 12 column above is no
-longer a result on unseen documents. The fixes still have to be confirmed on new documents.
+longer a result on unseen documents. Two of the four were confirmed on the unseen documents of
+[round 15](benchmark.md#second-held-out-round-round-15).
 
 Checked and **not** changed:
 
@@ -136,7 +139,7 @@ Checked and **not** changed:
   per document against 0.1 to 0.2; on these born-digital documents none is clearly better than the rules on any
   measure.
 
-Still open, where another parser is better: a numbered list set in two columns under a full-width title (round 10
-`house_rules_notice`), numbered section headings read as list items (round 11 `safety_data_sheet_excerpt`), and a
-Word table drawn with horizontal rules and shaded header cells that is split into three (round 13
-`expense_reimbursement`; a detector built for it made two other documents worse and was not kept).
+Still open, where another parser is better: a Word table drawn with horizontal rules and shaded header cells that is
+split (round 13 `expense_reimbursement`; a detector built for it made two other documents worse and was not kept).
+Solved since: a numbered list set in two columns under a full-width title (round 10 `house_rules_notice`) and numbered
+section headings read as list items (round 11 `safety_data_sheet_excerpt`); both now find every list item and heading.

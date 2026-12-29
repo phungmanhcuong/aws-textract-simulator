@@ -1,7 +1,6 @@
 """The held-out cases Gemini wrote for the boto3 hook (2026-12-07), recorded on real Textract
 (tests/fixtures/api/holdout_real.json, with tools/record_textract_holdout.py). Scored once on v0.3.0: 18 of 29.
-The four that still differ are by design: .docx is read unless strict=True, and SIGNATURES and QUERIES are not
-simulated (three cases follow from that).
+The one that still differs is by design: a .docx is read unless strict=True.
 
 Written as stories (mockkit): Given / When / Then."""
 import importlib.util
@@ -19,8 +18,7 @@ spec = importlib.util.spec_from_file_location("holdout", HERE.parent / "tools/re
 holdout = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(holdout)
 
-KNOWN = {"detect_sync_docx_bytes", "start_analysis_all_features", "get_analysis_all_features",
-         "get_analysis_token_from_other_job"}
+KNOWN = {"detect_sync_docx_bytes"}
 
 
 def test_holdout_cases_agree_with_real_textract(story):
@@ -32,5 +30,5 @@ def test_holdout_cases_agree_with_real_textract(story):
         got = holdout.run("sim", cases)
         names = [n for n, r in real.items() if "skipped" not in r and r.get("code") != "ProvisionedThroughputExceededException"]
         differ = {n for n in names if not holdout.same(real[n], got.get(n, {}))}
-    with story.then("they differ only in the four cases known to"):
-        assert differ <= KNOWN, sorted(differ - KNOWN)
+    with story.then("28 of 29 are the same; the other is a .docx, which the simulator reads"):
+        assert len(names) == 29 and differ == KNOWN

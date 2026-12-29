@@ -70,7 +70,8 @@ def test_a_test_sets_the_answer(story):
         t = client()
         ask = lambda q: view(t.analyze_document(Document={"Bytes": document("one")}, FeatureTypes=["QUERIES"], QueriesConfig={
             "Queries": [{"Text": q, "Alias": "A"}]})).answers["A"]
-        with story.when("an answer is set for one question"):
+        story.given("an order, and the simulator")
+        with story.when("an answer is set for one question, and none for another"):
             sim.answer("What is the mood?", "cheerful")
             sim.answer("What is the order number?", None)
         with story.then("it is given, however the question is written"):
@@ -79,8 +80,9 @@ def test_a_test_sets_the_answer(story):
             assert ask("What is the order number?") == ""
         with story.then("other questions are looked up on the page"):
             assert ask("Who is the customer?") == "Harbor Lane Bakery"
-        with story.then("reset() forgets the given answers"):
+        with story.when("the simulator is reset"):
             sim.reset()
+        with story.then("the given answers are forgotten"):
             assert ask("What is the order number?") == "48213"
 
 

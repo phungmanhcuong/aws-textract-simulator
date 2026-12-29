@@ -1,11 +1,12 @@
 """Asynchronous jobs beyond the recorded calls: expiry, limits, completion messages, keys, retries.
 
 Written as stories (mockkit): Given / When / Then."""
-import io
 import json
 from pathlib import Path
+from urllib.parse import parse_qs
 
 import pytest
+from aws_facts import in_s3, takes_files, topic
 from mockkit.story import feature
 
 boto3 = pytest.importorskip("boto3")
@@ -19,47 +20,43 @@ DOCX = (Path(__file__).parents[1] / "examples/invoice.docx").read_bytes()
 LOC = {"S3Object": {"Bucket": "bkt", "Name": "invoice.docx"}}
 
 
-class Bucket:
-    def __init__(self):
-        self.puts = {}
-
-    def get_object(self, **kw):
-        return {"Body": io.BytesIO(DOCX)}
-
-    def put_object(self, **kw):
-        if kw["Bucket"] != "out":
-            raise KeyError("NoSuchBucket")
-        self.puts[kw["Key"]] = kw
+INVOICE = in_s3("an invoice in S3", "invoice.docx", DOCX)
 
 
 def client(**more):
     return boto3.client("textract", region_name="us-east-1", aws_access_key_id="t", aws_secret_access_key="t", **more)
 
 
-def test_a_job_id_ends_after_seven_days(story):
+def test_a_job_id_ends_after_seven_days(story, aws_by_http):
     """A JobId can be read for seven days."""
-    with Simulator(s3=Bucket(), in_progress=0) as sim:
+    with Simulator(in_progress=0) as sim:
         t = client()
-        story.given("a finished job")
+        story.given(INVOICE)
+        story.given("a finished job that has read it")
         job = t.start_document_text_detection(DocumentLocation=LOC)["JobId"]
-        with story.then("it can be read just before the seven days are over"):
+        with story.when("it is read just before seven days are over"):
             sim.clock.advance(7 * 86400 - 60)
-            assert t.get_document_text_detection(JobId=job)["JobStatus"] == "SUCCEEDED"
-        with story.then("after them its id is invalid"):
+            last = t.get_document_text_detection(JobId=job)
+        with story.then("its result is there"):
+            assert last["JobStatus"] == "SUCCEEDED"
+        with story.when("it is read just after them") as late:
             sim.clock.advance(61)
-            with pytest.raises(t.exceptions.InvalidJobIdException):
-                t.get_document_text_detection(JobId=job)
+            t.get_document_text_detection(JobId=job)
+        with story.then("its id is invalid"):
+            assert late.raised(t.exceptions.InvalidJobIdException)
 
 
-def test_a_limit_of_open_jobs(story):
+def test_a_limit_of_open_jobs(story, aws_by_http):
     """A test can limit how many jobs run at once, as an AWS account does."""
-    with Simulator(s3=Bucket(), job_limit=1) as sim:
+    with Simulator(job_limit=1) as sim:
         t = client()
+        story.given(INVOICE)
         story.given("a limit of one job, and one job running")
         job = t.start_document_text_detection(DocumentLocation=LOC)["JobId"]
-        with story.then("a second start is refused"):
-            with pytest.raises(t.exceptions.LimitExceededException):
-                t.start_document_text_detection(DocumentLocation=LOC)
+        with story.when("a second one is started") as second:
+            t.start_document_text_detection(DocumentLocation=LOC)
+        with story.then("it is refused"):
+            assert second.raised(t.exceptions.LimitExceededException)
         with story.when("the first job has finished"):
             for _ in range(2):
                 t.get_document_text_detection(JobId=job)
@@ -68,17 +65,12 @@ def test_a_limit_of_open_jobs(story):
             assert len(sim.jobs) == 2
 
 
-def test_the_completion_message_is_published(story):
+def test_the_completion_message_is_published(story, aws_by_http):
     """With an SNS client the completion message reaches the topic; a topic that fails does not fail the job."""
-    sent = []
-
-    class Topic:
-        def publish(self, **kw):
-            if "broken" in kw["TopicArn"]:
-                raise RuntimeError("no such topic")
-            sent.append(kw)
-
-    with Simulator(s3=Bucket(), sns=Topic(), in_progress=0) as sim:
+    story.given(INVOICE)
+    story.given(topic("a topic for finished jobs", "done"))
+    story.given(topic("a topic that does not exist", "broken", exists=False))
+    with Simulator(sns=boto3.client("sns"), in_progress=0) as sim:
         t = client()
 
         def start(topic):
@@ -88,24 +80,31 @@ def test_the_completion_message_is_published(story):
         with story.when("a job with a channel has finished"):
             job = start("done")
         with story.then("its message is on the topic, as JSON"):
-            message = json.loads(sent[0]["Message"])
+            sent = parse_qs(aws_by_http.verify("POST /", times=1)[0].request["body"])
+            assert sent["TopicArn"] == ["arn:aws:sns:us-east-1:123456789012:done"]
+            message = json.loads(sent["Message"][0])
             assert (message["JobId"], message["Status"], message["JobTag"]) == (job, "SUCCEEDED", "tag")
             assert message["DocumentLocation"] == {"S3ObjectName": "invoice.docx", "S3Bucket": "bkt"}
-        with story.then("a topic that cannot be reached leaves the job finished, and the reason is kept"):
-            assert t.get_document_text_detection(JobId=start("broken"))["JobStatus"] == "SUCCEEDED"
-            assert "no such topic" in sim.notifications[-1]["Error"]
+        with story.when("a job names the topic that does not exist"):
+            got = t.get_document_text_detection(JobId=start("broken"))
+        with story.then("the job is finished all the same, and the reason is kept"):
+            assert got["JobStatus"] == "SUCCEEDED"
+            assert "Topic does not exist" in sim.notifications[-1]["Error"]
 
 
-def test_results_are_encrypted_with_the_given_key(story):
+def test_results_are_encrypted_with_the_given_key(story, aws_by_http):
     """KMSKeyId encrypts the result files; without it S3's own key does."""
-    s3 = Bucket()
-    with Simulator(s3=s3, in_progress=0):
+    story.given(INVOICE)
+    story.given(takes_files("a bucket for the results", "out", "a"))
+    with Simulator(in_progress=0):
         t = client()
         with story.when("one job names a key and one does not"):
             for more in ({"KMSKeyId": "alias/mine"}, {}):
                 t.start_document_text_detection(DocumentLocation=LOC, OutputConfig={"S3Bucket": "out", "S3Prefix": "a"}, **more)
         with story.then("the files of the first use that key"):
-            how = [(p["ServerSideEncryption"], p.get("SSEKMSKeyId")) for k, p in s3.puts.items() if k.endswith("/1")]
+            files = [c.request for c in aws_by_http.calls if c.target.startswith("PUT /out/a/") and c.request["path"].endswith("/1")]
+            how = [(f["headers"]["x-amz-server-side-encryption"], f["headers"].get("x-amz-server-side-encryption-aws-kms-key-id"))
+                   for f in files]
             assert how == [("aws:kms", "alias/mine"), ("AES256", None)]
 
 
@@ -119,7 +118,8 @@ def test_retries_follow_the_client(story):
             out = t.detect_document_text(Document={"Bytes": DOCX})
         with story.then("the code gets the answer of the third"):
             assert out["ResponseMetadata"]["RetryAttempts"] == 2 and len(sim.calls) == 3
-        with story.then("a longer failure reaches the code"):
+        with story.when("four calls are throttled") as longer:
             sim.fail_next(times=4)
-            with pytest.raises(t.exceptions.ProvisionedThroughputExceededException):
-                t.detect_document_text(Document={"Bytes": DOCX})
+            t.detect_document_text(Document={"Bytes": DOCX})
+        with story.then("that failure reaches the code"):
+            assert longer.raised(t.exceptions.ProvisionedThroughputExceededException)

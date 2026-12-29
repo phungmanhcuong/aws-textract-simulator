@@ -658,23 +658,23 @@ The 10 documents in `tests/fixtures/docx` and their Word PDFs shaped the simulat
 
 AnalyzeDocument with Tables is listed at $0.015 per page for the first million pages, and Layout is free when used with Tables (AWS pricing page, US West (Oregon) example). The simulators need no network and no AWS account, and the PDF simulator no Word. Times on the same laptop; Textract through the AWS CLI, one call per page, one after another.
 
-- round1: .docx simulator 0.17 s for 10 documents, PDF simulator 1.30 s for 10 PDFs; PDF route: Word export 13 s, Textract 46 s for 16 pages, about $0.24.
-- round2: .docx simulator 0.17 s for 10 documents, PDF simulator 1.27 s for 10 PDFs; PDF route: Word export 11 s, Textract 53 s for 21 pages, about $0.32.
-- round3: .docx simulator 0.11 s for 5 documents, PDF simulator 0.88 s for 10 PDFs; PDF route: Word export 9 s, Textract 52 s for 21 pages, about $0.32.
-- round4: .docx simulator 0.00 s for 0 documents, PDF simulator 0.89 s for 10 PDFs; PDF route: Word export 0 s, Textract 48 s for 19 pages, about $0.28.
+- round1: .docx simulator 0.16 s for 10 documents, PDF simulator 1.35 s for 10 PDFs; PDF route: Word export 13 s, Textract 46 s for 16 pages, about $0.24.
+- round2: .docx simulator 0.15 s for 10 documents, PDF simulator 1.24 s for 10 PDFs; PDF route: Word export 11 s, Textract 53 s for 21 pages, about $0.32.
+- round3: .docx simulator 0.09 s for 5 documents, PDF simulator 0.83 s for 10 PDFs; PDF route: Word export 9 s, Textract 52 s for 21 pages, about $0.32.
+- round4: .docx simulator 0.00 s for 0 documents, PDF simulator 0.88 s for 10 PDFs; PDF route: Word export 0 s, Textract 48 s for 19 pages, about $0.28.
 - round5: .docx simulator 0.00 s for 0 documents, PDF simulator 0.84 s for 10 PDFs; PDF route: Word export 0 s, Textract 53 s for 21 pages, about $0.32.
-- round6: .docx simulator 0.00 s for 0 documents, PDF simulator 0.69 s for 10 PDFs; PDF route: Word export 0 s, Textract 49 s for 19 pages, about $0.28.
-- round7: .docx simulator 0.00 s for 0 documents, PDF simulator 0.84 s for 10 PDFs; PDF route: Word export 0 s, Textract 49 s for 18 pages, about $0.27.
-- round8: .docx simulator 0.13 s for 10 documents, PDF simulator 0.79 s for 10 PDFs; PDF route: Word export 13 s, Textract 49 s for 19 pages, about $0.28.
-- round9: .docx simulator 0.06 s for 5 documents, PDF simulator 1.03 s for 10 PDFs; PDF route: Word export 0 s, Textract 53 s for 20 pages, about $0.30.
+- round6: .docx simulator 0.00 s for 0 documents, PDF simulator 0.68 s for 10 PDFs; PDF route: Word export 0 s, Textract 49 s for 19 pages, about $0.28.
+- round7: .docx simulator 0.00 s for 0 documents, PDF simulator 0.89 s for 10 PDFs; PDF route: Word export 0 s, Textract 49 s for 18 pages, about $0.27.
+- round8: .docx simulator 0.12 s for 10 documents, PDF simulator 0.82 s for 10 PDFs; PDF route: Word export 13 s, Textract 49 s for 19 pages, about $0.28.
+- round9: .docx simulator 0.05 s for 5 documents, PDF simulator 1.07 s for 10 PDFs; PDF route: Word export 0 s, Textract 53 s for 20 pages, about $0.30.
 - round10: .docx simulator 0.00 s for 0 documents, PDF simulator 0.54 s for 10 PDFs; PDF route: Word export 0 s, Textract 42 s for 17 pages, about $0.26.
-- round11: .docx simulator 0.00 s for 0 documents, PDF simulator 0.94 s for 10 PDFs; PDF route: Word export 0 s, Textract 59 s for 19 pages, about $0.28.
-- round12: .docx simulator 0.10 s for 10 documents, PDF simulator 1.59 s for 25 PDFs; PDF route: Word export 0 s, Textract 0 s for 0 pages, about $0.00.
-- round13: .docx simulator 0.04 s for 5 documents, PDF simulator 0.46 s for 10 PDFs; PDF route: Word export 20 s, Textract 47 s for 14 pages, about $0.21.
-- round14: .docx simulator 0.00 s for 0 documents, PDF simulator 0.47 s for 10 PDFs; PDF route: Word export 0 s, Textract 43 s for 14 pages, about $0.21.
-- round15: .docx simulator 0.06 s for 6 documents, PDF simulator 1.13 s for 21 PDFs; PDF route: Word export 5 s, Textract 97 s for 31 pages, about $0.46.
-- round16: .docx simulator 0.00 s for 0 documents, PDF simulator 1.52 s for 18 PDFs; PDF route: Word export 0 s, Textract 0 s for 0 pages, about $0.00.
-- round17: .docx simulator 0.00 s for 0 documents, PDF simulator 1.32 s for 14 PDFs; PDF route: Word export 0 s, Textract 0 s for 0 pages, about $0.00.
+- round11: .docx simulator 0.00 s for 0 documents, PDF simulator 0.93 s for 10 PDFs; PDF route: Word export 0 s, Textract 59 s for 19 pages, about $0.28.
+- round12: .docx simulator 0.10 s for 10 documents, PDF simulator 1.57 s for 25 PDFs; PDF route: Word export 0 s, Textract 0 s for 0 pages, about $0.00.
+- round13: .docx simulator 0.04 s for 5 documents, PDF simulator 0.45 s for 10 PDFs; PDF route: Word export 20 s, Textract 47 s for 14 pages, about $0.21.
+- round14: .docx simulator 0.00 s for 0 documents, PDF simulator 0.48 s for 10 PDFs; PDF route: Word export 0 s, Textract 43 s for 14 pages, about $0.21.
+- round15: .docx simulator 0.06 s for 6 documents, PDF simulator 1.15 s for 21 PDFs; PDF route: Word export 5 s, Textract 97 s for 31 pages, about $0.46.
+- round16: .docx simulator 0.00 s for 0 documents, PDF simulator 1.54 s for 18 PDFs; PDF route: Word export 0 s, Textract 0 s for 0 pages, about $0.00.
+- round17: .docx simulator 0.00 s for 0 documents, PDF simulator 1.33 s for 14 PDFs; PDF route: Word export 0 s, Textract 0 s for 0 pages, about $0.00.
 
 ## What the rounds found
 

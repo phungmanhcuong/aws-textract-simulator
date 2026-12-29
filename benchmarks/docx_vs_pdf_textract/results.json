@@ -42,8 +42,8 @@
       "position_pt": 0.01744776941642014
      },
      "pages": 2,
-     "simulator_seconds": 0.032494667000719346,
-     "pdf_simulator_seconds": 0.32301454099069815,
+     "simulator_seconds": 0.039487582980655134,
+     "pdf_simulator_seconds": 0.3622686250018887,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -104,8 +104,8 @@
       "position_pt": 0.016340902876790252
      },
      "pages": 2,
-     "simulator_seconds": 0.011468374999822117,
-     "pdf_simulator_seconds": 0.0891100830049254,
+     "simulator_seconds": 0.010695500008296221,
+     "pdf_simulator_seconds": 0.08685425002477132,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -166,8 +166,8 @@
       "position_pt": 0.01593053690130368
      },
      "pages": 1,
-     "simulator_seconds": 0.009858666991931386,
-     "pdf_simulator_seconds": 0.062032750007347204,
+     "simulator_seconds": 0.009772166988113895,
+     "pdf_simulator_seconds": 0.05990687501616776,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -228,8 +228,8 @@
       "position_pt": 0.008822486101334678
      },
      "pages": 2,
-     "simulator_seconds": 0.013723750002100132,
-     "pdf_simulator_seconds": 0.07462504200520925,
+     "simulator_seconds": 0.010727000015322119,
+     "pdf_simulator_seconds": 0.06911329200374894,
      "pdf_route": {
       "text_f1": 0.9951534733441034,
       "number_f1": 0.9333333333333333,
@@ -290,8 +290,8 @@
       "position_pt": 0.90299942383919
      },
      "pages": 2,
-     "simulator_seconds": 0.015044291998492554,
-     "pdf_simulator_seconds": 0.11463633298990317,
+     "simulator_seconds": 0.01469020900549367,
+     "pdf_simulator_seconds": 0.11769808401004411,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -352,8 +352,8 @@
       "position_pt": 0.007848056568998396
      },
      "pages": 1,
-     "simulator_seconds": 0.01194341700465884,
-     "pdf_simulator_seconds": 0.06883629199001007,
+     "simulator_seconds": 0.009906082996167243,
+     "pdf_simulator_seconds": 0.07178525000927038,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -414,8 +414,8 @@
       "position_pt": 0.009091773750222814
      },
      "pages": 2,
-     "simulator_seconds": 0.01571754198812414,
-     "pdf_simulator_seconds": 0.10567283400450833,
+     "simulator_seconds": 0.013944874983280897,
+     "pdf_simulator_seconds": 0.11073504199157469,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -476,8 +476,8 @@
       "position_pt": 0.008335822998321855
      },
      "pages": 1,
-     "simulator_seconds": 0.011200542008737102,
-     "pdf_simulator_seconds": 0.09833066700957716,
+     "simulator_seconds": 0.01059495800291188,
+     "pdf_simulator_seconds": 0.10282649999135174,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -538,8 +538,8 @@
       "position_pt": 0.013310792930472437
      },
      "pages": 2,
-     "simulator_seconds": 0.03307745799247641,
-     "pdf_simulator_seconds": 0.2695779999921797,
+     "simulator_seconds": 0.031989832990802824,
+     "pdf_simulator_seconds": 0.2767623330000788,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -600,8 +600,8 @@
       "position_pt": 0.00915353787800357
      },
      "pages": 1,
-     "simulator_seconds": 0.013926916988566518,
-     "pdf_simulator_seconds": 0.09459095798956696,
+     "simulator_seconds": 0.011927790998015553,
+     "pdf_simulator_seconds": 0.09653845799039118,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -1500,8 +1500,8 @@
       "position_pt": 0.05676624046613525
      },
      "pages": 2,
-     "simulator_seconds": 0.029287875004229136,
-     "pdf_simulator_seconds": 0.2478712500014808,
+     "simulator_seconds": 0.02735512499930337,
+     "pdf_simulator_seconds": 0.2459105419984553,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -1562,8 +1562,8 @@
       "position_pt": 0.00788554203499267
      },
      "pages": 1,
-     "simulator_seconds": 0.015529084004811011,
-     "pdf_simulator_seconds": 0.09251345800294075,
+     "simulator_seconds": 0.01385616700281389,
+     "pdf_simulator_seconds": 0.09145341700059362,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -1624,8 +1624,8 @@
       "position_pt": 0.0121248312168282
      },
      "pages": 2,
-     "simulator_seconds": 0.014630582998506725,
-     "pdf_simulator_seconds": 0.09576700000616256,
+     "simulator_seconds": 0.01223579200450331,
+     "pdf_simulator_seconds": 0.0935987500124611,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -1686,8 +1686,8 @@
       "position_pt": 0.01826500015788084
      },
      "pages": 2,
-     "simulator_seconds": 0.015376415991340764,
-     "pdf_simulator_seconds": 0.10023837500193622,
+     "simulator_seconds": 0.01365895802155137,
+     "pdf_simulator_seconds": 0.1018596250214614,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -1748,8 +1748,8 @@
       "position_pt": 0.9047632394448648
      },
      "pages": 3,
-     "simulator_seconds": 0.021013041987316683,
-     "pdf_simulator_seconds": 0.18116504199861083,
+     "simulator_seconds": 0.017614874988794327,
+     "pdf_simulator_seconds": 0.17786312499083579,
      "pdf_route": {
       "text_f1": 0.9981285090455396,
       "number_f1": 1.0,
@@ -1810,8 +1810,8 @@
       "position_pt": 0.0183388647396236
      },
      "pages": 2,
-     "simulator_seconds": 0.014834250003332272,
-     "pdf_simulator_seconds": 0.10186249999969732,
+     "simulator_seconds": 0.011812167009338737,
+     "pdf_simulator_seconds": 0.09694666700670496,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -1872,8 +1872,8 @@
       "position_pt": 0.7403685435440868
      },
      "pages": 2,
-     "simulator_seconds": 0.01140770799247548,
-     "pdf_simulator_seconds": 0.07168941700365394,
+     "simulator_seconds": 0.008908209012588486,
+     "pdf_simulator_seconds": 0.0693422080075834,
      "pdf_route": {
       "text_f1": 0.9969135802469136,
       "number_f1": 1.0,
@@ -1934,8 +1934,8 @@
       "position_pt": 0.01254864104746122
      },
      "pages": 2,
-     "simulator_seconds": 0.014432791998842731,
-     "pdf_simulator_seconds": 0.08758991700597107,
+     "simulator_seconds": 0.011580082995351404,
+     "pdf_simulator_seconds": 0.0828287499898579,
      "pdf_route": {
       "text_f1": 0.9798270893371758,
       "number_f1": 1.0,
@@ -1996,8 +1996,8 @@
       "position_pt": 0.035728886713046706
      },
      "pages": 3,
-     "simulator_seconds": 0.01929287498933263,
-     "pdf_simulator_seconds": 0.13689845899352804,
+     "simulator_seconds": 0.015027457993710414,
+     "pdf_simulator_seconds": 0.1318122919765301,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -2058,8 +2058,8 @@
       "position_pt": 0.06442772784694595
      },
      "pages": 2,
-     "simulator_seconds": 0.01741533300082665,
-     "pdf_simulator_seconds": 0.1526575000025332,
+     "simulator_seconds": 0.014032542007043958,
+     "pdf_simulator_seconds": 0.1467489589995239,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -2958,8 +2958,8 @@
       "position_pt": 0.06444382149563911
      },
      "pages": 2,
-     "simulator_seconds": 0.013152542000170797,
-     "pdf_simulator_seconds": 0.09637145900342148,
+     "simulator_seconds": 0.010880125017138198,
+     "pdf_simulator_seconds": 0.09287475000019185,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -3020,8 +3020,8 @@
       "position_pt": 0.01251227275939364
      },
      "pages": 2,
-     "simulator_seconds": 0.013265249988762662,
-     "pdf_simulator_seconds": 0.08563058300933335,
+     "simulator_seconds": 0.010978707985486835,
+     "pdf_simulator_seconds": 0.08060924999881536,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -3065,7 +3065,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06180891700205393,
+     "pdf_simulator_seconds": 0.05824420801945962,
      "pdf_route": {
       "text_f1": 0.9951060358890701,
       "number_f1": 0.9808917197452229,
@@ -3126,8 +3126,8 @@
       "position_pt": 0.01818694772486707
      },
      "pages": 2,
-     "simulator_seconds": 0.01560462499037385,
-     "pdf_simulator_seconds": 0.10551712500455324,
+     "simulator_seconds": 0.012887125019915402,
+     "pdf_simulator_seconds": 0.10419149999506772,
      "pdf_route": {
       "text_f1": 0.9990147783251232,
       "number_f1": 1.0,
@@ -3171,7 +3171,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06510216700553428,
+     "pdf_simulator_seconds": 0.06265954198897816,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -3232,8 +3232,8 @@
       "position_pt": 0.7064996246400236
      },
      "pages": 3,
-     "simulator_seconds": 0.047910583001794294,
-     "pdf_simulator_seconds": 0.19924179099325556,
+     "simulator_seconds": 0.04425300000002608,
+     "pdf_simulator_seconds": 0.17351429199334234,
      "pdf_route": {
       "text_f1": 0.9989373007438895,
       "number_f1": 0.9871794871794872,
@@ -3277,7 +3277,7 @@
      },
      "pages": 3,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06776083400472999,
+     "pdf_simulator_seconds": 0.06415108300279826,
      "pdf_route": {
       "text_f1": 0.998589562764457,
       "number_f1": 1.0,
@@ -3321,7 +3321,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06094995800231118,
+     "pdf_simulator_seconds": 0.05965575002483092,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -3382,8 +3382,8 @@
       "position_pt": 0.012060839269811196
      },
      "pages": 2,
-     "simulator_seconds": 0.016494333001901396,
-     "pdf_simulator_seconds": 0.11041770900192205,
+     "simulator_seconds": 0.012843584001529962,
+     "pdf_simulator_seconds": 0.10684829199453816,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -3427,7 +3427,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.032096625000122,
+     "pdf_simulator_seconds": 0.030356665985891595,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4560,7 +4560,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07843154099828098,
+     "pdf_simulator_seconds": 0.07157333299983293,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4604,7 +4604,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.14214729200466536,
+     "pdf_simulator_seconds": 0.1352454169827979,
      "pdf_route": {
       "text_f1": 0.9969230769230769,
       "number_f1": 1.0,
@@ -4624,7 +4624,7 @@
       "page_text_f1": 0.9969230769230769,
       "position_pt": 0.21548474301777726
      },
-     "html_simulator_seconds": 0.06647854199400172,
+     "html_simulator_seconds": 0.059206832986092195,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4668,7 +4668,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.021854790989891626,
+     "pdf_simulator_seconds": 0.021038291975855827,
      "pdf_route": {
       "text_f1": 0.994535519125683,
       "number_f1": 1.0,
@@ -4712,7 +4712,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06817291698826011,
+     "pdf_simulator_seconds": 0.06617704199743457,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4756,7 +4756,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.10457587501150556,
+     "pdf_simulator_seconds": 0.10708887499640696,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4776,7 +4776,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.22682919877809835
      },
-     "html_simulator_seconds": 0.1528003340063151,
+     "html_simulator_seconds": 0.15893054200569168,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4820,7 +4820,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.03900833398802206,
+     "pdf_simulator_seconds": 0.04060691600898281,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4864,7 +4864,7 @@
      },
      "pages": 3,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.17331550001108553,
+     "pdf_simulator_seconds": 0.18472354099503718,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4884,7 +4884,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.40790793980824525
      },
-     "html_simulator_seconds": 0.04837041599967051,
+     "html_simulator_seconds": 0.05276145800598897,
      "html_simulator": {
       "text_f1": 0.9890489913544669,
       "number_f1": 0.9183673469387755,
@@ -4928,7 +4928,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.11268274999747518,
+     "pdf_simulator_seconds": 0.10931712499586865,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4948,7 +4948,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.2634060986432432
      },
-     "html_simulator_seconds": 0.06189895799616352,
+     "html_simulator_seconds": 0.06416733298101462,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -4992,7 +4992,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08898987500288058,
+     "pdf_simulator_seconds": 0.08668133299215697,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -5012,7 +5012,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.6223965061043888
      },
-     "html_simulator_seconds": 0.06224083399865776,
+     "html_simulator_seconds": 0.061546500015538186,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -5056,7 +5056,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.062850125003024,
+     "pdf_simulator_seconds": 0.05984349999926053,
      "pdf_route": {
       "text_f1": 0.9864364981504316,
       "number_f1": 0.8813559322033898,
@@ -6150,7 +6150,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.132784499990521,
+     "pdf_simulator_seconds": 0.1390446670120582,
      "pdf_route": {
       "text_f1": 0.9992716678805535,
       "number_f1": 1.0,
@@ -6170,7 +6170,7 @@
       "page_text_f1": 0.9992716678805535,
       "position_pt": 0.2820524804645883
      },
-     "html_simulator_seconds": 0.05661316600162536,
+     "html_simulator_seconds": 0.05148929200368002,
      "html_simulator": {
       "text_f1": 0.9978150036416606,
       "number_f1": 1.0,
@@ -6214,7 +6214,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08008337499632034,
+     "pdf_simulator_seconds": 0.07918004100793041,
      "pdf_route": {
       "text_f1": 0.999129677980853,
       "number_f1": 1.0,
@@ -6258,7 +6258,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.05312491599761415,
+     "pdf_simulator_seconds": 0.052693250006996095,
      "pdf_route": {
       "text_f1": 0.9980879541108987,
       "number_f1": 1.0,
@@ -6278,7 +6278,7 @@
       "page_text_f1": 0.9980879541108987,
       "position_pt": 0.23193948668631748
      },
-     "html_simulator_seconds": 0.08343554200837389,
+     "html_simulator_seconds": 0.08812224998837337,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -6322,7 +6322,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.0783363329974236,
+     "pdf_simulator_seconds": 0.0886069160187617,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -6366,7 +6366,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08736741699976847,
+     "pdf_simulator_seconds": 0.08808241700171493,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -6386,7 +6386,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.2710337105448299
      },
-     "html_simulator_seconds": 0.049378625000827014,
+     "html_simulator_seconds": 0.05129720800323412,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -6430,7 +6430,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.03637595799227711,
+     "pdf_simulator_seconds": 0.035049500002060086,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -6474,7 +6474,7 @@
      },
      "pages": 3,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07277004100615159,
+     "pdf_simulator_seconds": 0.07028666601399891,
      "pdf_route": {
       "text_f1": 0.9961880559085133,
       "number_f1": 0.9935205183585313,
@@ -6518,7 +6518,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06788899999810383,
+     "pdf_simulator_seconds": 0.06647520899423398,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -6562,7 +6562,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.09286516600695904,
+     "pdf_simulator_seconds": 0.09320862501044758,
      "pdf_route": {
       "text_f1": 0.9757462686567164,
       "number_f1": 1.0,
@@ -6582,7 +6582,7 @@
       "page_text_f1": 0.9757462686567164,
       "position_pt": 0.48236763198589416
      },
-     "html_simulator_seconds": 0.09432866600400303,
+     "html_simulator_seconds": 0.09389099999680184,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -6626,7 +6626,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.13431462500011548,
+     "pdf_simulator_seconds": 0.13119279200327583,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -6646,7 +6646,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.2873800127974486
      },
-     "html_simulator_seconds": 0.05699050000112038,
+     "html_simulator_seconds": 0.05744825000874698,
      "html_simulator": {
       "text_f1": 0.9858356940509915,
       "number_f1": 0.9662921348314607,
@@ -7740,7 +7740,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.13925170899892692,
+     "pdf_simulator_seconds": 0.13647054199827835,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -7784,7 +7784,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07602316600969061,
+     "pdf_simulator_seconds": 0.07458400001632981,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -7828,7 +7828,7 @@
      },
      "pages": 4,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08065308300137985,
+     "pdf_simulator_seconds": 0.07955858300556429,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -7872,7 +7872,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.026628500010701828,
+     "pdf_simulator_seconds": 0.026424083014717326,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -7916,7 +7916,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.02741545799653977,
+     "pdf_simulator_seconds": 0.027011375001166016,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -7960,7 +7960,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.046430707996478304,
+     "pdf_simulator_seconds": 0.04551050000009127,
      "pdf_route": {
       "text_f1": 0.9984399375975039,
       "number_f1": 1.0,
@@ -8004,7 +8004,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.087119083997095,
+     "pdf_simulator_seconds": 0.08619237499078736,
      "pdf_route": {
       "text_f1": 0.9690140845070423,
       "number_f1": 1.0,
@@ -8048,7 +8048,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06197312498989049,
+     "pdf_simulator_seconds": 0.06135387497488409,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -8092,7 +8092,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06653062500117812,
+     "pdf_simulator_seconds": 0.06550950001110323,
      "pdf_route": {
       "text_f1": 0.9990539262062441,
       "number_f1": 1.0,
@@ -8136,7 +8136,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08076891700329725,
+     "pdf_simulator_seconds": 0.07869641701108776,
      "pdf_route": {
       "text_f1": 0.9982905982905983,
       "number_f1": 1.0,
@@ -9186,7 +9186,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.12559679200057872,
+     "pdf_simulator_seconds": 0.1306555409973953,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -9206,7 +9206,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.2573213643813423
      },
-     "html_simulator_seconds": 0.07909312500851229,
+     "html_simulator_seconds": 0.08129691600333899,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -9250,7 +9250,7 @@
      },
      "pages": 3,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.09889045800082386,
+     "pdf_simulator_seconds": 0.1030512920115143,
      "pdf_route": {
       "text_f1": 0.9986282578875172,
       "number_f1": 1.0,
@@ -9270,7 +9270,7 @@
       "page_text_f1": 0.9986282578875172,
       "position_pt": 0.42766600406134725
      },
-     "html_simulator_seconds": 0.047551499999826774,
+     "html_simulator_seconds": 0.04866075000609271,
      "html_simulator": {
       "text_f1": 0.9897048730267674,
       "number_f1": 0.9482758620689655,
@@ -9314,7 +9314,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.04348762500740122,
+     "pdf_simulator_seconds": 0.045946208003442734,
      "pdf_route": {
       "text_f1": 0.9951923076923077,
       "number_f1": 1.0,
@@ -9334,7 +9334,7 @@
       "page_text_f1": 0.9951923076923077,
       "position_pt": 0.23408849663544798
      },
-     "html_simulator_seconds": 0.04771937499754131,
+     "html_simulator_seconds": 0.049830583011498675,
      "html_simulator": {
       "text_f1": 0.981042654028436,
       "number_f1": 0.9935483870967742,
@@ -9378,7 +9378,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.11550341700785793,
+     "pdf_simulator_seconds": 0.13031808400410227,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -9422,7 +9422,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.03443050000350922,
+     "pdf_simulator_seconds": 0.03584966700873338,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -9466,7 +9466,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.04905474999395665,
+     "pdf_simulator_seconds": 0.05092470798990689,
      "pdf_route": {
       "text_f1": 0.9885931558935361,
       "number_f1": 1.0,
@@ -9486,7 +9486,7 @@
       "page_text_f1": 0.9885931558935361,
       "position_pt": 0.24406854361561614
      },
-     "html_simulator_seconds": 0.03959949999989476,
+     "html_simulator_seconds": 0.043266374996164814,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -9530,7 +9530,7 @@
      },
      "pages": 3,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.1901849160058191,
+     "pdf_simulator_seconds": 0.19896841698209755,
      "pdf_route": {
       "text_f1": 0.9988789237668162,
       "number_f1": 1.0,
@@ -9550,7 +9550,7 @@
       "page_text_f1": 0.9988789237668162,
       "position_pt": 0.32725542930974766
      },
-     "html_simulator_seconds": 0.04338425000605639,
+     "html_simulator_seconds": 0.048043457994936034,
      "html_simulator": {
       "text_f1": 0.9915588069780529,
       "number_f1": 1.0,
@@ -9594,7 +9594,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.03532762499526143,
+     "pdf_simulator_seconds": 0.037132500001462176,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -9638,7 +9638,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.0902572089980822,
+     "pdf_simulator_seconds": 0.09351479200995527,
      "pdf_route": {
       "text_f1": 0.9974424552429667,
       "number_f1": 1.0,
@@ -9682,7 +9682,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.05664291599532589,
+     "pdf_simulator_seconds": 0.05914820800535381,
      "pdf_route": {
       "text_f1": 0.993234100135318,
       "number_f1": 0.9948717948717949,
@@ -10793,8 +10793,8 @@
       "position_pt": 0.735216163498195
      },
      "pages": 1,
-     "simulator_seconds": 0.01009666699974332,
-     "pdf_simulator_seconds": 0.05635362499742769,
+     "simulator_seconds": 0.008150916983140633,
+     "pdf_simulator_seconds": 0.05812970799161121,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -10855,8 +10855,8 @@
       "position_pt": 0.8763417743988291
      },
      "pages": 2,
-     "simulator_seconds": 0.014116292004473507,
-     "pdf_simulator_seconds": 0.08296779199736193,
+     "simulator_seconds": 0.012396000005537644,
+     "pdf_simulator_seconds": 0.08534200000576675,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -10917,8 +10917,8 @@
       "position_pt": 0.07032299343231228
      },
      "pages": 2,
-     "simulator_seconds": 0.010254708002321422,
-     "pdf_simulator_seconds": 0.06349608401069418,
+     "simulator_seconds": 0.008437666983809322,
+     "pdf_simulator_seconds": 0.06578108301619068,
      "pdf_route": {
       "text_f1": 0.9987261146496815,
       "number_f1": 1.0,
@@ -10979,8 +10979,8 @@
       "position_pt": 0.008201222267066741
      },
      "pages": 1,
-     "simulator_seconds": 0.008704416992259212,
-     "pdf_simulator_seconds": 0.039442166991648264,
+     "simulator_seconds": 0.0069770829868502915,
+     "pdf_simulator_seconds": 0.040781249990686774,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -11041,8 +11041,8 @@
       "position_pt": 0.7403746218379472
      },
      "pages": 3,
-     "simulator_seconds": 0.019927375004044734,
-     "pdf_simulator_seconds": 0.15322283300338313,
+     "simulator_seconds": 0.018791292008245364,
+     "pdf_simulator_seconds": 0.15931700001237914,
      "pdf_route": {
       "text_f1": 0.9982089552238806,
       "number_f1": 0.9696969696969697,
@@ -11103,8 +11103,8 @@
       "position_pt": 0.8765447112466165
      },
      "pages": 2,
-     "simulator_seconds": 0.015557874998194166,
-     "pdf_simulator_seconds": 0.07345024999813177,
+     "simulator_seconds": 0.01406662500812672,
+     "pdf_simulator_seconds": 0.07568216600338928,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -11165,8 +11165,8 @@
       "position_pt": 0.06600498167064875
      },
      "pages": 2,
-     "simulator_seconds": 0.013637249998282641,
-     "pdf_simulator_seconds": 0.08112704199447762,
+     "simulator_seconds": 0.011890542024048045,
+     "pdf_simulator_seconds": 0.08852937500341795,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -11227,8 +11227,8 @@
       "position_pt": 0.01184174031587136
      },
      "pages": 2,
-     "simulator_seconds": 0.014728167006978765,
-     "pdf_simulator_seconds": 0.09419608299504034,
+     "simulator_seconds": 0.01345504098571837,
+     "pdf_simulator_seconds": 0.09714379199431278,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -11289,8 +11289,8 @@
       "position_pt": 0.01829297810395176
      },
      "pages": 2,
-     "simulator_seconds": 0.013584707994596101,
-     "pdf_simulator_seconds": 0.09504025000205729,
+     "simulator_seconds": 0.011932166991755366,
+     "pdf_simulator_seconds": 0.09823320899158716,
      "pdf_route": {
       "text_f1": 0.9990503323836657,
       "number_f1": 1.0,
@@ -11351,8 +11351,8 @@
       "position_pt": 0.017511982981529183
      },
      "pages": 2,
-     "simulator_seconds": 0.01199033300508745,
-     "pdf_simulator_seconds": 0.049282541003776714,
+     "simulator_seconds": 0.010007375007262453,
+     "pdf_simulator_seconds": 0.05111091700382531,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -13194,7 +13194,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08103358399239369,
+     "pdf_simulator_seconds": 0.08279454201692715,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -13214,7 +13214,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.23868663171267313
      },
-     "html_simulator_seconds": 0.1298270830011461,
+     "html_simulator_seconds": 0.13396750000538304,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -13275,8 +13275,8 @@
       "position_pt": 0.016717286281291894
      },
      "pages": 2,
-     "simulator_seconds": 0.012882916009402834,
-     "pdf_simulator_seconds": 0.08649833299568854,
+     "simulator_seconds": 0.010871874983422458,
+     "pdf_simulator_seconds": 0.092411459016148,
      "pdf_route": {
       "text_f1": 0.9963008631319359,
       "number_f1": 1.0,
@@ -13337,8 +13337,8 @@
       "position_pt": 0.06635303988926024
      },
      "pages": 1,
-     "simulator_seconds": 0.008347791997948661,
-     "pdf_simulator_seconds": 0.03160804099752568,
+     "simulator_seconds": 0.006501417024992406,
+     "pdf_simulator_seconds": 0.032948542007943615,
      "pdf_route": {
       "text_f1": 0.9928400954653938,
       "number_f1": 0.9433962264150944,
@@ -13399,8 +13399,8 @@
       "position_pt": 0.17794893096553316
      },
      "pages": 2,
-     "simulator_seconds": 0.012756583004374988,
-     "pdf_simulator_seconds": 0.0771591249940684,
+     "simulator_seconds": 0.012987499998416752,
+     "pdf_simulator_seconds": 0.07903299998724833,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -13461,8 +13461,8 @@
       "position_pt": 0.6757982128975859
      },
      "pages": 2,
-     "simulator_seconds": 0.011332124995533377,
-     "pdf_simulator_seconds": 0.06747320799331646,
+     "simulator_seconds": 0.00938745800522156,
+     "pdf_simulator_seconds": 0.06992183299735188,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -13506,7 +13506,7 @@
      },
      "pages": 3,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.14685895899310708,
+     "pdf_simulator_seconds": 0.15112500000395812,
      "pdf_route": {
       "text_f1": 0.9984894259818731,
       "number_f1": 1.0,
@@ -13526,7 +13526,7 @@
       "page_text_f1": 0.9984894259818731,
       "position_pt": 0.3412549294935128
      },
-     "html_simulator_seconds": 0.04136758299137,
+     "html_simulator_seconds": 0.044894999999087304,
      "html_simulator": {
       "text_f1": 0.9939393939393939,
       "number_f1": 0.9285714285714286,
@@ -13570,7 +13570,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.20106650001253001,
+     "pdf_simulator_seconds": 0.21333012499962933,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -13590,7 +13590,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.3441162334536366
      },
-     "html_simulator_seconds": 0.3460591659968486,
+     "html_simulator_seconds": 0.34882583300350234,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -13634,7 +13634,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.10033900001144502,
+     "pdf_simulator_seconds": 0.10588345900760032,
      "pdf_route": {
       "text_f1": 0.9942196531791907,
       "number_f1": 1.0,
@@ -13654,7 +13654,7 @@
       "page_text_f1": 0.9942196531791907,
       "position_pt": 0.2592259457623724
      },
-     "html_simulator_seconds": 0.07658804100356065,
+     "html_simulator_seconds": 0.07714370801113546,
      "html_simulator": {
       "text_f1": 0.9930555555555556,
       "number_f1": 0.9714285714285714,
@@ -13698,7 +13698,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.17076716700103134,
+     "pdf_simulator_seconds": 0.17372108399285935,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -13718,7 +13718,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.3021043910611778
      },
-     "html_simulator_seconds": 0.03988620899326634,
+     "html_simulator_seconds": 0.039998541004024446,
      "html_simulator": {
       "text_f1": 0.994475138121547,
       "number_f1": 1.0,
@@ -13779,8 +13779,8 @@
       "position_pt": 0.8305114336380401
      },
      "pages": 2,
-     "simulator_seconds": 0.015739333990495652,
-     "pdf_simulator_seconds": 0.07038175000343472,
+     "simulator_seconds": 0.01352216600207612,
+     "pdf_simulator_seconds": 0.07028483299654908,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -15403,7 +15403,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.05015399999683723,
+     "pdf_simulator_seconds": 0.04950733299483545,
      "pdf_route": {
       "text_f1": 0.9985185185185185,
       "number_f1": 1.0,
@@ -15447,7 +15447,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08591745799640194,
+     "pdf_simulator_seconds": 0.08394862501882017,
      "pdf_route": {
       "text_f1": 0.998062015503876,
       "number_f1": 1.0,
@@ -15491,7 +15491,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07086358300875872,
+     "pdf_simulator_seconds": 0.07002195899258368,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -15535,7 +15535,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.042428542001289316,
+     "pdf_simulator_seconds": 0.04202308299136348,
      "pdf_route": {
       "text_f1": 0.9985974754558204,
       "number_f1": 1.0,
@@ -15579,7 +15579,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.020488374997512437,
+     "pdf_simulator_seconds": 0.02048395900055766,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -15623,7 +15623,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06458654098969419,
+     "pdf_simulator_seconds": 0.06688679099897854,
      "pdf_route": {
       "text_f1": 0.996031746031746,
       "number_f1": 1.0,
@@ -15667,7 +15667,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.051703334000194445,
+     "pdf_simulator_seconds": 0.052811708010267466,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -15711,7 +15711,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.05213629099307582,
+     "pdf_simulator_seconds": 0.0519887920236215,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -15755,7 +15755,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06929820800723974,
+     "pdf_simulator_seconds": 0.06816579200676642,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -15799,7 +15799,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.031082792003871873,
+     "pdf_simulator_seconds": 0.03044249999220483,
      "pdf_route": {
       "text_f1": 0.9977426636568849,
       "number_f1": 1.0,
@@ -16893,7 +16893,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07201633299700916,
+     "pdf_simulator_seconds": 0.07121354201808572,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -16937,7 +16937,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.11535920800815802,
+     "pdf_simulator_seconds": 0.11276691599050537,
      "pdf_route": {
       "text_f1": 0.9954022988505747,
       "number_f1": 1.0,
@@ -16957,7 +16957,7 @@
       "page_text_f1": 0.9954022988505747,
       "position_pt": 0.29737723517642123
      },
-     "html_simulator_seconds": 0.047919292002916336,
+     "html_simulator_seconds": 0.04872033401625231,
      "html_simulator": {
       "text_f1": 0.988479262672811,
       "number_f1": 0.9635036496350365,
@@ -17001,7 +17001,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.10237224999582395,
+     "pdf_simulator_seconds": 0.10067391698248684,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17021,7 +17021,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.3063521453935616
      },
-     "html_simulator_seconds": 0.04580450001230929,
+     "html_simulator_seconds": 0.04682124999817461,
      "html_simulator": {
       "text_f1": 0.9966777408637874,
       "number_f1": 1.0,
@@ -17065,7 +17065,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.05917550000594929,
+     "pdf_simulator_seconds": 0.05836345799616538,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17085,7 +17085,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.20723227269716044
      },
-     "html_simulator_seconds": 0.03519462500116788,
+     "html_simulator_seconds": 0.036368041997775435,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17129,7 +17129,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07403808299568482,
+     "pdf_simulator_seconds": 0.07329137501074001,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17173,7 +17173,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.037744583998573944,
+     "pdf_simulator_seconds": 0.037899040995398536,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17217,7 +17217,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.13821433299744967,
+     "pdf_simulator_seconds": 0.1369706249970477,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17237,7 +17237,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.27055762059318006
      },
-     "html_simulator_seconds": 0.04010700000799261,
+     "html_simulator_seconds": 0.04087933400296606,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17281,7 +17281,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.12319929200748447,
+     "pdf_simulator_seconds": 0.11977395799476653,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17325,7 +17325,7 @@
      },
      "pages": 3,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.045332374997087754,
+     "pdf_simulator_seconds": 0.04458462499314919,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17369,7 +17369,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.1749604159995215,
+     "pdf_simulator_seconds": 0.17349945899331942,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -17389,7 +17389,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.29166932851293015
      },
-     "html_simulator_seconds": 0.0298647500021616,
+     "html_simulator_seconds": 0.03141204101848416,
      "html_simulator": {
       "text_f1": 0.993103448275862,
       "number_f1": 1.0,
@@ -18500,8 +18500,8 @@
       "position_pt": 0.01981869266487688
      },
      "pages": 2,
-     "simulator_seconds": 0.011737666005501524,
-     "pdf_simulator_seconds": 0.06933595900773071,
+     "simulator_seconds": 0.011597875010920689,
+     "pdf_simulator_seconds": 0.06896683300146833,
      "pdf_route": {
       "text_f1": 0.9990356798457087,
       "number_f1": 1.0,
@@ -18562,8 +18562,8 @@
       "position_pt": 0.01626722648873178
      },
      "pages": 2,
-     "simulator_seconds": 0.011758334003388882,
-     "pdf_simulator_seconds": 0.08642358299402986,
+     "simulator_seconds": 0.011620958015555516,
+     "pdf_simulator_seconds": 0.08492745901457965,
      "pdf_route": {
       "text_f1": 0.9990356798457087,
       "number_f1": 1.0,
@@ -18607,7 +18607,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.02705200000491459,
+     "pdf_simulator_seconds": 0.02655749997938983,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -18651,7 +18651,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.031773208000231534,
+     "pdf_simulator_seconds": 0.03170358299394138,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -18695,7 +18695,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08030349999899045,
+     "pdf_simulator_seconds": 0.08063325000694022,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -18715,7 +18715,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.24888392340877846
      },
-     "html_simulator_seconds": 0.044397791993105784,
+     "html_simulator_seconds": 0.0452742500056047,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -18759,7 +18759,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.03842012499808334,
+     "pdf_simulator_seconds": 0.037493832991458476,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -18820,8 +18820,8 @@
       "position_pt": 0.12139833172435986
      },
      "pages": 1,
-     "simulator_seconds": 0.006737167001119815,
-     "pdf_simulator_seconds": 0.035487708999426104,
+     "simulator_seconds": 0.006624374975217506,
+     "pdf_simulator_seconds": 0.03519324999069795,
      "pdf_route": {
       "text_f1": 0.9977628635346756,
       "number_f1": 1.0,
@@ -18882,8 +18882,8 @@
       "position_pt": 0.08466532174636114
      },
      "pages": 1,
-     "simulator_seconds": 0.0066670419910224155,
-     "pdf_simulator_seconds": 0.04641266699763946,
+     "simulator_seconds": 0.006484582991106436,
+     "pdf_simulator_seconds": 0.04444891700404696,
      "pdf_route": {
       "text_f1": 0.9977628635346756,
       "number_f1": 1.0,
@@ -18927,7 +18927,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.05914483299420681,
+     "pdf_simulator_seconds": 0.058390332997078076,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -18947,7 +18947,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.2958215795103582
      },
-     "html_simulator_seconds": 0.02527554200787563,
+     "html_simulator_seconds": 0.026530749979428947,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -18991,7 +18991,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.042337541992310435,
+     "pdf_simulator_seconds": 0.041839542012894526,
      "pdf_route": {
       "text_f1": 0.9957264957264957,
       "number_f1": 1.0,
@@ -19052,8 +19052,8 @@
       "position_pt": 0.020061384921638684
      },
      "pages": 2,
-     "simulator_seconds": 0.009253750002244487,
-     "pdf_simulator_seconds": 0.05064562500047032,
+     "simulator_seconds": 0.009087167010875419,
+     "pdf_simulator_seconds": 0.049426999990828335,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19114,8 +19114,8 @@
       "position_pt": 0.016133024666864327
      },
      "pages": 2,
-     "simulator_seconds": 0.00843591699958779,
-     "pdf_simulator_seconds": 0.06023379099497106,
+     "simulator_seconds": 0.008222834003390744,
+     "pdf_simulator_seconds": 0.05951733302208595,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19176,8 +19176,8 @@
       "position_pt": 0.018971665341720605
      },
      "pages": 2,
-     "simulator_seconds": 0.011567541005206294,
-     "pdf_simulator_seconds": 0.06618033400445711,
+     "simulator_seconds": 0.011365040991222486,
+     "pdf_simulator_seconds": 0.06543762498768046,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19238,8 +19238,8 @@
       "position_pt": 0.017896803283016235
      },
      "pages": 2,
-     "simulator_seconds": 0.01086974999634549,
-     "pdf_simulator_seconds": 0.09912120799708646,
+     "simulator_seconds": 0.010702041996410117,
+     "pdf_simulator_seconds": 0.09721987499506213,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19283,7 +19283,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.03563916600251105,
+     "pdf_simulator_seconds": 0.03547724999953061,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19327,7 +19327,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.0647084999945946,
+     "pdf_simulator_seconds": 0.06512808299157768,
      "pdf_route": {
       "text_f1": 0.9969512195121951,
       "number_f1": 1.0,
@@ -19347,7 +19347,7 @@
       "page_text_f1": 0.9969512195121951,
       "position_pt": 0.5686823790728124
      },
-     "html_simulator_seconds": 0.0331105000077514,
+     "html_simulator_seconds": 0.03488008299609646,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19391,7 +19391,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.16456400000606664,
+     "pdf_simulator_seconds": 0.16197549999924377,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19411,7 +19411,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.3497724797315734
      },
-     "html_simulator_seconds": 0.03664275001210626,
+     "html_simulator_seconds": 0.036454583023441955,
      "html_simulator": {
       "text_f1": 0.9943001899936669,
       "number_f1": 0.9875,
@@ -19472,8 +19472,8 @@
       "position_pt": 0.020508027076041328
      },
      "pages": 2,
-     "simulator_seconds": 0.011493832993437536,
-     "pdf_simulator_seconds": 0.0721549170120852,
+     "simulator_seconds": 0.010759208002127707,
+     "pdf_simulator_seconds": 0.07114491699030623,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19534,8 +19534,8 @@
       "position_pt": 0.022127908710941554
      },
      "pages": 2,
-     "simulator_seconds": 0.01111500000115484,
-     "pdf_simulator_seconds": 0.08462175000749994,
+     "simulator_seconds": 0.01119070898857899,
+     "pdf_simulator_seconds": 0.0832678749866318,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19579,7 +19579,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.09857029200065881,
+     "pdf_simulator_seconds": 0.09746150000137277,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19623,7 +19623,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.05266091700468678,
+     "pdf_simulator_seconds": 0.05214045898173936,
      "pdf_route": {
       "text_f1": 0.9857697283311773,
       "number_f1": 0.990521327014218,
@@ -19667,7 +19667,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.031632582991733216,
+     "pdf_simulator_seconds": 0.031012874998850748,
      "pdf_route": {
       "text_f1": 0.9855072463768116,
       "number_f1": 1.0,
@@ -19711,7 +19711,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.047203541995259,
+     "pdf_simulator_seconds": 0.04683716600993648,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19755,7 +19755,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.02288741699885577,
+     "pdf_simulator_seconds": 0.022401499998522922,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19799,7 +19799,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.12599383298947942,
+     "pdf_simulator_seconds": 0.12357249998603947,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -19819,7 +19819,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.49338594766700045
      },
-     "html_simulator_seconds": 0.048670582997146994,
+     "html_simulator_seconds": 0.04948654101463035,
      "html_simulator": {
       "text_f1": 0.9953426480372588,
       "number_f1": 0.9875,
@@ -22783,8 +22783,8 @@
       "position_pt": 0.00839701833876547
      },
      "pages": 1,
-     "simulator_seconds": 0.007416125008603558,
-     "pdf_simulator_seconds": 0.04961604200070724,
+     "simulator_seconds": 0.00718837499152869,
+     "pdf_simulator_seconds": 0.048748542001703754,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -22845,8 +22845,8 @@
       "position_pt": 0.7742507681575528
      },
      "pages": 2,
-     "simulator_seconds": 0.009234415992978029,
-     "pdf_simulator_seconds": 0.08954637500573881,
+     "simulator_seconds": 0.009005542000522837,
+     "pdf_simulator_seconds": 0.08628033299464732,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -22907,8 +22907,8 @@
       "position_pt": 0.706509326887144
      },
      "pages": 1,
-     "simulator_seconds": 0.007935041998280212,
-     "pdf_simulator_seconds": 0.04349766598897986,
+     "simulator_seconds": 0.007685750024393201,
+     "pdf_simulator_seconds": 0.04284354200353846,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -22952,7 +22952,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.032602749997749925,
+     "pdf_simulator_seconds": 0.0319450419920031,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -22996,7 +22996,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.019945416002883576,
+     "pdf_simulator_seconds": 0.019693208014359698,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -23040,7 +23040,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.0386872079980094,
+     "pdf_simulator_seconds": 0.03787162498338148,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -23101,8 +23101,8 @@
       "position_pt": 0.01230568346711749
      },
      "pages": 2,
-     "simulator_seconds": 0.011510750002344139,
-     "pdf_simulator_seconds": 0.07756024999252986,
+     "simulator_seconds": 0.011082541983341798,
+     "pdf_simulator_seconds": 0.07769733300665393,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -23146,7 +23146,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.045444000003044493,
+     "pdf_simulator_seconds": 0.0435120000038296,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -23190,7 +23190,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.022023041994543746,
+     "pdf_simulator_seconds": 0.02192724999622442,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -23251,8 +23251,8 @@
       "position_pt": 0.007719558797629656
      },
      "pages": 1,
-     "simulator_seconds": 0.007179250009357929,
-     "pdf_simulator_seconds": 0.04464887500216719,
+     "simulator_seconds": 0.006861166999442503,
+     "pdf_simulator_seconds": 0.043717959022615105,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25181,7 +25181,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.039116667001508176,
+     "pdf_simulator_seconds": 0.03830799998831935,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25225,7 +25225,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.043267083005048335,
+     "pdf_simulator_seconds": 0.042865750001510605,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25245,7 +25245,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.2631707045545878
      },
-     "html_simulator_seconds": 0.034371041008853354,
+     "html_simulator_seconds": 0.035237417003372684,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25289,7 +25289,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.027456958006951027,
+     "pdf_simulator_seconds": 0.027272957988316193,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25333,7 +25333,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.047377625000081025,
+     "pdf_simulator_seconds": 0.04688933398574591,
      "pdf_route": {
       "text_f1": 0.9740634005763689,
       "number_f1": 0.8928571428571429,
@@ -25377,7 +25377,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.048358250001911074,
+     "pdf_simulator_seconds": 0.04753220800193958,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25421,7 +25421,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.0727972500026226,
+     "pdf_simulator_seconds": 0.0716192499967292,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25441,7 +25441,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.6081506777409497
      },
-     "html_simulator_seconds": 0.037810499998158775,
+     "html_simulator_seconds": 0.03893920802511275,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25485,7 +25485,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.054512792004970834,
+     "pdf_simulator_seconds": 0.056329374987399206,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25505,7 +25505,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.5266302720683189
      },
-     "html_simulator_seconds": 0.07025866699405015,
+     "html_simulator_seconds": 0.07026479201158509,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25549,7 +25549,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.04492412498802878,
+     "pdf_simulator_seconds": 0.04693637500167824,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25569,7 +25569,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.25772775178353896
      },
-     "html_simulator_seconds": 0.02744504100701306,
+     "html_simulator_seconds": 0.029819208983099088,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25613,7 +25613,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.028888707995065488,
+     "pdf_simulator_seconds": 0.029777540999930352,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25657,7 +25657,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06709683399822097,
+     "pdf_simulator_seconds": 0.07212495798012242,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -25677,7 +25677,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.3250661815662033
      },
-     "html_simulator_seconds": 0.036159249997581355,
+     "html_simulator_seconds": 0.03931866597849876,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -26963,7 +26963,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.049151624989463016,
+     "pdf_simulator_seconds": 0.051197166001657024,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -26983,7 +26983,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.6085729764446774
      },
-     "html_simulator_seconds": 0.034434166009305045,
+     "html_simulator_seconds": 0.037404917005915195,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27027,7 +27027,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.055052915995474905,
+     "pdf_simulator_seconds": 0.05746550002368167,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27071,7 +27071,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.10382595799455885,
+     "pdf_simulator_seconds": 0.10757812499650754,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27091,7 +27091,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.3435178023379468
      },
-     "html_simulator_seconds": 0.02993262499512639,
+     "html_simulator_seconds": 0.03287879200070165,
      "html_simulator": {
       "text_f1": 0.9836779107725789,
       "number_f1": 1.0,
@@ -27135,7 +27135,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.0282873750111321,
+     "pdf_simulator_seconds": 0.02877775000524707,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27179,7 +27179,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.031181667000055313,
+     "pdf_simulator_seconds": 0.03260491701075807,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27240,8 +27240,8 @@
       "position_pt": 0.015066106048478859
      },
      "pages": 1,
-     "simulator_seconds": 0.009379416005685925,
-     "pdf_simulator_seconds": 0.053198000008706,
+     "simulator_seconds": 0.010070791002362967,
+     "pdf_simulator_seconds": 0.054247124993707985,
      "pdf_route": {
       "text_f1": 0.9966555183946488,
       "number_f1": 1.0,
@@ -27285,7 +27285,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07580166700063273,
+     "pdf_simulator_seconds": 0.07756591599900275,
      "pdf_route": {
       "text_f1": 0.9974358974358974,
       "number_f1": 1.0,
@@ -27305,7 +27305,7 @@
       "page_text_f1": 0.9974358974358974,
       "position_pt": 0.7227593645183988
      },
-     "html_simulator_seconds": 0.1531440830003703,
+     "html_simulator_seconds": 0.16114537499379367,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27349,7 +27349,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07702195800084155,
+     "pdf_simulator_seconds": 0.07879016699735075,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27393,7 +27393,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.02065391599899158,
+     "pdf_simulator_seconds": 0.020795582997379825,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27454,8 +27454,8 @@
       "position_pt": 0.05180759456783658
      },
      "pages": 1,
-     "simulator_seconds": 0.006462749995989725,
-     "pdf_simulator_seconds": 0.036601291998522356,
+     "simulator_seconds": 0.006475458008935675,
+     "pdf_simulator_seconds": 0.03588008298538625,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27499,7 +27499,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.024004499995498918,
+     "pdf_simulator_seconds": 0.023752499982947484,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27560,8 +27560,8 @@
       "position_pt": 0.07832586275704866
      },
      "pages": 2,
-     "simulator_seconds": 0.010658708997652866,
-     "pdf_simulator_seconds": 0.08265883399872109,
+     "simulator_seconds": 0.010501999990083277,
+     "pdf_simulator_seconds": 0.08167770798900165,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27605,7 +27605,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.018378583001322113,
+     "pdf_simulator_seconds": 0.01841587500530295,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27649,7 +27649,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.04163016699021682,
+     "pdf_simulator_seconds": 0.04096341598778963,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27669,7 +27669,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.2275093019339533
      },
-     "html_simulator_seconds": 0.04675616598979104,
+     "html_simulator_seconds": 0.04478491601184942,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27713,7 +27713,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06987704199855216,
+     "pdf_simulator_seconds": 0.07026741601293907,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27757,7 +27757,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.038862083994899876,
+     "pdf_simulator_seconds": 0.046360624983208254,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27818,8 +27818,8 @@
       "position_pt": 0.01750708820430278
      },
      "pages": 2,
-     "simulator_seconds": 0.010462333011673763,
-     "pdf_simulator_seconds": 0.0870557500020368,
+     "simulator_seconds": 0.010694500000681728,
+     "pdf_simulator_seconds": 0.08732074999716133,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27880,8 +27880,8 @@
       "position_pt": 0.06445161029964491
      },
      "pages": 1,
-     "simulator_seconds": 0.007407166995108128,
-     "pdf_simulator_seconds": 0.03894804099400062,
+     "simulator_seconds": 0.007274667004821822,
+     "pdf_simulator_seconds": 0.04245837501366623,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27925,7 +27925,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.05685191699012648,
+     "pdf_simulator_seconds": 0.05793979100417346,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27945,7 +27945,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.26504727585656357
      },
-     "html_simulator_seconds": 0.036114165995968506,
+     "html_simulator_seconds": 0.03799437498673797,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -27989,7 +27989,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.04813349999312777,
+     "pdf_simulator_seconds": 0.048303291987394914,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -28050,8 +28050,8 @@
       "position_pt": 0.0572156858458721
      },
      "pages": 2,
-     "simulator_seconds": 0.011640708005870692,
-     "pdf_simulator_seconds": 0.09000529098557308,
+     "simulator_seconds": 0.01182979199802503,
+     "pdf_simulator_seconds": 0.0899158329993952,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -31170,7 +31170,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07030995799868833,
+     "pdf_simulator_seconds": 0.07156579100410454,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -31214,7 +31214,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.10625837498810142,
+     "pdf_simulator_seconds": 0.10787100001471117,
      "pdf_route": {
       "text_f1": 0.9844192634560907,
       "number_f1": 0.9742388758782201,
@@ -31258,7 +31258,7 @@
      },
      "pages": 3,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07517716698930599,
+     "pdf_simulator_seconds": 0.07683970799553208,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -31302,7 +31302,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06792799998947885,
+     "pdf_simulator_seconds": 0.0681049169797916,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -31346,7 +31346,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07172504099435173,
+     "pdf_simulator_seconds": 0.07226570800412446,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -31390,7 +31390,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06354962498880923,
+     "pdf_simulator_seconds": 0.06433404199196957,
      "pdf_route": {
       "text_f1": 0.9932432432432432,
       "number_f1": 0.9774436090225563,
@@ -31434,7 +31434,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.046527333004632965,
+     "pdf_simulator_seconds": 0.046624166978290305,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -31478,7 +31478,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07197541699861176,
+     "pdf_simulator_seconds": 0.07285079100984149,
      "pdf_route": {
       "text_f1": 0.9990375360923965,
       "number_f1": 1.0,
@@ -31522,7 +31522,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.0814534579985775,
+     "pdf_simulator_seconds": 0.0827274170005694,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -31566,7 +31566,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08579250000184402,
+     "pdf_simulator_seconds": 0.08693112499895506,
      "pdf_route": {
       "text_f1": 0.9973821989528796,
       "number_f1": 1.0,
@@ -31610,7 +31610,7 @@
      },
      "pages": 1,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08780795799975749,
+     "pdf_simulator_seconds": 0.08911341699422337,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -31654,7 +31654,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.05693716699897777,
+     "pdf_simulator_seconds": 0.058049875020515174,
      "pdf_route": {
       "text_f1": 0.9764868603042877,
       "number_f1": 0.7848101265822784,
@@ -31698,7 +31698,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08061049999378156,
+     "pdf_simulator_seconds": 0.08162412498495542,
      "pdf_route": {
       "text_f1": 0.9946524064171123,
       "number_f1": 0.9473684210526315,
@@ -31718,7 +31718,7 @@
       "page_text_f1": 0.9946524064171123,
       "position_pt": 0.3717224615763983
      },
-     "html_simulator_seconds": 0.044353208009852096,
+     "html_simulator_seconds": 0.04352879201178439,
      "html_simulator": {
       "text_f1": 0.9891891891891892,
       "number_f1": 0.972972972972973,
@@ -31762,7 +31762,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.09006904199486598,
+     "pdf_simulator_seconds": 0.0908167909947224,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -31782,7 +31782,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.4565648963000729
      },
-     "html_simulator_seconds": 0.05758020799839869,
+     "html_simulator_seconds": 0.05505662501673214,
      "html_simulator": {
       "text_f1": 0.9850299401197605,
       "number_f1": 0.9393939393939394,
@@ -31826,7 +31826,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.13769679199322127,
+     "pdf_simulator_seconds": 0.1382955829903949,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -31846,7 +31846,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.22600217989185273
      },
-     "html_simulator_seconds": 0.09055404200626072,
+     "html_simulator_seconds": 0.0913816670072265,
      "html_simulator": {
       "text_f1": 0.990909090909091,
       "number_f1": 1.0,
@@ -31890,7 +31890,7 @@
      },
      "pages": 3,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.15359204199921805,
+     "pdf_simulator_seconds": 0.15444475002004765,
      "pdf_route": {
       "text_f1": 0.9946737683089214,
       "number_f1": 0.9808917197452229,
@@ -31910,7 +31910,7 @@
       "page_text_f1": 0.9946737683089214,
       "position_pt": 0.4635550643285034
      },
-     "html_simulator_seconds": 0.14100345900806133,
+     "html_simulator_seconds": 0.1423454580071848,
      "html_simulator": {
       "text_f1": 0.9866131191432396,
       "number_f1": 0.9936305732484076,
@@ -31954,7 +31954,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08939820899104234,
+     "pdf_simulator_seconds": 0.08950545900734141,
      "pdf_route": {
       "text_f1": 0.9854791868344628,
       "number_f1": 0.9640287769784173,
@@ -31974,7 +31974,7 @@
       "page_text_f1": 0.9854791868344628,
       "position_pt": 0.20352815258809656
      },
-     "html_simulator_seconds": 0.1055917499907082,
+     "html_simulator_seconds": 0.10507237497949973,
      "html_simulator": {
       "text_f1": 0.9722772277227723,
       "number_f1": 0.9750889679715302,
@@ -32018,7 +32018,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.08562258300662506,
+     "pdf_simulator_seconds": 0.08603241702076048,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -32038,7 +32038,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.25505871431016175
      },
-     "html_simulator_seconds": 0.06136112500098534,
+     "html_simulator_seconds": 0.06057537501328625,
      "html_simulator": {
       "text_f1": 0.9772256728778468,
       "number_f1": 0.958904109589041,
@@ -34195,7 +34195,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06391516599978786,
+     "pdf_simulator_seconds": 0.06385191701701842,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -34239,7 +34239,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.059500458010006696,
+     "pdf_simulator_seconds": 0.059237125009531155,
      "pdf_route": {
       "text_f1": 0.9989395546129375,
       "number_f1": 0.995260663507109,
@@ -34283,7 +34283,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.05999699998938013,
+     "pdf_simulator_seconds": 0.06014470901573077,
      "pdf_route": {
       "text_f1": 0.9830148619957537,
       "number_f1": 0.9703703703703703,
@@ -34327,7 +34327,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06098608400498051,
+     "pdf_simulator_seconds": 0.062086749996524304,
      "pdf_route": {
       "text_f1": 0.9964994165694282,
       "number_f1": 1.0,
@@ -34371,7 +34371,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.14099891600199044,
+     "pdf_simulator_seconds": 0.14269570898613892,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -34415,7 +34415,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06223670799226966,
+     "pdf_simulator_seconds": 0.06307716699666344,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -34459,7 +34459,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.06600649999745656,
+     "pdf_simulator_seconds": 0.06650629101204686,
      "pdf_route": {
       "text_f1": 0.9858012170385395,
       "number_f1": 0.995049504950495,
@@ -34503,7 +34503,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.07121520799410064,
+     "pdf_simulator_seconds": 0.07162025000434369,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -34547,7 +34547,7 @@
      },
      "pages": 3,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.1314320410019718,
+     "pdf_simulator_seconds": 0.13243191697984003,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -34567,7 +34567,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.3292812523860176
      },
-     "html_simulator_seconds": 0.06528149999212474,
+     "html_simulator_seconds": 0.0651056670176331,
      "html_simulator": {
       "text_f1": 0.9816176470588235,
       "number_f1": 0.9758454106280193,
@@ -34611,7 +34611,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.11795524999615736,
+     "pdf_simulator_seconds": 0.11946937500033528,
      "pdf_route": {
       "text_f1": 0.9984126984126984,
       "number_f1": 1.0,
@@ -34631,7 +34631,7 @@
       "page_text_f1": 0.9984126984126984,
       "position_pt": 0.21060112110041798
      },
-     "html_simulator_seconds": 0.13533283399010543,
+     "html_simulator_seconds": 0.1345502909971401,
      "html_simulator": {
       "text_f1": 0.9571428571428572,
       "number_f1": 0.926605504587156,
@@ -34675,7 +34675,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.15155366700491868,
+     "pdf_simulator_seconds": 0.15322866701171733,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -34695,7 +34695,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.2500665511157911
      },
-     "html_simulator_seconds": 0.46461624999938067,
+     "html_simulator_seconds": 0.4714046249864623,
      "html_simulator": {
       "text_f1": 0.9538977367979883,
       "number_f1": 0.9892761394101877,
@@ -34739,7 +34739,7 @@
      },
      "pages": 3,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.10170341600314714,
+     "pdf_simulator_seconds": 0.10208849998889491,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -34759,7 +34759,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.34266819862926545
      },
-     "html_simulator_seconds": 0.06516354100313038,
+     "html_simulator_seconds": 0.06468979199416935,
      "html_simulator": {
       "text_f1": 0.9872408293460925,
       "number_f1": 0.9774436090225563,
@@ -34803,7 +34803,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.11825683299684897,
+     "pdf_simulator_seconds": 0.11895583299337886,
      "pdf_route": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -34823,7 +34823,7 @@
       "page_text_f1": 1.0,
       "position_pt": 0.42698603573970134
      },
-     "html_simulator_seconds": 0.055057250006939285,
+     "html_simulator_seconds": 0.054627332981908694,
      "html_simulator": {
       "text_f1": 0.9672316384180791,
       "number_f1": 0.9090909090909091,
@@ -34867,7 +34867,7 @@
      },
      "pages": 2,
      "simulator_seconds": 0.0,
-     "pdf_simulator_seconds": 0.11229633301263675,
+     "pdf_simulator_seconds": 0.11301375000039116,
      "pdf_route": {
       "text_f1": 0.9932203389830508,
       "number_f1": 0.9834254143646409,
@@ -34887,7 +34887,7 @@
       "page_text_f1": 0.9932203389830508,
       "position_pt": 0.4683593721953381
      },
-     "html_simulator_seconds": 0.1805722080025589,
+     "html_simulator_seconds": 0.1785522080026567,
      "html_simulator": {
       "text_f1": 1.0,
       "number_f1": 1.0,
@@ -36868,8 +36868,8 @@
      "position_pt": 0.012711331900878657
     },
     "pages": 4,
-    "simulator_seconds": 0.016934458006289788,
-    "pdf_simulator_seconds": 0.17854016600176692,
+    "simulator_seconds": 0.017018499987898394,
+    "pdf_simulator_seconds": 0.18121662500198,
     "pdf_route": {
      "text_f1": 0.9946768060836502,
      "number_f1": 1.0,
@@ -36930,8 +36930,8 @@
      "position_pt": 0.008793256807472104
     },
     "pages": 4,
-    "simulator_seconds": 0.02835204199072905,
-    "pdf_simulator_seconds": 0.2695496250089491,
+    "simulator_seconds": 0.027783249999629334,
+    "pdf_simulator_seconds": 0.26956024998798966,
     "pdf_route": {
      "text_f1": 0.971542025148908,
      "number_f1": 0.9672977624784854,
@@ -36992,8 +36992,8 @@
      "position_pt": 0.008484058566741856
     },
     "pages": 2,
-    "simulator_seconds": 0.010036000006948598,
-    "pdf_simulator_seconds": 0.08173470800102223,
+    "simulator_seconds": 0.00980187498498708,
+    "pdf_simulator_seconds": 0.08174549997784197,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -37054,8 +37054,8 @@
      "position_pt": 0.011644548476418933
     },
     "pages": 1,
-    "simulator_seconds": 0.007794499993906356,
-    "pdf_simulator_seconds": 0.05171920899010729,
+    "simulator_seconds": 0.007592957990709692,
+    "pdf_simulator_seconds": 0.051803584006847814,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -37116,8 +37116,8 @@
      "position_pt": 0.01327491485804597
     },
     "pages": 2,
-    "simulator_seconds": 0.008751333007239737,
-    "pdf_simulator_seconds": 0.0701768339931732,
+    "simulator_seconds": 0.008684208005433902,
+    "pdf_simulator_seconds": 0.07008574999053963,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -37178,8 +37178,8 @@
      "position_pt": 0.013960671562470217
     },
     "pages": 1,
-    "simulator_seconds": 0.008364332999917679,
-    "pdf_simulator_seconds": 0.09227737500623334,
+    "simulator_seconds": 0.008157292002579197,
+    "pdf_simulator_seconds": 0.0923835409921594,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -37240,8 +37240,8 @@
      "position_pt": 0.7742619931384659
     },
     "pages": 2,
-    "simulator_seconds": 0.0067517499992391095,
-    "pdf_simulator_seconds": 0.07958316699659918,
+    "simulator_seconds": 0.0064989169768523425,
+    "pdf_simulator_seconds": 0.0797147500270512,
     "pdf_route": {
      "text_f1": 0.9925558312655087,
      "number_f1": 0.9615384615384616,
@@ -37302,8 +37302,8 @@
      "position_pt": 0.7742446576664517
     },
     "pages": 4,
-    "simulator_seconds": 0.012221334007335827,
-    "pdf_simulator_seconds": 0.10433708298660349,
+    "simulator_seconds": 0.011771499994210899,
+    "pdf_simulator_seconds": 0.10497700000996701,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -37364,8 +37364,8 @@
      "position_pt": 1.039198992586492
     },
     "pages": 6,
-    "simulator_seconds": 0.025172417008434422,
-    "pdf_simulator_seconds": 0.3044858749926789,
+    "simulator_seconds": 0.025332832999993116,
+    "pdf_simulator_seconds": 0.3083686669997405,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,
@@ -37426,8 +37426,8 @@
      "position_pt": 0.7742473731423556
     },
     "pages": 1,
-    "simulator_seconds": 0.004280249995645136,
-    "pdf_simulator_seconds": 0.015004749991931021,
+    "simulator_seconds": 0.0040792500076349825,
+    "pdf_simulator_seconds": 0.015105291997315362,
     "pdf_route": {
      "text_f1": 1.0,
      "number_f1": 1.0,

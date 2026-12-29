@@ -782,30 +782,30 @@
        "verdict": "simulator better"
       },
       "heading_precision": {
-       "difference": 0.06441058941058941,
-       "high": 0.09200299700299701,
-       "low": 0.03878871128871129,
+       "difference": 0.06785714285714285,
+       "high": 0.09446969696969697,
+       "low": 0.043744588744588746,
        "n": 110,
        "pdf_route": 0.9233982683982684,
-       "simulator": 0.9878088578088579,
+       "simulator": 0.9912554112554113,
        "verdict": "simulator better"
       },
       "heading_recall": {
-       "difference": -0.000303030303030303,
-       "high": 0.011818181818181818,
-       "low": -0.009696969696969697,
+       "difference": 0.0017171717171717172,
+       "high": 0.013636363636363636,
+       "low": -0.00585858585858586,
        "n": 110,
        "pdf_route": 0.9954545454545455,
-       "simulator": 0.9951515151515151,
+       "simulator": 0.9971717171717172,
        "verdict": "no clear difference"
       },
       "list_recall": {
-       "difference": 0.0,
-       "high": 0.026984126984126982,
-       "low": -0.023809523809523808,
+       "difference": 0.009523809523809523,
+       "high": 0.028571428571428567,
+       "low": 0.0,
        "n": 63,
        "pdf_route": 0.9878306878306878,
-       "simulator": 0.9878306878306878,
+       "simulator": 0.9973544973544974,
        "verdict": "no clear difference"
       },
       "merge_recall": {
@@ -872,21 +872,21 @@
        "verdict": "no clear difference"
       },
       "heading_recall": {
-       "difference": -0.004444444444444446,
+       "difference": 0.0,
        "high": 0.0,
-       "low": -0.01333333333333334,
+       "low": 0.0,
        "n": 25,
        "pdf_route": 1.0,
-       "simulator": 0.9955555555555555,
+       "simulator": 1.0,
        "verdict": "no clear difference"
       },
       "list_recall": {
-       "difference": -0.022222222222222216,
+       "difference": 0.0,
        "high": 0.0,
-       "low": -0.055555555555555546,
+       "low": 0.0,
        "n": 15,
        "pdf_route": 1.0,
-       "simulator": 0.9777777777777777,
+       "simulator": 1.0,
        "verdict": "no clear difference"
       },
       "merge_recall": {
@@ -950,30 +950,30 @@
        "verdict": "simulator better"
       },
       "heading_precision": {
-       "difference": 0.09556138306138305,
-       "high": 0.1378088578088578,
-       "low": 0.05774975024975025,
+       "difference": 0.0990079365079365,
+       "high": 0.14215728715728715,
+       "low": 0.06033910533910534,
        "n": 110,
        "pdf_route": 0.8922474747474748,
-       "simulator": 0.9878088578088579,
+       "simulator": 0.9912554112554113,
        "verdict": "simulator better"
       },
       "heading_recall": {
-       "difference": 0.08482323232323233,
-       "high": 0.1246969696969697,
-       "low": 0.049166666666666664,
+       "difference": 0.08684343434343435,
+       "high": 0.12628787878787878,
+       "low": 0.05207070707070707,
        "n": 110,
        "pdf_route": 0.9103282828282828,
-       "simulator": 0.9951515151515151,
+       "simulator": 0.9971717171717172,
        "verdict": "simulator better"
       },
       "list_recall": {
-       "difference": 0.6173143331406636,
-       "high": 0.7281179138321996,
-       "low": 0.5022705378447675,
+       "difference": 0.6268381426644732,
+       "high": 0.733867621122523,
+       "low": 0.5147770219198791,
        "n": 63,
        "pdf_route": 0.3705163546900242,
-       "simulator": 0.9878306878306878,
+       "simulator": 0.9973544973544974,
        "verdict": "simulator better"
       },
       "merge_recall": null,
@@ -1032,21 +1032,21 @@
        "verdict": "no clear difference"
       },
       "heading_recall": {
-       "difference": 0.0,
-       "high": 0.0,
+       "difference": 0.004444444444444446,
+       "high": 0.01333333333333334,
        "low": 0.0,
        "n": 25,
        "pdf_route": 0.9955555555555555,
-       "simulator": 0.9955555555555555,
+       "simulator": 1.0,
        "verdict": "no clear difference"
       },
       "list_recall": {
-       "difference": 0.5301587301587302,
-       "high": 0.7666666666666667,
-       "low": 0.29365079365079366,
+       "difference": 0.5523809523809524,
+       "high": 0.8,
+       "low": 0.30476190476190473,
        "n": 15,
        "pdf_route": 0.44761904761904764,
-       "simulator": 0.9777777777777777,
+       "simulator": 1.0,
        "verdict": "simulator better"
       },
       "merge_recall": null,
@@ -1094,30 +1094,30 @@
       },
       "header_rows": null,
       "heading_precision": {
-       "difference": 0.16058024644149047,
-       "high": 0.20446589295871592,
-       "low": 0.11959206131454934,
+       "difference": 0.16402679988804392,
+       "high": 0.20726309575591872,
+       "low": 0.1242965367965368,
        "n": 110,
        "pdf_route": 0.8272286113673674,
-       "simulator": 0.9878088578088579,
+       "simulator": 0.9912554112554113,
        "verdict": "simulator better"
       },
       "heading_recall": {
-       "difference": 0.11823593073593074,
-       "high": 0.15734848484848485,
-       "low": 0.0811038961038961,
+       "difference": 0.12025613275613276,
+       "high": 0.15943362193362193,
+       "low": 0.08261904761904762,
        "n": 110,
        "pdf_route": 0.8769155844155845,
-       "simulator": 0.9951515151515151,
+       "simulator": 0.9971717171717172,
        "verdict": "simulator better"
       },
       "list_recall": {
-       "difference": 0.21056715615539146,
-       "high": 0.3011721860461356,
-       "low": 0.12477324263038549,
+       "difference": 0.22009096567920097,
+       "high": 0.30741144942825616,
+       "low": 0.136432350718065,
        "n": 63,
        "pdf_route": 0.7772635316752964,
-       "simulator": 0.9878306878306878,
+       "simulator": 0.9973544973544974,
        "verdict": "simulator better"
       },
       "merge_recall": {
@@ -1176,21 +1176,21 @@
        "verdict": "simulator better"
       },
       "heading_recall": {
-       "difference": 0.05222222222222221,
-       "high": 0.12555555555555556,
+       "difference": 0.056666666666666664,
+       "high": 0.1311111111111111,
        "low": 0.0,
        "n": 25,
        "pdf_route": 0.9433333333333332,
-       "simulator": 0.9955555555555555,
+       "simulator": 1.0,
        "verdict": "no clear difference"
       },
       "list_recall": {
-       "difference": 0.2634920634920635,
-       "high": 0.4857142857142857,
-       "low": 0.06666666666666667,
+       "difference": 0.2857142857142857,
+       "high": 0.5,
+       "low": 0.1,
        "n": 15,
        "pdf_route": 0.7142857142857142,
-       "simulator": 0.9777777777777777,
+       "simulator": 1.0,
        "verdict": "simulator better"
       },
       "merge_recall": {
@@ -1534,30 +1534,30 @@
        "verdict": "simulator better"
       },
       "heading_precision": {
-       "difference": 0.06104839604839605,
-       "high": 0.09278499278499278,
-       "low": 0.03254412254412254,
+       "difference": 0.0644949494949495,
+       "high": 0.09593434343434343,
+       "low": 0.0371969696969697,
        "n": 110,
        "pdf_route": 0.9267604617604617,
-       "simulator": 0.9878088578088579,
+       "simulator": 0.9912554112554113,
        "verdict": "simulator better"
       },
       "heading_recall": {
-       "difference": 0.04746031746031746,
-       "high": 0.08015151515151515,
-       "low": 0.020606060606060607,
+       "difference": 0.04948051948051948,
+       "high": 0.08194083694083694,
+       "low": 0.023181818181818182,
        "n": 110,
        "pdf_route": 0.9476911976911977,
-       "simulator": 0.9951515151515151,
+       "simulator": 0.9971717171717172,
        "verdict": "simulator better"
       },
       "list_recall": {
-       "difference": 0.07139077853363568,
-       "high": 0.13333333333333333,
-       "low": 0.02214663643235072,
+       "difference": 0.08091458805744521,
+       "high": 0.14814814814814817,
+       "low": 0.026077097505668938,
        "n": 63,
        "pdf_route": 0.9164399092970522,
-       "simulator": 0.9878306878306878,
+       "simulator": 0.9973544973544974,
        "verdict": "simulator better"
       },
       "merge_recall": null,
@@ -1616,21 +1616,21 @@
        "verdict": "simulator better"
       },
       "heading_recall": {
-       "difference": 0.035555555555555556,
+       "difference": 0.04,
        "high": 0.12,
-       "low": -0.01333333333333334,
+       "low": 0.0,
        "n": 25,
        "pdf_route": 0.96,
-       "simulator": 0.9955555555555555,
+       "simulator": 1.0,
        "verdict": "no clear difference"
       },
       "list_recall": {
-       "difference": 0.044444444444444446,
-       "high": 0.1888888888888889,
-       "low": -0.04444444444444443,
+       "difference": 0.06666666666666667,
+       "high": 0.2,
+       "low": 0.0,
        "n": 15,
        "pdf_route": 0.9333333333333333,
-       "simulator": 0.9777777777777777,
+       "simulator": 1.0,
        "verdict": "no clear difference"
       },
       "merge_recall": null,
@@ -1758,30 +1758,30 @@
       "cell_f1": null,
       "header_rows": null,
       "heading_precision": {
-       "difference": 0.8602648815289993,
-       "high": 0.8870526995968582,
-       "low": 0.8288709822353137,
+       "difference": 0.8637114349755529,
+       "high": 0.8880353647300991,
+       "low": 0.8364302578301187,
        "n": 110,
        "pdf_route": 0.12754397627985845,
-       "simulator": 0.9878088578088579,
+       "simulator": 0.9912554112554113,
        "verdict": "simulator better"
       },
       "heading_recall": {
-       "difference": 0.21595959595959596,
-       "high": 0.2796861471861472,
-       "low": 0.15734487734487734,
+       "difference": 0.21797979797979797,
+       "high": 0.28225829725829726,
+       "low": 0.15866883116883118,
        "n": 110,
        "pdf_route": 0.7791919191919192,
-       "simulator": 0.9951515151515151,
+       "simulator": 0.9971717171717172,
        "verdict": "simulator better"
       },
       "list_recall": {
-       "difference": 0.8012625757373657,
-       "high": 0.8667422524565382,
-       "low": 0.7306676879506011,
+       "difference": 0.8107863852611752,
+       "high": 0.874406429238362,
+       "low": 0.742175388673988,
        "n": 63,
        "pdf_route": 0.18656811209332216,
-       "simulator": 0.9878306878306878,
+       "simulator": 0.9973544973544974,
        "verdict": "simulator better"
       },
       "merge_recall": null,
@@ -1808,21 +1808,21 @@
        "verdict": "simulator better"
       },
       "heading_recall": {
-       "difference": 0.027777777777777776,
-       "high": 0.07333333333333333,
+       "difference": 0.03222222222222222,
+       "high": 0.07666666666666667,
        "low": 0.0,
        "n": 25,
        "pdf_route": 0.9677777777777777,
-       "simulator": 0.9955555555555555,
+       "simulator": 1.0,
        "verdict": "no clear difference"
       },
       "list_recall": {
-       "difference": 0.6215873015873016,
-       "high": 0.7738095238095238,
-       "low": 0.4666666666666667,
+       "difference": 0.6438095238095239,
+       "high": 0.7865079365079365,
+       "low": 0.49936507936507935,
        "n": 15,
        "pdf_route": 0.35619047619047617,
-       "simulator": 0.9777777777777777,
+       "simulator": 1.0,
        "verdict": "simulator better"
       },
       "merge_recall": null,
@@ -1854,31 +1854,31 @@
       },
       "header_rows": null,
       "heading_precision": {
-       "difference": 0.11213884600248236,
-       "high": 0.14633798020161656,
-       "low": 0.07962025348388985,
+       "difference": 0.11558539944903581,
+       "high": 0.1491912632821724,
+       "low": 0.08407123179850452,
        "n": 110,
        "pdf_route": 0.8756700118063754,
-       "simulator": 0.9878088578088579,
+       "simulator": 0.9912554112554113,
        "verdict": "simulator better"
       },
       "heading_recall": {
-       "difference": 0.03452741702741703,
-       "high": 0.05447691197691198,
-       "low": 0.01683982683982684,
+       "difference": 0.03654761904761905,
+       "high": 0.05651515151515152,
+       "low": 0.01931096681096681,
        "n": 110,
        "pdf_route": 0.9606240981240982,
-       "simulator": 0.9951515151515151,
+       "simulator": 0.9971717171717172,
        "verdict": "simulator better"
       },
       "list_recall": {
-       "difference": 0.020370370370370372,
-       "high": 0.06111111111111112,
-       "low": -0.012698412698412697,
+       "difference": 0.029894179894179893,
+       "high": 0.06772486772486773,
+       "low": 0.002645502645502645,
        "n": 63,
        "pdf_route": 0.9674603174603175,
-       "simulator": 0.9878306878306878,
-       "verdict": "no clear difference"
+       "simulator": 0.9973544973544974,
+       "verdict": "simulator better"
       },
       "merge_recall": {
        "difference": 0.7824972129319956,
@@ -1936,21 +1936,21 @@
        "verdict": "simulator better"
       },
       "heading_recall": {
-       "difference": 0.008888888888888884,
+       "difference": 0.01333333333333333,
        "high": 0.033333333333333326,
-       "low": -0.008888888888888892,
+       "low": 0.0,
        "n": 25,
        "pdf_route": 0.9866666666666667,
-       "simulator": 0.9955555555555555,
+       "simulator": 1.0,
        "verdict": "no clear difference"
       },
       "list_recall": {
-       "difference": -0.011111111111111108,
-       "high": 0.0,
-       "low": -0.033333333333333326,
+       "difference": 0.011111111111111108,
+       "high": 0.033333333333333326,
+       "low": 0.0,
        "n": 15,
        "pdf_route": 0.9888888888888889,
-       "simulator": 0.9777777777777777,
+       "simulator": 1.0,
        "verdict": "no clear difference"
       },
       "merge_recall": {

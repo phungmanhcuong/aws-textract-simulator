@@ -4,7 +4,7 @@ Your code calls `boto3.client("textract")`; your tests start a `Simulator`, and 
 package: no AWS account, no network, no cost. Every block below runs in the test suite from the repository root.
 
 ```bash
-pip install "aws-textract-simulator[pdf,boto3] @ git+https://github.com/phungmanhcuong/aws-textract-simulator@v0.3.0"
+pip install "aws-textract-simulator[pdf,boto3] @ git+https://github.com/phungmanhcuong/aws-textract-simulator@v0.4.0"
 ```
 
 ## A synchronous call

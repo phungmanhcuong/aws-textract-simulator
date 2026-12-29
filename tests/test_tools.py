@@ -39,6 +39,7 @@ def percents(line: str) -> list:
 
 def test_real_report_prints_every_document_and_writes_the_same_numbers_as_json(story, monkeypatch, capsys, tmp_path):
     """The report shows every document, and the same numbers in its JSON."""
+    story.given("the Word documents of the repository and real Textract's answers for them")
     with story.when("the report is made"):
         target = tmp_path / "report.json"
         tool, _, lines = run(monkeypatch, capsys, "real_report", "--json", target)
@@ -70,7 +71,8 @@ def test_real_report_prints_every_document_and_writes_the_same_numbers_as_json(s
 
 def test_real_report_reads_real_pages_in_page_order(story):
     """Page 10 comes after page 9."""
-    with story.when("the real pages of a long document are read"):
+    story.given("a long document whose real pages are in files of their own")
+    with story.when("they are read"):
         tool = importlib.import_module("real_report")
         pages = tool.real_pages(FIX, "s3_plain")
     with story.then("they are in the order of their numbers"):
@@ -87,7 +89,8 @@ def test_real_report_reads_real_pages_in_page_order(story):
 
 def test_compare_real_page_by_page_summary(story, monkeypatch, capsys, tmp_path):
     """Two responses are compared page by page."""
-    with story.when("a document of two pages is compared with its real pages"):
+    story.given("a document of two pages, and real Textract's answers for them")
+    with story.when("they are compared"):
         target = tmp_path / "cmp.json"
         real = [FIX / "real" / "sync" / f"meeting_minutes.p{n}.json" for n in (1, 2)]
         _, _, lines = run(monkeypatch, capsys, "compare_real", FIX / "documents" / "meeting_minutes.docx", *real,
@@ -128,21 +131,25 @@ def test_compare_real_quiet_async_and_pages_only_one_side_has(story, monkeypatch
         assert lines[1].startswith("top keys real: [") and "| ours: [" in lines[1]
         assert not any(ln.startswith("================ page") or "only in" in ln for ln in lines)   # -q: summary only
         assert lines[-1].startswith("real Confidence min/median/max:")
-    with story.then("a page only the simulator has is named"):
-        pages = [FIX / "real" / "sync" / f"meeting_minutes.p{n}.json" for n in (1, 2)]
+    pages = [FIX / "real" / "sync" / f"meeting_minutes.p{n}.json" for n in (1, 2)]
+    with story.when("a document of two pages is compared with one real page"):
         _, _, lines = run(monkeypatch, capsys, "compare_real", FIX / "documents" / "meeting_minutes.docx", pages[0], "-q")
+    with story.then("the page only the simulator has is named"):
         assert lines[0] == "pages: ours 2, real 1" and "page 2: only in ours" in lines
-    with story.then("a page only the real answer has is named"):
+    with story.when("a document of one page is compared with two real pages"):
         _, _, lines = run(monkeypatch, capsys, "compare_real", ROOT / "examples" / "invoice.docx", *pages, "-q")
+    with story.then("the page only the real answer has is named"):
         assert lines[0] == "pages: ours 1, real 2" and "page 2: only in real" in lines
 
 
 def test_compare_real_runs_of_block_types(story):
     """Equal blocks in a row are counted."""
-    with story.then("PAGE LINE LINE WORD LINE is written short"):
-        tool = importlib.import_module("compare_real")
-        assert tool.runs(["PAGE", "LINE", "LINE", "WORD", "LINE"]) == "PAGEx1 LINEx2 WORDx1 LINEx1"
-        assert tool.runs([]) == ""
+    story.given("the block types PAGE LINE LINE WORD LINE, and none")
+    tool = importlib.import_module("compare_real")
+    with story.when("both are written short"):
+        short = [tool.runs(kinds) for kinds in (["PAGE", "LINE", "LINE", "WORD", "LINE"], [])]
+    with story.then("equal ones in a row are one entry with their number"):
+        assert short == ["PAGEx1 LINEx2 WORDx1 LINEx1", ""]
 
 
 # --- fit_confidence ---------------------------------------------------------------------------------------------
@@ -152,9 +159,11 @@ def test_fit_confidence_quantiles_and_pooling(story):
     story.given("values from 0 to 100 in two documents, and a type with 9 values")
     tool = importlib.import_module("fit_confidence")
     values = [float(v) for v in range(101)]
-    with story.then("quantiles are right, whatever the order"):
-        assert tool.quantiles(list(reversed(values))) == [float(p) for p in tool.POINTS]
-        assert tool.quantiles([7.126]) == [7.13] * len(tool.POINTS)
+    with story.when("quantiles are made of the values backwards, and of one value"):
+        many, one = tool.quantiles(list(reversed(values))), tool.quantiles([7.126])
+    with story.then("they are right, whatever the order"):
+        assert many == [float(p) for p in tool.POINTS]
+        assert one == [7.13] * len(tool.POINTS)
     with story.when("the model is fitted"):
         docs = [{"WORD": values[:60], "CELL": [50.0] * 9}, {"WORD": values[60:], "CELL": [90.0]}, {"PAGE": [1.0] * 9}]
         model = tool.fit(docs)
@@ -167,7 +176,8 @@ def test_fit_confidence_quantiles_and_pooling(story):
 
 def test_fit_confidence_reads_the_real_responses_of_the_repository(story):
     """The model in the package comes from the responses in the repository."""
-    with story.when("the real responses are read"):
+    story.given("the real responses in the repository")
+    with story.when("they are read"):
         tool = importlib.import_module("fit_confidence")
         docs = tool.documents()
     with story.then("there are more than 100, each with its own values"):
@@ -185,6 +195,7 @@ def test_fit_confidence_reads_the_real_responses_of_the_repository(story):
 
 def test_fit_confidence_check_compares_two_halves(story, monkeypatch, capsys):
     """The check shows how stable the model is."""
+    story.given("the real responses in the repository")
     with story.when("the check is run"):
         _, code, lines = run(monkeypatch, capsys, "fit_confidence", "--check")
     with story.then("it compares two halves of the documents"):
@@ -225,6 +236,7 @@ def test_fit_confidence_writes_the_model_file(story, monkeypatch, capsys, tmp_pa
 
 def test_fit_ink_reports_each_specimen_font(story, monkeypatch, capsys):
     """Heights of letters are fitted font by font."""
+    story.given("a specimen page of each font, and real Textract's answer for it")
     with story.when("the script is run"):
         tool, code, lines = run(monkeypatch, capsys, "fit_ink")
     with story.then("there are two lines per font"):
@@ -244,25 +256,26 @@ def test_fit_ink_reports_each_specimen_font(story, monkeypatch, capsys):
 
 def test_fit_ink_glyph_classes_and_box_overlap(story):
     """Letters are sorted by how high and how low they reach."""
-    story.given("the script")
+    story.given("words with tall, small and hanging letters, and boxes that overlap fully, by half and not at all")
     tool = importlib.import_module("fit_ink")
+    box = {"Left": 0.1, "Top": 0.1, "Width": 0.2, "Height": 0.1}
+    with story.when("the words are classed and the overlaps measured"):
+        got = {word: tool.classes(word) for word in ("Able", "ace", "in", "tea", "...", "page", "a,", "été")}
+        overlaps = [tool.iou(box, other) for other in (box, dict(box, Left=0.2), dict(box, Left=0.5))]
+        empty = tool.iou(dict(box, Width=0), dict(box, Width=0))
     with story.then("each word has the class of its tallest and lowest letter"):
-        assert tool.classes("Able") == (0, 0) and tool.classes("ace") == (3, 0)
-        assert tool.classes("in") == (1, 0) and tool.classes("tea") == (2, 0)
-        assert tool.classes("...") == (4, 0) and tool.classes("page") == (3, 2) and tool.classes("a,") == (3, 1)
-        assert tool.classes("été")[0] == 0                       # accented letters count as tall
+        assert got["été"][0] == 0                                # accented letters count as tall
+        del got["été"]
+        assert got == {"Able": (0, 0), "ace": (3, 0), "in": (1, 0), "tea": (2, 0), "...": (4, 0), "page": (3, 2), "a,": (3, 1)}
     with story.then("the overlap of two boxes is between 0 and 1"):
-        box = {"Left": 0.1, "Top": 0.1, "Width": 0.2, "Height": 0.1}
-        half = dict(box, Left=0.2)
-        assert tool.iou(box, box) == pytest.approx(1.0) and tool.iou(box, half) == pytest.approx(1 / 3)
-        assert tool.iou(box, dict(box, Left=0.5)) == 0.0
-        assert tool.iou(dict(box, Width=0), dict(box, Width=0)) == 0.0
+        assert overlaps == [pytest.approx(1.0), pytest.approx(1 / 3), 0.0] and empty == 0.0
 
 
 # --- forms_report -----------------------------------------------------------------------------------------------
 
 def test_forms_report_totals_are_the_sum_of_its_documents(story, monkeypatch, capsys):
     """The totals of the forms report are the sums of its rows."""
+    story.given("the PDFs of the forms seed set and real Textract's answers for them")
     with story.when("the report is made with --misses"):
         pytest.importorskip("pdfplumber")
         tool, _, lines = run(monkeypatch, capsys, "forms_report", "--misses")
@@ -287,10 +300,12 @@ def test_forms_report_totals_are_the_sum_of_its_documents(story, monkeypatch, ca
 
 def test_forms_report_rates(story):
     """Rates are shares, and none without data."""
-    story.given("the script")
+    story.given("10 real keys, 8 simulated ones, 6 that match and 3 with the same value")
     tool = importlib.import_module("forms_report")
+    with story.when("the rates of these counts, and of no counts, are taken"):
+        rates = tool.rates(collections.Counter(keys_real=10, keys_sim=8, keys_match=6, values_match=3))
+        none = tool.rates(collections.Counter())
     with story.then("counts give the four rates"):
-        counts = collections.Counter(keys_real=10, keys_sim=8, keys_match=6, values_match=3)
-        assert tool.rates(counts) == {"key_recall": 0.6, "key_precision": 0.75, "value_given_key": 0.5, "pair_recall": 0.3}
+        assert rates == {"key_recall": 0.6, "key_precision": 0.75, "value_given_key": 0.5, "pair_recall": 0.3}
     with story.then("no counts give no rates"):
-        assert set(tool.rates(collections.Counter()).values()) == {None}
+        assert set(none.values()) == {None}

@@ -73,17 +73,20 @@ def test_aws_libraries_read_the_answers(story):
         card = t.analyze_id(DocumentPages=[{"Bytes": document("paper_licence_oregon")}])
         asked = t.analyze_document(Document={"Bytes": document("invoice")}, FeatureTypes=["QUERIES", "TABLES"],
                                    QueriesConfig={"Queries": [{"Text": "What is the invoice number?", "Alias": "NUMBER"}]})
-    with story.then("textractor finds the total, the name and the answer"):
-        found = parser.parse(bill).expense_documents[0]
+    with story.when("textractor reads them"):
+        found, person, query = parser.parse(bill).expense_documents[0], parser.parse(card), parser.parse(asked)
+    with story.then("it finds the total, the name and the answer"):
         assert "TOTAL" in str(found.summary_fields)
-        assert parser.parse(card).identity_documents[0].get("FIRST_NAME") == "IDA"
-        assert str(parser.parse(asked).queries[0].result) == "INV-2025-0318"
-    with story.then("trp finds them too"):
-        assert expense.TAnalyzeExpenseDocumentSchema().load(bill).expenses_documents
+        assert person.identity_documents[0].get("FIRST_NAME") == "IDA"
+        assert str(query.queries[0].result) == "INV-2025-0318"
+    with story.when("trp reads them"):
+        expenses = expense.TAnalyzeExpenseDocumentSchema().load(bill)
         names = ident.TAnalyzeIdDocumentSchema().load(card).get_values_as_list()
-        assert any("IDA" in row for row in names)
         for b in asked["Blocks"]:                   # trp2 knows no RotationAngle, and refuses real answers that have it too
             (b.get("Geometry") or {}).pop("RotationAngle", None)
         doc = trp2.TDocumentSchema().load(asked)
+    with story.then("it finds them too"):
+        assert expenses.expenses_documents
+        assert any("IDA" in row for row in names)
         assert doc.get_query_answers(page=doc.pages[0]) == [["What is the invoice number?", "NUMBER", "INV-2025-0318"]]
         assert trp.Document(asked).pages[0].tables

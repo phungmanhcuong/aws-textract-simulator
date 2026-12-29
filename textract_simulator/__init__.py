@@ -1,8 +1,8 @@
-"""aws-textract-simulator: Amazon Textract-shaped output without OCR, for .docx and for PDF.
+"""aws-textract-simulator: Amazon Textract-shaped output for PDF, scans and photos, .docx and HTML.
 
-For .docx (laid out as Word prints it) and for PDF (read from its text layer; pages without one go to an OCR function
-you pass), this package returns what Textract's AnalyzeDocument / GetDocumentAnalysis would return for the printed
-document, so code written for Textract responses can take those files unchanged.
+For PDF (read from its text layer), pictures and scanned pages (read with the [ocr] extra or an OCR function you pass),
+.docx (laid out as Word prints it) and HTML, this package returns what Textract would return for the printed document, so
+code written for Textract responses can take those files unchanged. `Simulator` answers boto3's Textract clients.
 
     from textract_simulator import analyze_document
     response = analyze_document("contract.docx")                       # like GetDocumentAnalysis, LAYOUT + TABLES

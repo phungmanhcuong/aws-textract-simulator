@@ -7,17 +7,40 @@ round and per document are in
 
 ## Method
 
-- **Documents:** 12 rounds of generated documents (135 in total) for layout and tables, then rounds 13 to 15 for
-  form fields, new formats and a second held-out round (see below). The generators were written by Google Gemini on
-  request, so the documents were not designed around what the simulator handles.
+- **Documents:** 17 rounds of generated documents: 208 PDFs, 61 of them also as `.docx` and 52 as HTML. Rounds 1 to 12 are
+  for layout and tables, 13 and 14 for form fields, 15 to 17 are held-out rounds with everything. The generators of
+  rounds 1 to 15 were written by Google Gemini on request, those of 16 and 17 by separate agents who were told not to
+  open the simulator, so the documents were not designed around what it handles.
 - **Ground truth:** the printed words come from the text layer of the reference PDF; the structure (tables, merged
   cells, header rows, headings, lists, checkbox states) comes from the data the generator built each document from.
 - **Scored once:** each round is scored before anyone looks at its documents, and that first run is committed. Fixes
   come after, and every earlier round is checked again so no document gets worse.
-- **Held-out round:** for round 12 the code was frozen and pushed (commit `c9e2860`) before the 25 documents were
-  generated; they were scored once and nothing was changed after.
+- **Held-out rounds:** for rounds 12, 15, 16 and 17 the code was frozen and pushed before anybody had seen the documents;
+  they were scored once. Afterwards they were used for further work, so only the first scores speak for new documents.
 - **"Clearly better"** means the whole bootstrap 95% interval over the round's documents favours one side.
 - **PDF producers:** Microsoft Word, Apple Pages, Chrome (HTML printed to PDF), ReportLab, PyMuPDF.
+
+## Version 0.4.0 on all 17 rounds
+
+Today's code, mean over the documents, against ground truth. **Not a forecast:** the rules were improved with these
+documents. For documents of a new kind see the [last held-out round](#last-held-out-rounds-rounds-16-and-17).
+
+| Measure | PDF simulator | Real Textract (208 PDFs) | `.docx` simulator | Real Textract on its PDF (61) |
+|---|---|---|---|---|
+| Printed words, F1 | 99.98% | 99.8% | 99.9% | 99.9% |
+| Table cell texts, F1 | 96.7% | 94.5% | 99.6% | 97.0% |
+| Tables found | 99.0% | 96.2% | 100% | 92.2% |
+| Tables with the right rows and columns | 98.1% | 91.8% | 100% | 88.0% |
+| Merged cells found | 96.3% | 97.0% | 100% | 95.7% |
+| Tables with the right header rows | 98.1% | 96.1% | 99.5% | 91.7% |
+| Checkbox states | 100% | 100% | 100% | 100% |
+| Headings found / heading blocks that are headings | 99.5% / 98.1% | 98.1% / 98.2% | 100% / 100% | 99.3% / 99.4% |
+| List items found | 99.0% | 97.4% | 100% | 97.5% |
+| Form fields with the right value | 98.3% | 97.5% | 100% | 98.3% |
+| Page count right | 100% | 100% | 100% | 100% |
+| Word position, median distance | 0.34 pt | 0.44 pt | 4.63 pt | 0.36 pt |
+
+Real Textract is slightly ahead on merged cells in PDFs, and far ahead on word positions of `.docx`, which are computed and not read.
 
 ## `.docx`: simulator vs converting to PDF and calling Textract
 
@@ -89,9 +112,8 @@ Textract:
 
 ## Second held-out round: round 15
 
-For round 15 the code was frozen and pushed (commit `8bf31b9`) before its 21 documents were generated; they were
-scored once, and no simulator change was made on them afterwards. It tests what this release added on documents
-nobody had seen: form fields, HTML input, the fonts Arial, Times New Roman and Aptos, and four PDF table fixes.
+For round 15 the code (version 0.3.0) was frozen and pushed (commit `8bf31b9`) before its 21 documents were generated;
+they were scored once. It tested what that release added on documents nobody had seen: form fields, HTML input, the fonts Arial, Times New Roman and Aptos, and four PDF table fixes.
 Simulator / real Textract on the PDF, against the documents' ground truth:
 
 | Measure | `.docx` simulator (6 Word documents) | HTML simulator (5) | PDF simulator (21 PDFs) |
@@ -115,26 +137,62 @@ Cells without a verdict show no clear difference.
 - **Fonts:** median word distance per document: Arial 0.40 and 0.42 pt, Times New Roman 0.38 and 1.06 pt, Aptos 0.94
   and 5.71 pt (real Textract: 0.25 to 0.35 pt). Arial and Times New Roman are confirmed; Aptos is not (one document
   wraps differently from Word).
-- **PDF, where it lost:**
+- **PDF, where it lost** (version 0.4.0 gives on the same documents: list items 94.4%, form fields 100%, headings 100%):
   - *List items* (68.4%): text set in two or three columns with a bulleted or numbered list in one of them
     (`community_notice` 40%, `staff_bulletin` 40%, `site_access_policy` 38%, `laboratory_safety_rules` 50%,
-    `company_newsletter` 80%). This was an open item before the round and still is.
+    `company_newsletter` 80%).
   - *Form fields* (88.7%): "Label: value" lines set in two columns by ReportLab (`membership_application` 50%), and
     two Word and Chrome forms (69% and 83%).
   - *Headings* (96.0%): headings above text columns in the same documents.
 - **PDF, what held:** the tables ruled with horizontal lines only over two pages (`fleet_fuel_log`,
   `warehouse_receiving_log`) and the two-word headers over right-aligned figures (`sales_by_region`,
   `quarterly_headcount`) are read like real Textract reads them or better: two of the four table fixes of this
-  release are confirmed on unseen documents. The fix for text columns is not: it stops the false table, but the
-  lists inside the columns are still missed.
+  release are confirmed on unseen documents. The fix for text columns was not: it stopped the false table, but the
+  lists inside the columns were still missed.
 
+## Last held-out rounds: rounds 16 and 17
+
+Written by separate agents. Round 16 (18 PDFs) was scored with the code frozen at `12a4c51`, then used to improve it; round
+17 (14 PDFs) with the code frozen after that, `1141b9e`. Simulator / real Textract; the last column is version 0.4.0 on
+round 17, after that round had been used too:
+
+| Measure | Round 16, first run | Round 17, first run | Round 17, version 0.4.0 |
+|---|---|---|---|
+| Printed words, F1 | 99.9% / 99.6%, **simulator better** | 99.7% / 99.7% | 100.0% / 99.7%, **simulator better** |
+| Table cell texts, F1 | 76.0% / 86.4%, **real Textract better** | 87.3% / 90.6% | 88.6% / 90.6% |
+| Tables with the right rows and columns | 63.2% / 97.2%, **real Textract better** | 83.5% / 100.0%, **real Textract better** | 96.4% / 100.0% |
+| Merged cells found | 85.2% / 87.5% | 69.0% / 100.0%, **real Textract better** | 85.7% / 100.0% |
+| Tables with the right header rows | 82.7% / 100.0%, **real Textract better** | 85.9% / 100.0%, **real Textract better** | 96.4% / 100.0% |
+| Headings found | 94.1% / 98.6% | 93.6% / 92.6% | 98.3% / 92.6% |
+| Heading blocks that are headings | 81.6% / 97.5%, **real Textract better** | 82.5% / 97.7%, **real Textract better** | 92.2% / 97.7%, **real Textract better** |
+| List items found | 90.5% / 94.1% | 92.3% / 92.3% | 100.0% / 92.3% |
+| Form fields with the right value | 79.2% / 97.7%, **real Textract better** | 85.9% / 99.8%, **real Textract better** | 99.4% / 99.8% |
+| Key/value pairs that are form fields | 78.0% / 57.0%, **simulator better** | 73.8% / 51.1%, **simulator better** | 78.3% / 51.1%, **simulator better** |
+
+```mermaid
+flowchart LR
+    F["freeze the code,<br/>push the commit"] --> D["others write<br/>new documents"] --> S["score once:<br/>this number counts"]
+    S --> U["use the documents<br/>to improve the rules"] --> A["score again:<br/>development number"]
+    U --> F
+```
+
+- **What to expect on a new kind of document** is the first-run column of round 17: words, headings and list items as real
+  Textract, cells a little behind, table shapes and form fields clearly behind.
+- Version 0.4.0 has not been scored on documents it had not seen.
+- Invoices, receipts and identity papers of these rounds are in [limits](limits.md#not-simulated), scans have
+  [their own benchmark](../benchmarks/scans/README.md), questions [too](../benchmarks/questions/README.md).
 
 ## Cost and time
 
 | | Simulator | Real Textract |
 |---|---|---|
-| `.docx` | about 0.03 s per document, free, no Word, no AWS account | about 1 s of Word export, then 2.9 s and $0.015 per page |
-| PDF | 0.1 to 0.3 s per page, free except pages without a text layer | about 2.5 s and $0.015 per page |
+| `.docx` | 0.01 s per document, free, no Word, no AWS account | about 1 s of Word export, then 2.9 s and $0.015 per page |
+| HTML | 0.05 s per document | Chrome's export, then as for a PDF |
+| PDF | 0.04 s per page (90% of the documents below 0.06 s) | about 2.5 s and $0.015 per page |
+| Scan | 2 to 4 s per page | not timed; $0.015 per page |
+
+The simulator's times are medians over the documents of all rounds: best of three runs in one process that had been
+used before. The first call of a process also loads the packages.
 
 ## Run it
 

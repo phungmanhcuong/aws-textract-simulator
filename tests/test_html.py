@@ -50,21 +50,28 @@ def measured(docs: list) -> dict:
 
 def test_the_last_round_is_weaker_on_labels_in_columns(story):
     """Labels and values set in columns of a grid are not all found as form fields in the HTML of round 17 (docs/limits.md)."""
-    with story.when("the six documents of round 17 are read"):
-        got = measured([d for d in DOCS if d[0].name == "round17"])
+    last = [d for d in DOCS if d[0].name == "round17"]
+    story.given(f"the {len(last)} HTML documents of round 17, and what they say")
+    with story.when("they are read"):
+        got = measured(last)
     with story.then("tables and headings are right, and at least half of the form fields"):
         assert got["table_shape"] == got["heading_recall"] == 1.0 and got["field_recall"] >= 0.5
 
 
 def test_there_are_html_documents(story):
     """The scores below are measured on enough documents."""
-    with story.then("there are at least 35 HTML documents"):
-        assert len(DOCS) >= 35
+    story.given("the rounds of the benchmark")
+    count = story.when("their HTML documents are counted", len, DOCS)
+    with story.then("there are at least 35"):
+        assert count.value >= 35
 
 
 @pytest.mark.parametrize("metric", sorted(MIN))
-def test_html_against_ground_truth(story, means, metric):
+def test_html_against_ground_truth(story, request, metric):
     """What is read from HTML is what the document says."""
+    story.given("the HTML documents before round 17, and what they say")
+    with story.when("they are read and scored"):
+        means = request.getfixturevalue("means")
     with story.then(f"{metric} is at least {MIN[metric]:.0%}"):
         assert means[metric] >= MIN[metric]
 
@@ -72,9 +79,11 @@ def test_html_against_ground_truth(story, means, metric):
 @pytest.mark.parametrize("doc", DOCS[::3], ids=lambda d: f"{d[0].name}/{d[1].stem}")
 def test_html_response_is_well_formed(story, doc, field_orders):
     """HTML gives a response built like a real one."""
-    with story.then(f"the answers for {doc[1].name} are well-formed, sync and async"):
-        for mode in ("sync", "async"):
-            resp = analyze_document(doc[1], response=mode)
+    story.given(f"{doc[1].name}, and the order of fields in real responses")
+    with story.when("it is analysed, sync and async"):
+        answers = {mode: analyze_document(doc[1], response=mode) for mode in ("sync", "async")}
+    with story.then("both answers are well-formed"):
+        for mode, resp in answers.items():
             assert structure_errors(resp, async_shape=(mode == "async"), field_orders=field_orders) == []
 
 
@@ -88,9 +97,9 @@ def test_html_is_recognised_and_the_same_on_every_call(story):
     with story.then("the answer is the same as with a name"):
         assert a == analyze_document(data, filename="page.htm")
         assert a["DocumentMetadata"]["Pages"] >= 1
-    with story.then("plain text is not taken for HTML"):
-        with pytest.raises(UnsupportedFormatError):
-            analyze_document(b"just some text, not a document")
+    asked = story.when("plain text is analysed", analyze_document, b"just some text, not a document")
+    with story.then("it is not taken for HTML"):
+        assert asked.raised(UnsupportedFormatError)
 
 
 def test_html_structure_of_a_small_page(story):

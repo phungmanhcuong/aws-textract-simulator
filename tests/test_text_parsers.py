@@ -43,13 +43,15 @@ def quick(fn, *args):
 
 def test_declarations_lose_important_and_the_blanks_before_it(story):
     """CSS declarations are read without !important."""
+    story.given("declarations with !important after, inside and split, and one of 200,000 blanks")
+    with story.when("they are read"):
+        got = [_decls(css) for css in ("color: red !important; Margin:0!important;;: x; font: 10pt  !important Arial !important",
+                                       "a: \t!important b", "a: ! important")]
+        long = quick(_decls, "a:" + " " * LONG + "x")
     with story.then("names are in lower case, and values without !important"):
-        assert _decls("color: red !important; Margin:0!important;;: x; font: 10pt  !important Arial !important") == {
-            "color": "red", "margin": "0", "font": "10pt Arial"}
-        assert _decls("a: \t!important b") == {"a": "b"}
-        assert _decls("a: ! important") == {"a": "! important"}
-    with story.then("a long input does not take long"):
-        assert quick(_decls, "a:" + " " * LONG + "x") == {"a": "x"}
+        assert got == [{"color": "red", "margin": "0", "font": "10pt Arial"}, {"a": "b"}, {"a": "! important"}]
+    with story.then("the long one did not take long"):
+        assert long == {"a": "x"}
 
 
 def print_media(css: str) -> str:
@@ -74,8 +76,10 @@ def other_at_rules(css: str) -> str:
 ])
 def test_print_media_rules_are_unwrapped(story, css, left):
     """Rules for print count, since a document is printed."""
-    with story.then(f"{css!r} becomes {left!r}"):
-        assert print_media(css) == left
+    story.given(f"the style sheet {css!r}")
+    got = story.when("its print rules are unwrapped", print_media, css)
+    with story.then(f"it is {left!r}"):
+        assert got.value == left
 
 
 @pytest.mark.parametrize("css, left", [
@@ -91,27 +95,31 @@ def test_print_media_rules_are_unwrapped(story, css, left):
 ])
 def test_other_at_rules_are_dropped(story, css, left):
     """Fonts, animations and the like do not disturb the rules around them."""
-    with story.then(f"{css!r} becomes {left!r}"):
-        assert other_at_rules(css) == left
+    story.given(f"the style sheet {css!r}")
+    got = story.when("its other at-rules are dropped", other_at_rules, css)
+    with story.then(f"it is {left!r}"):
+        assert got.value == left
 
 
 def test_at_rules_in_long_style_sheets(story):
     """A long style sheet does not take long."""
-    with story.then("print rules that never close are left alone, fast"):
-        for css in ("@media print " * (LONG // 13), "@media print {" * (LONG // 14),
-                    "@media print { " + "a { x: 1 } " * (LONG // 11)):
-            assert quick(print_media, css) == css
-    with story.then("so are other rules"):
-        for css in ("@" + "a" * LONG, "@a;" * (LONG // 3), "@a {" * (LONG // 4)):
-            assert quick(other_at_rules, css) == css
-    with story.then("5000 closed ones are handled, fast"):
-        assert quick(print_media, "@media print { a { x: 1 } } " * 5000) == " a { x: 1 }  " * 5000
-        assert quick(other_at_rules, "@font-face { x: 1 } @supports (x) { a { x: 1 } } b" * 5000) == "  b" * 5000
+    story.given("style sheets of 200,000 characters, with rules that never close and with 5000 that do")
+    unclosed = ("@media print " * (LONG // 13), "@media print {" * (LONG // 14), "@media print { " + "a { x: 1 } " * (LONG // 11))
+    others = ("@" + "a" * LONG, "@a;" * (LONG // 3), "@a {" * (LONG // 4))
+    with story.when("each is read, in less than 5 seconds"):
+        left = [quick(print_media, css) for css in unclosed], [quick(other_at_rules, css) for css in others]
+        closed = (quick(print_media, "@media print { a { x: 1 } } " * 5000),
+                  quick(other_at_rules, "@font-face { x: 1 } @supports (x) { a { x: 1 } } b" * 5000))
+    with story.then("rules that never close are left alone"):
+        assert left == (list(unclosed), list(others))
+    with story.then("the closed ones are handled"):
+        assert closed == (" a { x: 1 }  " * 5000, "  b" * 5000)
 
 
 def test_rules_of_a_style_sheet(story):
     """A style sheet gives rules in the order of their weight, and the page."""
-    with story.when("a style sheet with media, page, font and animation rules is read"):
+    story.given("a style sheet with media, page, font and animation rules")
+    with story.when("it is read"):
         rules, page = _rules("""@import url(x.css); p { color: red }
         @media screen { p { color: blue } }
         @media only print and (min-width: 1in) { td { padding: 1px } #t th { padding: 2px } }
@@ -127,13 +135,15 @@ def test_rules_of_a_style_sheet(story):
 
 def test_selector_parts_are_cut_at_blanks_and_combinators(story):
     """Selectors are read with every way to combine them."""
-    with story.when("selectors with >, ~, + and commas are read"):
+    story.given("selectors with >, ~, + and commas, and one with 200,000 blanks")
+    with story.when("they are read"):
         rules, _ = _rules("ul>li , table\t>  tbody ~tr+ td\n.x, a:hover, p::after, li:first-child{ x: 1 }")
+        long, _ = quick(_rules, "a" + " " * LONG + "> b { x: 1 }")
     with story.then("each has its parts"):
         assert [parts for _, _, parts, _ in rules] == [["ul", "li"], ["li:first-child"],
                                                        ["table", "tbody", "tr", "td", ".x"]]
-    with story.then("a long input does not take long"):
-        assert [parts for _, _, parts, _ in quick(_rules, "a" + " " * LONG + "> b { x: 1 }")[0]] == [["a", "b"]]
+    with story.then("the long one did not take long"):
+        assert [parts for _, _, parts, _ in long] == [["a", "b"]]
 
 
 @pytest.mark.parametrize("value, expected", [
@@ -150,8 +160,10 @@ def test_selector_parts_are_cut_at_blanks_and_combinators(story):
 ])
 def test_font_shorthand(story, value, expected):
     """The font property gives size and family."""
-    with story.then(f"{value!r} gives {expected}"):
-        assert _font_shorthand(value) == expected
+    story.given(f"the font {value!r}")
+    got = story.when("it is read", _font_shorthand, value)
+    with story.then(f"it gives {expected}"):
+        assert got.value == expected
 
 
 def test_font_shorthand_gives_size_and_family_unless_declared(story):
@@ -173,10 +185,11 @@ def test_font_shorthand_gives_size_and_family_unless_declared(story):
 
 def test_font_shorthand_of_a_long_value(story):
     """A long value does not take long."""
-    with story.then("three long values are read, fast"):
-        assert quick(_font_shorthand, "1" * LONG + " x") is None
-        assert quick(_font_shorthand, "1px " * (LONG // 4) + "\nx\ny") is None
-        assert quick(_font_shorthand, "1" * LONG + "px x") == ("1" * LONG + "px", "x")
+    story.given("three values of 200,000 characters, the last one a font")
+    with story.when("they are read, each in less than 5 seconds"):
+        got = [quick(_font_shorthand, value) for value in ("1" * LONG + " x", "1px " * (LONG // 4) + "\nx\ny", "1" * LONG + "px x")]
+    with story.then("only the last one has a size and a family"):
+        assert got == [None, None, ("1" * LONG + "px", "x")]
 
 
 @pytest.mark.parametrize("size, points", [
@@ -188,8 +201,10 @@ def test_font_shorthand_of_a_long_value(story):
 def test_page_size(story, size, points):
     """The size of @page is read in names and lengths."""
     pytest.importorskip("docx")
-    section = quick(_Builder, _El("body"), {"size": size}).doc.sections[0]
-    with story.then(f"it has {points} points"):
+    story.given(f"a page of the size {size!r}")
+    with story.when("a document is made from it"):
+        section = quick(_Builder, _El("body"), {"size": size}).doc.sections[0]
+    with story.then(f"its page has {points} points"):
         assert (round(section.page_width.pt, 1), round(section.page_height.pt, 1)) == points
 
 
@@ -201,8 +216,10 @@ def test_page_size(story, size, points):
 ])
 def test_leader_start(story, text, start):
     """Dots that lead to a page number are not part of a word."""
-    with story.then(f"the dots of {text[:16]!r} start at {start}"):
-        assert quick(_leader_start, text) == start
+    story.given(f"the text {text!r}")
+    got = story.when("the dots at its end are looked for", quick, _leader_start, text)
+    with story.then(f"they start at {start}"):
+        assert got.value == start
 
 
 def test_a_leader_glued_to_a_word_is_cut_off_and_ends_the_line(story):
@@ -210,8 +227,10 @@ def test_a_leader_glued_to_a_word_is_cut_off_and_ends_the_line(story):
     story.given("the words of such a row")
     def word(text, x0, x1):
         return PdfWord(text, x0, x1, 100.0, 112.0, 110.0, 12.0, "Arial", False, False)
-    segs = _segments([word("Widget", 10, 50), word("A.......", 53, 133), word("$12.00", 136, 170),
-                      word(".....", 180, 200), word("end", 203, 220)])
+    row = [word("Widget", 10, 50), word("A.......", 53, 133), word("$12.00", 136, 170), word(".....", 180, 200),
+           word("end", 203, 220)]
+    with story.when("the row is cut into parts"):
+        segs = _segments(row)
     with story.then("the dots are cut off, and split the row"):
         assert [[w.text for w in s.words] for s in segs] == [["Widget", "A"], ["$12.00"], ["end"]]
     with story.then("the word ends where its text ends"):
@@ -222,17 +241,20 @@ def test_a_leader_glued_to_a_word_is_cut_off_and_ends_the_line(story):
 
 def test_ooxml_and_css_lengths(story):
     """Lengths are read in every unit; anything else is 0."""
-    with story.then("lengths of Word are read, also with a default"):
-        assert [_tw(v) for v in (240, "240", " 12pt ", "1in", "2.54 cm", "-36", None, "", "abc", "1 2", "12 PT")] \
-            == [12.0, 12.0, 12.0, 72.0, pytest.approx(72.0, abs=0.01), -1.8, 0.0, 0.0, 0.0, 0.0, 0.0]
-        assert _tw("x", 5.0) == 5.0 and _tw(None, 7.0) == 7.0
-    with story.then("lengths of CSS are read"):
-        assert [_css_len(v) for v in ("12pt", " 1in ", "96 px", "50%", "7", None, "", "auto", "1pt 2pt")] \
-            == [12.0, 72.0, 72.0, 50.0, 7.0, 0.0, 0.0, 0.0, 0.0]
-    with story.then("a long input does not take long"):
-        blanks = "1" + " " * LONG
-        assert quick(_tw, blanks + "!") == 0.0 and quick(_css_len, blanks + "!") == 0.0
-        assert quick(_tw, blanks + "pt ") == 1.0 and quick(_css_len, blanks + "pt ") == 1.0
+    story.given("lengths as Word and CSS write them, things that are no length, and lengths with 200,000 blanks")
+    blanks = "1" + " " * LONG
+    with story.when("they are read"):
+        word = [_tw(v) for v in (240, "240", " 12pt ", "1in", "2.54 cm", "-36", None, "", "abc", "1 2", "12 PT")]
+        default = _tw("x", 5.0), _tw(None, 7.0)
+        css = [_css_len(v) for v in ("12pt", " 1in ", "96 px", "50%", "7", None, "", "auto", "1pt 2pt")]
+        long = [quick(read, blanks + end) for end in ("!", "pt ") for read in (_tw, _css_len)]
+    with story.then("lengths of Word are in points, also with a default"):
+        assert word == [12.0, 12.0, 12.0, 72.0, pytest.approx(72.0, abs=0.01), -1.8, 0.0, 0.0, 0.0, 0.0, 0.0]
+        assert default == (5.0, 7.0)
+    with story.then("lengths of CSS are too"):
+        assert css == [12.0, 72.0, 72.0, 50.0, 7.0, 0.0, 0.0, 0.0, 0.0]
+    with story.then("the long ones did not take long"):
+        assert long == [0.0, 0.0, 1.0, 1.0]
 
 
 # --- tables: the summary row -------------------------------------------------------------------------------------
@@ -244,19 +266,23 @@ def test_ooxml_and_css_lengths(story):
 ])
 def test_summary_row_label(story, text, summary):
     """A row that starts with Total or Subtotal is a summary."""
-    with story.then(f"{text[:16]!r} is {'a' if summary else 'no'} summary"):
-        assert quick(_is_summary, text) is summary
+    story.given(f"a row that starts with {text!r}")
+    got = story.when("its label is read", quick, _is_summary, text)
+    with story.then(f"it is {'a' if summary else 'no'} summary"):
+        assert got.value is summary
 
 
 def test_long_values_of_a_page_a_leader_and_a_label(story):
     """A value of 200,000 characters does not take long, wherever it stands."""
-    with story.then("a page size that is one long number is not used"):
-        pytest.importorskip("docx")
+    pytest.importorskip("docx")
+    story.given("a page size, dots and a label of 200,000 characters")
+    with story.when("they are read, each in less than 5 seconds"):
         section = quick(_Builder, _El("body"), {"size": "1" * LONG}).doc.sections[0]
+        dots = quick(_leader_start, "." * LONG + "x"), quick(_leader_start, "x" + "." * LONG)
+        labels = quick(_is_summary, "sub" + " " * LONG + "x"), quick(_is_summary, "sub" + " " * LONG + "- total")
+    with story.then("a page size that is one long number is not used"):
         assert (round(section.page_width.pt, 1), round(section.page_height.pt, 1)) == (612, 792)
     with story.then("dots before a word are no leader, and dots after it are"):
-        assert quick(_leader_start, "." * LONG + "x") is None
-        assert quick(_leader_start, "x" + "." * LONG) == 1
+        assert dots == (None, 1)
     with story.then("a label is read through its blanks"):
-        assert quick(_is_summary, "sub" + " " * LONG + "x") is False
-        assert quick(_is_summary, "sub" + " " * LONG + "- total") is True
+        assert labels == (False, True)
